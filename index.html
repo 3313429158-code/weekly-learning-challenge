@@ -229,29 +229,132 @@ window.addEventListener('message',event=>{
   keep();
   header();
 });
-function allWrong(d){let out=[];for(let i=1;i<=5;i++){if(d&&d!==i)continue;for(const g of data.tasks[i-1])for(const q of g)if(Number.isInteger(db.first[q.id])&&db.first[q.id]!==q.a)out.push({day:i,q,p:db.first[q.id]})}return out}
-function report(d,full){const lines=['五天打卡｜'+(d?'Day '+d:'全周')];
-for(let i=1;i<=5;i++){if(d&&d!==i)continue;const metrics=data.tasks[i-1].map((tx,j)=>done(i,j+1)?tx.filter(q=>db.first[q.id]===q.a).length+'/'+tx.length:'未提交');lines.push('Day '+i+'：拆弹 '+(db.game[i]?.n??0)+'/16；句型 '+metrics[0]+'；阅读 '+metrics[1]+'；数学 '+metrics[2]);const vm=db.game[i]?.miss??[];if(vm.length)lines.push('拆弹曾错：'+(full?vm.map(x=>x.id+' '+x.en+'＝'+x.zh):vm.map(x=>x.id)).join('、'))}
-const wrong=allWrong(d);lines.push('曾答错题号：'+(wrong.map(w=>'D'+w.day+' '+w.q.label).join('、')||'暂无（只统计已提交）'));
-if(full)for(const {day:i,q,p} of wrong){
-  const letters='ABCD';
-  lines.push('\nD'+i+' '+q.label+' '+q.q,
-    ...q.o.map((option,index)=>letters[index]+'. '+option),
-    '我的答案：'+letters[p]+' '+q.o[p],
-    '正确答案：'+letters[q.a]+' '+q.o[q.a],
-    q.e);
+function report(selectedDay,full){
+  const lines=['五天打卡｜'+(selectedDay?'第'+selectedDay+'天':'全周')];
+  const scored=['句型','阅读','数学'];
+  const sections={英语:[],数学:[]};
+  const ids=[];
+  for(let i=1;i<=5;i++){
+    if(selectedDay&&selectedDay!==i)continue;
+    const tasks=data.tasks[i-1];
+    const metrics=tasks.map((qs,j)=>{
+      if(!done(i,j+1))return scored[j]+'未提交';
+      const correct=qs.filter(q=>db.first[q.id]===q.a).length;
+      return scored[j]+' '+correct+'/'+qs.length;
+    });
+    const game=db.game[i];
+    const missed=game?.miss??[];
+    lines.push('第'+i+'天：拆弹 '+(game?.n??0)+'/16；'+metrics.join('；'));
+    for(const item of missed){
+      const id='D'+i+' '+item.id;
+      ids.push(id);
+      sections.英语.push([id+' '+item.en+' ＝ '+item.zh]);
+    }
+    for(const [index,group] of tasks.entries()){
+      for(const q of group){
+        const picked=db.first[q.id];
+        if(!Number.isInteger(picked)||picked===q.a)continue;
+        const id='D'+i+' '+q.label;
+        ids.push(id);
+        const letters='ABCD';
+        const section=index===2?sections.数学:sections.英语;
+        section.push([id+' '+q.q,
+          ...q.o.map((option,j)=>letters[j]+'. '+option),
+          '我的答案：'+letters[picked]+' '+q.o[picked],
+          '正确答案：'+letters[q.a]+' '+q.o[q.a],
+          '解析：'+q.e]);
+      }
+    }
+  }
+  if(!ids.length)lines.push('暂无错题。选择题提交后会记入。');
+  else if(!full)lines.push('曾答错题号：'+ids.join('、'));
+  else for(const [subject,items] of Object.entries(sections)){
+    lines.push('',subject+'错题（'+items.length+'）');
+    if(!items.length)lines.push('暂无');
+    else for(const [index,item] of items.entries()){
+      if(index)lines.push('');
+      lines.push(...item);
+    }
+  }
+  return lines.join('\n');
 }
-return lines.join('\n')}
-function reports(){note('错题与打卡','优先发简版：只有进度、错题编号。想看完整题干、选项和解析，再下载详细记录。');
-let selected=day;const opts=el('div',undefined,'bar');const select=el('select');select.setAttribute('aria-label','导出范围');for(let i=0;i<=5;i++){let o=el('option',i?'Day '+i:'全周');o.value=i;select.append(o)}select.value=day;opts.append(select);wrap.append(opts);
-const ta=el('textarea');ta.readOnly=true;ta.setAttribute('aria-label','简版打卡记录');const status=el('p',undefined,'summary');status.setAttribute('aria-live','polite');
-const redraw=()=>{selected=Number(select.value);ta.value=report(selected,false)};select.onchange=redraw;redraw();
-const actions=el('div',undefined,'bar');actions.append(bt('复制简版',async()=>{try{await navigator.clipboard.writeText(ta.value);status.textContent='简版已复制'}catch{ta.focus();ta.select();try{status.textContent=document.execCommand('copy')?'简版已复制':'已选中文字，请长按复制'}catch{status.textContent='已选中文字，请长按复制'}}},'primary'));
-actions.append(bt('下载完整记录',()=>{const u=URL.createObjectURL(new Blob([report(selected,true)],{type:'text/plain;charset=utf-8'}));let a=el('a');a.href=u;a.download='五天打卡-错题-'+(selected?'Day'+selected:'全周')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)},'quiet'));if(done(day,0)&&[1,2,3].every(t=>done(day,t))){
-  wrap.append(el('p','第'+day+'天已完成全部四关。','summary'));
-  if(day<5)actions.append(bt('开始第'+(day+1)+'天',()=>change(day+1,nextTask(day+1)),'green'));
-}
-wrap.append(actions,ta,status);
+function reports(){
+  note('错题与打卡','全周错题可以一起下载或复制。句型、阅读和数学在提交后记入，拆弹答错后会立即记入。');
+  const status=el('p',undefined,'summary');
+  status.setAttribute('role','status');
+  const preview=el('textarea');
+  preview.readOnly=true;
+  const select=el('select');
+  select.id='report-range';
+  for(let i=0;i<=5;i++){
+    const option=el('option',i?'第'+i+'天':'全周');
+    option.value=i;
+    select.append(option);
+  }
+  const selector=el('div',undefined,'bar');
+  const label=el('label','简版范围');
+  label.htmlFor=select.id;
+  selector.append(label,select);
+  const dayDownload=bt('下载这一天的错题',()=>download(Number(select.value)),'quiet');
+  function showPreview(text,label){
+    preview.value=text;
+    preview.setAttribute('aria-label',label);
+  }
+  function refresh(){
+    const selected=Number(select.value);
+    showPreview(report(selected,false),'简版打卡记录');
+    dayDownload.hidden=selected===0;
+    status.textContent='';
+  }
+  async function copy(text,label){
+    showPreview(text,label);
+    try{
+      await navigator.clipboard.writeText(text);
+      status.textContent=label+'已复制。';
+      return;
+    }catch{}
+    preview.focus();
+    preview.select();
+    preview.setSelectionRange(0,text.length);
+    try{
+      if(document.execCommand('copy')){
+        status.textContent=label+'已复制。';
+        return;
+      }
+    }catch{}
+    status.textContent='已选中文字，请长按复制。';
+  }
+  function download(selectedDay){
+    const text=report(selectedDay,true);
+    const label=selectedDay?'第'+selectedDay+'天错题':'全周错题';
+    showPreview(text,label);
+    const url=URL.createObjectURL(new Blob(['\uFEFF',text],{type:'text/plain;charset=utf-8'}));
+    const link=el('a');
+    link.href=url;
+    link.download=label+'.txt';
+    wrap.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    status.textContent='已请求下载。若手机没有弹出下载，可复制错题或长按下方文字。';
+  }
+  const exports=el('div',undefined,'bar');
+  exports.append(
+    bt('下载全周错题',()=>download(0),'primary'),
+    bt('复制全周错题',()=>copy(report(0,true),'全周错题'),'quiet')
+  );
+  const daily=el('div',undefined,'bar');
+  daily.append(bt('复制简版',()=>{
+    const selected=Number(select.value);
+    copy(report(selected,false),'简版打卡记录');
+  },'quiet'),dayDownload);
+  select.onchange=refresh;
+  refresh();
+  wrap.append(exports,selector,daily,preview,status);
+  if([0,1,2,3].every(t=>done(day,t))){
+    wrap.append(el('p','第'+day+'天已完成全部四关。','summary'));
+    if(day<5)wrap.append(bt('开始第'+(day+1)+'天',()=>change(day+1,nextTask(day+1)),'green'));
+  }
 }
 render();
 </script></body></html>
