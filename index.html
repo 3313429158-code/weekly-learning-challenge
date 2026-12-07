@@ -325,6 +325,96 @@ header::after {right: -12px;bottom: -72px;opacity: .35}
     to {transform: translateY(0) scale(1) rotate(-6deg)}
   }
 }
+.bead-reward {
+  margin: 0 0 14px;
+  padding: clamp(.65rem, 3vw, 1rem);
+  border: 1px solid #e9c9da;
+  border-radius: 16px;
+  background: #fff7fb;
+  color: #4d263e;
+}
+.bead-reward h3 {margin: 0 0 .25rem;font-size: 1.18rem}
+.bead-reward .bead-note {margin: 0 0 .7rem;line-height: 1.5;font-size: .87rem;color: #69435b}
+.bead-choices {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.bead-choices legend {margin-bottom: .32rem;font-weight: 750;font-size: .87rem}
+.bead-size-row {display: grid;grid-template-columns: repeat(3,minmax(0,1fr));gap: .4rem}
+.bead-size {
+  display: grid;
+  position: relative;
+  min-width: 0;
+  justify-items: center;
+  align-content: start;
+  gap: .25rem;
+  padding: .45rem .15rem .5rem;
+  border: 1px solid #e8cfdf;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  text-align: center;
+}
+#reward-store .bead-size input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.bead-size:has(input:checked) {border-color: #9c4d82;background: #fff1fa;box-shadow: inset 0 0 0 1px #9c4d82}
+.bead-size:has(input:focus-visible) {outline: 3px solid #853beb;outline-offset: 2px}
+.bead-size strong {font-size: .9rem}
+.bead-size small {font-size: .75rem}
+.bead-art {
+  --bead: clamp(3.4px, 1.3vw, 6px);
+  display: grid;
+  grid-template-columns: repeat(7, var(--bead));
+  grid-auto-rows: var(--bead);
+  gap: 1px;
+  align-content: center;
+  justify-content: center;
+  width: clamp(43px, 13vw, 62px);
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: #f8eef6;
+}
+.bead-art[data-size="medium"] {background: #f1edff}
+.bead-art[data-size="large"] {background: #fff2df}
+.bead-art i[data-bead] {
+  border-radius: 50%;
+  background: radial-gradient(circle at center,#ffffffbf 0 17%,#00000023 20% 28%,transparent 31%),var(--bead-color);
+  box-shadow: 0 1px 1px #38163645,inset 0 1px #ffffff80;
+}
+.bead-art i[data-bead="r"] {--bead-color: #e5659e}
+.bead-art i[data-bead="p"] {--bead-color: #ff96bd}
+.bead-art i[data-bead="v"] {--bead-color: #9275d9}
+.bead-art i[data-bead="l"] {--bead-color: #c5aef3}
+.bead-art i[data-bead="g"] {--bead-color: #f1a94c}
+.bead-art i[data-bead="y"] {--bead-color: #ffdb8b}
+.bead-art i[data-bead="d"] {--bead-color: #67435a}
+.bead-design-label {display: block;margin: .7rem 0 .25rem;font-size: .88rem;font-weight: 750}
+#bead-design {width: 100%;font-size: 1rem}
+.bead-checkout {display: flex;align-items: center;flex-wrap: wrap;gap: .35rem .65rem;margin-top: .55rem}
+.bead-checkout button {font-size: .9rem}
+.bead-checkout button:disabled {opacity: .67;cursor: default}
+.bead-quote {font-size: .85rem}
+.bead-receipt:not(:empty) {
+  display: block;
+  margin: .6rem 0 0;
+  padding: .5rem .65rem;
+  border-radius: 8px;
+  background: #fff;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.bead-price-editor {gap: .4rem .6rem}
+.bead-price-editor label {display: inline-flex;align-items: center;gap: .3rem}
+#reward-store .bead-price-editor input {width: 4.15rem}
 </style></head><body><main><header><span class="badge">五天学习打卡</span><h1>未来任务站</h1><p>英语 Unit 5 · 数学多边形面积</p>
 <div class="week"><progress id="week-progress" max="20" value="0" aria-label="全周任务进度"></progress><span id="week-label"></span></div>
 <div class="reward-strip"><button type="button" id="reward-open"><span>奖励商店</span><span id="point-count">0 积分</span><span id="diamond-count">0 钻石</span></button><button type="button" id="badge-open" aria-haspopup="dialog">徽章册</button></div></header><nav class="dayrow" id="days" aria-label="选择天数"></nav><nav class="tabs" id="tabs" aria-label="选择任务"></nav><section class="panel" id="screen"></section><dialog id="detail"><div class="detail-bar"><h2 id="detail-title"></h2><form method="dialog"><button class="quiet" aria-label="关闭预览">关闭</button></form></div><div id="detail-body"></div></dialog><footer>学习进度、错题、积分和钻石保存在当前浏览器，不会自动发送。请用同一设备和同一浏览器继续；完成后到「错题与打卡」复制编号或保存完整记录。</footer></main>
@@ -349,6 +439,11 @@ const rewards=[
   {id:'night',type:'theme',icon:'🌙',name:'星夜主题',pointCost:75,cost:8,description:'把任务站换成星夜蓝配色。'}
 ];
 const badges=rewards.filter(item=>item.type==='badge');
+const beadSizes=[
+  {id:'small',name:'小号',cost:8,pattern:['.......','.rr.rr.','rpppppr','rpppppr','.rpppr.','..rpr..','...r...']},
+  {id:'medium',name:'中号',cost:15,pattern:['...v...','...v...','vvvvvvv','.vlllv.','..vlv..','.vl.lv.','.v...v.']},
+  {id:'large',name:'大号',cost:25,pattern:['g.....g','gg...gg','ggggggg','gyyyyyg','gdyydyg','gypyypg','.ggggg.']}
+];
 const taskPoints={0:10,1:10,2:10,3:10,5:5,6:5};
 const dailyPoints=10;
 let wallet={
@@ -394,13 +489,17 @@ function completedCredits(){
   }
   return credits;
 }
-async function updateWallet(edit){
+async function updateWallet(edit,beadFeedback){
+  let beadRedeemed=false;
   const apply=()=>{
     const current=readWallet();
     const next={...current,credited:{...current.credited,...completedCredits()}};
     const message=edit?.(next);
+    try{localStorage.setItem(walletKey,JSON.stringify(next))}catch{
+      if(beadFeedback)return '这次兑换没保存成功。请稍后再试。';
+    }
     wallet=next;
-    try{localStorage.setItem(walletKey,JSON.stringify(wallet))}catch{}
+    beadRedeemed=Boolean(beadFeedback&&next.diamonds<current.diamonds);
     return message;
   };
   let message;
@@ -409,7 +508,7 @@ async function updateWallet(edit){
     catch{message=apply()}
   }else message=apply();
   showBalance();
-  refreshRewardDetail(message);
+  refreshRewardDetail(message,beadFeedback?{...beadFeedback,beadRedeemed}:undefined);
 }
 function showBalance(){
   const points=pointsBalance(wallet);
@@ -577,6 +676,122 @@ function conversionForm(){
   form.append(el('strong','1 钻石 = '+rate+' 积分'),label,quantity,submit,quote);
   return form;
 }
+function beadCost(size,config=wallet.config){
+  return config.beadPrices?.[size.id]??size.cost;
+}
+function beadArt(size){
+  const art=el('span',undefined,'bead-art');
+  art.dataset.size=size.id;
+  art.setAttribute('aria-hidden','true');
+  for(const color of size.pattern.join('')){
+    const bead=el('i');
+    if(color!=='.')bead.dataset.bead=color;
+    art.append(bead);
+  }
+  return art;
+}
+function beadReward(draft,message){
+  const section=el('section',undefined,'bead-reward');
+  section.append(
+    el('h3','自选拼豆'),
+    el('p','挑一个大小，写下你想拼的图案。兑换后给老师看记录。','bead-note')
+  );
+  const form=el('form');
+  form.id='bead-redemption';
+  const choices=el('fieldset',undefined,'bead-choices');
+  const sizeRow=el('div',undefined,'bead-size-row');
+  choices.append(el('legend','选尺寸'),sizeRow);
+
+  let selected=beadSizes.find(size=>size.id===draft.size)??beadSizes[0];
+  let pending=false;
+  const design=rewardInput('想拼什么图案？','text',draft.design);
+  design.id='bead-design';
+  design.placeholder='比如：戴蝴蝶结的小猫';
+  design.oninput=()=>design.setCustomValidity('');
+  const designLabel=el('label','想拼什么图案？','bead-design-label');
+  designLabel.htmlFor=design.id;
+
+  const checkout=el('div',undefined,'bead-checkout');
+  const buy=el('button','兑换拼豆','primary');
+  buy.type='submit';
+  const quote=el('span',undefined,'bead-quote');
+  quote.setAttribute('aria-live','polite');
+  checkout.append(buy,quote);
+
+  function updateQuote(){
+    const cost=beadCost(selected);
+    const missing=cost-wallet.diamonds;
+    buy.textContent='兑换'+selected.name+'拼豆';
+    buy.disabled=pending||missing>0;
+    quote.textContent=missing>0?'还差 '+missing+' 钻石':'本次使用 '+cost+' 钻石';
+  }
+  for(const size of beadSizes){
+    const tile=el('label',undefined,'bead-size');
+    const input=el('input');
+    input.type='radio';
+    input.name='bead-size';
+    input.value=size.id;
+    input.checked=selected===size;
+    input.onchange=()=>{
+      selected=size;
+      updateQuote();
+    };
+    tile.append(input,beadArt(size),el('strong',size.name),el('small',beadCost(size)+' 钻石'));
+    sizeRow.append(tile);
+  }
+  updateQuote();
+  form.onsubmit=event=>{
+    event.preventDefault();
+    if(pending||buy.disabled)return;
+    const pattern=design.value.trim();
+    design.setCustomValidity(pattern?'':'请写下你想拼的图案。');
+    if(!form.reportValidity())return;
+
+    const size=selected, cost=beadCost(size);
+    pending=true;
+    updateQuote();
+    void updateWallet(state=>{
+      if(beadCost(size,state.config)!==cost)return '钻石价格有变动，请重新确认。';
+      if(state.diamonds<cost)return '钻石不够，攒够后再来兑换吧。';
+      state.diamonds-=cost;
+      state.history=[...state.history,{
+        description:'用 '+cost+' 钻石兑换「自选拼豆 · '+size.name+'」，图案「'+pattern+'」',
+        time:Date.now()
+      }];
+      return '已兑换'+size.name+'拼豆「'+pattern+'」，可以到兑换记录查看。';
+    },{redeemedPattern:pattern});
+  };
+  const status=el('p',message??'','bead-receipt');
+  status.setAttribute('role','status');
+  if(message)status.tabIndex=-1;
+  form.append(choices,designLabel,design,checkout,status);
+  section.append(form);
+  return section;
+}
+function beadPriceEditor(){
+  const prices=el('form',undefined,'reward-edit bead-price-editor');
+  const fields=beadSizes.map(size=>{
+    const field=rewardInput(size.name+'拼豆所需钻石','number',beadCost(size));
+    const label=el('label',size.name);
+    label.append(field);
+    prices.append(label);
+    return [size.id,field];
+  });
+  const save=el('button','保存拼豆价格','quiet');
+  save.type='submit';
+  prices.append(save);
+  prices.onsubmit=event=>{
+    event.preventDefault();
+    if(!prices.reportValidity())return;
+    const beadPrices=Object.fromEntries(fields.map(([id,field])=>[id,field.valueAsNumber]));
+    save.disabled=true;
+    void updateWallet(state=>{
+      state.config={...state.config,beadPrices};
+      return '已保存自选拼豆价格。';
+    });
+  };
+  return prices;
+}
 function rewardEditor(item){
   const form=el('form',undefined,'reward-edit');
   const name=rewardInput(item?'修改奖励名称':'新奖励名称','text',item?.name??'');
@@ -620,7 +835,12 @@ function sharedRewardConfig(){
     if(new Set(custom.map(item=>item.id)).size!==custom.length)return null;
     if(!custom.every(item=>/^custom-[a-z0-9-]{1,48}$/i.test(item.id)
       &&typeof item.name==='string'&&item.name.trim().length&&item.name.length<=40&&valid(item.cost)))return null;
-    return {rate:config.rate,custom};
+    const result={rate:config.rate,custom};
+    if(config.beadPrices!==undefined){
+      if(!config.beadPrices||!beadSizes.every(size=>valid(config.beadPrices[size.id])))return null;
+      result.beadPrices=Object.fromEntries(beadSizes.map(size=>[size.id,config.beadPrices[size.id]]));
+    }
+    return result;
   }catch{return null}
 }
 async function copyRewardSetup(){
@@ -671,12 +891,22 @@ function rewardSettings(expanded){
   if(wallet.config.custom.length<10)editors.append(rewardEditor());
   const shareFallback=el('div');
   shareFallback.id='reward-share-fallback';
-  settings.append(el('summary','奖励设置'),form,editors,
+  settings.append(el('summary','奖励设置'),form,
+    el('h3','自选拼豆价格（钻石）'),beadPriceEditor(),editors,
     bt('复制奖励设置链接',copyRewardSetup,'quiet'),
-    el('p','可把设置链接发到另一台设备。链接只包含兑换比例和自定义奖励。','secondary'),shareFallback);
+    el('p','可把设置链接发到另一台设备，同步兑换比例、拼豆价格和自定义奖励。','secondary'),shareFallback);
   return settings;
 }
-function drawRewards(panel,message){
+function drawRewards(panel,message,beadFeedback){
+  const designField=panel.querySelector('#bead-design');
+  const activeBeadField=designField&&document.activeElement===designField;
+  const selection=designField?.selectionStart;
+  const draft={
+    size:panel.querySelector('input[name="bead-size"]:checked')?.value,
+    design:designField?.value??''
+  };
+  if(beadFeedback?.beadRedeemed&&beadFeedback.redeemedPattern===draft.design.trim())draft.design='';
+  const beads=beadReward(draft,beadFeedback?message:undefined);
   const focused=document.activeElement?.dataset.reward;
   const openSections=new Set(Array.from(panel.querySelectorAll('details[open]'),item=>item.dataset.rewardSection));
   const {earned,available}=pointsBalance(wallet);
@@ -731,7 +961,7 @@ function drawRewards(panel,message){
     }
     history.append(list);
   }else history.append(el('p','暂无兑换记录。','secondary'));
-  const status=el('p',message??'','reward-status');
+  const status=el('p',beadFeedback?'':message??'','reward-status');
   status.setAttribute('role','status');
   panel.replaceChildren(balance,activity,status);
   const incoming=sharedRewardConfig();
@@ -741,14 +971,19 @@ function drawRewards(panel,message){
       bt('载入这份奖励设置',()=>{
         historyReplaceRewardHash();
         void updateWallet(state=>{
-          state.config=incoming;
+          state.config={...state.config,...incoming};
           return '已载入奖励设置。';
         });
       },'primary'));
     panel.append(box);
   }
-  panel.append(conversionForm(),rules,rewardSettings(openSections.has('settings')),items,reset,history);
-  if(focused){
+  panel.append(conversionForm(),beads,rules,rewardSettings(openSections.has('settings')),items,reset,history);
+  if(beadFeedback)beads.querySelector('.bead-receipt').focus();
+  else if(activeBeadField){
+    const field=beads.querySelector('#bead-design');
+    field.focus({preventScroll:true});
+    if(selection!==null)field.setSelectionRange(selection,selection);
+  }else if(focused){
     const replacement=panel.querySelector('[data-reward="'+focused+'"]');
     if(replacement&&!replacement.disabled)replacement.focus({preventScroll:true});
     else if(message){status.tabIndex=-1;status.focus({preventScroll:true});}
@@ -765,11 +1000,11 @@ function openRewardStore(){
   drawRewards(panel);
   showDetail('奖励商店',panel);
 }
-function refreshRewardDetail(message){
+function refreshRewardDetail(message,beadFeedback){
   if(!detail.open)return;
   const store=detailBody.querySelector('#reward-store');
   const album=detailBody.querySelector('#badge-album');
-  if(store)drawRewards(store,message);
+  if(store)drawRewards(store,message,beadFeedback);
   if(album)drawBadgeAlbum(album,message);
 }
 rewardOpen.onclick=openRewardStore;
