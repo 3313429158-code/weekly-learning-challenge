@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#392565">
+<title>未来闯关站 · 五年级英语＋数学</title>
+<style>
+:root{--paper:#f5f1fa;--surface:#fff;--ink:#2c2144;--soft:#655677;--violet:#643aba;--deep:#392565;--line:#ded5eb;--shadow:#ded3ec;--mint:#dff5e8;--green:#146144;--greenline:#a4d9c1;--pink:#fce8ee;--red:#842749;--redline:#edbbca;--gold:#f8dc7f;--en:#ede3ff;--ma:#def3e8;font:16px/1.48 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0}button,textarea{font:inherit}button{cursor:pointer;color:inherit;touch-action:manipulation}button:disabled{cursor:default}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #9062e8;outline-offset:3px}button,input{-webkit-tap-highlight-color:transparent}button{border:0}h1,h2,h3,p{margin:0}main{width:min(1010px,100%);margin:auto;padding:20px clamp(12px,4vw,38px) 44px}
+.hero{background:var(--deep);color:white;position:relative;overflow:hidden;isolation:isolate;border-radius:28px;padding:24px clamp(17px,4vw,39px) 25px;min-height:167px;box-shadow:0 6px 0 #251742}
+.hero-content{position:relative;z-index:1}.date{color:#ebddff;font-size:.9rem;font-weight:680;margin-bottom:4px}.hero h1{font-size:clamp(2rem,6.5vw,3.4rem);font-weight:860;letter-spacing:-.055em;line-height:1.13}.hero .sub{font-size:clamp(.84rem,2.5vw,1rem);color:#f0e7ff;margin-top:7px}.week-status{display:flex;align-items:center;gap:9px;color:#f0e7ff;font-size:.83rem;margin-top:14px}.week-status progress{width:102px;height:8px;appearance:none;border:0;border-radius:99px;background:#6d529f}.week-status progress::-webkit-progress-bar{background:#6d529f;border-radius:99px}.week-status progress::-webkit-progress-value{background:var(--gold);border-radius:99px}.week-status progress::-moz-progress-bar{background:var(--gold);border-radius:99px}
+.planet{position:absolute;right:67px;top:28px;width:115px;height:115px;border-radius:50%;background:#9567d8;box-shadow:inset -15px -17px 0 #7448ba,inset 9px 9px 0 #b68ce8;transform:rotate(-23deg)}.planet:before{content:"";position:absolute;inset:31px -35px 32px;border:9px solid #fae49a;border-top-color:#d2aaf0;border-radius:50%;transform:rotate(-12deg)}.planet:after{content:"";position:absolute;inset:30px 28px auto auto;width:19px;height:10px;border-radius:100%;background:#b68ce8;box-shadow:-32px 41px 0 3px #ad80e2}.spark{position:absolute;color:#f8dc7f;font-size:22px;right:26px;top:25px}.spark.two{right:212px;top:103px;font-size:13px;color:#cdacef}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:22px 0 13px}.days button{display:grid;gap:2px;place-items:center;min-height:67px;padding:7px 3px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 0 var(--shadow);font-weight:780}.days button small{font-size:.78rem;color:var(--soft);font-weight:550}.days button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:white;box-shadow:0 3px 0 #211436}.days button[aria-pressed=true] small{color:#e7d6ff}.days button:active,.action:active,.lesson:active{translate:0 2px}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px}.tabs button,.quiet{min-height:42px;padding:7px 13px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-weight:760}.tabs button[aria-pressed=true]{border-color:#a87de8;background:var(--en);color:#4b2785}.tabs button[data-kind=m][aria-pressed=true]{background:var(--mint);border-color:var(--greenline);color:var(--green)}
+.screen{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(14px,4vw,28px);box-shadow:0 4px 0 #e7dfee;scroll-margin:10px}.screen h2{font-size:clamp(1.35rem,4vw,1.85rem);font-weight:850;line-height:1.24;letter-spacing:-.025em}.screen h2:focus,.prompt:focus{outline:none}.screen .intro{color:var(--soft);margin:6px 0 16px}.lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lesson{position:relative;text-align:left;display:grid;gap:4px;padding:14px 36px 13px 15px;min-height:97px;border:1px solid #d4c2ed;border-radius:16px;box-shadow:0 4px 0 #d9c7ec;background:#f5efff}.lesson:nth-child(2){background:#f1e7fb}.lesson:nth-child(3){background:#f0edf9}.lesson:nth-child(4){background:#fff1df;border-color:#f0dbba;box-shadow:0 4px 0 #efdab9}.lesson.math{background:#eaf7ee;border-color:#c0e1cc;box-shadow:0 4px 0 #cce6d6}.lesson b{font-size:1.08rem;line-height:1.3}.lesson small{color:#594a70;font-size:.82rem}.lesson .mark{position:absolute;right:11px;top:11px;color:var(--deep);font-size:1rem}.lesson .count{font-size:.78rem;color:var(--deep);font-weight:700}.lesson math{color:var(--green)}
+.panel-note{padding:10px 12px;background:#f4eff9;color:#59486a;border-radius:10px;margin:0 0 14px}.panel-note a{color:#4a2389}.toolbar,.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.toolbar{justify-content:space-between;margin-bottom:9px}.controls{margin-top:14px}.action{min-height:44px;display:inline-flex;align-items:center;justify-content:center;background:var(--violet);color:white;border-radius:12px;padding:8px 16px;font-weight:790;box-shadow:0 3px 0 #472585}.action.green{background:#21805b;box-shadow:0 3px 0 #15563c}.action:disabled{opacity:.53;box-shadow:none}.quiz-count{font-size:.86rem;font-weight:740;color:var(--soft)}.quiz-progress{display:block;width:100%;height:8px;appearance:none;border:none;border-radius:99px;background:#ede5f6;margin-bottom:16px}.quiz-progress::-webkit-progress-bar{background:#ede5f6;border-radius:99px}.quiz-progress::-webkit-progress-value{background:#9567d8;border-radius:99px}.quiz-progress::-moz-progress-bar{background:#9567d8;border-radius:99px}
+.label{color:#4f3281;font-size:.84rem;font-weight:790;margin-bottom:5px}.quiz.math .label{color:var(--green)}.prompt{font-size:clamp(1.1rem,3vw,1.36rem);line-height:1.55;margin:0 0 13px;overflow-wrap:anywhere}.options{display:grid;gap:8px;margin:0}.choice{width:100%;text-align:left;display:grid;grid-template-columns:30px 1fr;gap:9px;align-items:start;line-height:1.48;padding:10px 12px;min-height:48px;border:1px solid #e2d9ee;background:#faf7ff;border-radius:12px}.choice:hover:not(:disabled){border-color:#aa8ad8}.choice span:first-child{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#ece2f8;color:#4e3279;font:750 .84rem/1 system-ui,sans-serif}.choice span:nth-child(2){overflow-wrap:anywhere}.choice[aria-pressed=true]{border-color:#8d56d4;background:#efe2ff;box-shadow:inset 0 0 0 1px #8d56d4}.choice[aria-pressed=true] span:first-child{background:var(--violet);color:white}.choice.good{background:var(--mint);border-color:var(--greenline);box-shadow:none}.choice.good span:first-child{background:var(--green);color:white}.choice.bad{background:var(--pink);border-color:var(--redline);box-shadow:none}.choice.bad span:first-child{background:var(--red);color:white}.type-en .choice span:nth-child(2){font-family:"Times New Roman","Noto Serif",serif;font-size:1.18rem}.type-en .prompt[lang=en]{font-family:"Times New Roman","Noto Serif",serif;font-size:1.47rem}
+.result{margin-top:13px;border-left:4px solid #6ab295;background:#edf8f0;padding:12px 14px;border-radius:9px;line-height:1.58}.result p{margin-top:3px}.result.miss{background:#fff2e8;border-left-color:#de976a}.quiet.listen{margin-top:8px}.hint{margin:11px 0;color:#4e4160}.hint summary,.word-list summary{cursor:pointer;font-weight:730}.hint p{margin:5px 0;padding:7px 10px;background:#f3f8ee;border-radius:8px}.diagram{width:min(100%,555px);height:auto;display:block;margin:0 auto 13px;background:#f8fbf8;border-radius:12px;border:1px solid #d8e8dc}.word-list{margin-top:15px;color:var(--soft)}.word-list ul{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px}.word-list li{padding:6px 0;border-bottom:1px solid #eee7f4}.word-list b{color:var(--ink)}.done-grid{display:grid;gap:8px;margin:12px 0}.report-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 0;border-bottom:1px solid #eee7f4}.review-item{padding:12px;background:#f9f6fd;border-radius:12px;margin:8px 0}.review-item p{margin-top:5px}.review-item b{color:#573986}.review-item summary{cursor:pointer;font-weight:720}.badge-box{padding:12px;background:#fff2cf;border:1px solid #f1db9c;border-radius:13px;margin:12px 0;color:#573f14}.badge-box strong{font-size:1.04rem}.store-alert{margin:12px 0;color:#842749;font-weight:650}.foot{margin-top:15px;color:var(--soft);font-size:.81rem;line-height:1.6}.status{min-height:1.4em;color:var(--green);font-weight:740;margin-top:6px}.keyboard{font-size:.83rem;color:var(--soft);margin-top:7px}
+@media(max-width:620px){main{padding-top:12px}.hero{min-height:145px;border-radius:20px}.planet{right:33px;top:32px;width:75px;height:75px;opacity:.5}.planet:before{inset:24px -22px 26px;border-width:6px}.planet:after{display:none}.spark{right:12px;top:14px;font-size:16px}.spark.two{right:113px;top:97px}.days{gap:5px;margin-top:17px}.days button{min-height:57px;border-radius:10px;font-size:.85rem}.days button small{font-size:.69rem}.screen{border-radius:17px}.lessons{gap:9px}.lesson{padding-left:11px;padding-right:21px;min-height:96px}.lesson .mark{right:6px;top:7px}.lesson b{font-size:1rem}.lesson small{font-size:.76rem}.choice{padding:8px;gap:6px}.word-list ul{display:block}}
+@media(prefers-reduced-motion:no-preference){.action,.lesson,.days button,.choice{transition:background-color .12s,border-color .12s,translate .12s}}
+
+.wallet-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.wallet-tools button{min-height:38px;padding:5px 11px;border:1px solid #a88bc7;border-radius:11px;background:#4e347d;color:white;font-size:.85rem;font-weight:760}
+.wallet-tools b{padding-right:7px;color:#ffe49c}
+.tabs button[aria-pressed=true],.quiet[aria-pressed=true]{border-color:#a87de8}
+.reward-banner{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin:12px 0 16px;padding:11px 13px;border-radius:13px;background:#f1e9fb}
+.reward-banner b{color:#4b2d7c}
+.shop{display:grid;gap:11px;margin-top:13px}
+.shop section,.badge-card{padding:13px;border:1px solid var(--line);border-radius:15px;background:#faf6ff}
+.shop section h3{margin-bottom:5px}
+.shop form,.field-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:8px 0}
+.field-row label,.shop form label{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+.shop input,.shop select{max-width:100%;min-height:40px;border:1px solid #cbbbe0;border-radius:8px;background:white;padding:6px 9px;color:var(--ink);font:inherit}
+.shop input[type=number]{width:5.2em}.shop input[type=text]{width:min(100%,15em)}
+.shop .intro{margin-bottom:7px}
+.badge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.badge-card{text-align:center;display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;gap:4px;padding:10px}
+.badge-card h3{font-size:1rem}.badge-card p{font-size:.79rem;color:var(--soft);line-height:1.4}
+.medal-art{display:block;width:min(100%,107px);height:auto}.medal-art.locked{filter:saturate(.42);opacity:.72}
+.badge-card .quiet{min-height:36px;font-size:.81rem;padding:4px 8px;margin-top:3px}
+.badge-box{display:flex;align-items:center;gap:8px}.badge-box .medal-art{width:40px;flex:none}
+.shop details ul{padding-left:1.2em}.shop details li{margin-bottom:5px}
+@media(max-width:620px){.badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div class="hero-content">
+<p class="date">12 月 14 日至 18 日 · 五年级</p>
+<h1>未来闯关站</h1>
+<p class="sub">英语 Unit 5 · 数学《多边形的面积》</p>
+<div class="week-status"><progress id="week-meter" value="0" max="5" aria-label="本周完成天数"></progress><span id="week-count">完成 0 / 5 天</span></div>
+<div class="wallet-tools" id="wallet-tools"></div>
+</div>
+<div class="planet" aria-hidden="true"></div><span class="spark" aria-hidden="true">✦</span><span class="spark two" aria-hidden="true">✦</span>
+</header>
+<nav id="days" class="days" aria-label="选择练习日期"></nav>
+<nav id="tabs" class="tabs" aria-label="选择科目或错题本"></nav>
+<section class="screen" id="screen" aria-label="闯关内容"></section>
+<p id="store-alert" class="store-alert" hidden>当前浏览器无法保存进度，关闭前可以复制打卡记录。</p>
+<footer class="foot">进度保存在当前浏览器。换设备时，可在「错题与打卡」复制本周记录。</footer>
+<noscript>请在支持 JavaScript 的浏览器中打开练习。</noscript>
+</main>
+<script id="question-data" type="application/json">[{"meta":{"en":"未来衣食与出行","math":"梯形变式与组合图形","range":"25–31 ＋ 附 01"},"v":[{"id":"Vfuture","label":"单词填空","q":"What will life be like in the ___?","o":["party","garden","future","morning"],"a":2,"e":"in the future 表示“在未来”。","v":["future","未来"]},{"id":"Zfuture","label":"词义回忆","q":"选出 future 在本单元词表里的中文意思。","o":["月球","未来","形状","庆祝"],"a":1,"e":"future＝未来。in the future 表示“在未来”。"},{"id":"Vmoon","label":"单词填空","q":"The ___ goes around the Earth.","o":["star","moon","sun","cloud"],"a":1,"e":"地球的天然卫星是 the moon。","v":["moon","月球"]},{"id":"Zmoon","label":"词义回忆","q":"选出 moon 在本单元词表里的中文意思。","o":["未来","馅饼","一百","月球"],"a":3,"e":"moon＝月球。地球的天然卫星是 the moon。"},{"id":"Vdrive","label":"单词填空","q":"My uncle can ___ a bus.","o":["celebrate","drive","wear","grow"],"a":1,"e":"can 后用原形 drive，drive a bus 表示开公交车。","v":["drive","驾驶"]},{"id":"Zdrive","label":"词义回忆","q":"选出 drive 在本单元词表里的中文意思。","o":["驾驶","宠物","药片","太空"],"a":0,"e":"drive＝驾驶。can 后用原形 drive，drive a bus 表示开公交车。"}],"p":[{"id":"P1-01","label":"核心词组","q":"选出“在未来”的英文。","o":["say no","on the moon","in the future","get it to work"],"a":2,"e":"in the future＝在未来。","v":["in the future","在未来"]},{"id":"P1-02","label":"核心词组","q":"“look into the future”是什么意思？","o":["展望未来","做我们的家务","沿身体描画","做大明的家庭作业"],"a":0,"e":"look into the future＝展望未来。","v":["look into the future","展望未来"]},{"id":"P1-03","label":"核心词组","q":"选出“驾驶飞行汽车”的英文。","o":["drive a flying car","draw a dog","water the plants","near each home"],"a":0,"e":"drive a flying car＝驾驶飞行汽车。","v":["drive a flying car","驾驶飞行汽车"]},{"id":"P1-04","label":"核心词组","q":"“make 3-D printed food”是什么意思？","o":["制作 3D 打印食品","在海底生活","其他部件","做我们的家务"],"a":0,"e":"make 3-D printed food＝制作 3D 打印食品。","v":["make 3-D printed food","制作 3D 打印食品"]},{"id":"P1-05","label":"核心词组","q":"选出“住在火星上”的英文。","o":["watch the plants grow","draw the tail","live on Mars","go over the body again and again"],"a":2,"e":"live on Mars＝住在火星上。","v":["live on Mars","住在火星上"]},{"id":"P1-06","label":"核心词组","q":"“have a pet robot dog”是什么意思？","o":["洗餐具","亮起来","在 2080 年","拥有一只机器宠物狗"],"a":3,"e":"have a pet robot dog＝拥有一只机器宠物狗。","v":["have a pet robot dog","拥有一只机器宠物狗"]},{"id":"P1-07","label":"核心词组","q":"选出“在太空种食物”的英文。","o":["grow food in space","be built under the sea","go over the body again and again","live under the sea"],"a":0,"e":"grow food in space＝在太空种食物。","v":["grow food in space","在太空种食物"]},{"id":"P1-08","label":"核心词组","q":"“go to the moon in an hour”是什么意思？","o":["在火星上","一小时内到达月球","穿上","到达陆地"],"a":1,"e":"go to the moon in an hour＝一小时内到达月球。","v":["go to the moon in an hour","一小时内到达月球"]},{"id":"P1-09","label":"核心词组","q":"选出“在太空中”的英文。","o":["put on","carry the medicine","a school of the future","in space"],"a":3,"e":"in space＝在太空中。","v":["in space","在太空中"]},{"id":"P1-10","label":"核心词组","q":"“in an hour”是什么意思？","o":["住在火星上","各种各样的","一小时内","玻璃球"],"a":2,"e":"in an hour＝一小时内。","v":["in an hour","一小时内"]},{"id":"P1-11","label":"核心词组","q":"选出“一辆飞行汽车”的英文。","o":["travel by flying car","use a camera","a flying car","do my homework"],"a":2,"e":"a flying car＝一辆飞行汽车。","v":["a flying car","一辆飞行汽车"]},{"id":"P1-12","label":"核心词组","q":"“lift off”是什么意思？","o":["一小时内到达月球","观察植物生长","留心照看","升空"],"a":3,"e":"lift off＝升空。","v":["lift off","升空"]}],"g":[{"id":"G1","label":"will ＋ 动词原形","q":"补全句子：In 2080, my aunt will ___ a flying car.","o":["drove","to drive","drive","drives"],"a":2,"e":"will 后直接用动词原形。主语 my aunt 虽然是单数，drive 也不加 -s。"},{"id":"G2","label":"will be ＋ 形容词","q":"哪一项能用 will 写出「未来的教室会更明亮」？","o":["The classrooms will being brighter in the future.","The classrooms will are brighter in the future.","The classrooms will brighter in the future.","The classrooms will be brighter in the future."],"a":3,"e":"brighter 是形容词，前面需要 be。will 后面的 be 用原形。"},{"id":"G3","label":"用 will 作预测","q":"哪一句在预测 2080 年的情况？","o":["Buses run on clean energy every day.","Buses ran on clean energy last year.","In 2080, buses will run on clean energy.","A bus is running on clean energy now."],"a":2,"e":"In 2080 设定了未来的时间，用 will run 作预测。"},{"id":"G4","label":"in ＋ 年份","q":"选词补全：___ the year 2080, our town will be cleaner.","o":["At","In","On","By on"],"a":1,"e":"年份前用 in。in the year 2080＝在 2080 年。"},{"id":"G5","label":"Will 一般疑问句","q":"哪一句在问「未来学生会穿智能校服吗」？","o":["Will students wear smart school uniforms in the future?","Do students wear smart school uniforms every day?","Will students wears smart school uniforms in the future?","Students will wear smart school uniforms in the future."],"a":0,"e":"Will 放在主语 students 前，wear 用原形。最后一句问的是现在的日常情况。"}],"w":[{"id":"W1","label":"衣服 · 时态","q":"你在写《2100 年的生活》，想写「在 2100 年，人们会穿能让身体保持凉爽的衣服」。哪一句正确？","o":["In 2100, people will wear clothes that keep them cool.","In 2100, people will wearing clothes that keep them cool.","In 2100, people will wears clothes that keep them cool.","In 2100, people wore clothes that keep them cool."],"a":0,"e":"主句用 will wear 描写未来。that keep them cool 说明衣服有什么功能，clothes 是复数，所以用 keep。"},{"id":"W2","label":"出行 · 动词原形","q":"你想写「有些家庭会开飞行汽车去上班」。哪一句正确？","o":["Some families will drive flying cars to work.","Some families will drove flying cars to work.","Some families will to drive flying cars to work.","Some families will drives flying cars to work."],"a":0,"e":"will 后接 drive。to work 在这里表示“去上班”。"},{"id":"W3","label":"住处 · 冠词","q":"你想写「我会住在月球上的一座小房子里」。哪一句正确？","o":["I will live in small house on the moon.","I will live in a small house on moon.","I will live in a small house on the moon.","I will live in an small house on the moon."],"a":2,"e":"house 是单数可数名词，small 以辅音开头，用 a。月球在这里用 the moon。"},{"id":"W4","label":"活动 · 两个动作","q":"你想写「放学后我们会种豆子，并观察它们长大」。哪一句正确？","o":["After school, we will plant beans and watch them grow.","After school, we will plant beans and watches them grow.","After school, we will plant beans and watch they grow.","After school, we will plants beans and watch them grow."],"a":0,"e":"will 同时管 plant 和 watch，两个动词都用原形。watch 后指代 beans 用 them。"},{"id":"W5","label":"职业 · 主动与被动","q":"你想写「机器人会帮助医生照顾病人」。谁帮助谁？选一句能表达原意的。","o":["Doctors will help robots look after sick people.","Robots will help doctors looks after sick people.","Robots will help doctors look after sick people.","Robots will be helped by doctors to look after sick people."],"a":2,"e":"机器人是主动提供帮助的一方，应放在主语位置。help someone do something 表示“帮助某人做某事”。B 和 C 把帮助者写成了医生。"},{"id":"W6","label":"食物 · 单复数","q":"你想写「我会为我的家人打印两个苹果派」。哪一句正确？","o":["I will prints two apple pies for my family.","I will print two apple pie for my family.","I will print a two apple pies for my family.","I will print two apple pies for my family."],"a":3,"e":"two 后的可数名词用复数 pies。apple 在 apple pies 里说明派的口味。"}],"m":[{"id":"25","label":"原题 25 · 识图","q":"如图，竖着的两条平行边长 5 厘米和 9 厘米，相距 6 厘米。写出梯形的两底和高，再求面积。","o":["底是 5、9 厘米，高是 6 厘米，面积 84 平方厘米","底是 5、6 厘米，高是 9 厘米，面积 49.5 平方厘米","底是 6、9 厘米，高是 5 厘米，面积 37.5 平方厘米","底是 5、9 厘米，高是 6 厘米，面积 42 平方厘米"],"a":3,"e":"梯形的两底是两条平行边。两条竖边之间的水平距离是高。（5＋9）×6÷2＝42（平方厘米）。","h":"看哪两条边互相平行。","diagram":true},{"id":"26","label":"原题 26 · 围篱笆","q":"梯形花坛的一条腰靠墙。其余三边用篱笆，一共用了 36 米。没有靠墙的腰长 10 米，花坛的高是 8 米。占地多少平方米？","o":["208 平方米","104 平方米","144 平方米","112 平方米"],"a":1,"e":"36 米里包含上底、下底和一条腰。两底和＝36－10＝26（米）。面积＝26×8÷2＝104（平方米）。","h":"先写出 36 米是由哪三条边加起来的。","diagram":true},{"id":"27","label":"原题 27 · 截面","q":"一条沟的横截面是梯形，沟口宽 2.6 米、沟底宽 1.2 米、垂直深 0.8 米。把沟底加宽 0.4 米，其他数据不变，截面面积增加多少？","o":["0.32 平方米","0.16 平方米","1.68 平方米","0.40 平方米"],"a":1,"e":"沟底加宽 0.4 米，所以两底和也只增加 0.4 米。高不变，面积增加 0.4×0.8÷2＝0.16（平方米）。","h":"只比较加宽前后底边和的变化。","diagram":true},{"id":"28","label":"原题 28 · 拓展","q":"仓库里的圆木堆了 7 层，最上面 4 根，往下一层就多 1 根。把最上层和最下层配在一起，哪个算式能又快又准地得出总根数？","o":["（4＋11）×7÷2＝52.5","（4＋10）×3＋7＝49","（4＋10）×3＝42","（4＋10）×4＝56"],"a":1,"e":"七层为 4、5、6、7、8、9、10。首尾配了 3 对，每对 14 根，中间还剩第 4 层的 7 根。","h":"排出 7 层的根数，首尾配对后检查正中间。","diagram":false},{"id":"29","label":"原题 29 · 例题","q":"看图，院子的外框原本长 16 米、宽 10 米。右上角有一间长 6 米、宽 4 米的小屋，院里其余地方要铺砖。先画线试两种方法，再选出两个都正确的算式。","o":["16×10＋6×4；（16－6）×4＋16×（10－4）","16×10－6×4；（16－6）×4＋16×（10－4）","16×（10－4）；（16－6）×10","16×10－6×4；（16－6）×（10－4）"],"a":1,"e":"补：整块 160－小屋 24＝136。拆：上半块左边 10×4＝40，下半块 16×6＝96，合计 136 平方米。","h":"补回缺口或沿着小屋底边横切。","diagram":true},{"id":"30","label":"原题 30 · 变式","q":"学校做一块方向牌。中间是长 8 分米、宽 5 分米的长方形，右端接一个底和短边重合、高为 3 分米的三角形。加上箭头后，牌面比原来多了多少平方分米？总面积是多少？","o":["多 12，总面积 52","多 7.5，总面积 40","多 7.5，总面积 47.5","多 15，总面积 55"],"a":2,"e":"箭头的底与长方形短边重合，底是 5 分米。箭头面积 5×3÷2＝7.5。总面积 8×5＋7.5＝47.5（平方分米）。","h":"先确定箭头的底到底是 5 还是 8 分米。","diagram":true},{"id":"31","label":"原题 31 · 交叉小路","q":"长 18 米、宽 12 米的草地要修两条互相垂直的小路。横着的一条宽 1.5 米，竖着的一条宽 2 米，两条都穿过整块草地。有人把两条路的面积直接相加，就从总面积里减掉。还剩多少草地？他漏想了什么？","o":["168 平方米，路口被重复计入","183 平方米，只需减去横路和路口","165 平方米，把两条路直接相加即可","171 平方米，交叉部分要退回两次"],"a":0,"e":"横路 18×1.5＝27，竖路 12×2＝24，交叉 1.5×2＝3。小路合计 27＋24－3＝48，草地剩 18×12－48＝168（平方米）。","h":"在两条小路交叉处标颜色，看看它在两个乘法式里各出现几次。","diagram":true}],"ep":[{"id":"P1-13","label":"课文搭配","q":"选出“走向房子”的英文。","o":["carry the medicine","lots of","walk to the house","two hundred years"],"a":2,"e":"walk to the house＝走向房子。","v":["walk to the house","走向房子"]},{"id":"P1-14","label":"课文搭配","q":"“plant seeds”是什么意思？","o":["沿着身体反复描画","穿上","播种","整天照顾宠物"],"a":2,"e":"plant seeds＝播种。","v":["plant seeds","播种"]},{"id":"P1-15","label":"课文搭配","q":"选出“观察植物生长”的英文。","o":["watch the plants grow","go over the body again and again","make a poster","draw a farm"],"a":0,"e":"watch the plants grow＝观察植物生长。","v":["watch the plants grow","观察植物生长"]},{"id":"P1-16","label":"课文搭配","q":"“do our chores”是什么意思？","o":["做我们的家务","把它们粘起来","使用打印笔","让城市更干净"],"a":0,"e":"do our chores＝做我们的家务。","v":["do our chores","做我们的家务"]},{"id":"P1-17","label":"课文搭配","q":"选出“有更多空闲时间”的英文。","o":["near my home","stick them together","in space","have more free time"],"a":3,"e":"have more free time＝有更多空闲时间。","v":["have more free time","有更多空闲时间"]},{"id":"P1-18","label":"课文搭配","q":"“all kinds of”是什么意思？","o":["乘飞行汽车出行","一百年后","各种各样的","进入玻璃箱"],"a":2,"e":"all kinds of＝各种各样的。","v":["all kinds of","各种各样的"]},{"id":"P1-19","label":"课文搭配","q":"选出“遛狗”的英文。","o":["under the plants","walk the dog","one hundred years","lots of"],"a":1,"e":"walk the dog＝遛狗。","v":["walk the dog","遛狗"]},{"id":"P1-20","label":"课文搭配","q":"“switch on the robot”是什么意思？","o":["抛球","制作海报","穿上","启动机器人"],"a":3,"e":"switch on the robot＝启动机器人。","v":["switch on the robot","启动机器人"]},{"id":"P1-21","label":"课文搭配","q":"选出“亮起来”的英文。","o":["light up","worry about food","a school on land","catch the ball"],"a":0,"e":"light up＝亮起来。","v":["light up","亮起来"]},{"id":"P1-22","label":"课文搭配","q":"“get the robot to work”是什么意思？","o":["在阅览室里","岁月流逝","让机器人运转起来","做我们的家务"],"a":2,"e":"get the robot to work＝让机器人运转起来。","v":["get the robot to work","让机器人运转起来"]},{"id":"P1-23","label":"课文搭配","q":"选出“和小狗碰面”的英文。","o":["travel by flying car","do housework","meet the dog","special farms"],"a":2,"e":"meet the dog＝和小狗碰面。","v":["meet the dog","和小狗碰面"]},{"id":"P1-24","label":"课文搭配","q":"“ask for help”是什么意思？","o":["给植物浇水","请求帮助","一整天","食物的未来"],"a":1,"e":"ask for help＝请求帮助。","v":["ask for help","请求帮助"]},{"id":"P1-25","label":"课文搭配","q":"选出“表示拒绝”的英文。","o":["robot pets","fly around","say no","put on"],"a":2,"e":"say no＝表示拒绝。","v":["say no","表示拒绝"]},{"id":"P1-26","label":"课文搭配","q":"“pick up a plate”是什么意思？","o":["进入玻璃箱","拿起盘子","两百年","一支 3D 打印笔"],"a":1,"e":"pick up a plate＝拿起盘子。","v":["pick up a plate","拿起盘子"]},{"id":"P1-27","label":"课文搭配","q":"选出“带上药品”的英文。","o":["travel to the moon","grow rice on Mars","carry the medicine","take people up"],"a":2,"e":"carry the medicine＝带上药品。","v":["carry the medicine","带上药品"]},{"id":"P1-28","label":"课文搭配","q":"“bring medicine to people”是什么意思？","o":["把人们送上去","建在海底","把药送给人们","给植物浇水"],"a":2,"e":"bring medicine to people＝把药送给人们。","v":["bring medicine to people","把药送给人们"]}],"mp":[{"id":"A01","label":"附 01 · 扩建花圃","q":"一块长方形花圃原来长 a 米、宽 b 米。向右扩建 3 米，向上扩建 2 米，扩建后的外框仍是长方形。① 用含 a、b 的式子表示新增面积。② a＝12.5、b＝8.4 时，新增面积是多少平方米？","o":["2a＋3b；50.2 平方米","2a＋3b＋6；50.2 平方米","2a＋3b＋6；56.2 平方米","3a＋2b＋6；60.3 平方米"],"a":2,"e":"上方条块 2a、右侧条块 3b、右上角 3×2＝6。新增 2a＋3b＋6。代入是 25＋25.2＋6＝56.2 平方米。","h":"右上角还藏着一块 3×2 的小长方形。","diagram":true}]},{"meta":{"en":"海底城市与机器人","math":"拆补图形与数格估算","range":"32–38 ＋ 附 02"},"v":[{"id":"Vpet","label":"单词填空","q":"Her dog lives at home with her. It is her ___.","o":["teacher","pie","bus","pet"],"a":3,"e":"这里的 dog 是家养的动物，pet 表示“宠物”。","v":["pet","宠物"]},{"id":"Zpet","label":"词义回忆","q":"选出 pet 在本单元词表里的中文意思。","o":["月球","驾驶","炸薯条","宠物"],"a":3,"e":"pet＝宠物。这里的 dog 是家养的动物，pet 表示“宠物”。"},{"id":"Vspace","label":"单词填空","q":"Astronauts can see the Earth from ___.","o":["home","town","school","space"],"a":3,"e":"from space＝从太空中。这里 space 表示太空。","v":["space","太空"]},{"id":"Zspace","label":"词义回忆","q":"选出 space 在本单元词表里的中文意思。","o":["庆祝","药片","馅饼","太空"],"a":3,"e":"space＝太空。from space＝从太空中。这里 space 表示太空。"},{"id":"Vdanger","label":"单词填空","q":"The water is rising fast. The animals are in ___.","o":["a shop","danger","glass","a flying car"],"a":1,"e":"in danger 表示“处于危险中”。danger 是名词。","v":["danger","危险"]},{"id":"Zdanger","label":"词义回忆","q":"选出 danger 在本单元词表里的中文意思。","o":["明亮的","未来","炸薯条","危险"],"a":3,"e":"danger＝危险。in danger 表示“处于危险中”。danger 是名词。"}],"p":[{"id":"P2-01","label":"核心词组","q":"选出“做家务”的英文。","o":["in two hundred years","fly around","do housework","do my homework"],"a":2,"e":"do housework＝做家务。","v":["do housework","做家务"]},{"id":"P2-02","label":"核心词组","q":"“take care of pets”是什么意思？","o":["种豆子","照顾宠物","在植物下面","在一个玻璃球里"],"a":1,"e":"take care of pets＝照顾宠物。","v":["take care of pets","照顾宠物"]},{"id":"P2-03","label":"核心词组","q":"选出“留心照看”的英文。","o":["print food","keep an eye on","special shoes","throw the ball"],"a":1,"e":"keep an eye on＝留心照看。","v":["keep an eye on","留心照看"]},{"id":"P2-04","label":"核心词组","q":"“in danger”是什么意思？","o":["处于危险中","其余的那些部件","一百年","在月球上"],"a":0,"e":"in danger＝处于危险中。","v":["in danger","处于危险中"]},{"id":"P2-05","label":"核心词组","q":"选出“洗餐具”的英文。","o":["up to the land","do the dishes","where will you live","stick them together"],"a":1,"e":"do the dishes＝洗餐具。","v":["do the dishes","洗餐具"]},{"id":"P2-06","label":"核心词组","q":"“people in need”是什么意思？","o":["透过一扇大窗户","在每家附近","需要帮助的人","整天留心照看宠物"],"a":2,"e":"people in need＝需要帮助的人。","v":["people in need","需要帮助的人"]},{"id":"P2-07","label":"核心词组","q":"选出“帮助遇险的人”的英文。","o":["lift off","all kinds of","in one hundred years","help people in danger"],"a":3,"e":"help people in danger＝帮助遇险的人。","v":["help people in danger","帮助遇险的人"]},{"id":"P2-08","label":"核心词组","q":"“do my homework”是什么意思？","o":["其他部件","做我的作业","许多","用……来做……"],"a":1,"e":"do my homework＝做我的作业。","v":["do my homework","做我的作业"]},{"id":"P2-09","label":"核心词组","q":"选出“在海底”的英文。","o":["under the sea","near my home","feed the dog","all day"],"a":0,"e":"under the sea＝在海底。","v":["under the sea","在海底"]},{"id":"P2-10","label":"核心词组","q":"“live in glass balls”是什么意思？","o":["去火星旅行","改变天气","住在玻璃球里","住在火星上"],"a":2,"e":"live in glass balls＝住在玻璃球里。","v":["live in glass balls","住在玻璃球里"]},{"id":"P2-11","label":"核心词组","q":"选出“在一个特殊的玻璃箱里”的英文。","o":["finish the outline","grow food on the moon","in a special glass box","people in need"],"a":2,"e":"in a special glass box＝在一个特殊的玻璃箱里。","v":["in a special glass box","在一个特殊的玻璃箱里"]},{"id":"P2-12","label":"核心词组","q":"“special farms”是什么意思？","o":["做家务","住在玻璃球里","特殊的农场","在海底"],"a":2,"e":"special farms＝特殊的农场。","v":["special farms","特殊的农场"]}],"g":[{"id":"G6","label":"won’t 否定句","q":"用 will 表达「我不会扔掉这只旧背包」。","o":["I won’t throws away this old backpack.","I don’t will throw away this old backpack.","I will don’t throw away this old backpack.","I won’t throw away this old backpack."],"a":3,"e":"will not 可以缩写成 won’t，后面用 throw。"},{"id":"G7","label":"一般疑问句 · 肯定简答","q":"Will the robot carry the bags? 选正确的肯定简答。","o":["Yes, it does.","Yes, they will.","Yes, it will.","Yes, it is."],"a":2,"e":"the robot 是单数，用 it 指代。问句用 will，回答也用 will。"},{"id":"G8","label":"一般疑问句 · 否定简答","q":"Will the students study under the sea? 选正确的否定简答。","o":["No, they will.","No, they won’t.","No, they don’t.","No, it won’t."],"a":1,"e":"students 是复数，用 they。否定简答为 No, they won’t."},{"id":"G9","label":"特殊疑问句 · How","q":"你已经知道会去月球，想问「怎么去」。哪句合适？","o":["How you will get to the moon?","How will you get to the moon?","Where will you go?","When will you get to the moon?"],"a":1,"e":"How 问方式。疑问词后用 will＋主语＋动词原形。"},{"id":"G10","label":"help ＋ 人 ＋ 动词原形","q":"补全：The robot will help us ___ the floor.","o":["sweep","sweeps","swept","sweeping"],"a":0,"e":"这道题用 help someone do something。“帮我们打扫”写 help us sweep。"}],"w":[{"id":"W7","label":"住处 · There will be","q":"你想写「在 2100 年，海底将有一个公园」。选表达“将有”的句子。","o":["In 2100, there is a park under the sea.","In 2100, there will is a park under the sea.","In 2100, there will have a park under the sea.","In 2100, there will be a park under the sea."],"a":3,"e":"描述某地将有某物，用 there will be。will 后的 be 不变成 is。"},{"id":"W8","label":"出行 · won’t","q":"你想写「将来，我们坐短途飞行巴士时不用买纸票」。哪一句符合？","o":["In the future, we won’t needs to buy paper tickets for short trips on flying buses.","In the future, we didn’t need to buy paper tickets for short trips on flying buses.","In the future, we won’t need to buy paper tickets for short trips on flying buses.","In the future, we will need to buy paper tickets for short trips on flying buses."],"a":2,"e":"“将不需要”是 won’t need。didn’t 描述过去，will need 变成了“将需要”。"},{"id":"W9","label":"食物 · 目的表达","q":"你想写「我们会用 3D 打印机来制作点心」。哪句正确？","o":["We will use 3-D printer to make snacks.","We will use a 3-D printer to make snacks.","We will use a 3-D printer make snacks.","We will use a 3-D printer to makes snacks."],"a":1,"e":"use something to do something 表示“用某物来做某事”。单数 printer 前需要 a。"},{"id":"W10","label":"衣服 · a / an","q":"你想写「我会穿一件可以测量体温的智能夹克」。哪句正确？","o":["I will wears a smart jacket that can check my temperature.","I will wear a smart jacket that can check my temperature.","I will wear a smart jacket that can checks my temperature.","I will wear an smart jacket that can check my temperature."],"a":1,"e":"smart 开头是辅音，用 a。will 后用 wear，can 后用 check。"},{"id":"W11","label":"职业 · 主动与被动","q":"你想写「在未来城市，机器人会修理坏掉的自行车」。哪个句子的施动者和意思都对？","o":["Broken bikes will fix robots in future cities.","Robots will fix broken bikes in future cities.","Robots will be fixed by broken bikes in future cities.","Robots will fixed broken bikes in future cities."],"a":1,"e":"“谁做这件事？”机器人主动修理，写 Robots will fix。will 后用 fix。"},{"id":"W12","label":"活动 · 人称指代","q":"你想写「我的朋友们会和我一起去参观月球农场」。哪句正确？","o":["My friends will visit a moon farm with I.","My friends will visit a moon farm with me.","My friends will visit a moon farm with my.","My friends will visits a moon farm with me."],"a":1,"e":"介词 with 后用宾格 me。“我的”my 需要接名词，I 用作主语。"}],"m":[{"id":"32","label":"原题 32 · 反求","q":"一块长 12 米、宽 8 米的长方形草地，要在一角留出一块直角三角形铺石板，留 81 平方米种草。石板区沿一条围边占 5 米，沿另一条围边要占多少米？先画出石板区。","o":["9.6 米","6 米","3 米","15 米"],"a":1,"e":"石板区面积＝12×8－81＝15（平方米）。两条直角边互为底和高，另一边＝15×2÷5＝6（米）。验算 5×6÷2＝15。","h":"先求石板区面积，再用三角形面积反求高。","diagram":true},{"id":"33","label":"原题 33 · 一题两解","q":"一块墙面下方为宽 10 米、高 6 米的长方形，上方是居中的三角形屋顶，屋顶高 3 米。分别用横切、竖切的方法求墙面面积。哪个选项两种方法都正确？","o":["横切 10×6＋10×3÷2；竖切（9＋6）×5÷2×2","横切 10×（6＋3）；竖切（9＋6）×5÷2×2","横切 10×6＋10×3÷2；竖切（9＋6）×10×2","横切 10×6＋10×3；竖切（9＋6）×5÷2"],"a":0,"e":"横切得 60＋15＝75。竖切后每半边是底长分别为 9、6 米、高为 5 米的梯形，两半合计 75 平方米。","h":"竖切后，两条竖着的平行边是梯形的底。","diagram":true},{"id":"34","label":"原题 34 · 添补","q":"在一张 18 厘米长、12 厘米宽的长方形纸上，从右边缘剪去一个三角形。三角形的底是纸的整条右边，高为 5 厘米。余下多少平方厘米？","o":["246 平方厘米","156 平方厘米","186 平方厘米","171 平方厘米"],"a":2,"e":"整张纸是 18×12＝216 平方厘米。缺口底为 12 厘米，剪去 12×5÷2＝30 平方厘米，还剩 186 平方厘米。","h":"在图上标清楚剪去的三角形与长方形共用哪条边。","diagram":true},{"id":"35","label":"原题 35 · 挖空","q":"一块梯形草地的两底是 18 米和 26 米，高是 10 米。中央挖去一个 6 米长、4 米宽的长方形水池。剩余草地面积是多少？","o":["244 平方米","416 平方米","196 平方米","220 平方米"],"a":2,"e":"梯形面积（18＋26）×10÷2＝220。水池面积 6×4＝24。剩余 220－24＝196（平方米）。","h":"先求整块梯形，再减掉池子。","diagram":true},{"id":"36","label":"原题 36 · 设计","q":"用长 12 米、宽 8 米的花坛设计一个三角形花区，面积为总面积的一半。以一条 12 米的边作底，第三个顶点可以放在哪里？剩下的面积是多少？","o":["只能在对边的中点，剩下 48 平方米","可以在同一条底边上任选，剩下 48 平方米","可在对面的整条边上任选，剩下 48 平方米","可以在对边任选，剩下 24 平方米"],"a":2,"e":"总面积 12×8＝96，一半是 48。三角形的高 48×2÷12＝8 米，所以顶点在距底 8 米的对边上。顶点移动时高相同，面积不变。","h":"先反求要达到一半面积，三角形的高必须是多少。","diagram":true},{"id":"37","label":"原题 37 · 整格与部分格","q":"做叶片标本时，把轮廓描到方格纸上。里面有 14 个整格，另有 10 格只被叶片盖住一部分，每格 1 平方厘米。有人说叶片有 25 平方厘米。这个数可能吗？按半格法估一估。","o":["不可能，约 12 平方厘米","可能，约 25 平方厘米","不可能，约 24 平方厘米","不可能，约 19 平方厘米"],"a":3,"e":"把所有部分格都当作整格，最大界限也只有 14＋10＝24。按半格估计：14＋10÷2＝19（平方厘米）。","h":"先看最多可能有多大，再把部分格按半格算。","diagram":false},{"id":"38","label":"原题 38 · 数格估面积","q":"看图，每小格面积是 1 平方厘米。数出整格和部分格，写出面积范围，再用半格法估计椭圆形叶片的面积。","o":["18 个整格、8 个部分格；在 18 和 26 之间；约 22 平方厘米","8 个整格、18 个部分格；在 8 和 26 之间；约 17 平方厘米","8 个整格、18 个部分格；在 8 和 18 之间；约 13 平方厘米","8 个整格、18 个部分格；在 8 和 26 之间；约 26 平方厘米"],"a":1,"e":"完全被覆盖的有 8 格，边缘只被覆盖一部分的有 18 格。上下界是 8 和 8＋18＝26，估计 8＋18÷2＝17（平方厘米）。","h":"先按一行一行数整格，再数有叶片但没填满的格子。","diagram":true}],"ep":[{"id":"P2-13","label":"课文搭配","q":"选出“抛球”的英文。","o":["print food","throw the ball","next to a special lamp","fly around"],"a":1,"e":"throw the ball＝抛球。","v":["throw the ball","抛球"]},{"id":"P2-14","label":"课文搭配","q":"“catch the ball”是什么意思？","o":["让机器人运转起来","穿上","用……来做……","接球"],"a":3,"e":"catch the ball＝接球。","v":["catch the ball","接球"]},{"id":"P2-15","label":"课文搭配","q":"选出“让它运转起来”的英文。","o":["get it to work","do housework","go over the body","go up"],"a":0,"e":"get it to work＝让它运转起来。","v":["get it to work","让它运转起来"]},{"id":"P2-16","label":"课文搭配","q":"“keep an eye on the pets all day”是什么意思？","o":["一遍又一遍","使用一台 3D 打印机","整天留心照看宠物","做大明的家庭作业"],"a":2,"e":"keep an eye on the pets all day＝整天留心照看宠物。","v":["keep an eye on the pets all day","整天留心照看宠物"]},{"id":"P2-17","label":"课文搭配","q":"选出“一整天”的英文。","o":["drive a flying car","get the robot to work","lift off","all day"],"a":3,"e":"all day＝一整天。","v":["all day","一整天"]},{"id":"P2-18","label":"课文搭配","q":"“look after the pets all day”是什么意思？","o":["用……来做……","整天照顾宠物","住在玻璃球里","乘飞行汽车出行"],"a":1,"e":"look after the pets all day＝整天照顾宠物。","v":["look after the pets all day","整天照顾宠物"]},{"id":"P2-19","label":"课文搭配","q":"选出“做大明的家庭作业”的英文。","o":["live under the sea","people in need","do our chores","do Daming’s homework"],"a":3,"e":"do Daming’s homework＝做大明的家庭作业。","v":["do Daming’s homework","做大明的家庭作业"]},{"id":"P2-20","label":"课文搭配","q":"“people in danger”是什么意思？","o":["遇到危险的人","沿身体描画","用 3D 打印来做食物","使用相机"],"a":0,"e":"people in danger＝遇到危险的人。","v":["people in danger","遇到危险的人"]},{"id":"P2-21","label":"课文搭配","q":"选出“在玻璃球里”的英文。","o":["other parts","have more free time","again and again","in glass balls"],"a":3,"e":"in glass balls＝在玻璃球里。","v":["in glass balls","在玻璃球里"]},{"id":"P2-22","label":"课文搭配","q":"“sea animals”是什么意思？","o":["观察植物生长","巨大的植物","海洋动物","到达陆地"],"a":2,"e":"sea animals＝海洋动物。","v":["sea animals","海洋动物"]},{"id":"P2-23","label":"课文搭配","q":"选出“进入玻璃箱”的英文。","o":["put on special shoes","get into the glass box","say no","build houses under the big plants"],"a":1,"e":"get into the glass box＝进入玻璃箱。","v":["get into the glass box","进入玻璃箱"]},{"id":"P2-24","label":"课文搭配","q":"“go up”是什么意思？","o":["制作海报","做我的作业","向上移动","在一个特殊的玻璃箱里"],"a":2,"e":"go up＝向上移动。","v":["go up","向上移动"]},{"id":"P2-25","label":"课文搭配","q":"选出“到达陆地”的英文。","o":["reach the land","through a big window","stick them together","not need to worry about food"],"a":0,"e":"reach the land＝到达陆地。","v":["reach the land","到达陆地"]},{"id":"P2-26","label":"课文搭配","q":"“big plants”是什么意思？","o":["表示拒绝","播种","在海底生活","巨大的植物"],"a":3,"e":"big plants＝巨大的植物。","v":["big plants","巨大的植物"]},{"id":"P2-27","label":"课文搭配","q":"选出“在植物下面”的英文。","o":["under the plants","print food","a 3-D printing pen","celebrate the Mid-Autumn Festival"],"a":0,"e":"under the plants＝在植物下面。","v":["under the plants","在植物下面"]},{"id":"P2-28","label":"课文搭配","q":"“special shoes”是什么意思？","o":["做我们的家务","在海底","走向房子","特殊的鞋子"],"a":3,"e":"special shoes＝特殊的鞋子。","v":["special shoes","特殊的鞋子"]}],"mp":[{"id":"A02","label":"附 02 · 长方形里的点 P","q":"长方形 ABCD 的 AB 长 9.6 厘米，AD 长 5.5 厘米。P 是边 DC 上一点，连 AP、BP，留下两块阴影。① 求两块阴影的面积之和。② P 沿 DC 向右挪动时，阴影总面积变吗？","o":["26.4 平方厘米，不变","52.8 平方厘米，不变","26.4 平方厘米，变大","13.2 平方厘米，变小"],"a":0,"e":"空白三角形 APB 的底与长方形同长，高也相同，面积占长方形的一半，所以阴影也是 9.6×5.5÷2＝26.4 平方厘米。P 沿 DC 移动时，空白三角形底、高都不变。","h":"把两块阴影看作“整块长方形减中间的三角形”。","diagram":true}]},{"meta":{"en":"月球上的一天","math":"估面积、格点与量图","range":"39–44 ＋ 附 03–04"},"v":[{"id":"Vglass","label":"单词填空","q":"You can see the fish through the clear ___ of the tank.","o":["paper","glass","wood","cloth"],"a":1,"e":"glass 是玻璃这种材料。","v":["glass","玻璃"]},{"id":"Zglass","label":"词义回忆","q":"选出 glass 在本单元词表里的中文意思。","o":["未来","玻璃","形状","太空"],"a":1,"e":"glass＝玻璃。glass 是玻璃这种材料。"},{"id":"Vcelebrate","label":"单词填空","q":"We will ___ her birthday with a party.","o":["wear","celebrate","fix","drive"],"a":1,"e":"celebrate a birthday 表示“庆祝生日”。","v":["celebrate","庆祝"]},{"id":"Zcelebrate","label":"词义回忆","q":"选出 celebrate 在本单元词表里的中文意思。","o":["一百","玻璃","宠物","庆祝"],"a":3,"e":"celebrate＝庆祝。celebrate a birthday 表示“庆祝生日”。"},{"id":"Vhundred","label":"单词填空","q":"Three ___ people came to the show. There were 300 people.","o":["hundreds","hundred","ten","thousand"],"a":1,"e":"three hundred 是三百。具体数字后 hundred 不加 s。","v":["hundred","一百"]},{"id":"Zhundred","label":"词义回忆","q":"选出 hundred 在本单元词表里的中文意思。","o":["一百","形状","炸薯条","太空"],"a":0,"e":"hundred＝一百。three hundred 是三百。具体数字后 hundred 不加 s。"}],"p":[{"id":"P3-01","label":"核心词组","q":"选出“在月球上”的英文。","o":["on the moon","travel to the moon","robot pets","use … to …"],"a":0,"e":"on the moon＝在月球上。","v":["on the moon","在月球上"]},{"id":"P3-02","label":"核心词组","q":"“fly around”是什么意思？","o":["画头部","四处飞行","食物的未来","种豆子"],"a":1,"e":"fly around＝四处飞行。","v":["fly around","四处飞行"]},{"id":"P3-03","label":"核心词组","q":"选出“穿上特殊的鞋子”的英文。","o":["use 3-D printing to make food","plant seeds","travel to the moon","put on special shoes"],"a":3,"e":"put on special shoes＝穿上特殊的鞋子。","v":["put on special shoes","穿上特殊的鞋子"]},{"id":"P3-04","label":"核心词组","q":"“worry about food”是什么意思？","o":["一辆飞行汽车","住在火星上","不同的食物","担心食物"],"a":3,"e":"worry about food＝担心食物。","v":["worry about food","担心食物"]},{"id":"P3-05","label":"核心词组","q":"选出“庆祝中秋节”的英文。","o":["ask for help","celebrate the Mid-Autumn Festival","again and again","grow rice on Mars"],"a":1,"e":"celebrate the Mid-Autumn Festival＝庆祝中秋节。","v":["celebrate the Mid-Autumn Festival","庆祝中秋节"]},{"id":"P3-06","label":"核心词组","q":"“in one hundred years”是什么意思？","o":["一百年后","只有一种形状","给狗喂食","机器宠物"],"a":0,"e":"in one hundred years＝一百年后。","v":["in one hundred years","一百年后"]},{"id":"P3-07","label":"核心词组","q":"选出“试一试它们”的英文。","o":["use a printing pen","draw a farm","give them a try","throw the ball"],"a":2,"e":"give them a try＝试一试它们。","v":["give them a try","试一试它们"]},{"id":"P3-08","label":"核心词组","q":"“take a pill”是什么意思？","o":["让城市更干净","照顾宠物","制作 3D 打印食品","服一粒药"],"a":3,"e":"take a pill＝服一粒药。","v":["take a pill","服一粒药"]},{"id":"P3-09","label":"核心词组","q":"选出“大胆设想”的英文。","o":["think big","live under the sea","live on the moon","fly around"],"a":0,"e":"think big＝大胆设想。","v":["think big","大胆设想"]},{"id":"P3-10","label":"核心词组","q":"“different shapes”是什么意思？","o":["穿上","一百年后","不同的形状","海洋动物"],"a":2,"e":"different shapes＝不同的形状。","v":["different shapes","不同的形状"]},{"id":"P3-11","label":"核心词组","q":"选出“只有一种形状”的英文。","o":["a flying car","only one shape","in the year 2080","near each home"],"a":1,"e":"only one shape＝只有一种形状。","v":["only one shape","只有一种形状"]},{"id":"P3-12","label":"核心词组","q":"“print food”是什么意思？","o":["到达陆地","做大明的家庭作业","打印食物","整天照顾宠物"],"a":2,"e":"print food＝打印食物。","v":["print food","打印食物"]}],"g":[{"id":"G11","label":"There will be · 陈述","q":"补全：___ two gardens on the roof next year.","o":["There will be","There will have","There will are","There are will"],"a":0,"e":"将来有两座花园也用 There will be。这里不随 two gardens 变成 are。"},{"id":"G12","label":"There will be · 提问","q":"用 will 提问「海底会有学校吗？」","o":["Is there a school under the sea?","Will there have a school under the sea?","Will be there a school under the sea?","Will there be a school under the sea?"],"a":3,"e":"把 will 提到句首，其余保持 there be 的顺序：Will there be …?"},{"id":"G13","label":"There won’t be · 否定","q":"哪一句表示「未来的城市里不会有燃油车」？","o":["There won’t have any petrol cars in the future city.","There will be some petrol cars in the future city.","There will not are any petrol cars in the future city.","There won’t be any petrol cars in the future city."],"a":3,"e":"“将不会有”是 there won’t be。any 常用在否定句中。"},{"id":"G14","label":"What … be like?","q":"想问「未来城市会是什么样子？」哪一句最合适？","o":["Where will the city be in the future?","What will the city like in the future?","What will the city be like in the future?","What the city will be like in the future?"],"a":2,"e":"What will … be like? 问样子、特点或体验。Where 问地点。"},{"id":"G15","label":"hundred 与 hundreds of","q":"哪句表达「两百名学生将去参观」？","o":["Two hundreds of students will visit.","Two hundreds students will visit.","Hundreds of students will visit.","Two hundred students will visit."],"a":3,"e":"具体数字 two＋hundred，不加 s 或 of。hundreds of 表示笼统的“数以百计的”。"}],"w":[{"id":"W13","label":"住处 · 介词与地名","q":"你想写「将来一些人会住在火星上」。哪句正确？","o":["Some people will living on Mars in the future.","Some people will live on the Mars in the future.","Some people will live in Mars in the future.","Some people will live on Mars in the future."],"a":3,"e":"描述居住在火星表面，用 on Mars。Mars 是行星名，这里不用 the。"},{"id":"W14","label":"出行 · by ＋ 交通工具","q":"你想写「我们会乘飞行巴士上学」。哪句话正确？","o":["We will go to school by flying bus.","We will goes to school by flying bus.","We will go to school by a flying bus.","We will go to school with flying bus."],"a":0,"e":"by＋交通工具表示方式，通常不用 a 或 the。也可以用 take a flying bus，但选项里考的是 by。"},{"id":"W15","label":"食物 · 不可数用法","q":"你想写「宇航员会随身带一些水」。哪句正确？","o":["Astronauts will carries some water with them.","Astronauts will carry some water with them.","Astronauts will carry some waters with them.","Astronauts will carry many water with them."],"a":1,"e":"water 指饮用水时一般不可数，可以说 some water。will 后用 carry。"},{"id":"W16","label":"衣服 · 可数名词复数","q":"你想写「我们会穿特殊的鞋子，然后在月球上四处飞」。哪一句正确？","o":["We will put on a special shoes and fly around on the moon.","We will puts on special shoes and fly around on the moon.","We will put on special shoes and fly around on the moon.","We will put on special shoes and flies around on the moon."],"a":2,"e":"shoes 是复数，前面不加 a。will 管 put on 和 fly 两个动作，都用原形。"},{"id":"W17","label":"职业 · 名词所有格","q":"你想写「未来，老师们的机器人会帮我们练习英语」。哪句正确？","o":["In the future, our teachers’ robot will helps us practise English.","In the future, our teachers robot will help us practise English.","In the future, our teachers’ robot will help we practise English.","In the future, our teachers’ robot will help us practise English."],"a":3,"e":"teachers 已是以 s 结尾的复数，表示“老师们的”时在 s 后加撇号。help 后用 us，will 后用 help。"},{"id":"W18","label":"活动 · 顺序连接","q":"你想写「先去参观农场，然后用小相机拍照」。哪句顺序和结构都对？","o":["First, we will visits the farm. Then we will take photos with a small camera.","First, we will visit the farm. Then we will taking photos with a small camera.","First, we will take photos with a small camera. Then we will visit the farm.","First, we will visit the farm. Then we will take photos with a small camera."],"a":3,"e":"First 对应“先”，Then 对应“接着”。will 后用 visit 和 take 两个原形。"}],"m":[{"id":"39","label":"原题 39 · 池塘估算","q":"从上往下看，小池塘大致像个三角形，估出的底约 18 米、高约 9 米。两位同学分别报了 81 和 162 平方米。哪一个更合理？为什么要说“大约”？","o":["约 162 平方米，因为底×高即可","正好 81 平方米，因为是按公式算的","约 81 平方米，因为形状和尺寸都是估计的","约 27 平方米，因为三角形有三条边"],"a":2,"e":"18×9÷2＝81。实际池塘只是接近三角形，底、高也不是精确测量，所以用“约”。","h":"留意题目给的是三角形还是长方形。","diagram":false},{"id":"40","label":"原题 40 · 刷漆估算","q":"社团打算给一片形状不规则的地面刷漆。草图上有 9 个整格、6 个部分格，每格代表 4 平方米。现有的漆大约能刷 45 平方米。按半格估一估，够用吗？","o":["约 48 平方米，按估计可能不够","约 12 平方米，按估计够用","约 60 平方米，按估计可能不够","约 36 平方米，按估计够用"],"a":0,"e":"先折算格数：9＋6÷2＝12 格。每格 4 平方米，共约 48 平方米。48 大于 45，按本次估计可能不够。","h":"估出格数后，别漏乘每一格代表的面积。","diagram":false},{"id":"41","label":"原题 41 · 格点识图","q":"看图，顶点落在格点上的多边形叫格点多边形。标出图形的顶点，分别数内部格点和边界格点。","o":["内部 9 个，边界 8 个","内部 9 个，边界 4 个","内部 8 个，边界 4 个","内部 4 个，边界 9 个"],"a":1,"e":"边上的格点包含顶点。本图四条斜边上除了端点没有别的格点，边界共 4 个，内部共 9 个。","h":"先沿边走一圈数边界，再按行数内部。顶点只算一次。","diagram":true},{"id":"42","label":"原题 42 · 格点拼补","q":"用图计算面积。每小格的面积为 1 平方厘米。把图形添补成边长 4 厘米的正方形后，再减去什么？","o":["减去四个直角三角形，原图 10 平方厘米","减去四个 1×3 的长方形，原图 4 平方厘米","减去两个直角三角形，原图 13 平方厘米","减去一个直角三角形，原图 14.5 平方厘米"],"a":0,"e":"四角都是两直角边为 1、3 厘米的三角形。16－4×（1×3÷2）＝10。选学验算：9＋4÷2－1＝10。","h":"把正方形外框四角的空缺都标出来。","diagram":true},{"id":"43","label":"原题 43 · 格点比较","q":"方格纸上画了两块图案。甲图里面有 6 个格点，边上有 10 个格点。乙图里面有 7 个格点，边上有 8 个格点。每小格 1 平方厘米。里面的点多，面积就更大吗？","o":["不一定，两块都是 10 平方厘米","是，乙比甲大 1 平方厘米","不是，甲比乙大 2 平方厘米","两块都是 11 平方厘米"],"a":0,"e":"选学公式：面积＝内部点数＋边界点数÷2－1。甲 6＋10÷2－1＝10，乙 7＋8÷2－1＝10。乙多 1 个内点，却少 2 个边界点，刚好抵消。","h":"同样多一个点，内部点和边界点对公式的影响一样吗？","diagram":false},{"id":"44","label":"原题 44 · 格点作图","q":"在边长为 1 厘米的方格纸上画一个长 4 厘米、宽 3 厘米的长方形，用长×宽和格点两种方法计算面积。选出正确的核对结果。","o":["内点 12、边界 14，面积 18 平方厘米","内点 6、边界 10，面积 10 平方厘米","内点 6、边界 14，面积 12 平方厘米","内点 6、边界 18，面积 14 平方厘米"],"a":2,"e":"长×宽＝4×3＝12。里面 3 列 2 行，共 6 个内点。沿一圈走了 4＋3＋4＋3＝14 个单位，边界有 14 个点。6＋14÷2－1＝12。","h":"画好后从一个角出发绕一周，回到起点时不重复数。","diagram":true}],"ep":[{"id":"P3-13","label":"课文搭配","q":"选出“起飞”的英文。","o":["light up","carry the medicine","in two hundred years","take off"],"a":3,"e":"take off＝起飞。","v":["take off","起飞"]},{"id":"P3-14","label":"课文搭配","q":"“in a glass ball”是什么意思？","o":["在一个玻璃球里","一所陆地上的学校","记笔记","抛球"],"a":0,"e":"in a glass ball＝在一个玻璃球里。","v":["in a glass ball","在一个玻璃球里"]},{"id":"P3-15","label":"课文搭配","q":"选出“玻璃球”的英文。","o":["switch on the robot","in a special glass box","people in danger","glass balls"],"a":3,"e":"glass balls＝玻璃球。","v":["glass balls","玻璃球"]},{"id":"P3-16","label":"课文搭配","q":"“take people up”是什么意思？","o":["乘一艘小船","大胆设想","把人们送上去","在一个玻璃球里"],"a":2,"e":"take people up＝把人们送上去。","v":["take people up","把人们送上去"]},{"id":"P3-17","label":"课文搭配","q":"选出“向上到达陆地”的英文。","o":["in space","water the plants","up to the land","do housework"],"a":2,"e":"up to the land＝向上到达陆地。","v":["up to the land","向上到达陆地"]},{"id":"P3-18","label":"课文搭配","q":"“houses under them”是什么意思？","o":["用 3D 打印来做食物","亮起来","使用打印笔","它们下面的房子"],"a":3,"e":"houses under them＝它们下面的房子。","v":["houses under them","它们下面的房子"]},{"id":"P3-19","label":"课文搭配","q":"选出“在大植物下面建房子”的英文。","o":["say no","fly around","take off","build houses under the big plants"],"a":3,"e":"build houses under the big plants＝在大植物下面建房子。","v":["build houses under the big plants","在大植物下面建房子"]},{"id":"P3-20","label":"课文搭配","q":"“put on”是什么意思？","o":["巨大的植物","向上到达陆地","穿上","在大植物下面建房子"],"a":2,"e":"put on＝穿上。","v":["put on","穿上"]},{"id":"P3-21","label":"课文搭配","q":"选出“岁月流逝”的英文。","o":["meet the dog","use … to …","in a special glass box","years go by"],"a":3,"e":"years go by＝岁月流逝。","v":["years go by","岁月流逝"]},{"id":"P3-22","label":"课文搭配","q":"“one hundred years”是什么意思？","o":["让城市更干净","升空","一百年","使用一台 3D 打印机"],"a":2,"e":"one hundred years＝一百年。","v":["one hundred years","一百年"]},{"id":"P3-23","label":"课文搭配","q":"选出“两百年”的英文。","o":["two hundred years","go over the body","finish the outline","near my home"],"a":0,"e":"two hundred years＝两百年。","v":["two hundred years","两百年"]},{"id":"P3-24","label":"课文搭配","q":"“in two hundred years”是什么意思？","o":["两百年后","不同的食物","不用担心食物","担心食物"],"a":0,"e":"in two hundred years＝两百年后。","v":["in two hundred years","两百年后"]},{"id":"P3-25","label":"课文搭配","q":"选出“不同的食物”的英文。","o":["different food","water the plants","through a round door","light up"],"a":0,"e":"different food＝不同的食物。","v":["different food","不同的食物"]},{"id":"P3-26","label":"课文搭配","q":"“what will you wear”是什么意思？","o":["住在火星上","升空","处于危险中","你将穿什么"],"a":3,"e":"what will you wear＝你将穿什么。","v":["what will you wear","你将穿什么"]},{"id":"P3-27","label":"课文搭配","q":"选出“你将住在哪里”的英文。","o":["light up","walk the dog","have more free time","where will you live"],"a":3,"e":"where will you live＝你将住在哪里。","v":["where will you live","你将住在哪里"]}],"mp":[{"id":"A03","label":"附 03 · 梯形里的两块阴影","q":"梯形 ABCD 的上底 DC 长 9.6 厘米，下底 AB 长 14.4 厘米。P 在 DC 上，空白三角形 APB 的面积是 38.88 平方厘米。① 两块阴影总面积是多少？② 左侧阴影三角形 ADP 的面积为 10.8 平方厘米，DP 长多少厘米？","o":["38.88 平方厘米；4 厘米","25.92 平方厘米；4 厘米","51.84 平方厘米；2 厘米","25.92 平方厘米；2 厘米"],"a":1,"e":"先求高 38.88×2÷14.4＝5.4 厘米。两块阴影共用这个高，底加起来是 9.6，合计 9.6×5.4÷2＝25.92。DP＝10.8×2÷5.4＝4 厘米。","h":"空白和阴影三角形的底分别在哪两条平行边上？","diagram":true},{"id":"A04","label":"附 04 · 两张三角形纸片","q":"在同一条水平线上，把直角三角形 ABC 向右平移 3.6 厘米，得直角三角形 DEF。AB＝6.4 厘米，AC＝9.6 厘米。DE 与 BC 交于 H，DH＝4 厘米。① 右侧阴影面积是多少？② 两张纸片共盖住多少面积？","o":["18.72；49.44 平方厘米","30.72；49.44 平方厘米","18.72；61.44 平方厘米","12；61.44 平方厘米"],"a":0,"e":"重叠三角形底为 9.6－3.6＝6 厘米，面积 6×4÷2＝12。每张纸片 9.6×6.4÷2＝30.72。右侧阴影 18.72，覆盖总面积 30.72＋18.72＝49.44。","h":"找出重叠三角形的底 DC，再决定重叠面积应扣几次。","diagram":true}]},{"meta":{"en":"我的未来计划","math":"画图、公式与面积比较","range":"45–50 ＋ 附 05"},"v":[{"id":"Vpie","label":"单词填空","q":"We baked an apple ___ for dessert.","o":["fries","pill","pie","juice"],"a":2,"e":"apple pie 是苹果派。","v":["pie","馅饼"]},{"id":"Zpie","label":"词义回忆","q":"选出 pie 在本单元词表里的中文意思。","o":["太空","药片","馅饼","驾驶"],"a":2,"e":"pie＝馅饼。apple pie 是苹果派。"},{"id":"Vfries","label":"单词填空","q":"We cut the potatoes into long sticks and fried them to make ___.","o":["pie","soup","juice","fries"],"a":3,"e":"fries 是炸薯条。题中说土豆切成长条后油炸。","v":["fries","炸薯条"]},{"id":"Zfries","label":"词义回忆","q":"选出 fries 在本单元词表里的中文意思。","o":["形状","未来","炸薯条","明亮的"],"a":2,"e":"fries＝炸薯条。fries 是炸薯条。题中说土豆切成长条后油炸。"},{"id":"Vbright","label":"单词填空","q":"Open the curtains and the room will be ___.","o":["empty","round","bright","dark"],"a":2,"e":"bright 可以表示“明亮的”，也可描述未来或前途光明。","v":["bright","明亮的"]},{"id":"Zbright","label":"词义回忆","q":"选出 bright 在本单元词表里的中文意思。","o":["驾驶","明亮的","药片","炸薯条"],"a":1,"e":"bright＝明亮的。bright 可以表示“明亮的”，也可描述未来或前途光明。"}],"p":[{"id":"P4-01","label":"核心词组","q":"选出“在 2080 年”的英文。","o":["special farms","in the year 2080","up to the land","use 3-D printing to make food"],"a":1,"e":"in the year 2080＝在 2080 年。","v":["in the year 2080","在 2080 年"]},{"id":"P4-02","label":"核心词组","q":"“make a poster”是什么意思？","o":["在玻璃球里","整天留心照看宠物","制作海报","在一个特殊的玻璃箱里"],"a":2,"e":"make a poster＝制作海报。","v":["make a poster","制作海报"]},{"id":"P4-03","label":"核心词组","q":"选出“记笔记”的英文。","o":["give them a try","take notes","get it to work","help people in danger"],"a":1,"e":"take notes＝记笔记。","v":["take notes","记笔记"]},{"id":"P4-04","label":"核心词组","q":"“choose a place”是什么意思？","o":["选择地点","在月球上种食物","住在月球上","起飞"],"a":0,"e":"choose a place＝选择地点。","v":["choose a place","选择地点"]},{"id":"P4-05","label":"核心词组","q":"选出“去火星旅行”的英文。","o":["through a round door","travel to Mars","people in danger","different shapes"],"a":1,"e":"travel to Mars＝去火星旅行。","v":["travel to Mars","去火星旅行"]},{"id":"P4-06","label":"核心词组","q":"“travel to the moon”是什么意思？","o":["把部件放到合适的位置","一辆飞行汽车","去月球旅行","做我们的家务"],"a":2,"e":"travel to the moon＝去月球旅行。","v":["travel to the moon","去月球旅行"]},{"id":"P4-07","label":"核心词组","q":"选出“在火星上种水稻”的英文。","o":["build houses under the big plants","grow beans","grow rice on Mars","one hundred years"],"a":2,"e":"grow rice on Mars＝在火星上种水稻。","v":["grow rice on Mars","在火星上种水稻"]},{"id":"P4-08","label":"核心词组","q":"“grow food on the moon”是什么意思？","o":["食物的未来","在一个特殊的玻璃箱里","在月球上种食物","住在玻璃球里"],"a":2,"e":"grow food on the moon＝在月球上种食物。","v":["grow food on the moon","在月球上种食物"]},{"id":"P4-09","label":"核心词组","q":"选出“使用一台 3D 打印机”的英文。","o":["what will you wear","use a 3-D printer","worry about food","keep an eye on the pets all day"],"a":1,"e":"use a 3-D printer＝使用一台 3D 打印机。","v":["use a 3-D printer","使用一台 3D 打印机"]},{"id":"P4-10","label":"核心词组","q":"“use … to …”是什么意思？","o":["种豆子","特殊的农场","用……来做……","把药送给人们"],"a":2,"e":"use … to …＝用……来做……。","v":["use … to …","用……来做……"]},{"id":"P4-11","label":"核心词组","q":"选出“一支 3D 打印笔”的英文。","o":["in the year 2080","a 3-D printing pen","take off","lift off"],"a":1,"e":"a 3-D printing pen＝一支 3D 打印笔。","v":["a 3-D printing pen","一支 3D 打印笔"]},{"id":"P4-12","label":"核心词组","q":"“use 3-D printing to make food”是什么意思？","o":["接球","在植物下面","用 3D 打印来做食物","在大植物下面建房子"],"a":2,"e":"use 3-D printing to make food＝用 3D 打印来做食物。","v":["use 3-D printing to make food","用 3D 打印来做食物"]}],"g":[{"id":"G16","label":"be going to · am","q":"补全已经计划好的事：I ___ a poster on Saturday.","o":["am going to make","am going to making","going to make","is going to make"],"a":0,"e":"I 配 am，am going to 后接动词原形 make。"},{"id":"G17","label":"be going to · 否定","q":"用 be going to 表达「她不打算坐飞行汽车」。","o":["She isn’t going to ride in a flying car.","She isn’t going to rides in a flying car.","She aren’t going to ride in a flying car.","She is going to not riding in a flying car."],"a":0,"e":"She 配 is，否定时在 is 后加 not，going to 后用 ride。"},{"id":"G18","label":"be going to · 提问","q":"你想用 be going to 问「他们打算在哪里建学校？」","o":["Where are they going to build the school?","Where they are going to build the school?","Where are they going build the school?","Where is they going to build the school?"],"a":0,"e":"Where 后把 are 提到 they 前面，going to 里的 to 要保留。"},{"id":"G19","label":"计划表达与人称","q":"They will show the model tomorrow. 用 be going to 改写，保留人称和意思。","o":["They are going to show the model tomorrow.","We are going to show the model tomorrow.","They is going to show the model tomorrow.","They are going to shows the model tomorrow."],"a":0,"e":"They 与 are 搭配，show 用原形。原句主语是 they，改写仍用 they。"},{"id":"G20","label":"may · 可能性","q":"补全「在未来我们可能在海底上课」：We ___ have lessons under the sea in the future.","o":["may to","maybe to","may will","may"],"a":3,"e":"may 后直接接原形 have，“可能上课”用 may have。也可说 Maybe we will have ...，maybe 要放到句首。"}],"w":[{"id":"W19","label":"衣服 · 形容词补足","q":"你想写「这种外套会在冬天让我们保持暖和」。哪一句正确？","o":["This coat will keep we warm in winter.","This coat will keep us warm in winter.","This coat will keeps us warm in winter.","This coat will keep us warmly in winter."],"a":1,"e":"keep someone warm＝让某人保持暖和。keep 后用 us；warm 形容人的状态。"},{"id":"W20","label":"食物 · 谁来做","q":"你想写「未来，早餐会由机器人准备」。哪句准确表达“早餐由机器人准备”？","o":["In the future, breakfast will be made by robots.","In the future, breakfast will be make by robots.","In the future, robots will be made by breakfast.","In the future, breakfast will make robots."],"a":0,"e":"早餐是被制作的东西。“将被制作”用 will be made。也可以用主动句 Robots will make breakfast 来表达同一件事。"},{"id":"W21","label":"住处 · 三单与将来时","q":"你想写「我的姐姐将住在海底的一座城市里」。哪一句正确？","o":["My sister will live in a city under the sea.","My sister will live in an city under the sea.","My sister will lives in a city under the sea.","My sister will lived in a city under the sea."],"a":0,"e":"虽然 sister 是第三人称单数，will 后的 live 不加 -s。city 开头是辅音，用 a。"},{"id":"W22","label":"出行 · to 的位置","q":"你想写「家人计划在星期六去月球」。请用 be going to 写“计划”。","o":["My family is going to travel the moon on Saturday.","My family is going to travels to the moon on Saturday.","My family is going travel to the moon on Saturday.","My family is going to travel to the moon on Saturday."],"a":3,"e":"这里把一家人看作一个整体，My family 配 is。going to 后用 travel，travel to the moon 中第二个 to 表示去往。"},{"id":"W23","label":"职业 · an engineer","q":"你想写「我将成为一名工程师，并设计节能住宅」。哪一句正确？","o":["I will be an engineer and designs homes that save energy.","I will an engineer and design homes that save energy.","I will be an engineer and design homes that save energy.","I will be a engineer and design homes that save energy."],"a":2,"e":"engineer 开头是元音音素，用 an。身份前要有 be，and 后的 design 也由 will 带着，用原形。"},{"id":"W24","label":"活动 · can 后动词","q":"你想写「假日我们能在网上和远方的朋友一起玩游戏」。哪一句正确？","o":["On holidays, we can playing online games with friends far away.","On holidays, we can to play online games with friends far away.","On holidays, we can play online games with friends far away.","On holidays, we can plays online games with friends far away."],"a":2,"e":"can 后接动词原形 play。with friends 说明和谁一起。"}],"m":[{"id":"45","label":"原题 45 · 用标尺比长度","q":"用图中代表 1 厘米的标尺线比较长度，估出平行四边形的一条底和对应的高，再求面积。使用图内比例。","o":["底约 4 厘米，高约 2 厘米，面积约 8 平方厘米","底约 2 厘米，高约 2 厘米，面积约 4 平方厘米","底约 4 厘米，高约 3 厘米，面积约 12 平方厘米","底约 4 厘米，高约 2 厘米，面积约 4 平方厘米"],"a":0,"e":"底约为标尺的 4 倍，垂直高约为标尺的 2 倍，所以面积约 4×2＝8 平方厘米。","h":"比较底边和垂直虚线各能放进几段标尺线。","diagram":true},{"id":"46","label":"原题 46 · 画三个图形","q":"每个小格面积是 1 平方厘米。请先在纸上画一个平行四边形、一个三角形、一个梯形，面积都为 12 平方厘米。下面哪组尺寸可以用来核对？","o":["平行四边形底 4 高 3；三角形底 6 高 4；梯形两底 2、6 高 3","平行四边形底 4 高 3；三角形底 6 高 2；梯形两底 2、6 高 3","平行四边形底 4 高 3；三角形底 6 高 4；梯形两底 2、6 高 2","平行四边形底 3 高 3；三角形底 6 高 4；梯形两底 2、6 高 3"],"a":0,"e":"分别验算：4×3＝12；6×4÷2＝12；（2＋6）×3÷2＝12。下笔时，三种图形的高都要垂直于底。","h":"先在纸上写出三个公式，再挑尺寸。","diagram":true},{"id":"47","label":"原题 47 · 比面积","q":"四个图形的高都是 4 厘米。长方形底 5 厘米、平行四边形底 5 厘米、三角形底 10 厘米、梯形两底为 3 和 7 厘米。哪个面积大？","o":["四个图形面积一样大","三角形最大","长方形和平行四边形并列最大","梯形最大"],"a":0,"e":"前两个是 5×4，三角形是 10×4÷2，梯形是（3＋7）×4÷2，四个都为 20 平方厘米。","h":"底和高的数字不能直接比大小，分别代入公式。","diagram":false},{"id":"48","label":"原题 48 · 反求底并验算","q":"方格纸上有一面小三角旗，底 6 厘米、高 4 厘米。要做一面面积为 18 平方厘米的旗，高还用 4 厘米，你会把新的底边画到多长？怎样确认面积对了？","o":["12 厘米，12×4÷2＝18","4.5 厘米，4.5×4＝18","9 厘米，9×4÷2＝18","6 厘米，6×4÷2＝18"],"a":2,"e":"面积乘 2 得到底和高的积，底＝18×2÷4＝9。代回三角形面积公式，9×4÷2＝18 平方厘米。","h":"把三角形面积公式倒过来想。","diagram":false},{"id":"49","label":"原题 49 · 面积公式的联系","q":"把梯形上下底逐渐变得一样长，或把上底逐渐缩到一点，假设高不变，面积公式依次变成什么？","o":["先变为“底×高÷2”，再变为“下底×高”","两种情况都是“底×高÷2”","两种情况都是“底×高”","先变为“底×高”，再变为“下底×高÷2”"],"a":3,"e":"两底相等时，（a＋a）×h÷2＝a×h。上底缩成 0 时，（0＋b）×h÷2＝b×h÷2。两个相同梯形也可拼成一个平行四边形。","h":"直接把“上底＝下底”和“上底＝0”分别代进梯形面积公式。","diagram":false},{"id":"50","label":"原题 50 · 反例","q":"小宇说：“面积相等的两个三角形，底和高都分别相等。”下面哪一组数据可以说明他说得不对？","o":["甲底 8、高 3；乙底 8、高 3","甲底 8、高 3；乙底 6、高 4","甲底 8、高 3；乙底 8、高 4","甲底 8、高 3；乙底 6、高 3"],"a":1,"e":"甲面积 8×3÷2＝12，乙面积 6×4÷2＝12，底和高却都不同。要反驳原话，需要面积相等，底或高却不相等。","h":"先找面积相同，再比较底和高。","diagram":false}],"ep":[{"id":"P4-13","label":"课文搭配","q":"选出“在火星上”的英文。","o":["lots of","on Mars","all kinds of","go to the moon in an hour"],"a":1,"e":"on Mars＝在火星上。","v":["on Mars","在火星上"]},{"id":"P4-14","label":"课文搭配","q":"“draw a farm”是什么意思？","o":["画一个农场","做家务","不同的形状","向上移动"],"a":0,"e":"draw a farm＝画一个农场。","v":["draw a farm","画一个农场"]},{"id":"P4-15","label":"课文搭配","q":"选出“在每家附近”的英文。","o":["near each home","on Friday afternoons","make a poster","help people in danger"],"a":0,"e":"near each home＝在每家附近。","v":["near each home","在每家附近"]},{"id":"P4-16","label":"课文搭配","q":"“robot pets”是什么意思？","o":["机器宠物","一百年后","改变天气","乘飞行汽车出行"],"a":0,"e":"robot pets＝机器宠物。","v":["robot pets","机器宠物"]},{"id":"P4-17","label":"课文搭配","q":"选出“改变天气”的英文。","o":["people in need","go over the body again and again","change the weather","give them a try"],"a":2,"e":"change the weather＝改变天气。","v":["change the weather","改变天气"]},{"id":"P4-18","label":"课文搭配","q":"“again and again”是什么意思？","o":["去火星旅行","一遍又一遍","遛狗","升空"],"a":1,"e":"again and again＝一遍又一遍。","v":["again and again","一遍又一遍"]},{"id":"P4-19","label":"课文搭配","q":"选出“其他部件”的英文。","o":["do our chores","other parts","different shapes","look into the future"],"a":1,"e":"other parts＝其他部件。","v":["other parts","其他部件"]},{"id":"P4-20","label":"课文搭配","q":"“stick them together”是什么意思？","o":["一百年后","在一个特殊的玻璃箱里","把它们粘起来","担心食物"],"a":2,"e":"stick them together＝把它们粘起来。","v":["stick them together","把它们粘起来"]},{"id":"P4-21","label":"课文搭配","q":"选出“画尾巴”的英文。","o":["draw the tail","water the plants","a 3-D printing pen","look into the future"],"a":0,"e":"draw the tail＝画尾巴。","v":["draw the tail","画尾巴"]},{"id":"P4-22","label":"课文搭配","q":"“draw the head”是什么意思？","o":["帮助遇险的人","画头部","用……来做……","在一个玻璃球里"],"a":1,"e":"draw the head＝画头部。","v":["draw the head","画头部"]},{"id":"P4-23","label":"课文搭配","q":"选出“完成轮廓”的英文。","o":["next to a special lamp","finish the outline","carry the medicine","two hundred years"],"a":1,"e":"finish the outline＝完成轮廓。","v":["finish the outline","完成轮廓"]},{"id":"P4-24","label":"课文搭配","q":"“use a printing pen”是什么意思？","o":["在阅览室里","住在玻璃球里","驾驶飞行汽车","使用打印笔"],"a":3,"e":"use a printing pen＝使用打印笔。","v":["use a printing pen","使用打印笔"]},{"id":"P4-25","label":"课文搭配","q":"选出“沿身体描画”的英文。","o":["travel to Mars","go over the body","do our chores","drive a flying car"],"a":1,"e":"go over the body＝沿身体描画。","v":["go over the body","沿身体描画"]},{"id":"P4-26","label":"课文搭配","q":"“the other parts”是什么意思？","o":["一遍又一遍","其余的那些部件","在太空种食物","它们下面的房子"],"a":1,"e":"the other parts＝其余的那些部件。","v":["the other parts","其余的那些部件"]},{"id":"P4-27","label":"课文搭配","q":"选出“把部件放到合适的位置”的英文。","o":["do our chores","put the parts in place","do the dishes","take off"],"a":1,"e":"put the parts in place＝把部件放到合适的位置。","v":["put the parts in place","把部件放到合适的位置"]}],"mp":[{"id":"A05","label":"附 05 · 花园里的两条小路","q":"长方形花园长 14.4 米、宽 8 米。横路是高 2.5 米的长方形，从左边通到右边。斜路是平行四边形，在花园上边、下边各占 3.2 米。① 两条路合计占地多少平方米？② 剩下种草，每袋最多种 2.4 平方米，至少买几袋？","o":["53.6 平方米，25 袋","61.6 平方米，23 袋","53.6 平方米，26 袋","61.6 平方米，26 袋"],"a":2,"e":"横路 36，斜路 25.6，重叠 3.2×2.5＝8。合计 36＋25.6－8＝53.6 平方米。草地 14.4×8－53.6＝61.6 平方米，25 袋只能种 60 平方米，所以至少买 26 袋。","h":"重叠部分也是平行四边形。求出草地后，用袋数乘回去检查够不够。","diagram":true}]},{"meta":{"en":"2100 年的生活","math":"应用复习与单元检测","range":"51–56 ＋ 附 06"},"v":[{"id":"Vshape","label":"单词填空","q":"The lamp is round. What ___ is yours?","o":["shape","day","time","colour"],"a":0,"e":"round 说的是形状，What shape ...? 用来问形状。","v":["shape","形状"]},{"id":"Zshape","label":"词义回忆","q":"选出 shape 在本单元词表里的中文意思。","o":["炸薯条","驾驶","形状","明亮的"],"a":2,"e":"shape＝形状。round 说的是形状，What shape ...? 用来问形状。"},{"id":"Vpill","label":"单词填空","q":"The doctor told him to take one ___ with water.","o":["pill","sock","backpack","plate"],"a":0,"e":"pill 表示“药片、药丸”。","v":["pill","药片"]},{"id":"Zpill","label":"词义回忆","q":"选出 pill 在本单元词表里的中文意思。","o":["月球","药片","一百","玻璃"],"a":1,"e":"pill＝药片。pill 表示“药片、药丸”。"}],"p":[{"id":"P5-01","label":"核心词组","q":"选出“一所未来的学校”的英文。","o":["use a printing pen","special farms","do our chores","a school of the future"],"a":3,"e":"a school of the future＝一所未来的学校。","v":["a school of the future","一所未来的学校"]},{"id":"P5-02","label":"核心词组","q":"“in a small boat”是什么意思？","o":["乘一艘小船","在大植物下面建房子","大胆设想","特殊的鞋子"],"a":0,"e":"in a small boat＝乘一艘小船。","v":["in a small boat","乘一艘小船"]},{"id":"P5-03","label":"核心词组","q":"选出“在阅览室里”的英文。","o":["get into the glass box","make the city cleaner","in the reading room","different food"],"a":2,"e":"in the reading room＝在阅览室里。","v":["in the reading room","在阅览室里"]},{"id":"P5-04","label":"核心词组","q":"“grow beans”是什么意思？","o":["建在海底","种豆子","驾驶飞行汽车","给植物浇水"],"a":1,"e":"grow beans＝种豆子。","v":["grow beans","种豆子"]},{"id":"P5-05","label":"核心词组","q":"选出“给植物浇水”的英文。","o":["different food","look after the pets all day","lift off","water the plants"],"a":3,"e":"water the plants＝给植物浇水。","v":["water the plants","给植物浇水"]},{"id":"P5-06","label":"核心词组","q":"“on Friday afternoons”是什么意思？","o":["用笔来画","穿过一扇圆门","洗餐具","在星期五下午"],"a":3,"e":"on Friday afternoons＝在星期五下午。","v":["on Friday afternoons","在星期五下午"]},{"id":"P5-07","label":"核心词组","q":"选出“使用相机”的英文。","o":["use a camera","special farms","the other parts","catch the ball"],"a":0,"e":"use a camera＝使用相机。","v":["use a camera","使用相机"]},{"id":"P5-08","label":"核心词组","q":"“a school on land”是什么意思？","o":["升空","进入玻璃箱","遇到危险的人","一所陆地上的学校"],"a":3,"e":"a school on land＝一所陆地上的学校。","v":["a school on land","一所陆地上的学校"]},{"id":"P5-09","label":"核心词组","q":"选出“在我家附近”的英文。","o":["take a pill","near my home","through a round door","do Daming’s homework"],"a":1,"e":"near my home＝在我家附近。","v":["near my home","在我家附近"]},{"id":"P5-10","label":"核心词组","q":"“travel by …”是什么意思？","o":["给植物浇水","改变天气","乘……出行","照顾宠物"],"a":2,"e":"travel by …＝乘……出行。","v":["travel by …","乘……出行"]},{"id":"P5-11","label":"核心词组","q":"选出“乘飞行汽车出行”的英文。","o":["carry the medicine","walk to the house","near each home","travel by flying car"],"a":3,"e":"travel by flying car＝乘飞行汽车出行。","v":["travel by flying car","乘飞行汽车出行"]},{"id":"P5-12","label":"核心词组","q":"“make the city cleaner”是什么意思？","o":["让城市更干净","改变天气","住在月球上","记录想法"],"a":0,"e":"make the city cleaner＝让城市更干净。","v":["make the city cleaner","让城市更干净"]}],"g":[{"id":"G21","label":"综合 · will 后 be","q":"根据提示补全同一句话：Life ___ easier, and robots ___ us at home.","o":["will; will helps","will is; will help","will be; will to help","will be; will help"],"a":3,"e":"easier 前需要 be，help 自己就是动作。will 后用 be 和 help 的原形。"},{"id":"G22","label":"综合 · What 与助动词","q":"想问「机器人明天会做什么？」选句。","o":["What the robot will do tomorrow?","What will do the robot tomorrow?","What will the robot do tomorrow?","What does the robot will do tomorrow?"],"a":2,"e":"句型为 What＋will＋主语 the robot＋动词原形 do。"},{"id":"G23","label":"综合 · 计划和预测","q":"选一组，依次补全“本周已经约好”和“对 2100 年的预测”：We ___ visit the science museum this Saturday. I think life ___ be different in 2100.","o":["am going to; will","are going to; is will","are going to; will","are going; will"],"a":2,"e":"are going to 适合表已安排好的计划。I think ... will ... 常用来表达预测。"},{"id":"G24","label":"综合 · There will be 简答","q":"Will there be robot teachers? 选正确的肯定简答。","o":["Yes, there have.","Yes, there is.","Yes, there will.","Yes, they will."],"a":2,"e":"Will there be …? 的简答保留 there 和 will：Yes, there will.。"},{"id":"G25","label":"综合 · look after 与 help","q":"哪个句子表示“它会照顾宠物”，而且语法正确？","o":["It will look the pets after.","It will take care of the pets.","It will take care the pets.","It will takes care of the pets."],"a":1,"e":"take care of the pets 表示照顾宠物。也可以说 look after the pets，after 紧接 look。"}],"w":[{"id":"W25","label":"开头 · 大小写与标点","q":"你想用一句话给《未来生活》开头：“在 2100 年，我们的生活会很不一样。”哪一项书写也规范？","o":["In 2100, Our lives will be very different.","In 2100, our lives will be very different?","In 2100, our lives will be very different.","in 2100, our lives will be very different."],"a":2,"e":"句首 In 要大写。our 位于句中且不是专有名词，首字母小写。陈述句用句号结尾。"},{"id":"W26","label":"衣服 · 句意与主谓","q":"你想写「这些衣服会变换颜色，所以我们不必经常买新衣服」。哪句正确？","o":["These clothes will changes colour, so we won’t need to buy new clothes very often.","These clothes will change colour, but we will need to buy new clothes very often.","This clothes will change colour, so we won’t need to buy new clothes very often.","These clothes will change colour, so we won’t need to buy new clothes very often."],"a":3,"e":"衣服是复数，用 these clothes。will 后用 change。so 表示后半句是前半句带来的结果。"},{"id":"W27","label":"食物 · 语态与将来时","q":"你想写「将来，蔬菜会由宇航员在太空种植」。哪一句准确？","o":["In the future, vegetables will grow astronauts in space.","In the future, vegetables were grown in space by astronauts.","In the future, vegetables will be grown in space by astronauts.","In the future, vegetables will be grow in space by astronauts."],"a":2,"e":"vegetables 是被种植的一方。“将被种植”用 will be grown。were grown 说的是过去。"},{"id":"W28","label":"住处 · there be 与数量","q":"你想写「每座海底城市将有两个农场」。哪一句正确？","o":["There will be two farm in each city under the sea.","There will be two farms in each city under the sea.","There will have two farms in each city under the sea.","There will be two farms in each cities under the sea."],"a":1,"e":"there will be 表示将有。two 后用 farms；each 后接单数 city。"},{"id":"W29","label":"出行 · 将来时和拼写","q":"你想写「我们将和家人乘小船出行」。哪一句语法和拼写都正确？","o":["We will travel in a small boat with our families.","We will travle in a small boat with our families.","We will travels in a small boat with our families.","We will travel in a small boat with ours families."],"a":0,"e":"travel 的顺序是 t-r-a-v-e-l。will 后用原形；名词 families 前用 our。"},{"id":"W30","label":"职业与活动 · 人称一致","q":"你想写「我妹妹会成为一名动物医生；下班后她还会在农场照顾宠物」。哪一项正确？","o":["My sister will be a vet. After work, she will takes care of pets at the farm.","My sister will be a vet. After work, she will take care of pets at the farm.","My sister will be a vet. After work, he will take care of pets at the farm.","My sister will be vet. After work, she will take care of pets at the farm."],"a":1,"e":"第二句的 she 指回 sister。职业前说 a vet，will 后用 take care of。"}],"m":[{"id":"51","label":"原题 51 · 草场面积换算","q":"一片梯形草场上底 140 米、下底 220 米、高 100 米。划出一个底长 60 米、高 100 米的三角形作实验区。还剩多少公顷？","o":["1.2 公顷","15 公顷","1.8 公顷","1.5 公顷"],"a":3,"e":"草场（140＋220）×100÷2＝18 000 平方米。实验区 60×100÷2＝3 000 平方米。剩 15 000 平方米，即 1.5 公顷。","h":"先全用平方米算，最后用 1 公顷＝10 000 平方米换算。","diagram":false},{"id":"52","label":"原题 52 · 切梯形板","q":"一块上底 6 厘米、下底 14 厘米、高 8 厘米的梯形板，要一刀切成长方形和直角三角形。长方形要用上整条上底。原梯形要长什么样？剩下的三角形有多大？","o":["有一条腰垂直于两底，三角形面积 64 平方厘米","有一条腰垂直于两底，三角形面积 32 平方厘米","必须是等腰梯形，三角形面积 32 平方厘米","任何梯形都能切，三角形面积 48 平方厘米"],"a":1,"e":"长方形要用完整上底，原梯形要有一条垂直的腰。沿上底的另一个端点作高切开。三角形的底是 14－6＝8，面积 8×8÷2＝32（平方厘米）。","h":"先在纸上用整条上底画出想切下来的长方形。","diagram":true},{"id":"53","label":"原题 53 · 检测 · 播种机","q":"一台播种机作业宽度为 3 米，每小时行驶 4 千米。连续作业 2.5 小时，所有播种带互不重叠。一共能播种多少公顷？","o":["30 公顷","0.3 公顷","0.003 公顷","3 公顷"],"a":3,"e":"总长度 4×2.5＝10 千米＝10 000 米。面积 10 000×3＝30 000 平方米＝3 公顷。","h":"先统一长度单位，再把面积换成公顷。","diagram":false},{"id":"54","label":"原题 54 · 检测 · 买漆","q":"要给一面小屋外墙涂色。下面是长 9 米、高 4 米的长方形，上面是底 9 米、高 2 米的三角形。下方有一扇宽 2 米、高 2 米的门，不刷漆。每桶最多刷 10 平方米，至少买几桶？","o":["5 桶","3 桶","6 桶","4 桶"],"a":0,"e":"墙面 9×4＋9×2÷2＝45。去掉门 2×2，需刷 41 平方米。4 桶只够 40 平方米，所以至少买 5 桶。","h":"“至少”要看少买一桶够不够，不能直接舍掉小数。","diagram":true},{"id":"55","label":"原题 55 · 检测 · 湖面","q":"要在方格图上估湖的水面面积。沿湖岸数，外轮廓内有 24 个整格和 12 个部分格，其中包括一座小岛。小岛占 4 个整格和 4 个部分格。每格代表 25 平方米。水面约有多大？","o":["约 500 平方米","约 700 平方米","约 750 平方米","约 600 平方米"],"a":3,"e":"外轮廓约 24＋12÷2＝30 格，小岛约 4＋4÷2＝6 格。水面约（30－6）×25＝600 平方米。","h":"外轮廓包括小岛，先分别用半格法估格数。","diagram":false},{"id":"56","label":"原题 56 · 检测 · 反求两底和","q":"一块平行四边形纸片底长 16 厘米、高 5 厘米。纸片被剪成一个三角形和一个同高的梯形。三角形的底为 6 厘米。梯形的两底和是多少厘米？","o":["26 厘米","10 厘米","13 厘米","32 厘米"],"a":0,"e":"平行四边形面积 16×5＝80。三角形面积 6×5÷2＝15。梯形面积 65 平方厘米。两底和＝65×2÷5＝26（厘米）。","h":"先求余下梯形的面积，再反用梯形面积公式。","diagram":false}],"ep":[{"id":"P5-13","label":"课文搭配","q":"选出“画一只狗”的英文。","o":["draw a dog","look into the future","take notes","through a round door"],"a":0,"e":"draw a dog＝画一只狗。","v":["draw a dog","画一只狗"]},{"id":"P5-14","label":"课文搭配","q":"“go over the body again and again”是什么意思？","o":["选择地点","拿起盘子","沿着身体反复描画","住在玻璃球里"],"a":2,"e":"go over the body again and again＝沿着身体反复描画。","v":["go over the body again and again","沿着身体反复描画"]},{"id":"P5-15","label":"课文搭配","q":"选出“用笔来画”的英文。","o":["make the city cleaner","light up","sea animals","use a pen to draw"],"a":3,"e":"use a pen to draw＝用笔来画。","v":["use a pen to draw","用笔来画"]},{"id":"P5-16","label":"课文搭配","q":"“through a round door”是什么意思？","o":["在未来城市里","穿过一扇圆门","画尾巴","各种各样的"],"a":1,"e":"through a round door＝穿过一扇圆门。","v":["through a round door","穿过一扇圆门"]},{"id":"P5-17","label":"课文搭配","q":"选出“透过一扇大窗户”的英文。","o":["travel to Mars","in an hour","in a future city","through a big window"],"a":3,"e":"through a big window＝透过一扇大窗户。","v":["through a big window","透过一扇大窗户"]},{"id":"P5-18","label":"课文搭配","q":"“next to a special lamp”是什么意思？","o":["沿着身体反复描画","服一粒药","在一盏特殊的灯旁边","有更多空闲时间"],"a":2,"e":"next to a special lamp＝在一盏特殊的灯旁边。","v":["next to a special lamp","在一盏特殊的灯旁边"]},{"id":"P5-19","label":"课文搭配","q":"选出“住在月球上”的英文。","o":["live on the moon","use a 3-D printer","keep an eye on","a school of the future"],"a":0,"e":"live on the moon＝住在月球上。","v":["live on the moon","住在月球上"]},{"id":"P5-20","label":"课文搭配","q":"“not need to worry about food”是什么意思？","o":["打印食物","不用担心食物","海洋动物","四处飞行"],"a":1,"e":"not need to worry about food＝不用担心食物。","v":["not need to worry about food","不用担心食物"]},{"id":"P5-21","label":"课文搭配","q":"选出“建在海底”的英文。","o":["ask for help","be built under the sea","reach the land","in glass balls"],"a":1,"e":"be built under the sea＝建在海底。","v":["be built under the sea","建在海底"]},{"id":"P5-22","label":"课文搭配","q":"“live under the sea”是什么意思？","o":["在太空种食物","做我的作业","食物的未来","在海底生活"],"a":3,"e":"live under the sea＝在海底生活。","v":["live under the sea","在海底生活"]},{"id":"P5-23","label":"课文搭配","q":"选出“许多”的英文。","o":["change the weather","in the reading room","lift off","lots of"],"a":3,"e":"lots of＝许多。","v":["lots of","许多"]},{"id":"P5-24","label":"课文搭配","q":"“feed the dog”是什么意思？","o":["拥有一只机器宠物狗","沿着身体反复描画","给狗喂食","一遍又一遍"],"a":2,"e":"feed the dog＝给狗喂食。","v":["feed the dog","给狗喂食"]},{"id":"P5-25","label":"课文搭配","q":"选出“食物的未来”的英文。","o":["the future of food","again and again","in the future","through a round door"],"a":0,"e":"the future of food＝食物的未来。","v":["the future of food","食物的未来"]},{"id":"P5-26","label":"课文搭配","q":"“write down ideas”是什么意思？","o":["启动机器人","记录想法","大胆设想","不同的形状"],"a":1,"e":"write down ideas＝记录想法。","v":["write down ideas","记录想法"]},{"id":"P5-27","label":"课文搭配","q":"选出“在未来城市里”的英文。","o":["near my home","in a future city","a school of the future","get into the glass box"],"a":1,"e":"in a future city＝在未来城市里。","v":["in a future city","在未来城市里"]}],"mp":[{"id":"A06","label":"附 06 · 梯形里交叉的两条线","q":"梯形 ABCD 下底 AB 长 12 厘米，上底 DC 长 8 厘米，高 6.4 厘米，AC 与 BD 相交于 O。左侧 △AOD 面积 15.36 平方厘米。① 右侧 △BOC 面积是多少？② 上方和右侧两块阴影面积之和是多少？","o":["15.36 平方厘米；25.6 平方厘米","10.24 平方厘米；25.6 平方厘米","23.04 平方厘米；33.28 平方厘米","15.36 平方厘米；30.72 平方厘米"],"a":0,"e":"△ABD 与 △ABC 等底等高，都减去 △AOB 后，左右面积相等，都是 15.36。△AOB 面积 12×6.4÷2－15.36＝23.04，高为 23.04×2÷12＝3.84。上方三角形的高 6.4－3.84＝2.56。两块阴影合计 8×2.56÷2＋15.36＝25.6 平方厘米。","h":"先找同底 AB 的两个大三角形，再用下方三角形的高求上方的高。","diagram":true}]}]</script>
+<script>
+'use strict';
+const diagrams = {
+  "25": ["两条竖直平行边和一条水平距离线。", ({poly,line,label}) => {
+    poly([[147,72],[299,34],[299,162],[147,143]]);
+    line(147,108,299,108,true); label("5 厘米",103,107); label("9 厘米",349,107); label("6 厘米",224,96);
+  }],
+  "26": ["梯形花坛示意图，有一条腰紧贴墙。", ({poly,line,label}) => {
+    poly([[157,52],[291,52],[340,149],[100,149]]);
+    line(150,48,95,151); line(157,52,157,149,true);
+    label("墙",105,92); label("高 8 米",195,106); label("10 米",339,85); label("其余三边合计 36 米",225,179);
+  }],
+  "27": ["梯形沟的截面，沟口较宽，沟底较窄。", ({poly,line,label}) => {
+    poly([[79,45],[373,45],[294,149],[158,149]]);
+    line(226,45,226,149,true); label("2.6 米",226,29); label("1.2 米",226,169); label("0.8 米",267,102);
+  }],
+  "29": ["长方形院子外框，右上角是小屋。", ({rect,poly,line,label}) => {
+    poly([[100,45],[270,45],[270,94],[372,94],[372,161],[100,161]]);
+    rect(270,45,102,49,"#f1ddb5",true);
+    label("小屋",320,71); label("6 米",321,27); label("4 米",407,70);
+    label("16 米",235,180); label("10 米",57,103);
+  }],
+  "30": ["方向牌由长方形和右端三角形组成。", ({rect,poly,line,label}) => {
+    rect(88,49,204,100); poly([[292,49],[387,99],[292,149]],"#f3e4bb");
+    line(292,99,387,99,true); label("3 分米",337,112); label("8 分米",185,168); label("5 分米",48,98);
+  }],
+  "31": ["两条小路分别横穿、竖穿长方形草地。", ({rect,label}) => {
+    rect(101,32,270,132); rect(101,91,270,21,"#f0dfba"); rect(220,32,28,132,"#f0dfba"); rect(220,91,28,21,"#d8b476");
+    label("18 米",235,181); label("12 米",61,98); label("2 米",234,17); label("1.5 米",413,102);
+  }],
+  "32": ["长方形草地一角有直角三角形石板区。", ({rect,poly,label}) => {
+    rect(106,31,246,131); poly([[106,162],[208,162],[106,82]],"#f0dfba");
+    label("石板区",138,140); label("5 米",155,180); label("？",89,123); label("12 米",228,15); label("8 米",390,92);
+  }],
+  "33": ["对称小屋形墙面，上方三角形屋顶，下方长方形墙。", ({poly,line,label}) => {
+    poly([[108,75],[236,24],[364,75],[364,168],[108,168]]);
+    line(108,75,364,75,true); line(236,24,236,168,true);
+    label("3 米",270,57); label("6 米",395,121); label("10 米",236,185);
+  }],
+  "34": ["右边挖去一块三角形的长方形纸片。", ({poly,line,label}) => {
+    poly([[92,40],[359,40],[282,100],[359,157],[92,157]]);
+    line(359,40,359,157,true); line(282,100,359,100,true);
+    label("5 厘米",328,111); label("12 厘米",404,99); label("18 厘米",222,177);
+  }],
+  "35": ["梯形草地中央是长方形水池。", ({poly,rect,line,label}) => {
+    poly([[128,42],[326,42],[371,158],[84,158]]);
+    rect(201,85,66,45,"#cce8f1"); line(128,42,128,158,true);
+    label("18 米",228,27); label("26 米",228,177); label("10 米",156,98);
+    label("水池",234,106); label("6 米",234,73); label("4 米",287,107);
+  }],
+  "36": ["长方形花坛和以长边作底的一个三角形花区。", ({rect,poly,label}) => {
+    rect(115,32,240,132); poly([[115,164],[355,164],[208,32]],"#f5e9bc");
+    label("12 米",235,182); label("8 米",390,97); label("三角形花区",228,135);
+  }],
+  "38": ["椭圆形叶片覆盖在方格纸上。每小格 1 平方厘米。", ({ctx,grid}) => {
+    ctx.fillStyle="#bfdfad";
+    ctx.beginPath(); ctx.ellipse(235,100,2.1*31,1.75*31,0,0,Math.PI*2); ctx.fill();
+    grid(111,22.5,8,5,31);
+    ctx.strokeStyle="#356344"; ctx.lineWidth=2.2; ctx.beginPath();
+    ctx.ellipse(235,100,2.1*31,1.75*31,0,0,Math.PI*2); ctx.stroke();
+  }],
+  "41": ["四个顶点都落在格点上的四边形。", ({poly,grid}) => {
+    poly([[204,38],[297,69],[266,162],[173,131]]);
+    grid(142,7,6,6,31);
+  }],
+  "42": ["四边形外补成一个 4×4 的正方形。", ({poly,grid,rect}) => {
+    poly([[189,33],[294,68],[259,173],[154,138]]);
+    grid(154,33,4,4,35); rect(154,33,140,140,null,true);
+  }],
+  "44": ["可参照的空方格，每格边长 1 厘米。", ({grid}) => grid(137,16,7,6,28)],
+  "45": ["平行四边形的底与竖直虚线高，以及代表 1 厘米的标尺线。", ({poly,line,label}) => {
+    poly([[165,45],[325,45],[287,125],[127,125]]);
+    line(165,45,165,125,true); line(165,115,175,115); line(175,115,175,125);
+    line(211,158,251,158); line(211,153,211,163); line(251,153,251,163);
+    label("1 厘米",230,178);
+  }],
+  "46": ["空方格纸，可用来参照画图。", ({grid}) => grid(105,12,10,7,25)],
+  "52": ["两横边长分别为 6、14 厘米，高 8 厘米。图中没有给出腰的方向。", ({line,label}) => {
+    line(183,50,261,50); line(131,154,313,154); line(217,50,217,154,true);
+    label("6 厘米",222,35); label("14 厘米",222,173); label("8 厘米",263,105);
+  }],
+  "54": ["小屋形墙面，由长方形和三角形组成，长方形底部有一扇门。", ({poly,rect,line,label}) => {
+    poly([[114,71],[233,24],[352,71],[352,166],[114,166]]);
+    line(114,71,352,71,true); rect(209,113,53,53,"#f3e3ba");
+    label("门",236,140); label("9 米",233,183); label("4 米",384,120); label("2 米",260,53);
+  }],
+  "A01": ["原长方形花圃外加上方、右侧及右上角扩建区。", ({rect,label}) => {
+    rect(111,58,183,103); rect(111,29,183,29,"#f4e7be");
+    rect(294,58,56,103,"#f4e7be"); rect(294,29,56,29,"#e3c880");
+    label("a",203,178); label("b",90,111); label("2",93,43); label("3",322,178);
+  }],
+  "A02": ["长方形 ABCD，上边有点 P。中间三角形留白，两侧是阴影。", ({poly,label}) => {
+    poly([[113,159],[113,39],[258,39]],"#be84dc");
+    poly([[258,39],[362,39],[362,159]],"#be84dc");
+    poly([[113,159],[258,39],[362,159]],"#fff");
+    label("A",98,167); label("B",379,167); label("C",377,30); label("D",98,30); label("P",256,25);
+    label("9.6 厘米",235,177); label("5.5 厘米",63,98);
+  }],
+  "A03": ["梯形 ABCD，上底 DC 上有点 P。中间三角形 APB 留白，两侧是阴影。", ({poly,label}) => {
+    poly([[94,158],[148,42],[244,42]],"#be84dc");
+    poly([[244,42],[327,42],[379,158]],"#be84dc");
+    poly([[94,158],[244,42],[379,158]],"#fff");
+    label("A",80,165); label("B",394,166); label("C",337,31); label("D",134,31); label("P",245,56);
+    label("9.6 厘米",239,22); label("14.4 厘米",234,176);
+  }],
+  "A04": ["两张平移的直角三角形纸片。交集以深色显示，右侧是浅紫阴影。", ({poly,line,label}) => {
+    const A=[85,158],B=[85,35],C=[300,158],D=[166,158],E=[166,35],F=[381,158],H=[166,81];
+    poly([A,B,C]); poly([D,E,F],"#debee9"); poly([D,H,C],"#a6c8a4");
+    line(...B,...C); label("A",73,171); label("B",72,28); label("C",300,174);
+    label("D",166,174); label("E",161,24); label("F",397,171); label("H",181,81);
+  }],
+  "A05": ["长方形花园里，两条小路一横一斜。交叉处颜色较深。", ({rect,poly,label}) => {
+    rect(102,34,265,126); rect(102,87,265,39,"#f1dfb1");
+    poly([[230,34],[289,34],[230,160],[171,160]],"#f1dfb1");
+    poly([[205,87],[264,87],[246,126],[187,126]],"#c8a76d");
+    label("3.2 米",259,20); label("8 米",71,99); label("2.5 米",404,109); label("14.4 米",234,178);
+  }],
+  "A06": ["梯形 ABCD 的对角线交于 O。上方和右侧是阴影。", ({poly,line,label}) => {
+    const A=[97,161],B=[370,161],C=[331,39],D=[147,39],O=[237,88];
+    poly([A,B,C,D],"#f7faf7"); poly([D,C,O],"#c49add"); poly([B,C,O],"#c49add");
+    line(...A,...C); line(...B,...D);
+    label("A",82,166); label("B",386,166); label("C",343,26); label("D",132,26);
+    label("O",225,104); label("8 厘米",235,24); label("12 厘米",235,177);
+  }]
+};
+
+function drawDiagram(key) {
+  const entry = diagrams[key];
+  if (!entry) return null;
+  const canvas = document.createElement("canvas");
+  canvas.width = 940;
+  canvas.height = 400;
+  canvas.className = "diagram";
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute("aria-label", entry[0]);
+  canvas.textContent = entry[0];
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return canvas;
+  ctx.scale(2, 2);
+  ctx.lineWidth = 2;
+  ctx.lineJoin = "round";
+  const green = "#426b54";
+  const fill = "#d7ead1";
+  function line(x1,y1,x2,y2,dashed=false){
+    ctx.save();
+    ctx.strokeStyle = green;
+    if(dashed) ctx.setLineDash([5,4]);
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    ctx.restore();
+  }
+  function poly(points,color=fill){
+    ctx.beginPath(); ctx.moveTo(...points[0]);
+    points.slice(1).forEach(point=>ctx.lineTo(...point));
+    ctx.closePath();
+    if(color){ctx.fillStyle=color;ctx.fill();}
+    ctx.strokeStyle=green; ctx.stroke();
+  }
+  function rect(x,y,w,h,color=fill,dashed=false){
+    ctx.save();
+    if(color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
+    if(dashed)ctx.setLineDash([5,4]);
+    ctx.strokeStyle=green;ctx.strokeRect(x,y,w,h);
+    ctx.restore();
+  }
+  function label(value,x,y){
+    ctx.fillStyle="#273e34";
+    ctx.font="600 15px system-ui, sans-serif";
+    ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText(value,x,y);
+  }
+  function grid(x,y,columns,rows,step){
+    ctx.save();
+    ctx.strokeStyle="#869e8a";ctx.lineWidth=.85;
+    ctx.beginPath();
+    for(let column=0;column<=columns;column++){const px=x+column*step;ctx.moveTo(px,y);ctx.lineTo(px,y+rows*step);}
+    for(let row=0;row<=rows;row++){const py=y+row*step;ctx.moveTo(x,py);ctx.lineTo(x+columns*step,py);}
+    ctx.stroke();
+    ctx.restore();
+  }
+  entry[1]({ctx,line,poly,rect,label,grid});
+  return canvas;
+}
+const walletKey="miaosang-five-day-future-2026w50-v1-rewards";
+const weekPrefix="2026-12-14-week:";
+const weeklyBadges=[
+  {id:"w51-moon-cat",name:"月壤探险猫",style:"cat",rule:"完成任意一天四个主关",metric:"daily",count:1},
+  {id:"w51-letter-robot",name:"字母维修机器人",style:"robot",rule:"完成 3 天作文改错",metric:"w",count:3},
+  {id:"w51-geometry",name:"几何舷窗",style:"geometry",rule:"完成 3 天数学主关",metric:"m",count:3},
+  {id:"w51-tiny-sprout",name:"太空温室",style:"plant",rule:"完成 2 天英语加练",metric:"ep",count:2},
+  {id:"w51-moon-base",name:"月面基地",style:"station",rule:"五天的四个主关全部完成",metric:"daily",count:5},
+  {id:"w51-celestial-ticket",name:"星际车票",style:"ticket",cost:1},
+  {id:"w51-snow-suit",name:"棉花糖航天帽",style:"helmet",cost:2},
+  {id:"w51-crystal",name:"萤光矿石",style:"crystal",cost:3}
+];
+const pinColors={
+  cat:["#8961c7","#392768","#f7daf1"],robot:["#c26db1","#64305c","#ffe3ef"],
+  geometry:["#3b937b","#164a51","#d8f7da"],plant:["#5d9c70","#2b614d","#d9f5ba"],
+  station:["#6e6aca","#302868","#dbdcff"],ticket:["#c3844d","#6b3b3e","#ffe5aa"],
+  helmet:["#c8709b","#753761","#ffdeeb"],crystal:["#537faf","#283765","#cde8fd"]
+};
+const beadSizes=[["small","小号",8],["medium","中号",15],["large","大号",25]];
+const legacyPrices={paw:20,rocket:35,star:60,mint:45,night:75};
+let wallet={credited:{},owned:[],badge:null,theme:null,legacyPointsSpent:0,exchangedPoints:0,
+  diamonds:0,config:{rate:10,custom:[]},history:[]};
+let rewardPage="badges";
+let rewardMessage="";
+let walletSignature="";
+
+function readWallet(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(walletKey)||"null");
+    if(saved?.credited&&Array.isArray(saved.owned)){
+      const legacy=saved.legacyPointsSpent??saved.owned.reduce((total,id)=>total+(legacyPrices[id]??0),0);
+      return {...wallet,...saved,legacyPointsSpent:legacy,config:{rate:10,custom:[],...saved.config}};
+    }
+  }catch{}
+  return wallet;
+}
+function available(state){
+  return Object.values(state.credited).reduce((total,points)=>total+points,0)-state.legacyPointsSpent-state.exchangedPoints;
+}
+function calculateCredits(){
+  const credits={};
+  data.forEach((entry,index)=>{
+    const main=mainCompletion(index);
+    for(const [group,done] of Object.entries(main)){
+      if(done)credits[weekPrefix+index+":"+group]=10;
+    }
+    if(Object.values(main).every(Boolean))credits[weekPrefix+index+":daily"]=10;
+    for(const section of ["ep","mp"]){
+      if(entry[section].every(isAnswered)) credits[weekPrefix+index+":"+section]=5;
+    }
+  });
+  return credits;
+}
+function badgeProgress(state,item){
+  return data.filter((_,index)=>Boolean(state.credited[weekPrefix+index+":"+item.metric])).length;
+}
+function addHistory(state,description,extra={}){
+  state.history=[...state.history,{description,time:Date.now(),...extra}];
+}
+async function updateWallet(edit){
+  const run=()=>{
+    const current=readWallet();
+    const credits=calculateCredits();
+    const next={...current,credited:{...current.credited,...credits},owned:[...current.owned]};
+    for(const item of weeklyBadges){
+      if(item.metric&&badgeProgress(next,item)>=item.count&&!next.owned.includes(item.id))next.owned.push(item.id);
+    }
+    const message=edit?.(next);
+    try{
+      localStorage.setItem(walletKey,JSON.stringify(next));
+    }catch{
+      if(edit)return "记录未保存，兑换或设置未生效。";
+    }
+    wallet=next;
+    walletSignature=Object.keys(credits).join(",");
+    return message;
+  };
+  const message=typeof navigator.locks?.request==="function"?await navigator.locks.request(walletKey,run):run();
+  showWallet();
+  if(edit){
+    rewardMessage=message??"已保存。";
+    if(tab==="shop"){render();screen.querySelector(".status")?.focus({preventScroll:true});}
+  }
+}
+function syncWallet(){
+  const signature=Object.keys(calculateCredits()).join(",");
+  if(signature!==walletSignature)void updateWallet();
+}
+function showWallet(){
+  const bar=document.querySelector("#wallet-tools");
+  const info=button("",()=>openReward("store"));
+  info.append(element("b",`${available(wallet)} 积分`),document.createTextNode(`${wallet.diamonds} 钻石`));
+  info.setAttribute("aria-label",`奖励商店，${available(wallet)} 积分，${wallet.diamonds} 钻石`);
+  const worn=weeklyBadges.find(item=>item.id===wallet.badge);
+  bar.replaceChildren(info,button(worn?.name??"徽章册",()=>openReward("badges")));
+}
+function openReward(page){
+  rewardPage=page;
+  rewardMessage="";
+  wallet=readWallet();
+  navigate(day,"shop");
+}
+function medalArt(item,locked=false){
+  const canvas=element("canvas",undefined,"medal-art"+(locked?" locked":""));
+  canvas.width=240;
+  canvas.height=240;
+  canvas.setAttribute("aria-hidden","true");
+  const ctx=canvas.getContext("2d");
+  if(!ctx)return canvas;
+  ctx.scale(2,2);
+  const [enamel,edge,pale]=pinColors[item.style];
+  function ellipse(x,y,rx,ry,color,stroke=null){
+    ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.6;ctx.stroke();}
+  }
+  function shape(points,color,stroke=null){
+    ctx.beginPath();ctx.moveTo(...points[0]);points.slice(1).forEach(p=>ctx.lineTo(...p));ctx.closePath();
+    ctx.fillStyle=color;ctx.fill();
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.6;ctx.stroke();}
+  }
+  function line(points,color,width=2){
+    ctx.beginPath();ctx.moveTo(...points[0]);points.slice(1).forEach(p=>ctx.lineTo(...p));
+    ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap="round";ctx.lineJoin="round";ctx.stroke();
+  }
+  function sparkle(x,y,r,color){
+    shape([[x,y-r],[x+r*.25,y-r*.25],[x+r,y],[x+r*.25,y+r*.25],[x,y+r],[x-r*.25,y+r*.25],[x-r,y],[x-r*.25,y-r*.25]],color);
+  }
+  function face(x,y,gap,color){
+    ellipse(x-gap,y,2,2.6,color);ellipse(x+gap,y,2,2.6,color);line([[x-2,y+5],[x,y+7],[x+2,y+5]],color,1.3);
+  }
+  const rim=ctx.createLinearGradient(15,12,102,111);
+  rim.addColorStop(0,"#fff3b7");rim.addColorStop(.42,"#edc473");rim.addColorStop(.62,"#bd8241");rim.addColorStop(1,"#ffe5a5");
+  ellipse(60,63,49,48,"#36234728");
+  ellipse(60,59,48,48,rim,"#8e6250");ellipse(60,59,42,42,edge);
+  const coating=ctx.createRadialGradient(46,39,4,60,59,44);
+  coating.addColorStop(0,enamel);coating.addColorStop(1,edge);
+  ellipse(60,59,39,39,coating);
+  for(const [x,y,r] of [[31,41,3],[82,34,4],[88,72,3],[35,78,2.5],[64,28,2]])sparkle(x,y,r,pale);
+  const paper="#fff5d8";
+  if(item.style==="cat"){
+    ellipse(58,60,26,29,"#cdadf0","#f9e4ff");ellipse(58,60,21,24,"#6a527e");
+    shape([[40,61],[43,42],[54,53],[65,53],[76,42],[80,64]],paper,edge);
+    ellipse(60,62,20,15,paper,edge);
+    shape([[43,48],[47,57],[51,55]],"#f3aac4");shape([[75,48],[68,55],[74,57]],"#f3aac4");
+    ellipse(74,65,5,3,"#efbfd0");face(60,63,7,edge);
+    shape([[43,78],[61,84],[78,78],[75,85],[58,91],[46,84]],"#f4a8c4",edge);
+  }else if(item.style==="robot"){
+    line([[61,47],[61,35]],"#fff1c5",3);ellipse(61,34,4,4,"#ffdf8a");
+    ellipse(60,77,14,11,"#a5d5e9",edge);
+    ctx.beginPath();ctx.roundRect(39,46,42,30,9);ctx.fillStyle="#e6f6f4";ctx.fill();ctx.strokeStyle=edge;ctx.stroke();
+    ellipse(40,60,4,7,"#f2b3cc",edge);ellipse(80,60,4,7,"#f2b3cc",edge);
+    face(60,59,8,edge);sparkle(64,82,4,"#fff4ba");
+  }else if(item.style==="geometry"){
+    ellipse(60,59,29,29,"#fff3c7",edge);ellipse(60,59,23,23,"#b5e5cb",edge);
+    shape([[43,71],[55,49],[78,70]],"#ffce89",edge);
+    shape([[44,46],[65,42],[73,58],[49,59]],"#ddd2ff",edge);
+    line([[45,71],[78,71]],"#347860",2);
+    for(const x of [50,56,62,68,74])line([[x,68],[x,71]],"#347860",1);
+  }else if(item.style==="plant"){
+    ellipse(60,58,25,25,"#bfeade","#e6ffdc");
+    line([[60,77],[60,55]],edge,3);
+    ellipse(52,56,10,5,"#54986a",edge);ellipse(68,49,10,5,"#68ad68",edge);
+    shape([[41,73],[79,73],[75,83],[46,83]],"#ffdf9a",edge);sparkle(61,44,6,"#fff7d0");
+  }else if(item.style==="station"){
+    ellipse(59,80,28,8,"#aa97e3",edge);
+    shape([[35,77],[43,63],[79,63],[86,77]],"#f5df91",edge);ellipse(61,61,19,13,"#d5e8ff",edge);
+    ellipse(61,63,9,6,"#8ca8e2",edge);line([[61,47],[61,38],[73,38]],"#fff5cf",3);
+    ellipse(74,38,3,3,"#ffccce");
+    for(const x of [43,50,72,79])ellipse(x,73,2.6,2.6,"#fef8dc");
+  }else if(item.style==="ticket"){
+    ctx.save();ctx.translate(60,59);ctx.rotate(-.25);
+    shape([[-25,-14],[25,-14],[25,-5],[21,0],[25,5],[25,14],[-25,14],[-25,5],[-21,0],[-25,-5]],"#ffe5a2",edge);
+    line([[10,-11],[10,11]],"#bd8756",1);sparkle(-8,0,8,"#b375ac");ctx.restore();
+  }else if(item.style==="helmet"){
+    ellipse(60,60,24,24,paper,edge);ellipse(60,59,17,15,"#b9dff7",edge);
+    ellipse(60,64,11,8,"#f8e3e5",edge);face(60,63,4.5,edge);
+    ellipse(39,61,5,7,"#faa2c3",edge);ellipse(81,61,5,7,"#faa2c3",edge);
+    line([[44,79],[76,79]],"#f3a4cd",5);sparkle(47,49,4,"#fff");
+  }else{
+    shape([[42,55],[55,34],[70,36],[81,56],[67,82],[52,76]],"#aee9ec",edge);
+    shape([[55,34],[56,58],[42,55]],"#f6ffff");shape([[70,36],[81,56],[56,58]],"#83c4e8");
+    shape([[56,58],[70,36],[67,82]],"#d6f0ff");shape([[56,58],[67,82],[52,76]],"#a8a0e6");
+    sparkle(51,53,6,"#fff6ce");
+  }
+  return canvas;
+}
+function validCost(number){
+  return Number.isInteger(number)&&number>=1&&number<=1000;
+}
+function rewardInput(label,type,value){
+  const input=element("input");
+  input.type=type;
+  input.value=value;
+  input.setAttribute("aria-label",label);
+  input.required=true;
+  if(type==="number"){input.min=1;input.max=1000;input.step=1;}
+  else input.maxLength=40;
+  return input;
+}
+function formAction(form,label,action){
+  const submit=element("button",label,"quiet");
+  submit.type="submit";
+  form.append(submit);
+  form.addEventListener("submit",event=>{event.preventDefault();void action();});
+}
+function renderBadgeBook(){
+  const grid=element("div",undefined,"badge-grid");
+  const count=weeklyBadges.filter(item=>wallet.owned.includes(item.id)).length;
+  screen.append(element("p",`未来探险系列 · 已收集 ${count} / ${weeklyBadges.length}`,"intro"));
+  for(const item of weeklyBadges){
+    const owned=wallet.owned.includes(item.id);
+    const wearing=wallet.badge===item.id;
+    const card=element("article",undefined,"badge-card");
+    card.append(medalArt(item,!owned),element("h3",item.name));
+    card.append(element("p",owned?(wearing?"佩戴中":"已收藏"):item.metric?`${item.rule} · ${badgeProgress(wallet,item)} / ${item.count}`:`${item.cost} 钻石`));
+    if(owned){
+      card.append(button(wearing?"取下":"佩戴",()=>updateWallet(state=>{
+        state.badge=state.badge===item.id?null:item.id;
+        return state.badge?"已佩戴"+item.name+"。":"已取下徽章。";
+      }),"quiet"));
+    }else if(item.cost){
+      card.append(button("兑换",()=>updateWallet(state=>{
+        if(state.owned.includes(item.id))return "这枚徽章已经收藏。";
+        if(state.diamonds<item.cost)return "钻石不足。";
+        state.diamonds-=item.cost;
+        state.owned.push(item.id);
+        addHistory(state,`用 ${item.cost} 钻石兑换「${item.name}」`);
+        return "已收藏"+item.name+"。";
+      }),"quiet"));
+    }
+    grid.append(card);
+  }
+  screen.append(grid);
+}
+function renderStore(){
+  const shop=element("div",undefined,"shop");
+  const exchange=element("section");
+  exchange.append(element("h3","积分兑换钻石"),element("p",`每 ${wallet.config.rate} 积分换 1 钻石。`));
+  const rate=wallet.config.rate;
+  const convert=element("form");
+  const quantity=rewardInput("兑换钻石数量","number",1);
+  const label=element("label","兑换数量");
+  label.append(quantity);
+  convert.append(label);
+  formAction(convert,"兑换钻石",()=>updateWallet(state=>{
+    if(state.config.rate!==rate)return "兑换比例有变化，请重新兑换。";
+    const amount=quantity.valueAsNumber;
+    const cost=amount*rate;
+    if(!validCost(amount)||available(state)<cost)return "积分不足或兑换数量不正确。";
+    state.exchangedPoints+=cost;
+    state.diamonds+=amount;
+    addHistory(state,`兑换 ${amount} 钻石，使用 ${cost} 积分`);
+    return `已兑换 ${amount} 钻石。`;
+  }));
+  exchange.append(convert);
+  shop.append(exchange);
+  const bead=element("section");
+  bead.append(element("h3","自选拼豆"));
+  const beadForm=element("form");
+  const size=element("select");size.setAttribute("aria-label","拼豆尺寸");
+  for(const [id,name,cost] of beadSizes){
+    const option=element("option",`${name} · ${wallet.config.beadPrices?.[id]??cost} 钻石`);
+    option.value=id;size.append(option);
+  }
+  const design=rewardInput("想拼的图案","text","");
+  design.placeholder="想拼什么图案？";
+  beadForm.append(size,design);
+  formAction(beadForm,"兑换拼豆",()=>updateWallet(state=>{
+    const [id,name,cost]=beadSizes.find(item=>item[0]===size.value);
+    const price=state.config.beadPrices?.[id]??cost;
+    const title=design.value.trim();
+    if(!title)return "先写想拼的图案。";
+    if(price!==(wallet.config.beadPrices?.[id]??cost))return "拼豆价格有变化，请重新兑换。";
+    if(state.diamonds<price)return "钻石不足。";
+    state.diamonds-=price;
+    addHistory(state,`用 ${price} 钻石兑换「${name}拼豆 · ${title}」`,{type:"bead",size:id,design:title,cost:price});
+    return "已登记拼豆兑换。";
+  }));
+  bead.append(beadForm);
+  shop.append(bead);
+  const custom=element("section");
+  custom.append(element("h3","自定义奖励"));
+  if(!wallet.config.custom.length)custom.append(element("p","可以在奖励设置里添加。","intro"));
+  for(const item of wallet.config.custom){
+    const row=element("div",undefined,"field-row");
+    row.append(element("span",`${item.name} · ${item.cost} 钻石`),button("兑换",()=>updateWallet(state=>{
+      const current=state.config.custom.find(value=>value.id===item.id);
+      if(!current||current.cost!==item.cost)return "奖励发生变化，请重新选择。";
+      if(state.diamonds<current.cost)return "钻石不足。";
+      state.diamonds-=current.cost;
+      addHistory(state,`用 ${current.cost} 钻石兑换「${current.name}」`);
+      return "已兑换"+current.name+"。";
+    }),"quiet"));
+    custom.append(row);
+  }
+  shop.append(custom);
+  const settings=element("details",undefined,"word-list");
+  settings.append(element("summary","奖励设置"));
+  const settingsForm=element("form");
+  const rateField=rewardInput("每颗钻石所需积分","number",wallet.config.rate);
+  const rateLabel=element("label","每颗钻石所需积分");rateLabel.append(rateField);
+  settingsForm.append(rateLabel);
+  formAction(settingsForm,"保存比例",()=>updateWallet(state=>{
+    if(!validCost(rateField.valueAsNumber))return "请输入 1 到 1000 的整数。";
+    state.config={...state.config,rate:rateField.valueAsNumber};
+    return "已保存兑换比例。";
+  }));
+  settings.append(settingsForm);
+  for(const [id,name,cost] of beadSizes){
+    const form=element("form");
+    const field=rewardInput(name+"拼豆所需钻石","number",wallet.config.beadPrices?.[id]??cost);
+    const beadLabel=element("label",name+"拼豆所需钻石");beadLabel.append(field);form.append(beadLabel);
+    formAction(form,"保存价格",()=>updateWallet(state=>{
+      if(!validCost(field.valueAsNumber))return "请输入 1 到 1000 的整数。";
+      state.config={...state.config,beadPrices:{...state.config.beadPrices,[id]:field.valueAsNumber}};
+      return "已保存拼豆价格。";
+    }));
+    settings.append(form);
+  }
+  for(const item of [...wallet.config.custom,null]){
+    const form=element("form");
+    const nameField=rewardInput(item?"编辑奖励名称":"新奖励名称","text",item?.name??"");
+    nameField.placeholder="奖励名称";
+    const costField=rewardInput("奖励所需钻石","number",item?.cost??1);
+    form.append(nameField,costField);
+    formAction(form,item?"保存修改":"添加奖励",()=>updateWallet(state=>{
+      const name=nameField.value.trim(),cost=costField.valueAsNumber;
+      if(!name||!validCost(cost))return "请填写名称与合理的钻石数量。";
+      if(!item&&state.config.custom.length>=10)return "最多可自定义 10 件奖励。";
+      const array=item?state.config.custom.map(value=>value.id===item.id?{...value,name,cost}:value)
+        :[...state.config.custom,{id:"custom-"+Date.now(),name,cost}];
+      state.config={...state.config,custom:array};
+      return "奖励设置已保存。";
+    }));
+    if(item)form.append(button("移除",()=>updateWallet(state=>{
+      state.config={...state.config,custom:state.config.custom.filter(value=>value.id!==item.id)};
+      return "已移除奖励选项。";
+    }),"quiet"));
+    settings.append(form);
+  }
+  shop.append(settings);
+  const log=element("details",undefined,"word-list");
+  log.append(element("summary","兑换记录"));
+  if(wallet.history.length){
+    const list=element("ul");
+    for(const item of [...wallet.history].reverse()){
+      const date=new Date(item.time).toLocaleDateString("zh-CN",{timeZone:"Asia/Shanghai"});
+      list.append(element("li",date+" · "+item.description));
+    }
+    log.append(list);
+  }else log.append(element("p","暂无兑换。"));
+  shop.append(log);
+  screen.append(shop);
+}
+function renderRewards(){
+  screen.append(element("h2",rewardPage==="badges"?"徽章册":"奖励商店"));
+  const controls=element("div",undefined,"controls");
+  for(const [page,label] of [["badges","徽章册"],["store","奖励商店"]]){
+    const node=button(label,()=>openReward(page),"quiet");
+    node.setAttribute("aria-pressed",String(rewardPage===page));controls.append(node);
+  }
+  screen.append(controls);
+  const banner=element("p",undefined,"reward-banner");
+  banner.append(element("b",`${available(wallet)} 积分 · ${wallet.diamonds} 钻石`));
+  screen.append(banner);
+  const rules=element("details",undefined,"word-list");
+  rules.append(element("summary","积分规则"),element("p","词汇、语法、作文、数学四个主关各 10 分。当天四关完成再得 10 分。英语加练和数学附录各 5 分。每关只计一次，答错不扣分。","panel-note"));
+  screen.append(rules);
+  const status=element("p",rewardMessage,"status");
+  status.setAttribute("role","status");status.tabIndex=-1;
+  if(rewardMessage)screen.append(status);
+  if(rewardPage==="badges")renderBadgeBook();
+  else renderStore();
+}
+const data = JSON.parse(document.querySelector("#question-data").textContent);
+const names = {
+  v: ["单词", "课后词表 · 词义与语境"],
+  p: ["词组", "核心搭配与课文词组"],
+  g: ["语法", "将来时句型与本单元用法"],
+  w: ["作文改错", "给一个意思，选四句里写对的一句"],
+  m: ["数学闯关", "先列式，再选择并看解析"],
+  ep: ["英语加练", "词组补全 · 想多练时来这里"],
+  mp: ["数学附录", "周日讲义的综合提高题"]
+};
+const sections = Object.keys(names);
+const weekday = ["周一", "周二", "周三", "周四", "周五"];
+const alphabet = "ABCD";
+const key = "miaosang-weekly-2026-12-14";
+const screen = document.querySelector("#screen");
+const grammarNotes = [
+  "用 will ＋ 动词原形作预测。will be 后可接形容词或表示身份的名词。",
+  "否定句用 won’t ＋ 动词原形。一般疑问句把 Will 放到句首。特殊疑问句在 Will 前加疑问词。",
+  "There will be 表示将来有。提问用 Will there be …? 否定用 There won’t be …。",
+  "be going to 常说计划。I 配 am，she/he/it 配 is，we/you/they 配 are。may ＋ 原形表示可能。",
+  "先判断句子说的是预测还是计划，再检查 will 后的动词、主语和短语搭配。"
+];
+const mathNotes = [
+  "先找两条平行边及垂直的高。遇到不规则的组合图形，用拆分或补全求面积。",
+  "先用草图看清哪些面积要加、哪些要减。数格时分别找整格和部分格。",
+  "估算题用半格法。格点题可以拆补计算，再用内点和边界点验算。",
+  "先统一长度和面积单位。画完图形要验算，量图要看垂直距离。",
+  "先标已知与所求。碰到单位换算、至少买多少，最后用算出来的数代回检查。"
+];
+let day = getInitialDay();
+let tab = "en";
+let quiz = null;
+let selected = null;
+let reviewed = "day";
+let db = { answers:{}, retry:{}, positions:{} };
+try {
+  const saved = JSON.parse(localStorage.getItem(key) || "null");
+  if (saved && saved.answers && saved.retry && saved.positions) db = saved;
+  if (Number.isInteger(db.day) && data[db.day]) day = db.day;
+  if (["en","m","r"].includes(db.tab)) tab = db.tab;
+} catch {}
+save();
+
+function getInitialDay(){
+  const date = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const match = date.match(/^2026-12-(1[4-8])$/);
+  return match ? Number(match[1])-14 : 0;
+}
+function save(){
+  db.day = day;
+  db.tab = tab;
+  try{
+    localStorage.setItem(key, JSON.stringify(db));
+  }catch{
+    document.querySelector("#store-alert").hidden=false;
+  }
+}
+function element(tag, content, className){
+  const node = document.createElement(tag);
+  if(content!==undefined) node.textContent = content;
+  if(className) node.className=className;
+  return node;
+}
+function button(title,onClick,className){
+  const node = element("button",title,className);
+  node.type = "button";
+  node.addEventListener("click",onClick);
+  return node;
+}
+function progress(current,max,label,className){
+  const node=element("progress",undefined,className);
+  node.max=max;
+  node.value=current;
+  node.setAttribute("aria-label",label);
+  return node;
+}
+function isAnswered(q){
+  return Number.isInteger(db.answers[q.id]);
+}
+function completed(list){
+  return list.filter(isAnswered).length;
+}
+function mainCompletion(index){
+  const today=data[index];
+  const done=section=>completed(today[section])===today[section].length;
+  return {vocab:done("v")&&done("p"),g:done("g"),w:done("w"),m:done("m")};
+}
+function dayCompletion(index){
+  return Object.values(mainCompletion(index)).filter(Boolean).length;
+}
+function setNav(){
+  const days=document.querySelector("#days");
+  const tabs=document.querySelector("#tabs");
+  days.replaceChildren();
+  tabs.replaceChildren();
+  for(let i=0;i<data.length;i++){
+    const count=dayCompletion(i);
+    const node=button(weekday[i],()=>navigate(i,tab==="m"?"m":"en"));
+    node.append(element("small",`12/${14+i}`+(count===4?" ✓":"")));
+    node.setAttribute("aria-pressed",String(i===day));
+    node.setAttribute("aria-label",`12 月 ${14+i} 日 ${weekday[i]}，完成 ${count} 个关卡`);
+    days.append(node);
+  }
+  for(const [mode,label] of [["en","英语"],["m","数学"],["r","错题与打卡"]]){
+    const node=button(label,()=>navigate(day,mode));
+    node.dataset.kind=mode;
+    node.setAttribute("aria-pressed",String(tab===mode));
+    tabs.append(node);
+  }
+  const done=data.filter((_,index)=>dayCompletion(index)===4).length;
+  document.querySelector("#week-meter").value=done;
+  document.querySelector("#week-count").textContent=`完成 ${done} / 5 天`;
+}
+function focusScreen(){
+  const target=screen.querySelector(".prompt, h2");
+  if(target){
+    target.tabIndex=-1;
+    target.focus({preventScroll:true});
+  }
+  screen.scrollIntoView({block:"start"});
+}
+function navigate(index,mode){
+  day=index;
+  tab=mode;
+  quiz=null;
+  selected=null;
+  save();
+  render();
+  focusScreen();
+}
+function render(){
+  setNav();
+  screen.replaceChildren();
+  if(quiz){renderQuiz();return;}
+  if(tab==="r"){renderReport();return;}
+  if(tab==="shop"){renderRewards();return;}
+  const today=data[day];
+  const en=tab==="en";
+  screen.append(element("h2",en?today.meta.en:today.meta.math));
+  screen.append(element("p",en?"Look into the future":`周日讲义 · 原题 ${today.meta.range}`,"intro"));
+  if(!en) screen.append(element("p",mathNotes[day],"panel-note"));
+  const cards=element("div",undefined,"lessons");
+  if(en)screen.append(element("p","单词和核心词组合起来是一个词汇主关。英语加练里有今天余下的词组。","panel-note"));
+  for(const section of en?["v","p","g","w","ep"]:["m","mp"]){
+    const list=today[section];
+    const answered=completed(list);
+    const node=button("",()=>{
+      const position=db.positions[day+":"+section];
+      const start=answered===list.length?0:Number.isInteger(position)&&position<list.length?position:list.findIndex(q=>!isAnswered(q));
+      startQuiz(section,list,start);
+    },"lesson"+(en?"":" math"));
+    node.append(element("b",names[section][0]),element("small",names[section][1]),element("span",`${answered} / ${list.length} 题`,"count"));
+    if(answered===list.length) node.append(element("span","✓","mark"));
+    cards.append(node);
+  }
+  screen.append(cards);
+  if(!en){
+    screen.append(element("p","画图题先在纸上画，再用选项核对。","intro"));
+  }else{
+    const notes=element("details",undefined,"word-list");
+    notes.append(element("summary","今日语法提示"),element("p",grammarNotes[day],"panel-note"));
+    screen.append(notes);
+    appendStudyList("今日单词与词组清单",today.v.concat(today.p,today.ep).filter(q=>q.v));
+  }
+  if(dayCompletion(day)===4) appendBadge();
+}
+function appendStudyList(title,items){
+  const details=element("details",undefined,"word-list");
+  details.append(element("summary",title));
+  const list=element("ul");
+  for(const {v:[en,zh]} of items){
+    const row=element("li");
+    const term=element("b",en);
+    term.lang="en";
+    row.append(term,document.createTextNode(" · "+zh));
+    list.append(row);
+  }
+  details.append(list);
+  screen.append(details);
+}
+function appendBadge(){
+  const box=element("p",undefined,"badge-box");
+  box.append(medalArt(weeklyBadges[0]),element("strong","今日主关全通"),document.createTextNode("已获得当天的 10 分通关奖励。"));
+  screen.append(box);
+}
+function startQuiz(section,list,index=0,retry=false){
+  quiz={section,list,index,retry,finished:false};
+  selected=null;
+  render();
+  focusScreen();
+}
+function move(index){
+  selected=null;
+  if(index>=quiz.list.length){
+    quiz.finished=true;
+  }else{
+    quiz.index=index;
+    if(!quiz.retry){
+      db.positions[day+":"+quiz.section]=index;
+      save();
+    }
+  }
+  render();
+  focusScreen();
+}
+function renderQuiz(){
+  if(quiz.finished){renderResult();return;}
+  const {section,list,index,retry}=quiz;
+  const q=list[index];
+  const answer=retry ? quiz.picks?.[q.id] : db.answers[q.id];
+  const submitted=Number.isInteger(answer);
+  const math=q.h!==undefined;
+  const wrap=element("div",undefined,"quiz "+(math?"math":"type-en"));
+  const toolbar=element("div",undefined,"toolbar");
+  toolbar.append(button(retry?"返回错题本":"返回关卡",()=>navigate(day,retry?"r":tab),"quiet"),element("span",`${retry?"错题重练":names[section][0]}　${index+1} / ${list.length}`,"quiz-count"));
+  wrap.append(toolbar,progress(index+(submitted?1:0),list.length,"本关进度","quiz-progress"),element("p",q.label,"label"));
+  const prompt=element("h2",q.q,"prompt");
+  if(!/[\u3400-\u9fff]/.test(q.q))prompt.lang="en";
+  wrap.append(prompt);
+  if(q.diagram){
+    const diagram=drawDiagram(q.id);
+    if(diagram)wrap.append(diagram);
+  }
+  if(q.h&&!submitted){
+    const hint=element("details",undefined,"hint");
+    hint.append(element("summary","卡住时看提示"),element("p",q.h));
+    wrap.append(hint);
+  }
+  const options=element("div",undefined,"options");
+  options.setAttribute("aria-label","四个选项");
+  const choices=[];
+  const submit=button("确认答案",()=>{
+    if(selected===null)return;
+    if(retry){
+      quiz.picks??={};
+      quiz.picks[q.id]=selected;
+      db.retry[q.id]=selected===q.a;
+    }else{
+      db.answers[q.id]=selected;
+      db.positions[day+":"+section]=Math.min(index+1,list.length-1);
+    }
+    selected=null;
+    save();
+    syncWallet();
+    render();
+    screen.querySelector(".result")?.focus({preventScroll:true});
+  },math?"action green":"action");
+  submit.disabled=selected===null;
+  for(let i=0;i<q.o.length;i++){
+    const option=button("",()=>{
+      selected=i;
+      choices.forEach((node,j)=>node.setAttribute("aria-pressed",String(i===j)));
+      submit.disabled=false;
+    },"choice");
+    const optionText=element("span",q.o[i]);
+    if(!math&&!/[\u3400-\u9fff]/.test(q.o[i]))optionText.lang="en";
+    option.append(element("span",alphabet[i]),optionText);
+    option.disabled=submitted;
+    option.setAttribute("aria-pressed",String((submitted?answer:selected)===i));
+    if(submitted&&i===q.a) option.classList.add("good");
+    if(submitted&&i===answer&&i!==q.a)option.classList.add("bad");
+    choices.push(option);
+    options.append(option);
+  }
+  wrap.append(options);
+  const controls=element("div",undefined,"controls");
+  if(submitted){
+    const correct=answer===q.a;
+    const result=element("div",undefined,"result"+(correct?"":" miss"));
+    result.setAttribute("role","status");
+    result.tabIndex=-1;
+    result.append(element("strong",correct?"答对了":"正确选项 "+alphabet[q.a]),element("p",q.e));
+    if(!math&&"speechSynthesis" in window){
+      const spoken=q.v?.[0]??q.o[q.a];
+      if(!/[\u3400-\u9fff]/.test(spoken)){
+        result.append(button("听英语",()=>{
+          speechSynthesis.cancel();
+          const utterance=new SpeechSynthesisUtterance(spoken);
+          utterance.lang="en-GB";
+          utterance.rate=.88;
+          speechSynthesis.speak(utterance);
+        },"quiet listen"));
+      }
+    }
+    wrap.append(result);
+    controls.append(button(index+1<list.length?"下一题":"看本关结果",()=>move(index+1),math?"action green":"action"));
+  }else{
+    controls.append(submit);
+  }
+  if(!retry&&index>0) controls.append(button("上一题",()=>move(index-1),"quiet"));
+  wrap.append(controls);
+  screen.append(wrap);
+}
+function renderResult(){
+  const {list,section,retry}=quiz;
+  const answers=retry?quiz.picks:db.answers;
+  const right=list.filter(q=>answers?.[q.id]===q.a).length;
+  const count=list.filter(q=>Number.isInteger(answers?.[q.id])).length;
+  screen.append(element("h2",retry?"重练完成":names[section][0]+" · 本关结果"));
+  screen.append(element("p",`${retry?"本次答对":"首次答对"} ${right} / ${list.length}　已答 ${count} / ${list.length}`,"intro"));
+  if(dayCompletion(day)===4&&!retry)appendBadge();
+  const controls=element("div",undefined,"controls");
+  const remaining=retry?null:({v:"p",p:"g",g:"w",w:"ep",m:"mp"})[section];
+  if(remaining){
+    controls.append(button("开始"+names[remaining][0],()=>{
+      const next=data[day][remaining];
+      const start=next.findIndex(q=>!isAnswered(q));
+      startQuiz(remaining,next,Math.max(0,start));
+    },"action"));
+  }
+  if(count>right)controls.append(button("查看错题",()=>navigate(day,"r"),remaining?"quiet":"action"));
+  controls.append(button(retry?"回错题本":"返回关卡",()=>navigate(day,retry?"r":tab),"quiet"));
+  if(dayCompletion(day)===4&&day<4) controls.append(button("去"+weekday[day+1],()=>navigate(day+1,"en"),"quiet"));
+  screen.append(controls);
+}
+function reportItems(indexes){
+  return indexes.flatMap(index=>sections.flatMap(section=>data[index][section]
+    .filter(q=>isAnswered(q)&&db.answers[q.id]!==q.a)
+    .map(q=>({index,section,q}))));
+}
+function reportText(indexes,detail){
+  const lines=["未来闯关站｜打卡记录"];
+  for(const index of indexes){
+    const scores=sections.map(section=>{
+      const list=data[index][section];
+      return `${names[section][0]} ${list.filter(q=>db.answers[q.id]===q.a).length} 对 / ${completed(list)} 已答 / ${list.length} 题`;
+    });
+    lines.push(`12/${14+index} ${weekday[index]}｜${scores.join("；")}`);
+  }
+  const items=reportItems(indexes);
+  lines.push(`余额 ${available(wallet)} 积分，${wallet.diamonds} 钻石`);
+  lines.push(`首次错题 ${items.length} 道；重练答对 ${items.filter(({q})=>db.retry[q.id]).length} 道`);
+  for(const {index,section,q} of items){
+    lines.push(`12/${14+index} ${names[section][0]} ${q.id} ${q.label}`);
+    if(detail)lines.push(q.q,`首次：${q.o[db.answers[q.id]]}`,`正确：${q.o[q.a]}`,q.e,db.retry[q.id]?"重练已答对":"待重练");
+  }
+  return lines.join("\n");
+}
+function renderReport(){
+  screen.append(element("h2","错题与打卡"));
+  const toolbar=element("div",undefined,"controls");
+  for(const [scope,label] of [["day","当天"],["week","全周"]]){
+    const scopeButton=button(label,()=>{ reviewed=scope;render(); },"quiet");
+    scopeButton.setAttribute("aria-pressed",String(reviewed===scope));
+    toolbar.append(scopeButton);
+  }
+  screen.append(toolbar);
+  const indexes=reviewed==="day"?[day]:data.map((_,i)=>i);
+  const items=reportItems(indexes);
+  const pending=items.filter(({q})=>!db.retry[q.id]);
+  const summary=element("div",undefined,"done-grid");
+  for(const index of indexes){
+    const row=element("div",undefined,"report-row");
+    row.append(element("strong",`12/${14+index} ${weekday[index]}`),element("span",`完成 ${dayCompletion(index)} / 4 主关`));
+    summary.append(row);
+  }
+  screen.append(summary,element("p",`首次错题 ${items.length} 道 · 待重练 ${pending.length} 道`,"intro"));
+  const status=element("p",undefined,"status");
+  status.setAttribute("role","status");
+  const actions=element("div",undefined,"controls");
+  if(items.length){
+    actions.append(button(pending.length?"重练待订正题":"再练首次错题",()=>{
+      const list=(pending.length?pending:items).map(({q})=>q);
+      startQuiz("r",list,0,true);
+    },"action"));
+  }
+  actions.append(button("复制打卡",async()=>{
+    const content=reportText(indexes,false);
+    try{
+      await navigator.clipboard.writeText(content);
+      status.textContent="打卡记录已复制。";
+    }catch{
+      const box=element("textarea");
+      box.value=content;
+      box.readOnly=true;
+      box.style.width="100%";
+      box.setAttribute("aria-label","可复制的打卡记录");
+      status.replaceChildren(box);
+      box.select();
+    }
+  },"quiet"));
+  actions.append(button("下载详细记录",()=>{
+    const address=URL.createObjectURL(new Blob([reportText(indexes,true)],{type:"text/plain;charset=utf-8"}));
+    const link=element("a");
+    link.href=address;
+    link.download="未来闯关站-打卡记录.txt";
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(address),1000);
+  },"quiet"));
+  screen.append(actions,status);
+  for(const {index,section,q} of items){
+    const item=element("details",undefined,"review-item");
+    item.append(element("summary",`周${weekday[index].slice(1)} · ${names[section][0]} · ${q.label} · ${db.retry[q.id]?"已订正":"待订正"}`));
+    item.append(element("p",q.q),element("p","首次选择　"+q.o[db.answers[q.id]]),element("p","正确选项　"+q.o[q.a]),element("p",q.e));
+    screen.append(item);
+  }
+}
+wallet=readWallet();
+showWallet();
+syncWallet();
+window.addEventListener("storage",event=>{
+  if(event.key===walletKey){
+    wallet=readWallet();
+    showWallet();
+    if(tab==="shop")render();
+  }else if(event.key===key){
+    try{
+      const fresh=JSON.parse(event.newValue||"null");
+      if(fresh?.answers){db.answers=fresh.answers;db.retry=fresh.retry;setNav();}
+    }catch{}
+  }
+});
+render();
+
+</script>
+</body>
+</html>
