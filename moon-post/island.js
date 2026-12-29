@@ -110,7 +110,7 @@ function finish(i){
  $('#unfold').innerHTML=(vals[1]?'<div class="inote">'+words(vals[1])+'</div>':'')+words(care[i][6])+line(prime(...list[i]),btn('map','到这里就好'))
 }
 function rest(n){
- view(n?'想哭也可以':'陪你坐一会儿','<div class="sea"><img src="bay.png" alt="猫咪邮差陪你看夜色里的海湾"></div>'+words(n?'不用急着解释。这里可以安静一会儿。':'月亮还在。暂时没有要完成的事。')+line(btn('surf',ocean?'关掉海浪声':'听听海浪声'),btn('cats','去摸摸猫')),'calm','quiet')
+ view(n?'想哭也可以':'陪你坐一会儿','<div class="sea"><img src="shore-night.webp" alt="猫咪邮差陪你看夜色里的海湾"></div>'+words(n?'不用急着解释。这里可以安静一会儿。':'月亮还在。暂时没有要完成的事。')+line(btn('surf',ocean?'关掉海浪声':'听听海浪声'),btn('cats','去摸摸猫')),'calm','quiet')
 }
 const plays=[
  ['她这么优秀，他会更喜欢她吗？','看到一个很出色的女生，你下意识开始给自己挑毛病。','我会不会被比下去？','我看见了她的优点。那和我们两个人最近的相处，有什么直接关系吗？',[
@@ -343,7 +343,7 @@ function applyMerge(before,pack){
  }
  return false
  }
- favorites=pack.letters.slice();read();scenery();return true
+ favorites=pack.letters.slice();temporary=false;read();scenery();return true
 }
 function archive(){
  let pack;

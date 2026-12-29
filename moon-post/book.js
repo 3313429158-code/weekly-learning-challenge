@@ -5,7 +5,7 @@ let stars=[],volatile=false,mode=-1,index=0;
 const byID=id=>pages.findIndex(row=>row[0]===id);
 function loadStars(){
  try{
- const saved=JSON.parse(localStorage.getItem(storeKey)||'[]');
+ const saved=JSON.parse(localStorage.getItem(storeKey)??'[]');if(!Array.isArray(saved)||!saved.every(n=>byID(n)!==-1))throw Error();
  stars=Array.from(new Set(saved.filter(n=>byID(n)!==-1)));volatile=false
  }catch{volatile=true}
 }
@@ -23,7 +23,7 @@ const showStar=()=>{const e=$('[data-do="bookmark"]');if(e){e.outerHTML=markButt
 function toggle(){
  let id=pages[index][0];if(!volatile)loadStars();
  stars=stars.includes(id)?stars.filter(n=>n!==id):[id,...stars];
- try{localStorage.setItem(storeKey,JSON.stringify(stars))}catch{volatile=true}
+ if(!volatile)try{localStorage.setItem(storeKey,JSON.stringify(stars))}catch{volatile=true}
  showStar();if(volatile)warn('当前浏览器限制存储，书签仅本次有效。')
 }
 function book(){
@@ -43,6 +43,7 @@ function show(i,newMode=-1){
  index=i;mode=newMode;book()
 }
 function listTable(saved){
+ if(!volatile)loadStars();
  let rows=saved?stars.map(byID):pages.map((_,i)=>i);
  let items=rows.map(i=>{
  let [,name,line]=pages[i];return ((!saved&&i%6===0)?'<h3>'+moods[Math.floor(i/6)]+'</h3>':'')+

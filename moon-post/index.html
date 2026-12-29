@@ -3,50 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101d50">
+<meta name="theme-color" content="#cbe6e6">
+<meta name="referrer" content="no-referrer">
 <title>月亮邮局 · 给媛媛的信</title>
 <link rel="icon" href="moon.svg">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="growth.css">
-<link rel="stylesheet" href="book.css">
-<link rel="stylesheet" href="island.css?v=4">
+<script>
+try { if(localStorage.getItem('moonyuan.shore.v1')==='night') document.documentElement.dataset.shore='night' } catch {}
+</script>
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="growth.css?v=5">
+<link rel="stylesheet" href="book.css?v=5">
+<link rel="stylesheet" href="island.css?v=5">
+<link rel="stylesheet" href="shore.css?v=5">
 </head>
 <body>
 <main class="bay">
-<picture><source media="(max-aspect-ratio: 9/10)" srcset="mobile.png"><img src="bay.png" alt="月光下，一只戴着邮差帽的小白猫在海边的红邮筒旁等你。"></picture>
-<div id="stars" aria-hidden="true"></div>
+<section class="sky" aria-label="海边邮局">
 <header>
-<div class="logo"><img src="moon.svg" alt="">月亮邮局</div>
-<nav>
-<button class="glass" id="treeLink" data-do="growth"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 21v-8Q13 5 22 5q0 10-10 10M12 18Q2 18 2 9q9 0 10 9M12 2v5M9.5 4.5h5"/></svg>技能树</button>
-<button class="glass" aria-label="我的收藏" data-do="library"><i data-i="heart"></i><span>我的收藏</span></button>
-<button class="glass" data-do="sound" id="sound" title="听海浪" aria-label="听海浪" aria-pressed="false"><i data-i="muted"></i></button>
+<div class="logo"><svg viewBox="0 0 46 44" aria-hidden="true"><path d="M26 4A18 18 0 1 0 40 29C24 33 17 15 26 4Z" stroke="currentColor" stroke-width="1.6" fill="#ffcf78" stroke-linejoin="round"/><path fill="currentColor" d="M35 4Q36 11 42 12Q36 13 35 20Q34 13 28 12Q34 11 35 4Z"/></svg>月亮邮局</div>
+<nav aria-label="邮局工具">
+<button id="treeLink" data-do="growth" aria-label="技能树" title="技能树"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 21v-8Q13 5 22 5q0 10-10 10M12 18Q2 18 2 9q9 0 10 9M12 2v5M9.5 4.5h5"/></svg><span>技能树</span></button>
+<button aria-label="我的收藏" data-do="library" title="我的收藏"><i data-i="heart"></i><span>我的收藏</span></button>
+<button data-do="theme" id="theme" title="切换到夜晚" aria-label="切换到夜晚"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="moon" d="M20.6 14A8.8 8.8 0 0 1 10 3.4 8.8 8.8 0 1 0 20.6 14z"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></g></svg></button>
+<button data-do="audioMenu" id="sound" title="听海浪" aria-label="听海浪" aria-haspopup="dialog"><i data-i="muted"></i></button>
 </nav>
 </header>
-<section class="intro">
-<div class="date"><i data-i="star"></i><time></time><span></span></div>
-<h1>媛媛，见字如面<svg aria-hidden="true" viewBox="0 0 69 54"><path d="M3 44C22 49 56 29 59 13C62 0 46 5 36 24C36 3 19 5 23 22C26 34 43 45 60 43" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg></h1>
+<section class="intro" aria-label="今日来信">
+<div class="date"><time></time><span></span></div>
+<h1>媛媛，见字如面<svg aria-hidden="true" viewBox="0 0 69 54"><path d="M3 44C22 49 56 29 59 13C62 0 46 5 36 24C36 3 19 5 23 22C26 34 43 45 60 43" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg></h1>
 <div id="quote"></div>
 <div class="intro-tools"><button class="gold" data-do="today"><i data-i="mail"></i>拆开今日来信</button>
-<button class="glass book-open" data-do="readbook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q8 3 2 4.5v14Q8 17 12 20Q16 17 22 18.5v-14Q16 3 12 6V20M17 4v7l-1.5-1-1.5 1V5"/></svg>月光书签</button></div>
+<button class="book-open" data-do="readbook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q8 3 2 4.5v14Q8 17 12 20Q16 17 22 18.5v-14Q16 3 12 6V20M17 4v7l-1.5-1-1.5 1V5"/></svg>月光书签</button></div>
 </section>
+<div class="scene">
+<div class="land" role="img" aria-label="海边的小猫邮差戴着蓝帽子，抱着一封信，坐在红邮筒旁。"></div>
 <button data-do="pet" class="pet" aria-label="摸摸猫咪邮差" title="摸摸猫咪邮差"></button>
-<button data-do="bottle" class="box" aria-label="把心事投进邮筒" title="把心事投进邮筒"></button>
+<button data-do="inbox" class="box" aria-label="打开来信目录" title="打开来信目录"></button>
+<button data-do="theme" class="crescent" aria-label="切换昼夜" title="切换昼夜"></button>
 <div class="speech" role="status"></div>
+</div>
+</section>
 <section class="games" aria-label="邮局里的小角落">
-<button data-do="island" class="ferry"><i><svg aria-hidden="true" viewBox="0 0 88 88" fill="none"><path d="M10 66Q21 53 44 54Q66 53 79 66Q43 77 10 66Z" fill="#f6bf7d"/><path d="M29 60L36 23H52L59 60Z" fill="#ffebbf"/><path d="M34 33H54L56 44H32Z" fill="#ff7d6c"/><path d="M31 50H57L59 60H29Z" fill="#fd8470"/><path d="M34 25V13H54V25Z" fill="#ffe27f" stroke="#ffad73" stroke-width="2"/><path d="M29 13L44 3L59 13ZM29 24H59V28H29Z" fill="#ff9173"/><path d="M40 60V55a4 4 0 0 1 8 0v5" fill="#4a3652"/><path d="M32 17L6 10V28L32 20M56 17L82 10V28L56 20" fill="#ffe991" opacity=".55"/><path d="M6 70q10-7 19 0t19 0t19 0t19 0M15 78q9-6 18 0t18 0t18 0" stroke="#91dcff" stroke-width="4" stroke-linecap="round"/><path d="M17 37v11M12 42h10M71 30v9M67 35h8" stroke="#ffe393" stroke-width="3" stroke-linecap="round"/></svg></i><span>心灵小岛<small>去岛上，坐一会儿</small></span></button>
-<button data-do="topics"><i data-i="love"></i><span>恋爱解忧室<small>聊聊感情里的小纠结</small></span></button>
-<button data-do="bottle"><i data-i="bottle"></i><span>心事漂流瓶<small>写下来，让海浪带走</small></span></button>
-<button data-do="game"><i data-i="bubbles"></i><span>烦恼泡泡机<small>戳破脑袋里的小剧场</small></span></button>
+<button data-do="island"><i aria-hidden="true"></i><span>心灵小岛<small>上岛坐一会儿</small></span></button>
+<button data-do="topics"><i aria-hidden="true"></i><span>恋爱解忧室<small>聊聊心里的小纠结</small></span></button>
+<button data-do="bottle"><i aria-hidden="true"></i><span>心事漂流瓶<small>写给海浪，随风漂走</small></span></button>
+<button data-do="game"><i aria-hidden="true"></i><span>烦恼泡泡机<small>戳破一颗小烦恼</small></span></button>
 </section>
 </main>
 <dialog aria-labelledby="modalTitle"><button class="close" data-do="close" aria-label="关闭"><i data-i="x"></i></button><article></article></dialog>
 <div class="toast" role="status"></div>
 <script src="icons.js"></script>
 <script src="letters.js"></script>
-<script src="app.js"></script>
-<script src="growth.js"></script>
+<script src="app.js?v=5"></script>
+<script src="growth.js?v=5"></script>
 <script src="pages.js"></script>
-<script src="book.js"></script>
-<script src="island.js?v=4.1"></script>
+<script src="book.js?v=5"></script>
+<script src="island.js?v=5"></script>
+<script src="shore.js?v=5"></script>
 </body></html>

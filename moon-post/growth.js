@@ -31,9 +31,9 @@ const key='moonyuan.skillnotes.v1';
 let notes=[],branch=0,selected='',failed=false;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
-const valid=n=>n&&typeof n.id==='string'&&/^[a-z0-9]{5,50}$/.test(n.id)&&Number.isInteger(n.b)&&groups[n.b]&&typeof n.s==='string'&&n.s.trim()&&n.s.length<=30&&typeof n.msg==='string'&&n.msg.trim()&&n.msg.length<=500&&typeof n.d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(n.d)&&Number.isFinite(Date.parse(n.d))&&n.d<=today();
+const valid=n=>n&&typeof n.id==='string'&&/^[a-z0-9]{5,50}$/.test(n.id)&&Number.isInteger(n.b)&&groups[n.b]&&typeof n.s==='string'&&n.s.trim()&&n.s.length<=30&&typeof n.msg==='string'&&n.msg.trim()&&n.msg.length<=500&&typeof n.d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(n.d)&&n.d>='1900-01-01'&&Number.isFinite(Date.parse(n.d))&&new Date(n.d+'T00:00:00Z').toISOString().slice(0,10)===n.d&&n.d<=today();
 function loadNotes(){
- try{const a=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(a)||!a.every(valid))throw Error();notes=a;failed=false}
+ try{const a=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(a)||!a.every(valid)||new Set(a.map(n=>n.id)).size!==a.length)throw Error();notes=a;failed=false}
  catch{failed=true}
 }
 function persist(a){

@@ -1,6 +1,20 @@
 const $=s=>document.querySelector(s), panel=$('dialog'), content=$('article'), key='moonyuan.collections.v1';
 let day,stamp,favorites=[],temporary=false,petTimer,toastTimer,lastPet=0,hugIndex=0,draw,topic;
-try{favorites=JSON.parse(localStorage.getItem(key)||'[]').filter(x=>Number.isInteger(x)&&letters[x])}catch{temporary=true}
+
+function readFavorites(){
+ const a=JSON.parse(localStorage.getItem(key)??'[]');
+ if(!Array.isArray(a)||!a.every(x=>Number.isInteger(x)&&letters[x]))throw Error();
+ return [...new Set(a)]
+}
+function refreshFavorites(){
+ if(!temporary)try{favorites=readFavorites()}catch{temporary=true}
+}
+function setFavorite(index,keep){
+ refreshFavorites();
+ favorites=keep?[index,...favorites.filter(x=>x!==index)]:favorites.filter(x=>x!==index);
+ if(!temporary)try{localStorage.setItem(key,JSON.stringify(favorites))}catch{temporary=true}
+}
+refreshFavorites();
 function calendar(){
  let d=new Date(),m=d.getMonth()+1, n=d.getDate(),delta=Date.UTC(d.getFullYear(),m-1,n)/86400000-20816;
  day=(delta%letters.length+letters.length)%letters.length;
@@ -11,9 +25,7 @@ function calendar(){
 calendar();setInterval(calendar,60000);
 window.addEventListener('pageshow',calendar);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)calendar()});
-[[22,13,9],[36,22,12],[52,34,7],[60,12,9],[5,43,13],[45,50,11],[49,64,8],[83,22,11],[56,74,9],[17,68,9],[94,76,10],[12,20,8]].forEach(([x,y,w],j)=>{
- $('#stars').insertAdjacentHTML('beforeend',icon('star'));$('#stars').lastChild.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'px;animation-delay:-'+(j*.7)+'s'
-});
+
 function button(cmd,txt,cls='',sym=''){return '<button class="'+cls+'" data-do="'+cmd+'">'+(sym?'<i>'+icon(sym)+'</i>':'')+txt+'</button>'}
 const actions=(...a)=>'<div class="actions">'+a.join('')+'</div>';
 const title=t=>'<h2 id="modalTitle" tabindex="-1">'+t+'</h2>';
@@ -25,21 +37,35 @@ function openView(html,kind=''){
  panel.scrollTop=0;$('#modalTitle').focus({preventScroll:true});
 }
 function warn(s){let t=$('.toast');(panel.open?panel:document.body).append(t);t.textContent=s;t.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('visible'),2600)}
-function saveLabel(){let b=favorites.includes(draw);return button('save',b?'已收藏':'收藏这封信',b?'chosen':'','heart')}
+
+function saveLabel(){
+ const saved=favorites.includes(draw);
+ return '<button data-do="save" aria-pressed="'+saved+'" class="'+(saved?'chosen':'')+'"><i>'+icon('heart')+'</i>'+(saved?'已收藏':'收藏')+'</button>'
+}
+let folder=0;
+const subjects=[['全部',[]],['在意一个人',[0,2,5,6,10,15,17,20,23,24]],['想被抱抱',[7,12,13,14,21,28,30]],['总拿自己比较',[1,3,9,16,19,25,26]],['想歇一歇',[4,8,11,18,22,27,29]]];
+function inbox(){
+ refreshFavorites();
+ const shown=folder?subjects[folder][1]:letters.map((_,i)=>i);
+ const groups=subjects.map(([name],i)=>'<button type="button" data-do="folder-'+i+'" aria-pressed="'+(i===folder)+'">'+name+'</button>').join('');
+ const rows=shown.map(i=>'<button class="mail-row" data-do="letter-'+i+'"><span class="number">'+String(i+1).padStart(2,'0')+'</span><span>'+letters[i][0]+'</span>'+(i===day?'<small>今天</small>':'')+(favorites.includes(i)?'<i aria-label="已收藏">'+icon('heart')+'</i>':'')+'</button>').join('');
+ openView(title('来信目录')+'<div class="mail-filters" role="group" aria-label="按心情选信">'+groups+'</div><div class="mail-rows">'+rows+'</div>'+actions(button('bottle','写给海浪'),button('today','拆开今日来信','main')),'inbox')
+}
 function letter(i){
- draw=i;let [name,a,b,x,y]=letters[i];
- openView(tag(i===day?stamp:'月亮邮局 · 随机来信','mail')+title(name)+'<div class="letter"><p>亲爱的媛媛，</p><p>'+x+'</p><p>'+y+'</p><p>'+a+b+'</p></div><div class="sign">你的猫咪邮差　喵桑</div>'+actions(saveLabel(),button('draw','再拆一封','main','shuffle')))
+ refreshFavorites();draw=i;
+ const [name,a,b,x,y]=letters[i];
+ const top='<div class="paper-top">'+tag(i===day?stamp:'第 '+(i+1)+' 封信','mail')+button('inbox','来信目录','toc')+'</div>';
+ openView(top+title(name)+'<div class="letter"><p>亲爱的媛媛，</p><p>'+x+'</p><p>'+y+'</p><p class="closing">'+a+b+'</p></div><div class="sign">你的猫咪邮差　喵桑</div>'+actions(saveLabel(),button('draw','再拆一封','main','shuffle')),'letter-sheet')
 }
 function save(){
- let exists=favorites.includes(draw);
- favorites=exists?favorites.filter(x=>x!==draw):[draw,...favorites];
- try{localStorage.setItem(key,JSON.stringify(favorites));temporary=false}catch{temporary=true}
+ setFavorite(draw,!favorites.includes(draw));
  $('[data-do=save]').outerHTML=saveLabel();$('[data-do=save]').focus({preventScroll:true});
- if(temporary)warn('浏览器不允许保存，收藏仅本次有效')
+ if(temporary)warn('当前浏览器无法保存，收藏仅本页有效。')
 }
 function library(){
+ refreshFavorites();
  openView(tag('月亮邮局','heart')+title('我的收藏')+'<p class="hint">'+(temporary?'当前浏览器限制了存储，收藏仅本次有效。':'收藏保存在这台设备的当前浏览器里。')+'</p>'+
- (favorites.length?'<div class="entries">'+favorites.map(i=>{let [name,a,b,x,y]=letters[i];return '<details class="entry"><summary>'+name+'</summary><div class="letter"><p>亲爱的媛媛，</p><p>'+x+'</p><p>'+y+'</p><p>'+a+b+'</p><div class="sign">你的猫咪邮差　喵桑</div></div>'+button('remove-'+i,'取消收藏')+'</details>'}).join('')+'</div>':'<p>还没有收进来的信。读到哪一句刚好说中了你的心事，就点一下信末的爱心吧。</p>')+actions(button('today','读今日来信','main','mail')))
+ (favorites.length?'<div class="entries">'+favorites.map(i=>{let [name,a,b,x,y]=letters[i];return '<details class="entry"><summary>'+name+'</summary><div class="letter"><p>亲爱的媛媛，</p><p>'+x+'</p><p>'+y+'</p><p>'+a+b+'</p><div class="sign">你的猫咪邮差　喵桑</div></div>'+button('remove-'+i,'取消收藏')+'</details>'}).join('')+'</div>':'<p>还没有收进来的信。读到哪一句刚好说中了你的心事，就点一下信末的爱心吧。</p>')+actions(button('inbox','来信目录'),button('today','读今日来信','main','mail')))
 }
 function showTopics(){
  openView(tag('猫咪邮差陪你坐一会儿')+title('恋爱解忧室')+'<p>今天，哪句话最像你的心情？</p><div class="choices">'+button('hug','只想被哄哄','option selected','heart')+topicsList()+'</div>')
@@ -71,33 +97,71 @@ function play(){
 function pop(i,b){
  if(b.disabled)return;
  b.disabled=true;b.classList.add('gone');left--;
- $('#reply').textContent=pairs[i][1];$('#count').textContent=left?'还剩 '+left+' 颗泡泡。':'全都戳破啦，送你满天星星。';
+ $('#reply').textContent=pairs[i][1];$('#count').textContent=left?'还剩 '+left+' 颗泡泡。':'最后一颗也飘走了。';
  if(!left){$('.play').innerHTML='<i class="big" style="grid-column:1/-1;color:#ffdf9e">'+icon('star')+'</i>';$('#again').innerHTML=actions(button('game','再玩一次','', 'shuffle'),button('close','回到海边'))}
 }
 const pets=['喵～今天也有一封信等你。','摸摸我的头，今天的辛苦分我一半。','不想说话的话，就一起看海。','邮差偷偷夹带了一点猫毛。','今天的鱼干和拥抱，各分你一半。','我的小挎包里，还有一颗星星给你。'];
 function pet(){
  clearTimeout(petTimer);let el=$('.speech');el.textContent=pets[lastPet++%pets.length];el.classList.add('visible');petTimer=setTimeout(()=>el.classList.remove('visible'),3500)
 }
-let audio,ocean=false;
-async function sound(){
+let audio,ocean=false,wavesGain,stopAt=0,stopTimer=0,volume=.12,changingAudio=false;
+function syncSpeaker(){
+ const b=$('#sound');
+ b.dataset.playing=String(ocean);b.title=ocean?'海浪声与定时':'听海浪';b.setAttribute('aria-label',b.title);
+ b.innerHTML='<i>'+icon(ocean?'on':'muted')+'</i>';
+ const surf=panel.querySelector('[data-isle="surf"]');
+ if(surf)surf.textContent=ocean?'关掉海浪声':'听听海浪声'
+}
+function setVolume(){
+ if(!audio||!wavesGain)return;
+ const t=audio.currentTime,g=wavesGain.gain;
+ g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(volume,t+.14);
+ if(stopAt){
+  const rest=(stopAt-Date.now())/1000;
+  if(rest<=0){g.cancelScheduledValues(t);g.setValueAtTime(0,t);return}
+  if(rest>.2)g.setValueAtTime(volume,t+Math.max(.15,rest-5));
+  g.linearRampToValueAtTime(0,t+Math.max(.16,rest))
+ }
+}
+function setSleep(minutes){
+ clearTimeout(stopTimer);stopAt=minutes?Date.now()+minutes*60000:0;
+ if(stopAt)stopTimer=setTimeout(checkSleep,minutes*60000);
+ setVolume()
+}
+function checkSleep(){
+ if(stopAt&&stopAt<=Date.now())sound(false);
+}
+async function sound(play=!ocean){
+ if(changingAudio)return false;
+ changingAudio=true;
  try{
  if(!audio){
- audio=new (window.AudioContext||window.webkitAudioContext)();
- const buf=audio.createBuffer(2,Math.floor(audio.sampleRate*8),audio.sampleRate);
- for(let k=0;k<2;k++){let data=buf.getChannelData(k);for(let j=0;j<data.length;j++)data[j]=Math.random()*2-1}
- const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain(),wave=audio.createOscillator(),depth=audio.createGain();
- source.buffer=buf;source.loop=true;filter.type='lowpass';filter.frequency.value=570;gain.gain.value=.16;wave.frequency.value=.115;depth.gain.value=.105;wave.connect(depth).connect(gain.gain);source.connect(filter).connect(gain).connect(audio.destination);wave.start();source.start()
+  if(!play)return true;
+  audio=new (window.AudioContext||window.webkitAudioContext)();
+  const buf=audio.createBuffer(2,Math.floor(audio.sampleRate*8),audio.sampleRate);
+  for(let k=0;k<2;k++){const data=buf.getChannelData(k);for(let j=0;j<data.length;j++)data[j]=Math.random()*2-1}
+  const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain(),wave=audio.createOscillator(),depth=audio.createGain();
+  wavesGain=audio.createGain();wavesGain.gain.value=0;
+  source.buffer=buf;source.loop=true;filter.type='lowpass';filter.frequency.value=570;gain.gain.value=.95;wave.frequency.value=.115;depth.gain.value=.64;
+  wave.connect(depth);depth.connect(gain.gain);source.connect(filter).connect(gain).connect(wavesGain).connect(audio.destination);wave.start();source.start()
  }
- if(ocean)await audio.suspend();else await audio.resume();ocean=audio.state==='running';
- let b=$('#sound');b.setAttribute('aria-pressed',String(ocean));b.title=ocean?'关闭海浪声':'听海浪';b.setAttribute('aria-label',b.title);b.innerHTML='<i>'+icon(ocean?'on':'muted')+'</i>';warn(ocean?'海浪声已开启':'海浪声已关闭')
- }catch{warn('这个浏览器暂时无法播放海浪声')}
+ if(play){await audio.resume();setVolume()}else{await audio.suspend();setSleep(0)}
+ ocean=audio.state==='running';syncSpeaker();
+ if(ocean!==play)throw Error();
+ return true
+ }catch{warn('这个浏览器暂时无法播放海浪声');return false}
+ finally{changingAudio=false}
 }
-const commands={library,sound,today:()=>{calendar();letter(day)},draw:()=>letter((draw+1+Math.floor(Math.random()*(letters.length-1)))%letters.length),save,pet,topics:showTopics,hug,more:()=>talk(true),bottle,send,game:play,close:()=>panel.close()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkSleep()});
+window.addEventListener('pageshow',checkSleep);
+const commands={inbox,library,sound,today:()=>{calendar();letter(day)},draw:()=>letter((draw+1+Math.floor(Math.random()*(letters.length-1)))%letters.length),save,pet,topics:showTopics,hug,more:()=>talk(true),bottle,send,game:play,close:()=>panel.close()};
 document.addEventListener('click',e=>{
  let b=e.target.closest('[data-do]');if(!b)return;
  let [cmd,n]=b.dataset.do.split('-');
  if(cmd==='topic'){topic=+n;talk()}
- else if(cmd==='remove'){favorites=favorites.filter(x=>x!==+n);try{localStorage.setItem(key,JSON.stringify(favorites))}catch{temporary=true}library()}
+ else if(cmd==='remove'){setFavorite(+n,false);commands.library()}
+ else if(cmd==='letter')letter(+n)
+ else if(cmd==='folder'){folder=+n;inbox();$('[data-do="folder-'+n+'"]').focus({preventScroll:true})}
  else if(cmd==='pop'){pop(+n,b)}
  else commands[cmd]?.()
 });
