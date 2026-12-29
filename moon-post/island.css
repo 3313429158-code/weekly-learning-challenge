@@ -104,3 +104,33 @@
 @media(max-width:354px){.bay .games button{font-size:.81rem}.is-short button{font-size:.81rem}.is-top{gap:8px}}
 @media(max-height:620px) and (min-aspect-ratio:9/10){.bay .games button{flex-direction:row;padding:8px 0;gap:4px}.bay .games i{width:38px}}
 @media(prefers-reduced-motion:reduce){.weather,.tiny{display:none}.isle *{animation:none!important}}
+.isle .is-top{gap:15px}
+.weekly-banner{aspect-ratio:3.65;min-height:110px;background:#213971 url(reading.png) center/cover;color:#fff8de;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 6%;border-radius:17px;margin:10px auto 18px}
+.weekly-banner b{font:600 clamp(1.15rem,4.6vw,1.38rem) var(--serif);letter-spacing:.08em}
+.weekly-banner span{font-size:.88rem;color:#ffe1ab}
+.weekpiece{margin:17px 0 22px}
+.weekpiece h3{color:#79522f}
+.weekpiece summary{cursor:pointer;color:#4a5386;font-size:.95rem}
+.weekpiece .echo{padding:13px 17px;margin:10px auto;border-left:3px solid #cc9556;background:#f8edd9;border-radius:2px 12px 12px 2px}
+.echo .iw{margin:0 0 5px}
+.echo small{font-size:.9rem;color:#72502e;overflow-wrap:anywhere}
+.is-sign{color:#855832;text-align:right;font-family:var(--serif)}
+.post-totals div{display:flex;align-items:center;justify-content:space-between;padding:10px 2px;border-bottom:1px dashed #d9bfb0}
+.post-totals dd{color:#344876;font-weight:600;margin:0}
+.draftline{display:flex;align-items:center;flex-wrap:wrap;gap:8px;line-height:1.7;color:#7c5029;font-size:.9rem}
+.draftline:empty{display:none}
+@media(max-width:520px){
+.isle .is-top{gap:10px;padding-left:12px;padding-right:51px}
+.isle .is-top h2{font-size:1.09rem;letter-spacing:.03em}
+.isle .quiet .ir{gap:4px}
+.isle.quiet .ir button{font-size:.91rem;padding:9px 10px}
+.weekly-banner{min-height:92px;aspect-ratio:3}
+}
+@media(max-width:365px){
+.isle .is-top{gap:8px;padding-left:10px;padding-right:47px}
+.isle .is-top h2{font-size:1rem;letter-spacing:0}
+.isle .is-top button{font-size:.82rem}
+.isle.quiet .ir{gap:4px}.isle.quiet .ir button{font-size:.86rem;padding:8px}
+}
+
+.isle #modalTitle{text-wrap:balance}
