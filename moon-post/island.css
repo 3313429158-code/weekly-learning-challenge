@@ -42,7 +42,7 @@
 .porch{aspect-ratio:2.5}.sea{aspect-ratio:1.78}
 .porch img,.sea img{display:block;width:100%;height:100%;object-fit:cover}
 .porch button{position:absolute;width:18%;height:67%;left:51%;top:25%;border-radius:50%}
-.porch button+button{left:70%}.porch button:hover{background:#ffe7af16}
+.porch button+button{left:69%}.porch button.kid{left:11%;top:25%;width:22%;height:70%}.porch button:focus-visible{outline-offset:-4px}.porch button:hover{background:#ffe7af16}
 .tiny{position:absolute;top:22%;font-weight:600;color:#ffcf86;text-shadow:0 2px 6px #2c1829;pointer-events:none;font-size:1.45rem}
 .embrace:before{content:"♡";display:block;color:#fff5bc;position:absolute;font-size:2.6rem;left:32%;top:2%;text-shadow:0 0 13px #ffaf41;animation:appear .4s}
 #catbar button{max-width:48%}
@@ -64,23 +64,46 @@
 .calendar .now{border:1px solid #ffe6a3}
 .calendar button i{position:absolute;width:32px;color:#ffe5a5;filter:drop-shadow(0 0 5px #ffe09699);z-index:-1}
 .calendar .glint{color:#342951;font-weight:bold}
-.isle.atlas{width:min(96vw,78dvh,750px);min-width:min(96vw,395px);border-radius:24px}
+.isle.atlas{
+ --night:#203357;
+ width:min(96vw, max(330px, 92vh - 112px), 710px);
+ width:min(96vw, max(330px, 92dvh - 112px), 710px);
+ border:0;border-radius:22px;background:var(--night);color:#fff7de
+}
+.atlas .close{background:none;border:0;top:9px;right:10px;color:#ffefcc}
 .isle.atlas article{padding:0}
-.is-top{padding:14px 65px 13px 22px;gap:18px}
-.is-top h2{margin:0 auto 0 0;font-size:1.35rem;letter-spacing:.08em}
-.is-map{position:relative;aspect-ratio:1312/1199;isolation:isolate;background:#1a3166 url(island.png) center/100% 100% no-repeat}
-.is-map button{position:absolute;transform:translate(-50%,-84%);height:23%;width:30%;align-items:flex-end;padding:0}
-.is-map span{font-size:clamp(.91rem,2.15vw,1.07rem);border-radius:32px;color:#fff3cf;letter-spacing:.05em;background:#101e49ee;border:1px solid #ffdd94bf;box-shadow:0 4px 14px #0814318c;white-space:nowrap;padding:.3em .86em;transition:box-shadow .2s,transform .2s}
-.is-map button:hover span,.is-map button:focus-visible span{background:#ffdf9e;color:#312450;box-shadow:0 0 19px #ffe39088;transform:translateY(-3px)}
-.is-short{justify-content:space-evenly;padding:12px 14px;gap:8px}
-.is-short button{color:#ffe9b7;background:#ffffff10;border-radius:25px;flex:1;padding:10px 0;font-size:.95rem;min-height:44px}
-.is-short button:hover{background:#ffffff28}
+.is-top{height:58px;padding:0 66px 0 23px}
+.is-top h2{margin:0 auto 0 0;font-size:1.3rem;letter-spacing:.1em}
+.is-top .plain{font-size:.9rem;color:#e5e9f2;min-height:44px}
+.is-map{position:relative;aspect-ratio:1;isolation:isolate;background:var(--night) url(island-night.webp) center / cover no-repeat}
+.is-map button{
+ position:absolute;transform:translate(-50%,calc(-100% + .72em));
+ min-height:44px;min-width:44px;align-items:flex-end;padding:0;
+ color:#fff9e5;border-radius:12px;
+ font:600 clamp(.86rem, min(3.6vw,2.22vh),1.12rem)/1.44 var(--serif);letter-spacing:.04em
+}
+.is-map span{flex:none;white-space:nowrap;pointer-events:none;
+ text-shadow:0 1px 2px #0c2434,0 0 6px #0e263de0,0 1px 12px #08213b;
+ transition:opacity .2s,color .18s,transform .2s}
+.is-map.bare span{opacity:0}
+.is-map button:focus-visible{outline:2px solid #ffdf94;outline-offset:-3px}
+.is-map button:focus-visible span,.is-map button:active span{opacity:1;color:#ffdda1}
+@media(hover:hover){
+ .is-map button:hover span{color:#ffe3a7;transform:translateY(-2px)}
+ .is-map button:hover{background:radial-gradient(ellipse closest-side,#fff3b711,transparent)}
+}
+.is-short{justify-content:space-evenly;height:52px;gap:0;padding:0 4%}
+.is-short button{color:#fce8c1;gap:7px;min-height:44px;font-size:.93rem;letter-spacing:.03em;padding:0 7px}
+.is-short i{width:1.1em}
+.is-short button:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.is-short button:focus-visible,.is-top button:focus-visible{outline-offset:-2px}
+.is-short+.ih{color:#ffedc6;text-align:center}
 .weather{pointer-events:none;position:absolute;inset:0;overflow:hidden;z-index:0}
-.weather b{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff8;animation:is-fall 8s ease-in-out infinite}
-.landscape1 b,.landscape3 b{width:8px;height:6px;border-radius:90% 0;background:#ffc9de}
+.weather b{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff8;animation:is-fall 8s ease-in-out infinite}
+.landscape1 b,.landscape3 b{width:6px;height:4px;border-radius:90% 0;background:#ffc9de}
 .landscape3 b{background:#ffc46b}
-.landscape2 b{background:#ffdc72;box-shadow:0 0 7px 3px #ffdb79;animation:flash 5s ease-in-out infinite}
-@keyframes is-fall{0%{opacity:0;transform:translateY(-75px)}33%{opacity:.9}100%{opacity:0;transform:translate(28px,105px) rotate(290deg)}}
+.landscape2 b{background:#ffdc72;box-shadow:0 0 5px 1px #ffdb79;animation:flash 5s ease-in-out infinite}
+@keyframes is-fall{0%{opacity:0;transform:translateY(-75px)}33%{opacity:.67}100%{opacity:0;transform:translate(28px,105px) rotate(290deg)}}
 @keyframes flash{0%,100%{opacity:0}50%{opacity:1;transform:translate(15px,-32px)}}
 @media(min-aspect-ratio:9/10) and (max-width:1080px){
 .bay .games button{flex-direction:column;gap:3px;text-align:center}
@@ -93,18 +116,18 @@
 .bay .games i{width:clamp(42px,12vw,72px)}
 }
 @media(max-width:520px){
-.is-top{padding:15px 52px 15px 14px;gap:11px}
+.is-top{padding:0 58px 0 17px}
 .is-top h2{font-size:1.16rem}
 .is-top .plain,.is-short button{font-size:.875rem}
-.is-map span{font-size:.875rem;padding:4px 7px;letter-spacing:0}
-.is-short{gap:4px;padding:11px 6px}
+.is-map button{letter-spacing:.01em}
+.is-short{padding:0 2%}
 .isle .ir button{font-size:.95rem;padding:10px 12px}
-.isle .close{top:11px;right:8px}
+.isle:not(.atlas) .close{top:11px;right:8px}
 }
 @media(max-width:354px){.bay .games button{font-size:.81rem}.is-short button{font-size:.81rem}.is-top{gap:8px}}
 @media(max-height:620px) and (min-aspect-ratio:9/10){.bay .games button{flex-direction:row;padding:8px 0;gap:4px}.bay .games i{width:38px}}
 @media(prefers-reduced-motion:reduce){.weather,.tiny{display:none}.isle *{animation:none!important}}
-.isle .is-top{gap:15px}
+
 .weekly-banner{aspect-ratio:3.65;min-height:110px;background:#213971 url(reading.png) center/cover;color:#fff8de;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 6%;border-radius:17px;margin:10px auto 18px}
 .weekly-banner b{font:600 clamp(1.15rem,4.6vw,1.38rem) var(--serif);letter-spacing:.08em}
 .weekly-banner span{font-size:.88rem;color:#ffe1ab}
@@ -120,17 +143,19 @@
 .draftline{display:flex;align-items:center;flex-wrap:wrap;gap:8px;line-height:1.7;color:#7c5029;font-size:.9rem}
 .draftline:empty{display:none}
 @media(max-width:520px){
-.isle .is-top{gap:10px;padding-left:12px;padding-right:51px}
+
 .isle .is-top h2{font-size:1.09rem;letter-spacing:.03em}
 .isle .quiet .ir{gap:4px}
 .isle.quiet .ir button{font-size:.91rem;padding:9px 10px}
 .weekly-banner{min-height:92px;aspect-ratio:3}
 }
 @media(max-width:365px){
-.isle .is-top{gap:8px;padding-left:10px;padding-right:47px}
+
 .isle .is-top h2{font-size:1rem;letter-spacing:0}
 .isle .is-top button{font-size:.82rem}
 .isle.quiet .ir{gap:4px}.isle.quiet .ir button{font-size:.86rem;padding:8px}
 }
 
 .isle #modalTitle{text-wrap:balance}
+
+@media(max-height:530px) and (orientation:landscape){.isle.atlas{width:min(94vw,max(262px,92dvh - 90px))}.atlas .is-top,.atlas .is-short{height:44px}.isle.atlas .close{top:2px}.atlas .is-map button{font-size:.8rem}}

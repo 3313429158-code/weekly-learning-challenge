@@ -1,8 +1,28 @@
 (()=>{
 'use strict';
+// Each destination is anchored just under its illustration on the square map.
+// Hit areas extend up over the artwork, even with place names turned off.
 const places=[
- ['情绪灯塔','calm',30,25],['幸福博物馆','museum',67,25],['内心剧场','stage',18,52],['夸夸树','proud',50,54],['晚安日记','night',82,52],['童年小屋','child',29,76],['未来航线','future',72,76]
+ ['情绪灯塔','calm',27,28,25,22,'想被安慰'],
+ ['幸福博物馆','museum',66.3,28,23,19,'看看我拥有的'],
+ ['看海','rest:0',87.5,15.2,18,17,'和邮差一起听海浪'],
+ ['内心剧场','stage',16.8,51.5,25,19],
+ ['夸夸树','proud',48.4,58.1,32,27],
+ ['晚安日记','night',82,52,26,20],
+ ['童年小屋','child',25.8,75.3,24,19],
+ ['未来航线','future',71.5,75,24,19,'往前走一步'],
+ ['猫咪花园','cats',48.5,94,20,21,'去摸摸猫']
 ];
+let showNames=true;
+function placeLink([name,route,x,y,width,height,detail]){
+ return '<button type="button" aria-label="'+name+'" title="'+(detail||name)+'" style="left:'+x+'%;top:'+y+'%;width:'+width+'%;height:'+height+'%" data-isle="'+route+'"><span>'+name+'</span></button>'
+}
+function toggleLabels(){
+ showNames=!showNames;
+ const toggle=$('[data-isle="labels"]');
+ $('.is-map').classList.toggle('bare',!showNames);
+ toggle.textContent=showNames?'隐藏地名':'显示地名'
+}
 const rooms=['家人的牵挂','恋爱纪念馆','猫咪花园','生活收藏柜','实现的愿望'];
 const examples=['有什么小事，让你感觉有人惦记着你？','把一个值得记住的相处瞬间留下来。','今天小猫做了什么让你笑出来的事？','哪样东西是你用自己赚的钱买下的？','有没有一件从前很想做的事，如今已经做到了？'];
 const routes=[['英语森林','听一段英文，把听懂的一句话记下来。'],['财富港湾','翻一翻本月的账单，挑一笔很值得的花费。'],['智慧书屋','读两页喜欢的书，夹上一张书签。'],['创造工坊','做一个自己愿意每天用的小工具。'],['自由旅行岛','在地图上收藏一个想去的地方。'],['健康花园','选一个不赶时间的晚上，出门走一走。'],['心灵灯塔','试着把一次“都行”换成自己的真实偏好。']];
@@ -47,10 +67,11 @@ function view(name,body,back='map',skin=''){
 }
 function island(){
  read();scenery();
- let names=['冬雪','春花','夏萤','秋叶','晴夜'],sky=season===4?'':Array.from({length:16},(_,i)=>'<b style="left:'+(i*23%97)+'%;top:'+(i*43%95)+'%;animation-delay:-'+i*.87+'s"></b>').join('');
- openView('<div class="is-top">'+title('心灵小岛')+btn('weekly','七日回信','plain')+btn('season',names[season]+' · 换景','plain')+btn('archive','备份','plain')+'</div>'+
- '<div class="is-map landscape'+season+'"><div aria-hidden="true" class="weather">'+sky+'</div>'+places.map(([n,a,x,y])=>'<button style="left:'+x+'%;top:'+y+'%" data-isle="'+a+'"><span>'+n+'</span></button>').join('')+'</div>'+
- '<div class="is-short">'+btn('calm','想被安慰')+btn('museum','看看我拥有的')+btn('future','往前走一步')+'</div>'+
+ const names=['冬雪','春花','夏萤','秋叶','晴夜'];
+ const sky=season===4?'':Array.from({length:7},(_,i)=>'<b style="left:'+(6+i*23%88)+'%;top:'+(7+i*43%86)+'%;animation-delay:-'+i*1.37+'s"></b>').join('');
+ openView('<div class="is-top">'+title('心灵小岛')+btn('labels',showNames?'隐藏地名':'显示地名','plain')+'</div>'+
+ '<div role="group" aria-label="小岛地图" class="is-map landscape'+season+(showNames?'':' bare')+'"><div aria-hidden="true" class="weather">'+sky+'</div>'+places.map(placeLink).join('')+'</div>'+
+ '<div class="is-short">'+btn('weekly','<i>'+icon('mail')+'</i>七日回信')+btn('season',names[season]+' · 换景')+btn('archive','备份')+'</div>'+
  (blocked?hint('当前浏览器无法读取记录，暂时无法保存。'):''),'isle atlas')
 }
 const weatherWords=['下雪了','花瓣飘来了','萤火虫出来了','落叶飘过海面','今晚很晴朗'];
@@ -107,7 +128,7 @@ function act(i,choice){
  const end=paths[choice];
  view(t,'<p>'+s+'</p><div class="idialog"><b>担心的小猫</b>'+words(a)+'</div><div class="idialog blue"><b>想陪你想想的小猫</b>'+words(b)+'</div>'+(end?'<h3>'+end[0]+'</h3>'+words(end[1])+line(prime(end[2],end[3]),btn('act:'+i,'试试另一条路')):stack(...paths.map((x,j)=>tile('act:'+i+':'+j,x[0])))),'stage')
 }
-const porch=()=>'<div class="porch"><img src="porch.png" alt="夜色下坐在门廊的小女孩和两只猫咪"><button aria-label="摸摸左边的猫" data-isle="petcat:0"></button><button aria-label="摸摸右边的猫" data-isle="petcat:1"></button><div class="tiny" aria-live="polite"></div></div>';
+const porch=(hug=false)=>'<div class="porch"><img src="porch-night.webp" alt="夜色下坐在门廊的小女孩和两只猫咪"><button aria-label="摸摸左边的猫" data-isle="petcat:0"></button><button aria-label="摸摸右边的猫" data-isle="petcat:1"></button>'+(hug?'<button class="kid" aria-label="抱抱小女孩" data-isle="cuddle"></button>':'')+'<div class="tiny" aria-live="polite"></div></div>';
 const roomsRoute={memory:'museum',good:'proud',letter:'child',goal:'future',diary:'night',cats:'cats'};
 const returnTo=(k,g)=>k==='memory'?'room:'+g:k==='goal'?'track:'+g:roomsRoute[k];
 function records(k,g){
@@ -137,7 +158,7 @@ function pet(i,what){
  const tip=$('.porch .tiny');if(tip){tip.style.left=i?'78%':'60%';tip.textContent=what==='feed'?'好香！':what==='toy'?'喵！':'♥';tip.animate?.([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-32px)'}],{duration:1250,fill:'forwards'})}
 }
 function child(){
- view('童年小屋',porch()+'<div id="little">'+words('如果小时候的你刚被拿来和别人比较，她最想听你说什么？')+'</div>'+line(btn('cuddle','抱抱她'),prime('new:letter:0','给她写封信'))+records('letter',0))
+ view('童年小屋',porch(true)+'<div id="little">'+words('如果小时候的你刚被拿来和别人比较，她最想听你说什么？')+'</div>'+line(btn('cuddle','抱抱她'),prime('new:letter:0','给她写封信'))+records('letter',0))
 }
 const reassurances=['你不用赢过谁。今天我来接你回家。','你已经很努力了。现在想跟小猫玩一会儿吗？','就算今天答错了题，回家也有你最喜欢的那个位置。','我听见你说委屈了。我愿意听你慢慢说完。'];
 let cuddle=0;
@@ -359,7 +380,7 @@ function backup(){
 function go(q){
  const [cmd,p,v]=q.split(':'),i=Number(p);
  const pick={map:island,calm,museum,stage,proud,night,child,future,cats,lucky,diaries,archive,backup,
- season:setScenery,weekly,
+ season:setScenery,weekly,labels:toggleLabels,
  mirror:()=>mirror(i),reflect:()=>reflect(i),unfold:()=>unfold(i),finish:()=>finish(i),rest:()=>rest(i),
  surf:async()=>{await sound();const el=panel.querySelector('[data-isle="surf"]');if(el)el.textContent=ocean?'关掉海浪声':'听听海浪声'},
  act:()=>act(i,v),room:()=>room(i),track:()=>track(i),
