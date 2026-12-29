@@ -9,7 +9,7 @@ const games=[
  ['book','记忆翻牌','记住卡背后的单词与释义','翻开并配对所有卡片'],
  ['sound','听音辨词','听英语，选出中文意思','点击喇叭可重复听音'],
  ['star','单词默写','根据中文和搭配默写','不用字母提示，试着拼出来']]
-const defaults=()=>({topic:0,levels:Array(themes.length).fill(0),coins:0,sound:true,miss:{},due:{},seen:{},fav:{},times:{},days:{},scarf:0,unlocked:[0],buddy:0,meals:[0,0,0],food:1,points:0,bests:{}})
+const defaults=()=>({topic:0,levels:Array(themes.length).fill(0),coins:0,sound:true,miss:{},due:{},seen:{},fav:{},times:{},days:{},scarf:0,unlocked:[0],buddy:0,meals:[0,0,0],food:1,points:0,bests:{},night:false,stars:{},daily:{}})
 let state=defaults(),storage=true,run=null,nav=0,tab='all',query='',scope='here',notice,audioCtx,voice,seq=0
 const key='wordIslet.study.1'
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{storage=false}
@@ -21,9 +21,9 @@ const shuffle=arr=>{let a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Math.f
 const due=()=>words.filter(w=>state.due[w.id]?.date<=day()), errors=()=>words.filter(w=>state.miss[w.id])
 const btn=(title,action,kind='soft',extra='')=>'<button class="btn '+kind+'" onclick="'+action+'" '+extra+'>'+title+'</button>'
 function msg(t){clearTimeout(notice);(box.open?box:document.body).append(toast);toast.textContent=t;toast.className='show';notice=setTimeout(()=>toast.className='',2600)}
-function ping(ok=true){if(!state.sound)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();let a=audioCtx,o=a.createOscillator(),v=a.createGain(),t=a.currentTime;o.type=ok?'sine':'triangle';o.frequency.setValueAtTime(ok?580:235,t);o.frequency.exponentialRampToValueAtTime(ok?990:130,t+.12);v.gain.setValueAtTime(.09,t);v.gain.exponentialRampToValueAtTime(.001,t+.19);o.connect(v);v.connect(a.destination);o.start();o.stop(t+.2)}catch{}}
+function ping(ok=true){fx(ok?'hit':'miss')}
 function stopVoice(){if(window.speechSynthesis)speechSynthesis.cancel();voice=null}
-function speak(id){stopVoice();if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return msg('本浏览器不支持朗读，可换用系统浏览器');let u=voice=new SpeechSynthesisUtterance(words[id].en);u.lang='en-GB';u.rate=.84;u.onerror=e=>{if(voice===u&&e.error!=='canceled'&&e.error!=='interrupted')msg('没有可用的英语语音，请使用文字提示或切换浏览器')};speechSynthesis.speak(u)}
+function speak(id,line=false,slow=false){stopVoice();if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return msg('本浏览器不支持朗读，可换用系统浏览器');let u=voice=new SpeechSynthesisUtterance(line?words[id].s.replace("_",words[id].en):words[id].en);u.lang='en-GB';u.rate=slow ? .63 : .89;u.onerror=e=>{if(voice===u&&e.error!=='canceled'&&e.error!=='interrupted')msg('没有可用的英语语音，请使用文字提示或切换浏览器')};speechSynthesis.speak(u)}
 const soundButton=(w)=>'<button class="miniicon" aria-label="朗读单词" onclick="speak('+w.id+')">'+icon('sound',23)+'</button>'
 const scarves=[['莓果红','#ff6351','#ad4d32',0],['薄荷绿','#64efbb','#25785e',25],['晴空蓝','#68ceff','#305ab4',60],['葡萄紫','#cf96ff','#71479e',120],['星芒金','#ffef53','#ed8118',200]]
 function cat(size,index=state.scarf,id=state.buddy){
@@ -49,9 +49,10 @@ header.innerHTML='<button class="brand" onclick="home()">'+cat(44)+'词屿冒险
 }
 function toggleSound(){state.sound=!state.sound;save();drawHeader();ping();msg('答题音效已'+(state.sound?'开启':'关闭'))}
 function draw(){
+document.body.classList.toggle("dusk",state.night)
 drawHeader()
 let p=progress(),c=current(),g=games[c]
-world.innerHTML=`<section class="scene" aria-label="关卡地图">${[[6,58],[22,52],[40,43],[56,66],[72,39],[80,54],[90,43],[22,70],[41,61],[63,52]].map(([x,y],i)=>'<i class="glint" style="left:'+x+'%;top:'+y+'%;animation-delay:-'+i*.43+'s"></i>').join('')}${[[14,62],[31,49],[49,58],[67,45],[84,41]].map(([x,y],i)=>{
+world.innerHTML=`<div class="skyTools"><button class="square" aria-label="切换昼夜" title="切换昼夜" onclick="switchSky()">${icon(state.night?'star':'moon',26)}</button><button class="square" aria-label="每日任务" title="每日任务" onclick="daily()">${icon('chest',28)}${(state.daily[day()]?.count||0)>=8&&!state.daily[day()]?.taken?'<i></i>':''}</button></div><section class="scene" aria-label="关卡地图">${[[6,58],[22,52],[40,43],[56,66],[72,39],[80,54],[90,43],[22,70],[41,61],[63,52]].map(([x,y],i)=>'<i class="glint" style="left:'+x+'%;top:'+y+'%;animation-delay:-'+i*.43+'s"></i>').join('')}${[[14,62],[31,49],[49,58],[67,45],[84,41]].map(([x,y],i)=>{
 let locked=i>p,done=i<p
 return `<button class="stage ${locked?'locked':done?'done':'current'}" style="left:${x}%;top:${y}%" onclick="openStage(${i})" aria-label="第${i+1}关 ${games[i][1]} ${locked?'未解锁':done?'已完成':'开始'}">${i===c?'<span class="pet">'+cat(80)+'</span>':''}<span class="disc">${icon(games[i][0],45)}<span class="badge">${locked?icon('lock',28):done?icon('star',30):''}</span></span><span class="label">${games[i][1]}</span></button>`
 }).join('')}</section>
@@ -67,8 +68,8 @@ if(nav!==which){nav=which;drawHeader()}
 box.innerHTML=`<div class="modalhead between"><h2 class="row" id="title">${icon(sprite,30)}${name}</h2><button class="square close" aria-label="返回地图" onclick="home()">×</button></div><div class="content">${body}</div>`
 if(!box.open)box.showModal();box.scrollTop=0
 }
-function chapters(arc=false){
-panel('选择章节','map',`<p class="muted">每章 8 个词、5 关。可从任意主题出发。</p><div class="grid mt">${themes.map((t,i)=>`<button class="tile ${topic()===i?'selected':''}" onclick="chooseTopic(${i},${arc})"><b>${pad(i+1)} · ${t}</b><span class="muted">${state.levels[i]===5?'宝箱已开启':state.levels[i]+' / 5 关'}</span></button>`).join('')}</div>`)
+function chapters(arc=false,part=Math.floor(topic()/10)){
+panel('选择章节','map',`<div class="tabs band">${[0,1,2,3].map(x=>`<button class="${part===x?'on':''}" onclick="chapters(${arc},${x})">${pad(x*10+1)}–${(x+1)*10}</button>`).join('')}</div><p class="muted mt">40 章 · 320 词 · 200 关</p><div class="grid mt">${themes.map((t,i)=>Math.floor(i/10)!==part?'':`<button class="tile ${topic()===i?'selected':''}" onclick="chooseTopic(${i},${arc})"><b>${pad(i+1)} · ${t}</b><span class="muted">${state.levels[i]===5?'宝箱已开启':state.levels[i]+' / 5 关'}</span></button>`).join('')}</div>`)
 }
 function chooseTopic(i,a){state.topic=i;save();home();if(a)arcade()}
 function openStage(i){
@@ -76,7 +77,6 @@ if(i>progress())return panel(games[i][1],games[i][0],`<div class="stack center">
 start(i,true)
 }
 const iconWrap=(s,n)=>'<div class="center">'+icon(s,n)+'</div>'
-function arcade(){seq++;stopVoice();run=null;panel('游戏厅','pad',`<div class="topicline between"><b>第 ${pad(topic()+1)} 章 · ${themes[topic()]}</b><button class="textbtn" onclick="chapters(true)">换章节</button></div>${arcadeShelf()}<h3 class="shelf">经典练习</h3><div class="grid classic">${games.map(([ic,n,d],i)=>`<button class="tile" onclick="start(${i})">${icon(ic,34)}<b>${n}</b><span class="muted">${d}</span></button>`).join('')}</div>`,1)}
 function records(){
 let t=state.times[topic()+'-0']
 panel('冒险记录','coin',`<div class="grid">${[['可用金币',state.coins],['练过的词',Object.keys(state.seen).length+' / '+words.length],['通关数',state.levels.reduce((a,b)=>a+b,0)+' / '+(themes.length*5)],['学习天数',Object.keys(state.days).length+' 天']].map(([n,v])=>'<div class="tile center"><span class="muted">'+n+'</span><b>'+v+'</b></div>').join('')}</div>${dressRoom()}<div class="stack mt"><p>本章消消乐最快纪录　<b>${t?t+' 秒':'暂无'}</b></p><p class="muted">答对得 2 金币，每关首次通关再得 10 金币。答错会收入错词本，复习答对后移出。学习进度保存在当前浏览器。</p>${btn('查看待复习词 · '+due().length,"openDue()","")}</div>`)
@@ -90,7 +90,7 @@ $('#range').textContent=scope==='here'?'本章 ▾':'全书 ▾'
 $('#filters').innerHTML=Object.entries({all:'词库',miss:'错词 '+errors().length,due:'待复习 '+due().length,fav:'收藏'}).map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="book('${k}')">${l}</button>`).join('')
 let list=filterWords()
 $('#summary').innerHTML=`<div class="between"><span class="muted">${scope==='here'?themes[topic()]:'全部章节'} · ${list.length} 词</span>${list.length?btn('开始复习','review()','green'):''}</div>${tab==='due'?'<p class="muted mt">初次答对后，按 1、3、7、14、30 天的间隔复习。错词可立即重练。</p>':''}`
-$('#list').innerHTML=list.length?list.map(w=>`<article class="listword"><div class="between"><h3>${w.en} ${soundButton(w)}</h3><button aria-label="收藏 ${w.en}" class="miniicon" onclick="favourite(${w.id})" style="filter:${state.fav[w.id]?'none':'grayscale(1) opacity(.45)'}">${icon('star',24)}</button></div>${w.cn} ${state.miss[w.id]?'<span class="no mini">错过 '+state.miss[w.id]+' 次</span>':''}<details><summary>${w.phrase}</summary><p>${w.def}</p><p>${sentence(w)}</p><p class="muted">${w.zh}</p></details></article>`).join(''):'<p class="center muted mt">'+({miss:'这里暂时没有错词。',due:'今天暂时没有待复习的词。',fav:'点单词旁边的星星就能收藏。',all:'没有找到匹配的词，试试切换到全书。'})[tab]+'</p>'
+$('#list').innerHTML=list.length?list.map(w=>`<article class="listword"><div class="between"><h3>${w.en} ${soundButton(w)}</h3><button aria-label="收藏 ${w.en}" class="miniicon" onclick="favourite(${w.id})" style="filter:${state.fav[w.id]?'none':'grayscale(1) opacity(.45)'}">${icon('star',24)}</button></div>${w.cn} ${state.miss[w.id]?'<span class="no mini">错过 '+state.miss[w.id]+' 次</span>':''}<details><summary>${w.phrase}</summary><p>${w.def}</p><p>${sentence(w)} <button class="miniicon" aria-label="朗读例句" onclick="speak(${w.id},true)">${icon('sound',18)}</button></p><p class="muted">${w.zh}</p></details></article>`).join(''):'<p class="center muted mt">'+({miss:'这里暂时没有错词。',due:'今天暂时没有待复习的词。',fav:'点单词旁边的星星就能收藏。',all:'没有找到匹配的词，试试切换到全书。'})[tab]+'</p>'
 }
 function review(){start(4,false,shuffle(filterWords()).slice(0,8))}
 function sentence(w){return w.s.replace('_','<b class="highlight">'+w.en+'</b>')}
@@ -99,6 +99,8 @@ let i=w.id,d=day(),s=state.due[i]
 state.seen[i]=true;state.days[d]=true
 if(!correct||assisted){state.miss[i]=(state.miss[i]||0)+1;state.due[i]={level:-1,date:d}}
 else{
+let tally=state.daily[d]??={ids:{},count:0}
+if(!tally.ids[i]){tally.ids[i]=1;tally.count++}
 state.coins+=2;state.points++;if(state.points%5===0)state.food++
 if((!s||s.date<=d)&&(!state.miss[i]||run.review)){let level=Math.min((s?.level??-1)+1,4);state.due[i]={level,date:d+[1,3,7,14,30][level]}}
 if(run.review)delete state.miss[i]
@@ -129,12 +131,12 @@ let r=run,a=r.first,v=r.deck[i],el=$('#card'+i),blind=r.mode===5
 if(r.busy||el.disabled)return
 function cover(k){let b=$('#card'+k);b.className='tile'+(blind?' back':'');if(blind){b.innerHTML=icon('star',24);b.ariaLabel='卡片 '+(k+1)}}
 if(a===i){if(!blind){cover(i);r.first=null}return}
-if(blind){r.flips++;el.textContent=v.en?v.w.en:v.w.meaning;el.ariaLabel=el.textContent}
-el.className='tile selected'
+if(blind){fx("flip");el.classList.add("turning");r.flips++;el.textContent=v.en?v.w.en:v.w.meaning;el.ariaLabel=el.textContent}
+el.className='tile selected'+(blind?' turning':'')
 if(a===null){r.first=i;return}
 let u=r.deck[a],other=$('#card'+a)
 if(!blind&&u.en===v.en){cover(a);r.first=i;return}
-let ok=v.w.id===u.w.id;r.busy=true;ping(ok)
+let ok=v.w.id===u.w.id;r.busy=true;markAnswer(ok,blind?"flip":"hit")
 for(let b of [el,other])b.className='tile '+(ok?'good':'bad')
 if(ok){
 r.n++;r.gain+=2;record(v.w,true);if(!r.wrong.has(v.w.id))r.hits++
@@ -169,11 +171,11 @@ body+=`<div class="grid mt">${opts.map((v,i)=>`<button class="tile" id="opt${i}"
 gamePanel(body)
 if(m===7&&innerWidth>760)$('#entry').focus()
 }
-function typeChar(i){let r=run;if(r.busy||r.order.includes(i))return;r.order.push(i);$('#key'+i).disabled=true;$('#key'+i).classList.add('used');$('#entry').value+=r.letters[i]}
+function typeChar(i){let r=run;if(r.busy||r.order.includes(i))return;fx("tap");r.order.push(i);$('#key'+i).disabled=true;$('#key'+i).classList.add('used');$('#entry').value+=r.letters[i]}
 function undo(){let i=run.order.pop();if(i===undefined)return;$('#key'+i).disabled=false;$('#key'+i).classList.remove('used');$('#entry').value=$('#entry').value.slice(0,-1)}
 function reveal(){run.assist=true;$('#listen').textContent=run.w.en+' · 答题后将加入错词本'}
 function hint(){let r=run;r.assist=true;let input=$('#entry').value.toLowerCase(),k=0;while(k<input.length&&input[k]===r.w.en[k])k++;$('#hint').textContent='正确开头为 '+r.w.en.slice(0,k+1)+'…  使用提示后此词需重练'}
-function submitWord(){let v=$('#entry').value.trim().toLowerCase(),w=run.w;if(!v)return msg('请先拼出单词');run.guess=v;answer(v===w.en||w.en==='analyse'&&v==='analyze'||w.en==='wellbeing'&&v==='well-being'||w.en==='offence'&&v==='offense'||w.en==='behaviour'&&v==='behavior'?w.id:-2)}
+function submitWord(){let v=$('#entry').value.trim().toLowerCase(),w=run.w;if(!v)return msg('请先拼出单词');run.guess=v;answer(accepts(w,v)?w.id:-2)}
 document.addEventListener('keydown',e=>{
 if(!run||run.special||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return
 if($('#entry')){
@@ -187,10 +189,10 @@ function answer(id){
 let r=run;if(r.busy)return;r.busy=true;stopVoice()
 let w=r.w,ok=id===w.id,full=ok&&!r.assist
 if(full){r.hits++;r.gain+=2}else r.wrong.add(w.id)
-r.n++;record(w,ok,r.assist);ping(full)
+r.n++;record(w,ok,r.assist);markAnswer(full)
 gamePanel(`<div class="answer mt ${full?'':'wrong'}"><div class="between"><div class="correctmark">${full?'答对了！ +2 金币':ok?'提示后答对，稍后再练':id===-1?'把这个词记下来':'再记一次'}</div>${icon(full?'star':'book',30)}</div>
 ${!ok&&id>=0?'<p>你选了 '+words[id].en+' · '+words[id].meaning+'</p>':''}${id===-2?'<p id="guess" style="overflow-wrap:anywhere"></p>':''}
-<p class="bigword">${w.en} ${soundButton(w)}</p><b>${w.cn}</b><p>${w.def}</p><p><b>搭配　${w.phrase}</b></p><p>${sentence(w)}</p><p class="muted">${w.zh}</p></div>${btn(r.n===r.items.length?'查看结果':'下一题','next()','wide mt','id="next"')}`)
+<p class="bigword">${w.en} ${soundButton(w)}</p><b>${w.cn}</b><p>${w.def}</p><p><b>搭配　${w.phrase}</b></p><p>${sentence(w)} <button class="miniicon" aria-label="朗读例句" onclick="speak(${w.id},true)">${icon('sound',18)}</button></p><p class="muted">${w.zh}</p></div>${btn(r.n===r.items.length?'查看结果':'下一题','next()','wide mt','id="next"')}`)
 if(id===-2)$('#guess').textContent='你的拼写　'+r.guess
 $('#next').focus({preventScroll:true})
 }
@@ -207,7 +209,7 @@ let score=r.mode===0?+((Date.now()-r.started)/1000+r.penalty).toFixed(1):r.flips
 state.times[k]=Math.min(score,state.times[k]||Infinity)
 stat='本轮 '+score+unit+' · 最佳 '+state.times[k]+unit
 }
-save();draw();ping(win)
+save();draw();celebrate(win)
 let title=r.review?'复习完成':win?r.story?r.mode===4?'宝箱开启！':'闯关成功！':'练习完成':'再接再厉'
 let desc=r.story&&!win?'独立答对至少 6 题即可通关，提示题需重练。':first&&win?r.mode===4?'本章已完成，去下一章看看吧！':'已解锁「'+games[r.mode+1][1]+'」':r.review?'独立答对的词已移出错词本。':'本轮练习已记录。'
 let actions=''

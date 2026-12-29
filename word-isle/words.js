@@ -1,4 +1,4 @@
-const themes='自然与环境 教育与学习 科技与创新 城市与交通 健康与生活 工作与就业 经济与消费 文化与媒体 社会与政策 科学与研究 图表与趋势 观点与论证 农业与食品 旅游与住宿 人口与家庭 太空与探索 法律与社会 国际贸易 心理与行为 学术表达'.split(' ')
+const themes='自然与环境 教育与学习 科技与创新 城市与交通 健康与生活 工作与就业 经济与消费 文化与媒体 社会与政策 科学与研究 图表与趋势 观点与论证 农业与食品 旅游与住宿 人口与家庭 太空与探索 法律与社会 国际贸易 心理与行为 学术表达 气候变化 海洋生态 能源转型 垃圾与回收 校园事务 语言与交流 建筑与住房 健康与医疗 职场沟通 商业与品牌 物流与售后 金融与理财 数据与网络 历史与考古 音乐与艺术 体育与休闲 公共服务 研究方法 图表进阶 论证与评价'.split(' ')
 const words=`habitat|n. 栖息地|the natural home of a species|natural habitat|The wetland provides a vital _ for migrating birds.|这片湿地为候鸟提供了重要的栖息地。
 conserve|v. 节约，保护|protect or use carefully|conserve water|Fixing leaking taps can help households _ water.|修好漏水的龙头能帮助家庭节水。
 emissions|n. 排放物|gases released into the air|carbon emissions|Electric buses can reduce carbon _ from traffic.|电动公交车可以减少交通碳排放。
@@ -158,4 +158,164 @@ nevertheless|adv. 尽管如此|in spite of the previous point|but nevertheless|T
 primarily|adv. 主要地|mainly or chiefly|primarily due to|The delay was _ due to bad weather, with staff shortages playing a smaller role.|延误主要由恶劣天气造成，人手短缺的影响较小。
 preliminary|adj. 初步的|done before the main stage|preliminary findings|The team released its _ findings before the full study was complete.|研究团队在完整研究结束前公布了初步结果。
 inevitable|adj. 不可避免的|certain to happen|an inevitable consequence|Some disruption is _ when a busy road is rebuilt.|改建繁忙道路时，部分交通中断不可避免。
-alternative|n. 替代方案|another possible choice|a viable alternative|Cycling offers a low-cost _ to driving.|骑自行车是开车出行的一种低成本替代方案。`.split('\n').map((line,id)=>{let [en,cn,def,phrase,s,zh]=line.split('|');return {id,en,cn,def,phrase,s,zh,meaning:cn.split(' ')[1],topic:Math.floor(id/8)}})
+alternative|n. 替代方案|another possible choice|a viable alternative|Cycling offers a low-cost _ to driving.|骑自行车是开车出行的一种低成本替代方案。
+glacier|n. 冰川|a slowly moving mass of ice|a retreating glacier|The _ lost a third of its ice.|这条冰川损失了三分之一的冰量。
+coastal|adj. 沿海的|near the sea|coastal communities|Rising seas threaten low-lying _ towns.|海平面上升威胁地势低洼的沿海城镇。
+mitigate|v. 减轻|make less severe|mitigate the impact|Shade can _ the effects of extreme heat.|树荫可以减轻酷热的影响。
+precipitation|n. 降水|water falling as rain or snow|annual precipitation|Total _ includes both rain and snow.|总降水量包括雨和雪。
+arid|adj. 干旱的|extremely dry|an arid region|Few plants survive in this _ desert.|很少有植物能在这片干旱的沙漠中生存。
+forecast|n. 预测，预报|a prediction about future conditions|weather forecast|The latest _ predicts heavy rain tonight.|最新预报说今晚有大雨。
+melt|v. 融化|change from solid to liquid|melt rapidly|Higher temperatures cause sea ice to _.|气温升高导致海冰融化。
+vulnerable|adj. 易受伤害的|easily harmed|vulnerable to flooding|Island communities are particularly _ to storms.|岛屿社区特别容易受到风暴影响。
+marine|adj. 海洋的|related to the sea|marine life|Plastic waste harms _ animals such as whales.|塑料垃圾会伤害鲸等海洋动物。
+reef|n. 礁，暗礁|a ridge of rock or coral in water|a coral reef|Divers counted fish around the coral _.|潜水员统计了珊瑚礁周围的鱼。
+tide|n. 潮汐|the regular rise and fall of the sea|high tide|The beach disappears at high _.|涨潮时沙滩会被淹没。
+predator|n. 捕食者|an animal that hunts other animals|a top predator|The shark is a major _ in this ecosystem.|鲨鱼是这个生态系统中的主要捕食者。
+prey|n. 猎物|an animal hunted for food|catch prey|Seals use their whiskers to locate _ in dark water.|海豹用胡须在暗水中定位猎物。
+abundant|adj. 丰富的|present in large quantities|abundant food|Fish are _ where warm and cold currents meet.|寒暖洋流交汇处鱼类丰富。
+extinction|n. 灭绝|the disappearance of an entire species|face extinction|Several whale species once came close to _.|几种鲸一度濒临灭绝。
+breed|v. 繁殖|produce young|breed in captivity|The turtles return to these islands to _.|海龟回到这些岛屿繁殖。
+fossil|adj. 化石的|formed from ancient organic matter|fossil fuels|Coal and oil are examples of _ fuels.|煤和石油都属于化石燃料。
+solar|adj. 太阳能的|using energy from the sun|solar panels|Rooftop _ panels turn sunlight into electricity.|屋顶的太阳能板把阳光转化为电能。
+turbine|n. 涡轮机|a machine driven by moving fluid or air|a wind turbine|Wind turns the blades of the _.|风带动涡轮机的叶片。
+grid|n. 电力网|a network that carries electricity|the national grid|The wind farm supplies power to the national _.|这座风电场向国家电网供电。
+generate|v. 产生，发电|produce or create|generate electricity|Dams use flowing water to _ electricity.|水坝利用流水发电。
+consumption|n. 消耗，消费|the amount used|energy consumption|Insulation reduces household energy _.|隔热材料能降低家庭能耗。
+transition|n. 过渡，转型|a change from one system to another|the transition to clean energy|The _ from coal to wind power takes time.|从煤炭转向风电需要时间。
+capacity|n. 容量，产能|the maximum amount something can hold or produce|storage capacity|The battery has twice the storage _ of its predecessor.|这款电池的储电容量是上一代的两倍。
+landfill|n. 垃圾填埋场|a place where waste is buried|a landfill site|The old quarry became a _ site.|旧采石场变成了垃圾填埋场。
+disposable|adj. 一次性的|intended for one use|disposable cups|The cafe replaced _ cups with ceramic mugs.|咖啡馆用陶瓷杯代替了一次性杯子。
+biodegradable|adj. 可生物降解的|able to break down naturally through living organisms|biodegradable packaging|Bacteria can break down this _ material.|细菌能分解这种可生物降解的材料。
+contaminate|v. 污染|make impure or unsafe|contaminate water|Leaking chemicals may _ groundwater.|泄漏的化学物质可能污染地下水。
+compost|n. 堆肥|decayed organic material used on soil|make compost|Gardeners turn kitchen scraps into _.|园丁把厨余垃圾制成堆肥。
+sort|v. 分类|separate into groups|sort waste|Residents _ their rubbish into four categories.|居民把垃圾分成四类。
+surplus|n. 过剩，剩余|an amount beyond what is needed|a food surplus|A bumper harvest left farmers with a _ of grain.|丰收让农民有了余粮。
+reusable|adj. 可重复使用的|suitable for repeated use|reusable bags|One _ bottle can replace hundreds of plastic ones.|一个可重复使用的水瓶可以替代数百个塑料瓶。
+enrol|v. 注册入学|officially join a course|enrol in a course|You can _ in the course online.|你可以在线报名这门课。
+lecture|n. 讲座，讲课|a formal educational talk|attend a lecture|A historian gave a _ on ancient trade.|一位历史学家作了有关古代贸易的讲座。
+seminar|n. 研讨课|a small group class involving discussion|a research seminar|In our weekly _ everyone discusses one paper.|每周的研讨课上大家一起讨论一篇论文。
+assignment|n. 作业，任务|a piece of work given to a student|submit an assignment|Our first written _ is a book review.|我们第一次书面作业是写书评。
+deadline|n. 截止日期|the latest time for finishing something|meet a deadline|The submission _ has been extended to Friday.|提交截止日期延至周五。
+transcript|n. 成绩单|an official record of grades|an academic transcript|Please attach a _ showing your final grades.|请附上显示最终成绩的成绩单。
+faculty|n. 教职人员，学院|teaching staff at a college|faculty members|Several _ members teach both courses.|几名教员同时教授这两门课程。
+prerequisite|n. 先决条件|something required beforehand|a course prerequisite|Basic statistics is a _ for this course.|学习本课的先决条件是掌握基础统计学。
+fluency|n. 流利程度|the ability to speak smoothly|improve fluency|Regular conversation can improve speaking _.|经常交谈能提高口语流利度。
+dialect|n. 方言|a regional form of a language|a local dialect|Villagers still speak a local _.|村民仍讲当地方言。
+bilingual|adj. 双语的|using two languages|bilingual education|The school offers _ lessons in Spanish and English.|这所学校提供西班牙语和英语双语课程。
+interpret|v. 解读，口译|explain the meaning of something|interpret a message|Readers may _ the same poem differently.|读者可能对同一首诗有不同解读。
+gesture|n. 手势|a movement used to express meaning|a hand gesture|The guide signalled us to stop with a hand _.|导游用手势示意我们停下。
+ambiguous|adj. 有歧义的|open to more than one interpretation|ambiguous wording|The instructions were _ and caused confusion.|说明有歧义，引起了混乱。
+convey|v. 传达|communicate an idea or feeling|convey meaning|Facial expressions can _ emotions without words.|面部表情可以无声地传达情感。
+accent|n. 口音|a distinctive way of pronouncing words|a regional accent|Her pronunciation revealed a slight regional _.|她的发音带有轻微的地方口音。
+renovate|v. 翻新|repair and improve a building|renovate a house|The council plans to _ the old library.|市议会计划翻新老图书馆。
+tenant|n. 租户|a person who rents a property|a long-term tenant|Each _ must pay rent by Monday.|每位租户必须在周一前交租。
+mortgage|n. 住房抵押贷款|a loan secured against property|repay a mortgage|They took out a _ to buy their first home.|他们贷款买了第一套住房。
+insulation|n. 隔热材料|material that slows heat transfer|roof insulation|Thick roof _ keeps heat inside in winter.|厚厚的屋顶隔热层能在冬天保温。
+residential|adj. 居住的|intended for people to live in|a residential area|The former industrial site is now a _ district.|原来的工业用地现在是住宅区。
+demolish|v. 拆除|pull down a structure|demolish a building|Workers will _ the unsafe bridge next month.|工人下月将拆除这座危桥。
+layout|n. 布局|the arrangement of parts in a space|an open layout|The floor plan shows the _ of each room.|平面图显示了每个房间的布局。
+spacious|adj. 宽敞的|having plenty of room|a spacious flat|The hall is _ enough for two hundred guests.|大厅很宽敞，能容纳两百名客人。
+symptom|n. 症状|a sign of illness|a common symptom|A cough is a common _ of a cold.|咳嗽是感冒的常见症状。
+treatment|n. 治疗|care given for a health problem|medical treatment|The hospital provides free _ for children.|医院为儿童提供免费治疗。
+recovery|n. 康复|a return to good health|make a full recovery|The athlete made a full _ after the injury.|这名运动员受伤后完全康复了。
+screening|n. 筛查|testing for possible health problems|routine screening|The programme offers routine _ for hearing loss.|这个项目提供常规听力损失筛查。
+outbreak|n. 暴发|a sudden rise in cases of a disease|a disease outbreak|The school reported an _ of flu.|学校报告了流感暴发的情况。
+clinical|adj. 临床的|related to the care or study of patients|clinical trials|Doctors discussed the results of two _ trials.|医生讨论了两项临床试验的结果。
+prescription|n. 处方|a written order for medicine|a doctor's prescription|The pharmacist checked the doctor's _.|药剂师核对了医生开的处方。
+ward|n. 病房|a hospital unit for patients|a hospital ward|The new maternity _ has twenty beds.|新产科病房有二十张床。
+collaborate|v. 合作|work together|collaborate on a project|Designers and engineers _ on each project.|设计师与工程师在每个项目上合作。
+delegate|v. 委派|assign responsibility to someone else|delegate tasks|Managers should _ routine tasks to their teams.|管理者应把日常任务委派给团队。
+colleague|n. 同事|someone you work with|a former colleague|I shared an office with a _ from sales.|我和销售部的一位同事共用办公室。
+promotion|n. 晋升|a move to a higher position|earn a promotion|She earned a _ to team leader.|她获晋升为组长。
+feedback|n. 反馈|comments about performance|constructive feedback|My supervisor gave detailed _ on my report.|主管对我的报告给了详细反馈。
+conflict|n. 冲突|a serious disagreement|resolve a conflict|A mediator helped resolve the _ between departments.|调解员帮助解决了部门之间的冲突。
+initiative|n. 主动性|the ability to act independently|show initiative|She showed _ by solving the problem without being asked.|她主动解决问题，表现出了积极性。
+workload|n. 工作量|the amount of work assigned|a heavy workload|Hiring an assistant reduced her _.|雇用助理减轻了她的工作量。
+advertising|n. 广告宣传|the activity of promoting goods|online advertising|The firm spends heavily on online _.|公司在网络广告上投入很大。
+loyalty|n. 忠诚度|continued support for a brand|customer loyalty|Reliable service helps build customer _.|可靠的服务有助于建立客户忠诚度。
+persuade|v. 说服|convince someone to act|persuade consumers|The campaign aims to _ people to shop locally.|这场宣传旨在说服人们在本地购物。
+endorse|v. 公开支持，代言|publicly express support for|endorse a product|Athletes often _ sports brands in adverts.|运动员常在广告中为运动品牌代言。
+brand|n. 品牌|a name identifying a product line|brand awareness|Customers recognised the _ from its logo.|顾客通过标志认出了品牌。
+competitor|n. 竞争对手|a rival in the same market|a major competitor|Our main _ has opened a nearby store.|我们的主要竞争对手在附近开了一家店。
+profit|n. 利润|money left after costs|make a profit|After costs the shop made a small _.|扣除成本后商店赚了一点利润。
+discount|n. 折扣|a reduction in the usual price|offer a discount|Students receive a 20% _ on tickets.|学生买票享受八折优惠。
+freight|n. 货运，运费|the transport of goods in bulk|air freight|The samples were sent by air _.|样品通过空运发出。
+customs|n. 海关|the authority checking goods at borders|clear customs|The parcel took two days to clear _.|这件包裹用了两天时间清关。
+invoice|n. 发票，账单|a document stating the amount owed|issue an invoice|The seller issued an _ showing the total cost.|卖家开具了列明总费用的发票。
+refund|n. 退款|money returned to a customer|a full refund|The buyer received a full _ for the faulty item.|买家因商品有缺陷收到了全额退款。
+warranty|n. 保修承诺|a written promise to repair faults|a two-year warranty|The device comes with a two-year _.|这台设备享有两年保修。
+dispatch|v. 发出，派送|send goods to a destination|dispatch an order|We will _ your order within two days.|我们将在两天内发出你的订单。
+fragile|adj. 易碎的|easily broken|fragile goods|The glass lenses are _ and need extra padding.|玻璃镜片易碎，需要额外的缓冲保护。
+defect|n. 缺陷|a fault in a product|a manufacturing defect|Inspectors found a small _ in the casing.|检验员在外壳上发现了一处小缺陷。
+budget|n. 预算|a plan for income and spending|a monthly budget|Rent takes up half our monthly _.|房租占我们月度预算的一半。
+deposit|n. 存款，押金|money paid in advance as security|a refundable deposit|Guests pay a refundable _ when they arrive.|客人入住时需付可退还的押金。
+debt|n. 债务|money that is owed|pay off debt|The family took years to pay off its _.|这家人花了多年才还清债务。
+interest|n. 利息|money charged for borrowing|interest rates|The bank charges _ on the loan.|银行对该笔贷款收取利息。
+currency|n. 货币|the money used in a country|foreign currency|Travellers exchanged euros for local _.|旅行者用欧元兑换了当地货币。
+pension|n. 养老金|regular income after retirement|a state pension|Retired workers receive a monthly _.|退休工人每月领取养老金。
+savings|n. 积蓄|money kept for future use|personal savings|They used their _ to pay for the course.|他们用积蓄支付课程费用。
+insurance|n. 保险|protection against financial loss|travel insurance|Our travel _ covers lost luggage.|我们的旅行保险承保行李遗失。
+algorithm|n. 算法|a set of steps for solving a problem|a search algorithm|The search _ ranks pages by relevance.|搜索算法按相关性给网页排序。
+database|n. 数据库|an organised collection of information|a searchable database|The museum stores its records in a searchable _.|博物馆将记录保存在可检索的数据库中。
+digital|adj. 数字的|using electronic data|digital technology|The library offers _ copies of rare books.|图书馆提供珍本的电子版。
+access|n. 使用权，获取途径|the opportunity to use something|internet access|Many rural homes lack reliable internet _.|许多农村家庭缺乏可靠的网络接入。
+platform|n. 平台|an online service for users|a learning platform|Students share notes on the online learning _.|学生在在线学习平台上分享笔记。
+accurate|adj. 准确的|correct and free from errors|accurate information|The clock is _ to within one second.|这座钟的误差在一秒以内。
+virtual|adj. 虚拟的|simulated by computer software|virtual reality|Visitors can explore a _ model of the city.|游客可以探索这座城市的虚拟模型。
+transmit|v. 传输|send signals or information|transmit data|Sensors _ data to a central computer.|传感器把数据传输到中央计算机。
+artefact|n. 人工制品，文物|an object made by people in the past|an ancient artefact|The oldest _ on display is a clay bowl.|展出的最古老文物是一只陶碗。
+excavate|v. 发掘|dig to uncover buried objects|excavate a site|The team plans to _ an ancient settlement.|团队计划发掘一处古代聚落。
+civilisation|n. 文明|a complex society with its own culture|an ancient civilisation|This ancient _ developed a writing system.|这一古代文明发展出了一套文字系统。
+chronological|adj. 按时间顺序的|arranged according to time|chronological order|The letters appear in _ order from oldest to newest.|这些信按时间从早到晚排列。
+ruins|n. 废墟，遗址|the remains of a destroyed building|ancient ruins|Tourists explored the _ of a Roman fort.|游客探索了一座罗马堡垒的遗址。
+ancestor|n. 祖先|a relative from an earlier generation|a common ancestor|The two families share a common _.|这两个家族有共同的祖先。
+settlement|n. 聚落，定居点|a place where people establish a community|a permanent settlement|The first permanent _ grew beside the river.|第一个永久定居点在河边发展起来。
+archive|n. 档案馆，档案库|a collection of historical records|a national archive|The letters are kept in the national _.|这些信保存在国家档案馆。
+exhibition|n. 展览|a public display of objects|an art exhibition|The gallery hosted an _ of local paintings.|画廊举办了一场本地绘画展。
+sculpture|n. 雕塑|a three-dimensional work of art|a bronze sculpture|A bronze _ stands outside the theatre.|剧院门外立着一座青铜雕塑。
+portrait|n. 肖像|a picture of a person|paint a portrait|The artist painted a _ of her mother.|这位画家为母亲画了一幅肖像。
+rehearsal|n. 排练|a practice before a performance|a dress rehearsal|The actors wore costumes for the final _.|演员穿着戏服参加了最后一次彩排。
+venue|n. 活动场地|the place where an event is held|a concert venue|The new concert _ seats a thousand people.|新的音乐会场地能容纳一千人。
+compose|v. 作曲，创作|write a piece of music|compose music|Students learn to _ music for short films.|学生学习为短片作曲。
+aesthetic|adj. 审美的，美学的|related to beauty and artistic taste|aesthetic appeal|Curved lines add to the building's _ appeal.|曲线增添了建筑的美感。
+creativity|n. 创造力|the ability to produce original ideas|encourage creativity|Open-ended tasks can encourage _ in children.|开放式任务能激发儿童的创造力。
+endurance|n. 耐力|the ability to sustain effort|physical endurance|Distance running requires physical _.|长跑需要身体耐力。
+tournament|n. 锦标赛|a series of competitive matches|a tennis tournament|The club hosts a tennis _ each summer.|俱乐部每年夏天举办网球锦标赛。
+spectator|n. 现场观众|a person watching an event|a spectator sport|Each _ needs a ticket to enter the stadium.|每位观众都需要凭票进入体育场。
+participate|v. 参加|take part in an activity|participate in sport|All students can _ in the race.|所有学生都可以参加赛跑。
+facility|n. 设施，场馆|a place designed for a particular activity|a sports facility|The new sports _ includes two swimming pools.|新体育场馆包括两个泳池。
+competitive|adj. 竞争激烈的|involving strong rivalry|competitive sport|Entry to the national team is highly _.|进入国家队的竞争非常激烈。
+leisure|n. 闲暇|time free from work|leisure time|Many adults spend their _ time gardening.|许多成年人在闲暇时园艺劳作。
+coordination|n. 协调能力|the ability to move different body parts together|hand-eye coordination|Table tennis develops hand-eye _.|打乒乓球可以锻炼手眼协调能力。
+municipal|adj. 市政的|related to local city government|municipal services|The _ council manages local waste collection.|市政委员会负责当地垃圾收集。
+authority|n. 权力，主管机构|official power to make decisions|legal authority|Only the court has the _ to issue this order.|只有法院有权发布这项命令。
+resident|n. 居民|a person living in a particular place|a local resident|Every _ can vote on the neighbourhood plan.|每位居民都可以就社区规划投票。
+emergency|n. 紧急情况|a serious situation needing immediate action|emergency services|The road must remain open for _ vehicles.|这条路必须保持畅通以供应急车辆使用。
+maintenance|n. 维护，保养|work needed to keep something in good condition|regular maintenance|The bridge closes for routine _ tonight.|这座桥今晚关闭进行例行维护。
+funding|n. 资金，资助|money provided for a project|public funding|The library secured extra _ to buy books.|图书馆获得了额外的购书资金。
+eligible|adj. 符合条件的|meeting the conditions for something|eligible for assistance|Low-income families may be _ for support.|低收入家庭可能符合受助条件。
+consultation|n. 咨询，征求意见|discussion before a decision is made|public consultation|The plans changed after public _.|规划在征求公众意见后作了修改。
+survey|n. 调查|a study gathering information from many people|conduct a survey|The university conducted a _ of student opinions.|大学开展了学生意见调查。
+questionnaire|n. 问卷|a written list of questions|complete a questionnaire|Each visitor filled in a short _.|每位访客都填写了一份简短问卷。
+respondent|n. 受访者|a person who answers a survey|a survey respondent|Each _ was asked to rate the service.|每位受访者都被要求为服务评分。
+qualitative|adj. 定性的|describing qualities rather than quantities|qualitative research|Interviews provide rich _ data about experiences.|访谈能提供丰富的个人经历定性资料。
+quantitative|adj. 定量的|based on measurable amounts|quantitative analysis|We used _ methods to compare numerical scores.|我们使用定量方法比较分数。
+random|adj. 随机的|chosen by chance|random selection|Names were drawn at _ from a box.|人们从盒子里随机抽取姓名。
+observe|v. 观察|watch closely to gather information|observe behaviour|Researchers used cameras to _ birds at night.|研究人员用摄像机观察鸟类的夜间活动。
+replicate|v. 重复验证，复制|repeat a study to check its results|replicate an experiment|Another team tried to _ the original experiment.|另一个团队尝试重复原来的实验。
+surge|n. 激增|a sudden large increase|a sharp surge|The chart shows a sudden _ in demand in July.|图表显示七月需求激增。
+plateau|n. 平台期|a level reached after a period of growth|reach a plateau|Sales climbed steadily before reaching a _.|销量稳步上升后进入平台期。
+halve|v. 减半|reduce by fifty percent|halve the cost|The new process could _ the cost from ten dollars to five.|新工艺可将成本从十美元减至五美元。
+double|v. 翻倍|increase to twice the original amount|double in size|The population is expected to _ from one million to two million.|预计人口将从一百万增至两百万。
+marginal|adj. 微小的|minimal in size or effect|a marginal increase|There was only a _ rise of 0.1 percent.|增幅仅为百分之零点一，非常微小。
+overtake|v. 超越|move ahead of another in rank|overtake a rival|Rail travel is set to _ air travel in popularity.|铁路出行的受欢迎程度预计将超过航空出行。
+account|v. 占，解释|form a particular share when followed by for|account for|Food and rent together _ for half of household spending.|食物和租金合计占家庭支出的一半。
+overall|adj. 总体的|considering all parts together|the overall trend|Despite monthly changes the _ trend was upwards.|尽管每月有波动，总体趋势仍是上升。
+advocate|v. 提倡|publicly support an idea|advocate reform|Some experts _ a shorter working week.|一些专家提倡缩短每周工作时间。
+undermine|v. 削弱|gradually weaken|undermine confidence|Repeated errors can _ public trust.|反复出错可能削弱公众信任。
+acknowledge|v. 承认，认可|accept that something is true|acknowledge a limitation|The authors _ that their sample was small.|作者承认样本量较小。
+compelling|adj. 令人信服的|strong enough to persuade|compelling evidence|The report makes a _ case for reform.|这份报告为改革提供了令人信服的论据。
+feasible|adj. 切实可行的|possible to carry out|a feasible solution|The project is technically _ but very expensive.|该项目技术上可行，但成本很高。
+implication|n. 潜在影响，含义|a possible consequence or meaning|a practical implication|One practical _ is that schools may need more staff.|一个实际影响是学校可能需要更多员工。
+contradict|v. 与…矛盾|be inconsistent with|contradict a claim|These results _ the earlier claim that costs fell.|这些结果与早先声称成本下降的说法矛盾。
+perspective|n. 视角，观点|a particular way of viewing something|a different perspective|The study examines housing from a historical _.|这项研究从历史角度考察住房问题。`.split('\n').map((line,id)=>{let [en,cn,def,phrase,s,zh]=line.split('|');return {id,en,cn,def,phrase,s,zh,meaning:cn.split(' ')[1],topic:Math.floor(id/8)}})

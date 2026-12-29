@@ -17,7 +17,7 @@ panel('我的小猫','heart',`<div class="petScene">${fed?'<div class="hearts">'
 <h3 class="shelf">一起出发</h3><div class="cats">${names.map((name,i)=>`<button class="tile ${b===i?'selected':''}" onclick="companion(${i})">${cat(46,state.scarf,i)}<b>${name}</b><span class="muted">Lv.${1+Math.floor(state.meals[i]/3)}${b===i?' · 同行':''}</span></button>`).join('')}</div>`)
 }
 function companion(id){state.buddy=id;save();draw();petRoom()}
-function feed(){if(state.food<1)return;state.food--;state.meals[state.buddy]++;save();ping();draw();petRoom(true)}
+function feed(){if(state.food<1)return;state.food--;state.meals[state.buddy]++;save();fx("feed");draw();petRoom(true)}
 function arcadeShelf(){
 return `<div class="between shelf"><h3>小猫冒险</h3><button class="row" onclick="petRoom()">${icon('fish',26)} × ${state.food}</button></div><div class="grid special">${specials.map(([ic,name,d],i)=>`<button class="tile adventure a${i}" onclick="intro(${i})">${icon(ic,45)}<b>${name}</b><span class="muted">${d}</span></button>`).join('')}</div>`
 }
@@ -75,7 +75,7 @@ if(timed) tickQuest()
 }
 function tickQuest(){
 let r=run
-if(!r?.special||!r.active||r.busy||r.paused||r.finished)return
+if(!r?.special||r.extra||!r.active||r.busy||r.paused||r.finished)return
 let now=performance.now();r.remain=Math.max(0,r.remain-(now-r.last));r.last=now
 if(!r.remain){r.active=false;if(r.kind===3){r.expired=true;endQuest()}else judge(-1);return}
 $('#remaining').textContent=Math.ceil(r.remain/1000)+'s'
@@ -85,7 +85,7 @@ if(r.kind===2)$('.falling').style.top=(3+68*(1-r.remain/r.budget))+'%'
 setInterval(tickQuest,50)
 function restQuest(){
 let r=run
-if(!r?.special||!r.active||r.busy||r.paused||r.finished)return
+if(!r?.special||r.extra||!r.active||r.busy||r.paused||r.finished)return
 r.paused=true;stopVoice()
 let pause=document.createElement('div');pause.className='pause';pause.innerHTML=icon('cat',60)+'<h2>已暂停</h2>'+btn('继续冒险','resumeQuest()','')+btn('回游戏厅','arcade()');box.append(pause);pause.querySelector('button').focus()
 }
@@ -94,7 +94,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)restQuest()
 function escapeWord(){
 let v=$('#codeword').value.trim().toLowerCase(),word=run.w.en
 if(!v)return msg('请先输入单词')
-judge(v===word||word==='analyse'&&v==='analyze'||word==='wellbeing'&&v==='well-being'||word==='offence'&&v==='offense'||word==='behaviour'&&v==='behavior'?9:-2)
+judge(accepts(run.w,v)?9:-2)
 }
 function judge(k){
 let r=run
@@ -106,7 +106,7 @@ let nextBlock=ok&&i===2&&(r.part+=r.target.length)<w.en.length
 if(i===1&&k>=0){let orb=$('.orb'+k);orb.classList.add(ok?'pop':'shake');let beam=document.createElement('i');beam.className='beam';beam.style.setProperty('--x',k%2?'24%':'-24%');beam.style.setProperty('--y',k<2?'-64%':'-27%');$('.water').append(beam)}
 if(i===0)$(ok?'.foe':'.fighter').classList.add('shake')
 if(i===2&&k>=0)$('.drop.a'+k).classList.add(ok?'pop':'shake')
-ping(ok)
+if(nextBlock)fx("tap");else markAnswer(ok,["strike","bubble","hit","key"][r.kind])
 if(nextBlock){later(drawTurn,200);return}
 if(ok){
 r.n++;r.hits++;r.gain+=2;r.streak++;r.max=Math.max(r.max,r.streak);r.part=0
@@ -136,7 +136,7 @@ r.finished=true;r.active=false;stopVoice()
 let i=r.kind,won=r.hits>=(i===1?6:r.goal),id=topic()+'q'+i+(r.relax?'free':'timed'),bonus=won?5:0
 let score=i===1?r.max:i===3&&!r.relax?Math.ceil(r.remain/1000):r.hearts
 if(won){state.bests[id]=Math.max(state.bests[id]||0,score);state.coins+=bonus;r.gain+=bonus}
-save();draw();ping(won)
+save();draw();celebrate(won)
 let result=won?['草原守住了！','泡泡神射手！','拼词成功！','逃出钟楼！'][i]:r.expired||i===3?'钟声响了，再试一次':'差一点，再来一局'
 let note=i===1?'最长连击 '+r.max+' 次':i===3&&!r.relax?'剩余 '+Math.ceil(r.remain/1000)+' 秒':'失误 '+r.flaws+' 次'
 let best=state.bests[id]===undefined||i===3&&r.relax?'':' · 最佳 '+state.bests[id]+(i===1?' 连击':i===3?' 秒':' 颗心')
@@ -145,7 +145,7 @@ panel(specials[i][1],specials[i][0],`<div class="center stack">${iconWrap(won?'c
 }
 document.addEventListener('keydown',e=>{
 let r=run
-if(!r?.special||r.finished||r.busy||r.paused||e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
+if(!r?.special||r.extra||r.finished||r.busy||r.paused||e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
 if(r.kind===3&&r.n>=4)return
 if(/^[1-4]$/.test(e.key)&&!(r.kind===2&&e.key==='4')){e.preventDefault();judge(+e.key-1)}
 })
