@@ -251,12 +251,37 @@ dialog .actions button,.isle:not(.quiet) .ir button:not(.ia):not(.plain),.isle #
 [data-shore="night"] dialog:not(.atlas,.quiet,.night){
  color-scheme:dark;background:#243c50;color:#f9f3e7;--faint:#c1d5db;--blush:#ffdaac;--divider:#c4d3dd36
 }
-[data-shore="night"] dialog:not(.atlas,.quiet,.night) :is(.hint,.ih,.entry small,.step,.irec small,.original,.g-caption,#summary,.log small,.excerpt small,.unlit summary small,#waveInfo){color:var(--faint)}
-[data-shore="night"] dialog:not(.atlas,.quiet,.night) :is(.stamp,.sign,.toc,.mail-row .number,.mail-row small,.plain,.it small,.pagenum,.book-source a,.aside-note span,.booklist h3,.saved-title,.g-link,.branch-head h3,.growth form label,.growth summary small,.growth summary i,.is-sign,.weekpiece h3,.echo small,.post-totals dd,.idialog b){color:var(--blush)}
+[data-shore="night"] dialog:not(.atlas,.quiet,.night) :is(.hint,.ih,.entry small,.listed-page small,.step,.irec small,.original,.g-caption,#summary,.log small,.excerpt small,.unlit summary small,#waveInfo){color:var(--faint)}
+[data-shore="night"] dialog:not(.atlas,.quiet,.night) :is(.stamp,.sign,.toc,.mail-row .number,.mail-row small,.plain,.it small,.pagenum,.book-source a,.aside-note span,.booklist h3,.saved-title,.g-link,.branch-head h3,.growth form label,.growth summary small,.growth summary i,.is-sign,.weekpiece h3,.weekpiece summary,.draftline,.echo small,.post-totals dd,.idialog b){color:var(--blush)}
 [data-shore="night"] dialog:not(.atlas,.quiet,.night) :is(.actions,.mail-row,.entry,.listed-page,.aside-note,.irec,.post-totals div,.g-head,.growth details,.log section){border-color:var(--divider)}
-[data-shore="night"] dialog:not(.atlas,.quiet,.night) :is(.g-head,.branch-head,.close,.letter .closing,.aside-note p,.growth details p){color:#fff0d5;background:transparent}
+[data-shore="night"] dialog:not(.atlas,.quiet,.night) :is(.g-head,.close,.letter .closing,.aside-note p,.growth details p){color:#fff0d5;background:transparent}
 [data-shore="night"] dialog.growth .branch-head{background:#243c50}
-[data-shore="night"] dialog:not(.atlas,.quiet,.night) :is(.option,.it,.inote,.idialog,.echo,.mail-row:hover,.actions button,.times button,.mail-filters button,.ir button:not(.plain),#catbar button,.listnav button,.saved-tabs button,.book-controls button,.moods button,textarea,input:not([type=range]),select){
+[data-shore="night"] dialog.growth summary:after{color:#c1d5db}
+[data-shore="night"] .growth .store-warning{color:#ffcfaf}
+[data-shore="night"] .grove{box-shadow:inset 0 0 0 600px #12394d26}
+[data-shore="night"] dialog .mail-row i{color:#ffbc9c}
+[data-shore="night"] dialog .option i{color:#ffde9f}
+[data-shore="night"] dialog .option.selected i{color:#82452d}
+[data-shore="night"] dialog :is(.catalogue,.mail-rows){scrollbar-color:#9ab3bc55 transparent}
+dialog.night .stamp{color:#ffdf9e}
+.booklist article{display:flex;flex-direction:column;max-height:inherit;padding:26px clamp(18px,5vw,40px) 20px}
+.booklist .listnav{margin:7px 0 12px}
+.booklist .listnav,.booklist h2{flex-shrink:0}
+.catalogue{overscroll-behavior:contain;overflow-y:auto;scrollbar-width:thin;min-height:0;padding:0 6px 9px 0}
+.catalogue:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.catalogue h3:first-child{margin-top:10px}
+.catalogue .listed-page small{line-height:1.6}
+@media(max-height:510px){
+ .booklist article{padding-block:10px}
+ .booklist h2{font-size:1.25rem;margin-bottom:5px}
+ .booklist .listnav{margin:5px 0}
+}
+@media(max-width:390px){
+ .booklist .listnav{gap:5px}
+ .booklist .listnav button{font-size:.85rem;padding:4px 1px}
+ .booklist .listnav button:nth-child(2){flex:1.38}
+}
+[data-shore="night"] dialog:not(.atlas,.quiet,.night) :is(.option,.it,.inote,.idialog,.echo,.mail-row:hover,.entry button,.actions button,.times button,.mail-filters button,.ir button:not(.plain),#catbar button,.listnav button,.saved-tabs button,.book-controls button,.moods button,textarea,input:not([type=range]),select){
  color:#f6f2e8;background:#314d61;border-color:#88a7ad55
 }
 [data-shore="night"] dialog:not(.atlas,.quiet,.night) :is(.actions .main,.actions .chosen,.times [aria-pressed=true],.mail-filters [aria-pressed=true],.ia,#catbar .ia,.book-controls .next,.book-controls .chosen,.moods [aria-pressed=true],.record,.option.selected){background:#ffdfa9;color:#263c4d}

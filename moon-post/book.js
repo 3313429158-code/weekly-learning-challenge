@@ -49,7 +49,7 @@ function listTable(saved){
  let [,name,line]=pages[i];return ((!saved&&i%6===0)?'<h3>'+moods[Math.floor(i/6)]+'</h3>':'')+
  '<button class="listed-page" data-do="pickpage'+i+'"><span>'+line+'</span><small>'+(stars.includes(pages[i][0])?'♥　':'')+name+'</small></button>'
  }).join('');
- openView(title(saved?'收藏的书签':'月光书签目录')+'<div class="listnav">'+button('pageCurrent','回到书页')+button(saved?'pageAll':'pageSaved',saved?'全部目录':'只看收藏 · '+stars.length)+button('pageToday','今日一页')+'</div>'+(items||'<p>读到喜欢的句子时，点一下书页下方的爱心。</p>'),'booklist')
+ openView(title(saved?'收藏的书签':'月光书签目录')+'<div class="listnav">'+button('pageCurrent','回到书页')+button(saved?'pageAll':'pageSaved',saved?'全部目录':'只看收藏 · '+stars.length)+button('pageToday','今日一页')+'</div>'+ (items?'<div class="catalogue" tabindex="0" role="region" aria-label="书签列表">'+items+'</div>':'<p>读到喜欢的句子时，点一下书页下方的爱心。</p>'),'booklist')
 }
 function flip(step){
  const start=mode<0?0:mode*6,len=mode<0?pages.length:6;
