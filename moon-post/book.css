@@ -1,0 +1,56 @@
+.intro-tools{display:flex;align-items:stretch;gap:15px;margin-top:clamp(22px,4vh,50px)}
+.intro-tools .gold{margin:0}
+.book-open{font-size:clamp(1rem,1.2vw,1.3rem);border-color:#ffefc280;height:auto;padding:0 1.55em;letter-spacing:.06em;color:#fff2d4;background:#1a285ac7}
+.book-open svg{width:1.33em}
+.book,.booklist{width:min(600px,94vw);max-height:93dvh;background:#fffaee;color:#2d3456;border:1px solid #f7e8cc82}
+.book article{padding:0}
+.book .close{color:white;background:#101f5099;border:1px solid #f6ead442;width:36px;height:36px}
+.book .close i{width:20px}
+.book-art{background:#1a285c url(reading.png) center 53%/cover;min-height:125px;aspect-ratio:3.68;display:flex;flex-direction:column;justify-content:center;align-items:start;padding-left:6.5%;color:#fff6dd;gap:8px}
+.book-art h2{font:600 clamp(1.55rem,5.8vw,2rem)/1.45 var(--serif);letter-spacing:.14em;margin:0}
+.book-art button{padding:0 0 2px;margin-right:18px;min-height:32px;font-size:.94rem;border-bottom:1px solid #ffffff59}
+.book-art button:hover,.book-art .is-today{color:var(--gold);border-color:#ffe6a5}
+.book-art i{width:.87em}
+.book-in{padding:19px 6.5% 24px}
+.moods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 10px}
+.moods button,.listnav button,.saved-tabs button{font-size:.92rem;min-height:36px;line-height:1.3;border-radius:25px;color:#394474;background:#eeeef5}
+.moods [aria-pressed=true],.moods button:hover{background:#33477e;color:#ffedbd}
+.reading{animation:appear .28s ease-out}
+.pagenum{display:flex;justify-content:space-between;font-size:.875rem;color:#855631;margin:20px 0 8px}
+.book blockquote{margin:0 0 10px;font:600 clamp(1.18rem,3.8vw,1.38rem)/1.8 var(--serif);letter-spacing:.04em;line-break:strict}
+.book-source{text-align:right;font-size:.94rem;line-height:1.7}
+.book-source a{color:#705031;text-decoration:underline;text-decoration-color:#dfc39d;text-underline-offset:4px}
+.original{margin:10px 0 0;color:#55516e}
+.original summary{cursor:pointer;font-size:.89rem;text-align:right}
+.original div{font:1.06rem/1.55 Georgia,serif;padding:10px 0 0}
+.aside-note{border-top:1px dashed #ccae8a;padding:16px 0 0;margin-top:18px}
+.aside-note span{display:flex;align-items:center;gap:7px;font:600 1rem/1.6 var(--serif);color:#8c4b30}
+.aside-note p{font-size:1rem;line-height:1.85;margin:6px 0 19px;color:#393e57;line-break:strict}
+.aside-note i{width:18px}
+.book-controls,.listnav,.saved-tabs{display:flex;align-items:center;justify-content:center;gap:10px}
+.book-controls button,.listnav button,.saved-tabs button{flex:1;min-height:44px;border-radius:32px;background:#f3e9d8;color:#4f3a32}
+.book-controls .next{background:#2e4278;color:#fff5d9}
+.book-controls .chosen{background:#ffe2d3;color:#973d3d}
+.book-controls .mark{gap:6px}
+.book-controls .mark i{width:18px}
+.booklist h3,.saved-title{font:600 1.14rem/1.65 var(--serif);color:#795030;margin:22px 0 10px}
+.booklist .listnav{margin:16px 0}
+.listed-page{display:block;width:100%;border-bottom:1px dashed #d7c8b9;text-align:left;padding:11px 0}
+.listed-page span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.listed-page small{font-size:.87rem;color:#71573e}
+.listed-page:hover span{text-decoration:underline}
+.saved-tabs button{background:#eeeef5;color:#344277}
+@media(max-aspect-ratio:9/10){.intro-tools{justify-content:center;gap:10px;margin-top:2.85vh}.intro-tools .gold,.book-open{font-size:1rem;padding:.65em 1.08em;gap:7px}}
+@media(max-height:730px){.intro-tools{margin-top:15px}}
+@media(max-width:530px){
+.book .close{top:6px;right:6px;width:32px;height:32px}
+.book-art{background-size:100% auto;background-repeat:no-repeat;min-height:0;aspect-ratio:3;padding-left:5%;gap:2px}
+.book-art button{font-size:.875rem;margin-right:13px;gap:5px}
+.book-in{padding:15px 4.5% 18px}
+.moods{gap:6px}.moods button{font-size:.875rem;padding:4px 1px}
+.pagenum{margin-top:15px}.book-controls,.listnav{gap:6px}
+.book-controls button,.listnav button{padding:4px}
+.booklist article{padding:35px 5% 20px}
+}
+@media(max-width:368px){.intro-tools .gold,.book-open{padding:.6em .82em;font-size:.94rem}.moods button{font-size:.82rem}.book-art h2{font-size:1.29rem}.book-controls button{font-size:.94rem}}
+@media(prefers-reduced-motion:reduce){.reading{animation:none}}
