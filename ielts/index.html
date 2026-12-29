@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="雅思词汇每日练习 · 单词卡、拼写、听写和错词复习"><meta name="theme-color" content="#f4f8fc"><title>词屿 · 雅思背单词</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:#172f4b;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft Yahei",sans-serif;--blue:#216add;--muted:#60738b;--line:#dce6f0}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;padding:0;display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;transition:background .18s,box-shadow .18s,transform .18s}button:active:not(:disabled){transform:scale(.97)}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #80bdff;outline-offset:2px}svg.i{width:20px;height:20px;flex:none;vertical-align:middle;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}h1,h2,h3,p{margin:0}header{background:#fff;border-bottom:1px solid #e2eaf2}.bar,.row,.spread,.logo,nav,.mode,.tools{display:flex;align-items:center;gap:12px}.spread,.bar{justify-content:space-between}.bar{height:76px;max-width:1180px;margin:auto;padding:0 32px;position:relative}.logo{font-size:23px;font-weight:750;gap:9px;letter-spacing:1px}.logo span{margin-left:1px;font:700 12px Arial;color:#3271c9;letter-spacing:1px;background:#edf5ff;padding:4px 7px;border-radius:6px}nav{position:absolute;left:50%;transform:translateX(-50%);height:100%;gap:37px}nav button{position:relative;height:100%;color:#586b81;font-size:16px;padding:0 3px}nav button.on{color:var(--blue);font-weight:650}nav .on:after{content:"";position:absolute;bottom:0;width:90%;height:3px;border-radius:4px;background:var(--blue)}.icon{width:42px;height:42px;border-radius:50%;color:#475f7c}.icon:hover,.mutebtn:hover,nav button:hover{color:var(--blue)}.icon:hover{background:#e7f1fc}.tools{gap:14px}.tools .icon{border:1px solid var(--line);background:white}.streak{font-size:14px;color:#526580}.streak .i{color:#f39838;fill:#ffe9ca}
+main{max-width:876px;margin:0 auto;padding:clamp(28px,5vh,60px) 24px 45px}.meter{font-size:15px;color:#5e7086;display:flex;align-items:center;gap:8px}.meter strong{font-size:21px;font-weight:650;color:#193551;font-variant-numeric:tabular-nums}.meter .i{color:#2c77dc}.track{background:#dfe9f4;overflow:hidden;height:6px;border-radius:8px;margin-top:13px}.track div{background:#3485eb;height:100%;border-radius:8px;transition:width .3s}.mode{gap:4px;background:#e6eef7;border-radius:13px;padding:4px}.mode button{font-size:15px;color:#526b88;padding:9px 19px;border-radius:10px}.mode .on{color:#1763d5;background:white;box-shadow:0 2px 6px #34588516;font-weight:600}.mode .i,.meter .i,.mutebtn .i{width:18px;height:18px}.mutebtn{font-size:14px;color:#576e88;padding:6px 0}.panelhead{margin:25px 0 17px}.panelhead .mutebtn{gap:7px}.card{position:relative;isolation:isolate;overflow:hidden;border:1px solid #dceaf6;border-radius:27px;background:linear-gradient(#e3f3ff 0%,#f3fbff 54%,#fff9e9 80%);box-shadow:0 14px 28px -16px #3d6a933d,0 2px 5px #3b73a109;min-height:clamp(392px,49vh,520px);display:flex;flex-direction:column}.art{position:absolute;z-index:-1;inset:auto 0 0;width:100%;height:100%;pointer-events:none}.cardtop{padding:22px 25px 0;display:flex;justify-content:space-between;align-items:center}.chip,.star{color:#305777;border:1px solid #fff;background:#ffffffb5;font-size:14px;border-radius:24px;padding:9px 15px;gap:9px}.chip .i{width:17px;height:17px}.chip .i:last-child{width:15px}.star{padding:0;width:42px;height:42px}.star .i{width:22px;height:22px}.star.saved,.saved{color:#e69915}.saved .i{fill:#ffcf52}.star:hover,.chip:hover{background:#fff}.focus{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px 30px 115px;gap:13px}.word{font:normal clamp(48px,6.2vw,78px)/1.13 Georgia,"Times New Roman",serif;letter-spacing:-.028em;color:#102f51;overflow-wrap:anywhere;max-width:100%}.word.long{font-size:clamp(33px,4.3vw,54px)}.phon{font:21px/1.4 "Segoe UI",Arial,sans-serif;color:#476687;display:flex;align-items:center;gap:12px}.sound{background:#d5ebff;color:#176ddb;border-radius:50%;width:38px;height:38px}.sound:hover{background:#bfdfff}.meaning{font-size:21px;color:#143955;font-weight:550;max-width:620px;line-height:1.65}.controls{display:flex;gap:14px;justify-content:center;align-items:center;margin:26px 0 16px}.primary,.light,.grade{border-radius:15px;min-height:54px;font-weight:600;padding:12px 23px;font-size:16px}.primary{background:#206be0;color:white;box-shadow:0 6px 12px -4px #236cdf4d}.primary:hover{background:#145dce}.wide{width:100%}.light,.grade{background:white;color:#295e9c;border:1px solid var(--line)}.light:hover,.option:hover{border-color:#8bb8ef}.grade{flex:1}.grade.no{color:#b44342;background:#fff5f4;border-color:#f5cfcc}.grade.maybe{color:#966314;background:#fff9ea;border-color:#f4deb3}.grade.yes{color:#137764;background:#e7f8f2;border-color:#bae6d9}.grade:hover{filter:brightness(.97)}.hint{color:var(--muted);font-size:14px;text-align:center}.key{border:1px solid #cfdceb;border-radius:5px;background:#fff;padding:2px 6px;font-size:12px;margin:0 4px}.primary .key{background:#ffffff20;border-color:#ffffff59;margin-left:6px}.choice .focus{padding:8px 20px 86px;gap:9px}.choice .word{font-size:clamp(34px,5vw,55px)}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(620px,100%);margin-top:8px}.option{white-space:normal;text-align:left;justify-content:flex-start;background:#fffffff5;border:1px solid #d9e6f0;border-radius:13px;padding:13px 15px;color:#2e4965;font-size:16px}.option:disabled{opacity:1}.option small{font-size:14px;color:#597394;align-self:flex-start}.correct{color:#107450!important;background:#e3faf0!important;border-color:#74ceaf!important}.wrong{color:#ac4542!important;background:#fff1f0!important;border-color:#eba3a3!important}.spell{font-size:23px;width:min(390px,100%);text-align:center;background:#ffffffdb;border:1px solid #bdd5ec;border-radius:12px;padding:10px 12px;color:#143955}.fb{font-size:16px;background:#ffffffdc;color:#176241;padding:7px 15px;border-radius:12px;max-width:100%;overflow-wrap:anywhere}.result{padding:20px;text-align:center}.result h2{font-size:30px;margin-bottom:8px}.result p{color:#456380;margin-bottom:18px}
+.list,.box,dialog{border:1px solid #dde8f4;background:white;border-radius:20px;overflow:hidden}.list{margin-top:16px}.entry{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #e4edf6}.entry:last-child{border:none}.entry>div{flex:1;min-width:0;overflow-wrap:anywhere}.entry b{font:600 20px Georgia,serif;color:#16334d}.entry small{font:14px Arial;color:#63788f;margin-left:10px}.entry p{font-size:15px;color:#455f7d;margin-top:5px}.tag{font-size:13px;color:#457098}.entry .icon{flex:none}.search{display:flex;gap:10px;margin-top:20px}.search input,select,.field{min-width:0;background:white;border:1px solid #d7e3f0;border-radius:12px;padding:11px 14px}.search input{flex:1}.search select{max-width:40%}select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%23596e87' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") right 11px center / 14px no-repeat}.meta{color:var(--muted);font-size:14px;margin-top:4px}.empty{padding:52px 20px;text-align:center}.empty p{margin:10px 0 22px;color:#5d748c}.pager{justify-content:center;margin:20px 0}.pager button{min-height:42px;font-size:14px;padding:8px 16px}dialog{width:min(470px,93vw);max-height:85dvh;overflow:auto;padding:0;color:inherit;box-shadow:0 20px 80px #123b6930}dialog::backdrop{background:#132e4b57;backdrop-filter:blur(4px)}.dhead{position:sticky;top:0;background:white;padding:15px 20px;z-index:2;border-bottom:1px solid var(--line);font-size:19px;font-weight:600}.inside{padding:16px 22px 24px}.setting,.chapter{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px 0;border-bottom:1px solid #edf2f8}.chapter.on{color:var(--blue);font-weight:bold}.chapter:hover{background:#f7fbff}.inside .row{margin:16px 0}.inside .light{padding:9px 12px;font-size:14px;flex:1;min-height:44px}.inside a{color:#1b65ce}.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);padding:10px 18px;background:#142f4bea;color:#fff;font-size:14px;border-radius:12px;width:max-content;max-width:90%;z-index:10}input[type=checkbox]{accent-color:var(--blue);height:20px;width:20px}.chapter small{color:#627893;font-weight:400}.mobile{display:none}#warning{background:#fff4dc;text-align:center;color:#924b09;font-size:14px}
+@media(max-width:760px){.bar{height:63px;padding:0 18px}.logo{font-size:20px;gap:6px}.logo svg{width:34px}.tools{gap:8px}.tools .icon{border:none;width:36px}.streak{font-size:13px}nav{position:fixed;top:auto;bottom:0;width:100%;height:auto;padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:0;justify-content:space-around;background:#fff;z-index:5;border-top:1px solid var(--line)}nav button{flex-direction:column;gap:3px;font-size:13px;min-width:55px}nav .on:after{display:none}main{padding:23px 16px calc(92px + env(safe-area-inset-bottom))}.mode button{font-size:14px;padding:8px 13px}.mode .i{display:none}.panelhead{margin:18px 0 13px}.meter{font-size:14px;gap:6px}.meter strong{font-size:19px}.mutebtn{font-size:13px;gap:4px}.card{min-height:clamp(340px,49svh,455px);border-radius:21px}.cardtop{padding:16px 16px 0}.focus{padding:15px 14px 110px}.word{font-size:clamp(36px,10.8vw,59px)}.word.long{font-size:clamp(24px,7.6vw,40px)}.phon{font-size:18px}.chip{font-size:13px;padding:8px 12px}.star{width:38px;height:38px}.meaning{font-size:18px}.key,.desktop{display:none}.mobile{display:inline}.controls{margin:18px 0 12px;gap:9px}.grade{padding:10px 4px}.options{grid-template-columns:1fr;gap:7px}.option{font-size:15px;padding:9px 12px}.choice .focus{padding:10px 13px 55px}.choice .word{font-size:32px}.entry{padding:13px 10px;gap:5px}.entry .icon{width:34px}.entry small{display:block;margin:4px 0}.entry .tag{display:none}.search select{font-size:14px}.search input{width:100px;padding:10px}.listhead .primary{font-size:14px;padding:10px 15px;min-height:42px}h1{font-size:23px}.art{height:85%}.hint{font-size:13px}.result h2{font-size:24px}}
+@media(max-width:385px){.mode button{padding:7px 9px}.mode{gap:0}.card{min-height:312px}.focus{padding-bottom:83px}.panelhead .mutebtn{font-size:12px}.word{font-size:10vw}.tools .streak .i{display:none}}
+.word{position:relative}.meaning{background:#f3fbffdc;padding:3px 11px;border-radius:12px}.choice .art{opacity:.72}.art{pointer-events:none}#card:not(.choice):has(.word):not(:has(.fb)){cursor:pointer}.phon{font-family:"DejaVu Sans",Arial,sans-serif}.phon:empty{display:none}
+@media(max-width:760px){.art{height:min(69%,60vw)}.choice .art{height:44%}.focus{padding-bottom:100px}.word.long{font-size:min(8vw,calc(164vw / var(--len)))}.phon{font-size:16px;max-width:100%;overflow-wrap:anywhere}.word{font-size:min(11vw,calc(148vw / var(--len)))}.card .meaning{font-size:17px}.choice .word.long{font-size:min(7.2vw,calc(142vw / var(--len)))}.option{overflow-wrap:anywhere}.sound{flex-shrink:0}.grade{min-height:50px}.hint{line-height:1.4}}
+@media(max-height:750px) and (min-width:761px){.bar{height:62px}main{padding-top:18px}.panelhead{margin:15px 0}.card{min-height:345px}.focus{padding-bottom:84px}.controls{margin:16px 0 10px}.word{font-size:60px}}
+.writing .art{height:min(80%,310px)}.writing .spell{background:white}.writing .focus{padding-bottom:90px}.word{max-width:100%}.option{min-width:0;overflow-wrap:anywhere}.entry .sound{flex-shrink:0}.choice .fb{padding:5px 14px}.choice .focus:has(.fb){padding-bottom:38px}.fb{word-break:break-word}
+@media(max-width:760px){.writing .art{height:min(55%,57vw)}.writing .focus{padding-bottom:74px}.choice .art{height:min(44%,50vw)}.choice .focus:has(.fb){padding-bottom:20px}.card .meaning{font-size:17px;max-width:100%;overflow-wrap:anywhere}}
+.streak{gap:6px;padding:8px 4px}.streak:hover,.undo:hover{color:var(--blue)}.tools{gap:10px}.tools .icon:hover{background:#f3f8ff}
+.week{margin-top:28px}.legend{font-size:14px;color:#236ce5}.legend em{font-style:normal;color:#128777}.graph{display:flex;align-items:end;justify-content:space-around;padding:18px 0 21px;gap:5px}.graph>div{text-align:center;color:var(--muted);font-size:15px}.stick{display:flex;flex-direction:column;justify-content:flex-end;background:#a6b8cc24;height:92px;width:21px;border-radius:6px;overflow:hidden;margin:6px auto}.stick div:first-child{background:#42bea7}.stick div:last-child{background:#307fea}
+.hint{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px}.undo{font-size:14px;gap:4px;margin-left:9px;color:var(--blue);min-height:32px}.undo .i{width:17px;height:17px}.quick{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);flex-wrap:wrap;justify-content:center}.quick button:not(.sound){color:var(--blue);padding:6px 0}.diff{display:grid;gap:2px;text-align:left;white-space:pre-wrap;font-size:16px}.diff b{background:#ffcfcc;border-radius:4px}.diff div+div{color:#087759}.diff div+div b{background:#b9f1de}
+#letters{font-size:15px;font-weight:600;letter-spacing:1px}.feedback{color:#416485;font-size:14px}.fb:has(.diff){display:flex;align-items:center;flex-direction:column;gap:6px}.entry .details{display:block;white-space:normal;text-align:left;width:100%}.details:hover b{color:var(--blue)}.entry .icon{margin:0}.detail h2{font:34px Georgia,serif;overflow-wrap:anywhere;margin:8px 0}.detail p{font-size:17px;margin:16px 0}.detail p.meta{font-size:14px}.history{margin:18px 0 0;display:inline-flex;gap:3px}.history button{padding:7px 15px;font-size:14px}.phon{max-width:100%;overflow-wrap:anywhere}
+.chip,.star,.sound{touch-action:manipulation}.result .row{flex-wrap:wrap;justify-content:center}.result .row button{padding:11px 15px}.focus.result{padding-left:12px;padding-right:12px}.focus.result p{background:#ffffffc9;border-radius:14px;padding:6px 11px;font-size:15px}.card .focus{min-width:0}.phon .sound{flex-shrink:0}.option{flex-wrap:nowrap;line-height:1.5}.option>span{overflow-wrap:anywhere}.option small{font-weight:600}.rating{display:block;font-size:12px;font-weight:400;opacity:.88}.grade{display:flex;flex-direction:column;gap:0;padding:8px}.grade:hover{box-shadow:0 4px 12px -5px currentColor}.primary{min-height:56px}.streak:focus-visible,.icon:focus-visible{outline-offset:1px}
+@media(prefers-reduced-motion:no-preference){.revealed,.fb{animation:enter .2s ease-out}@keyframes enter{from{opacity:.2;transform:translateY(4px)}}}
+@media(max-width:760px){.hint{font-size:13px;gap:1px}.tools{gap:5px}.tools .icon{width:32px}.logo{font-size:19px}.controls{gap:8px}.mode button{min-height:37px}.rating{font-size:12px}.quick{gap:10px}.result .row{gap:7px}.result .row button{padding:10px 14px;min-height:45px;font-size:15px}.card .word{overflow-wrap:anywhere}.card .fb{font-size:15px}.writing .word{font-size:min(10vw,calc(138vw / var(--len)))}.controls{margin-top:16px}.entry .details small{margin:3px 0}.controls .primary{min-height:50px}.mobile{font-size:12px}.diff{font-size:15px}.bar{padding:0 13px}.quick .sound{width:41px;height:41px}.entry .icon{width:36px;height:40px}.entry .sound{width:36px;height:36px}.controls .light{padding:9px 15px}.panelhead .mutebtn{min-height:40px}.writing .focus{padding-inline:16px}.spell{font-size:20px}.streak{gap:3px}.listhead .primary{min-height:43px}.phon{font-size:17px}.focus{gap:10px}.history button{padding:7px 13px}}
+@media(max-width:760px) and (max-height:740px){.bar{height:54px}main{padding-top:12px}.panelhead{margin:11px 0}.track{margin-top:7px}.controls{margin:12px 0 6px}.card{min-height:clamp(280px,46svh,335px)}.cardtop{padding-top:11px}.focus{padding-bottom:80px}.hint{min-height:28px}.undo{min-height:28px}}
+@media(max-width:360px){.logo span{display:none}.bar{padding:0 10px}.mode button{font-size:13px}.panelhead .mutebtn{gap:4px}main{padding-inline:12px}.mobile{display:none}.entry .details small{font-size:13px}}
+.night{color-scheme:dark}.night body{--muted:#afc0d5;--line:#344b65;--blue:#8dc2ff;background:#101d2d;color:#dcecff}.night header,.night .tools .icon,.night nav,.night dialog,.night .list,.night .light,.night .mode .on,.night .key,.night .search input,.night select,.night .option,.night .spell{background-color:#1a2b3f;color:#d8e8ff;border-color:var(--line)}.night .track,.night .mode,.night .icon:hover{background:#273e57}.night .card{background:linear-gradient(#152f50,#254c71 55%,#2e587a);border-color:#335371}.night .art{filter:brightness(.59) saturate(.84)}.night .art use[href="#cloud"]{opacity:.25}.night .star,.night .chip,.night .sound,.night .dhead,.night .chapter:hover{background:#233e5a;color:#dbedff;border-color:#46637c}.night .star.saved,.night .saved{color:#ffcf55}.night .streak,.night .mode button,.night nav button,.night .mutebtn,.night .meter,.night .meta,.night .icon,.night .chapter small,.night .entry small,.night .entry p,.night .option small,.night .phon,.night .tag{color:#b6cce3}.night .entry b,.night .word,.night .meter strong,.night .meaning,.night .result p{color:#f3f9ff}.night .meaning,.night .result p{background:#1c3852e8}.night .mode .on,.night nav .on,.night .inside a,.night .legend{color:#9ec9ff}.night .legend em{color:#64dca9}.night .grade.yes{background:#17413e;color:#91ebce;border-color:#316c63}.night .grade.no{background:#472d39;color:#ffb8b4;border-color:#7a4751}.night .grade.maybe{background:#413926;color:#f9d99c;border-color:#7c6839}.night .option.correct small,.night .option.wrong small{color:inherit}.night .setting,.night .entry,.night .chapter{border-color:var(--line)}.night .card .word,.night .focus h2{text-shadow:0 1px 5px #123454}.night .primary{background:#2065ca}.night .chip .i,.night .chip{color:#d4eaff}
+@media(max-width:760px){
+ .choice .focus{gap:6px;padding:7px 12px 38px}.choice .options{gap:6px;margin-top:3px}.choice .option{font-size:15px;line-height:1.42;padding:9px 11px;min-height:42px}
+ .choice .focus:has(.fb){padding-bottom:10px}.choice .fb{font-size:14px;margin:0}
+ .choice .word{font-size:31px}.choice .sound{width:34px;height:34px}.choice .phon{font-size:16px}.card .phon{position:relative;z-index:1}
+ .hint{position:relative}.night .card .phon{color:#dff1ff}.controls,.hint{scroll-margin-bottom:calc(75px + env(safe-area-inset-bottom))}
+}
+@media(max-width:760px) and (max-height:740px){
+ .choice .focus{gap:5px}.choice .options{gap:5px}.choice .option{padding:7px 9px;min-height:40px}
+ .choice .word{font-size:29px}.choice .cardtop{padding-top:9px}
+ .writing .focus:has(.fb){padding-bottom:36px}.writing .fb{background:#fff4f1!important}
+}
+.night .entry .icon.saved,.night .detail .saved{color:#ffcc68}.night .streak .i{color:#ffa751}.night .key{color:#cee2ff}
+[hidden]{display:none!important}
+.audioPrompt{display:flex;align-items:center;justify-content:center;flex-direction:column;max-width:100%;gap:10px}
+.listenKeys{display:flex;gap:11px;align-items:center;justify-content:center}
+.hear,.slow{font-size:16px;border-radius:26px;padding:12px 19px}
+.hear{background:#206be0;color:white;box-shadow:0 4px 10px #1c68d429}
+.hear .i{width:23px;height:23px}.hear:hover{background:#175bc9}
+.slow{border:1px solid #bad5f3;color:#135abd;background:#ffffffbd}
+.night .slow{background:#244469;color:#d4eaff;border-color:#446b97}
+.clue{font-size:14px;color:var(--blue);padding:7px 10px}
+.listenClue{background:#ffffffc9;color:#123450;padding:6px 12px;border-radius:10px;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+.night .listenClue{background:#15365c;color:#e7f6ff}
+.dictation .focus{gap:15px}.dictation .quick{gap:17px}.dictation .quick>.sound{display:none}
+.report{margin-top:25px}.report .entry .needs{color:#b94937}.night .report .entry .needs{color:#ffb8a2}
+.report .mutebtn,.exportbar .mutebtn{color:var(--blue)}.exportbar{margin-top:12px}
+.report .entry b,.report .entry p{display:block}.report .entry small{margin-left:0}
+.report .entry .meta{display:block;margin-top:7px}.report .details{cursor:pointer}
+.todayAgain{margin-top:12px}.dictation .spell{border:1px solid #7ba9d5}.night .dictation .spell{border-color:#4a759f}
+.option:disabled.correct,.option:disabled.wrong{font-weight:600}.option:disabled:not(.correct):not(.wrong){opacity:.8}
+@media(max-width:760px){.panelhead .mode{gap:1px;padding:3px;flex:1;max-width:390px}.panelhead .mode button{padding-inline:3px;flex:1;font-size:14px}
+.panelhead{gap:10px}.panelhead .mutebtn{min-width:40px;gap:4px}.panelhead .mutebtn .orderText{display:none}.panelhead .mutebtn .miniorder{display:inline}.panelhead .mutebtn .i{width:17px}
+.dictation .focus{gap:12px;padding-bottom:70px}.dictation .quick{font-size:14px;margin-top:-3px}.dictation .spell{max-width:94%}
+.dictation .audioPrompt{gap:5px}.hear,.slow{padding:10px 16px;font-size:15px;min-height:45px}
+.report{margin-top:15px}.todayAgain{font-size:15px}.mode button{touch-action:manipulation}.list .entry .details{padding:0}
+}
+@media(max-width:360px){.panelhead{gap:5px}.panelhead .mode button{font-size:13px}.panelhead .mutebtn .i{display:none}.panelhead .mutebtn{min-width:37px}.dictation .focus{padding:10px 10px 53px}.hear,.slow{padding:9px 13px}.listenKeys{gap:7px}}
+@media(min-width:761px){.miniorder{display:none}.report .entry b,.report .entry small{display:inline}.report .entry small{margin-left:12px}}
+#sourceState:not(:empty){padding:6px 14px;color:var(--muted);font-size:14px;text-align:center}#sourceState button{font-weight:600;color:var(--blue);padding:5px}</style></head><body>
+<header><div class="bar"><button class="logo" onclick="home()" aria-label="词屿首页"><svg viewBox="0 0 46 40" width="44" height="40" aria-hidden="true"><circle cx="32" cy="10" r="7" fill="#ffb657"/><path d="M2 28 17 6q2-3 4 0l13 20z" fill="#2465d7"/><path d="M19 23 30 14 44 29H15z" fill="#36b3c6"/><path d="M2 29q8-6 20-1t22-1v7q-11 6-22 1T2 36" stroke="white" stroke-width="2" fill="#2677ea"/></svg>词屿<span>IELTS</span></button><nav id="nav"></nav><div id="tools" class="tools"></div></div></header>
+<div id="sourceState" role="status"></div><div id="warning"></div><main id="app"></main><dialog id="dlg"></dialog><div id="msg" class="toast" hidden role="status"></div><input id="upload" type="file" accept=".json,application/json" hidden>
+<script>
+const basic=[
+['atmosphere','n. 大气；氛围','/ˈætməsfɪə/'],['hydrosphere','n. 水圈','/ˈhaɪdrəsfɪə/'],['lithosphere','n. 岩石圈','/ˈlɪθəsfɪə/'],['oxygen','n. 氧，氧气','/ˈɒksɪdʒən/'],['oxide','n. 氧化物','/ˈɒksaɪd/'],['carbon dioxide','n. 二氧化碳','/ˌkɑːbən daɪˈɒksaɪd/'],['hydrogen','n. 氢，氢气','/ˈhaɪdrədʒən/'],['core','n. 地核；中心部分','/kɔː/'],['crust','n. 地壳；硬壳','/krʌst/'],['mantle','n. 地幔；覆盖层','/ˈmæntl/'],
+['longitude','n. 经度','/ˈlɒŋɡɪtjuːd/'],['latitude','n. 纬度','/ˈlætɪtjuːd/'],['horizon','n. 地平线；眼界','/həˈraɪzn/'],['altitude','n. 海拔；高度','/ˈæltɪtjuːd/'],['disaster','n. 灾难；惨败','/dɪˈzɑːstə/'],['mishap','n. 意外的小事故','/ˈmɪshæp/'],['catastrophic','adj. 后果极其严重的','/ˌkætəˈstrɒfɪk/'],['calamity','n. 大灾祸','/kəˈlæməti/'],['endanger','v. 使陷入危险','/ɪnˈdeɪndʒə/'],['jeopardise','v. 危及，损害','/ˈdʒepədaɪz/'],
+['destructive','adj. 有破坏力的','/dɪˈstrʌktɪv/'],['El Niño','n. 厄尔尼诺现象','/el ˈniːnjəʊ/'],['greenhouse','n. 暖房，温室','/ˈɡriːnhaʊs/'],['phenomenon','n. 现象；非凡的人或事物','/fəˈnɒmɪnən/'],['pebble','n. 小圆石','/ˈpebl/'],['magnet','n. 磁铁；有吸引力的事物','/ˈmæɡnət/'],['ore','n. 矿石','/ɔː/'],['mineral','n. 矿物；矿物质','/ˈmɪnərəl/'],['marble','n. 大理石；玻璃弹珠','/ˈmɑːbl/'],['quartz','n. 石英','/kwɔːts/'],
+['granite','n. 花岗岩','/ˈɡrænɪt/'],['gust','n. 一阵强风','/ɡʌst/'],['breeze','n. 微风；轻而易举的事','/briːz/'],['monsoon','n. 季风；雨季','/ˌmɒnˈsuːn/'],['gale','n. 大风，烈风','/ɡeɪl/'],['hurricane','n. 飓风','/ˈhʌrɪkən/'],['tornado','n. 龙卷风','/tɔːˈneɪdəʊ/'],['typhoon','n. 台风','/taɪˈfuːn/'],['volcano','n. 火山','/vɒlˈkeɪnəʊ/'],['erupt','v. 火山喷发；突然爆发','/ɪˈrʌpt/']
+]
+const srcKey='wordcove_csv_77c83600', chapters=['全部章节','自然地理'],words=basic.map(x=>[...x,[1]])
+function parseDeck(csv){
+ const fixes={"core": "n. 核心；地核；果核", "pole": "n. 地极；杆", "current": "n. 水流，气流；潮流 adj. 当前的", "flat": "adj. 平坦的 n. 公寓", "range": "n. 范围；山脉 v. 变动", "mould": "n. 霉菌；模具 v. 发霉；塑造", "field": "n. 田地；领域", "trunk": "n. 树干；象鼻；躯干", "root": "n. 根；词根；根源", "absorb": "v. 吸收；理解，掌握", "cricket": "n. 蟋蟀；板球", "bear": "n. 熊 v. 忍受；承担；生育", "swallow": "n. 燕子 v. 吞咽", "harness": "n. 挽具 v. 控制，利用", "motion": "n. 运动；提议 v. 示意", "item": "n. 项目，条目；一件物品", "hydrosphere": "n. 水圈，地球上所有水体的总称", "pitch": "n. 球场；音高；沥青 v. 投掷", "crew": "n. 全体机组人员；全体船员；工作组", "shade-tolerant": "adj. 耐阴的", "oxygen": "n. 氧；氧气", "nitrogen": "n. 氮；氮气", "hydrogen": "n. 氢；氢气", "mishap": "n. 小事故；不幸的小事", "flash": "v. 闪现；快速发送 n. 闪光；闪光灯", "junior": "adj. 年纪较小的；职位较低的 n. 美国大学或高中的三年级学生", "coed": "adj. 男女同校的 n. 男女同校大学的女生", "sewerage": "n. 污水处理系统；排污工程", "memorandum": "n. 备忘录，便笺", "convict": "v. 判定有罪 n. 已决犯"}
+ let out=[],map=new Map(),titles=['全部章节']
+ let fields=[],field='',quote=false
+ for(const char of csv+'\n'){
+  if(char==='"'){quote=!quote;continue}
+  if(char==='\r')continue
+  if(!quote&&(char===','||char==='\n')){
+   fields.push(field);field=''
+   if(char===',')continue
+   let [name,gloss,id,label,ipa]=fields;fields=[]
+   if(!name||name==='word'&&gloss==='meaning')continue
+   if(!/^[a-zA-Z '-]+$/.test(name)||!gloss||!label||!Number.isInteger(+id)||+id<1||+id>22)throw Error('invalid data')
+   name=name==='El Nino'?'El Niño':['FALSE','Trench','Camouflage'].includes(name)?name.toLowerCase():name
+   const n=Number(id);titles[n]=label.trim().split(/\s+/).pop()
+   if(!/^[一-龥]+$/.test(titles[n]))throw Error('invalid chapter')
+   let m=(Object.prototype.hasOwnProperty.call(fixes,name)?fixes[name]:gloss.replaceAll('\n','').trim()).replace(/(^|[^a-zA-Z一-龥])(n|v|adj|adv|vt|vi)\.(?=[^\s])/g,'$1$2. ').replace(/([一-龥])\s+(?=[一-龥])/g,'$1').replaceAll('......','……')
+   if(map.has(name)){let el=map.get(name);el[3].push(n);if(m!==el[1])el[1]+=' / '+m}
+   else{let row=[name,m,ipa.trim()||(name==='short-day'?'/ˌʃɔːt ˈdeɪ/':'/ˈʃeɪd ˌtɒlərənt/'),[n]];out.push(row);map.set(name,row)}
+  }else field+=char
+ }
+ if(out.length!==3592||titles.length!==23||basic.some((v,i)=>v[0]!==out[i][0]))throw Error('unexpected word list')
+ return [titles,out]
+}
+function setDeck(pair){chapters.splice(0,chapters.length,...pair[0]);words.splice(0,words.length,...pair[1])}
+try{let cached=localStorage.getItem(srcKey);if(cached)setDeck(parseDeck(cached))}catch{}
+
+const $=id=>document.getElementById(id),app=$('app'),dlg=$('dlg'),all=words.map((_,i)=>i),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const icons={
+download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+moon:'<path d="M21 13A9 9 0 1 1 11 3 7.5 7.5 0 0 0 21 13Z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+undo:'<path d="M9 5 3 11l6 6M3 11h12a5 5 0 0 1 0 10h-2"/>',
+cards:'<rect x="5" y="7" width="16" height="13" rx="2"/><path d="M2 15V5q0-2 2-2h13M10 13h6m-6 3h3"/>',
+book:'<path d="M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5q-6-2-10 1Zm0 0v14"/>',
+learn:'<path d="M2 9 12 4l10 5-10 5zM6 12v5q6 5 12 0v-5m4-3v7"/>',
+star:'<path d="m12 2 3.1 6.35 7 1.01-5.05 4.94 1.2 6.99L12 18l-6.25 3.29 1.2-6.99L1.9 9.36l7-1.01z"/>',
+wrong:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18m4-12 4 4m0-4-4 4"/>',
+sound:'<path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+check:'<path d="m7 12 3 3 7-7"/><rect x="3" y="3" width="18" height="18" rx="4"/>',
+pen:'<path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM14 5l5 5M14 21h7"/>',
+settings:'<circle cx="12" cy="12" r="3.2"/><path d="M10 2h4l.7 2.6 2.1.9 2.4-1.2 2.3 3.5-1.9 2.1v3.9l1.9 2.1-2.3 3.6-2.6-1-2 .8L14 22h-4l-.7-2.7-2.1-.9-2.5 1.1-2.3-3.6 1.9-2.1V10L2.4 7.8l2.3-3.5 2.5 1.2 2.1-.9z"/>',
+down:'<path d="m6 9 6 6 6-6"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',
+fire:'<path d="M9 3q6 3 6 9 3-1 3-5 4 5 1 11a8 8 0 0 1-14-7q1-3 3-4 0 4 2 4 2-4-1-8Z"/>',
+shuffle:'<path d="M3 6h2q3 0 5 3m4 6q2 3 5 3h2m-3-3 3 3-3 3M3 18h2C12 18 11 6 19 6h2m-3-3 3 3-3 3"/>',
+review:'<path d="M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l3 2"/>',
+target:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/>'
+}
+const icon=n=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+icons[n]+'</svg>'
+function scene(){
+let seed=195;function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+let ripples='',trees=''
+for(let j=0;j<215;j++){let x=rnd()*900,y=386+rnd()*96; ripples+='<path d="M'+x+' '+y+'h'+(4+rnd()*53)+'" stroke="'+(rnd()>.27?'#fff':'#268bbb')+'" opacity="'+(.12+rnd()*.52)+'" stroke-width="'+(rnd()*1.9+.5)+'" stroke-linecap="round"/>'}
+function tree(x,y,s,f){return '<path fill="'+f+'" transform="translate('+x+' '+y+') scale('+s+')" d="M0 0h2v-6l9 1-6-9 4 1-6-10 3 1-6-16-5 16 2-1-5 10 4-1-7 9 11-1Z"/>'}
+for(let j=0;j<55;j++){let x=rnd()*157;trees+=tree(x,354+x*.24+rnd()*6,rnd()*.85+.35,'#317f8c')}
+for(let j=0;j<45;j++){let x=805+rnd()*100;trees+=tree(x,364-(x-805)*.34+rnd()*8,rnd()*1.1+.4,'#286778')}
+return `<svg class="art" viewBox="0 0 900 480" preserveAspectRatio="none" aria-hidden="true"><defs>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#99e1ee"/><stop offset="1" stop-color="#42aedf"/></linearGradient><linearGradient id="cliff" x2="0.35" y2="1"><stop stop-color="#428da2"/><stop offset="1" stop-color="#1d516e"/></linearGradient>
+<g id="gull" fill="none" stroke="#396895" stroke-width="2.6" stroke-linecap="round"><path d="M-15-4Q-6-6 0 2 5-6 16-7"/></g>
+<path id="cloud" d="M0 0q4-21 33-17 2-24 27-19 6-50 53-51 51-3 61 51 25-6 34 17 29-1 38 19z" fill="white"/></defs>
+<g opacity=".78"><use href="#cloud" transform="translate(-99 223) scale(1.15 .9)"/><use href="#cloud" transform="translate(90 223) scale(.55 .36)"/><use href="#cloud" transform="translate(693 274) scale(1.15 1)"/><use href="#cloud" transform="translate(635 274) scale(.56 .36)"/></g>
+<use href="#gull" transform="translate(691 137) rotate(-8) scale(.85)"/><use href="#gull" transform="translate(723 158) rotate(7) scale(.55)"/><use href="#gull" transform="translate(657 165) scale(.43)"/>
+<path fill="#cce7f2" d="M0 287 78 307 108 300 194 333 242 324 308 351 352 345 412 367 516 360 582 331 605 334 642 313 686 330 756 283 817 310 900 280V392H0Z"/>
+<path fill="#9dd2e9" d="m0 269 63 10 124 68 49 1 44 14 52 1 88 22h38l114-28 81-8 95-46 69 12 83-24v103H0z"/>
+<path fill="#73b4d7" d="m0 298 42 3 95 38 68 13 34 19 46 7 15 10H0zm900-24-78 26-90 34-76 36-95 15h339z"/>
+<path fill="url(#sea)" d="M0 383H900V480H0z"/><path d="M0 383H900" stroke="#fff" stroke-width="3"/>
+${ripples}
+<path fill="#ffffff7a" d="m297 403 175-9-72 9 90 4-210 2zm-92 33 105-3 18 2-36 2 89 6z"/>
+<g transform="translate(306 393)"><path d="M-27 0H23l-9 7h-32Z" fill="#163f66"/><path d="M1-58V1" stroke="#37647d" stroke-width="2"/><path d="M-2-54v49h-24Z" fill="white"/><path d="M5-43v38h18Z" fill="#f89b54"/><path d="M1-58h14l-14 6z" fill="#e96647"/><path d="M-19 12h33m-25 5h19m-23 6H0" stroke="white" opacity=".88" stroke-width="2.5"/></g>
+<path d="m0 331 88 27 27 12 64 18 20 12 29 9H0z" fill="#417f9d"/>
+${trees}
+<path d="M0 332 71 358 127 373 169 397 203 401 215 413H0Z" fill="url(#cliff)"/><path d="m0 332 71 26 56 15 42 24-73-16-61-23L0 355z" fill="#65b29b"/>
+<path d="M900 311 819 338 781 351 745 355 705 374 678 381 662 398 628 403 609 417 713 422 762 410H900Z" fill="url(#cliff)"/>
+<path d="M900 307 818 335 766 337 729 347 704 369 681 376 661 397 736 368 788 365 837 346 900 355Z" fill="#6abb9c"/>
+<path d="m687 390 37-16-29 36-40 2zm60-12 23-4-23 21-31 16zm57-5 53-22-9 24-58 21" fill="#5f9eae"/>
+<g transform="translate(752 344)"><path d="M-17 0 -10-74H10L18 0Z" fill="#fffef6"/><path d="M6-73 12 0H19L10-73Z" fill="#cbdee3"/><path d="M-11-62H12L14-43H-13ZM-15-28H16L17-13H-16Z" fill="#f2694c"/><path d="M-16-74H16M0-109v11" stroke="#254966" stroke-width="3"/><rect x="-9" y="-94" width="18" height="18" fill="#ffcd69" stroke="#254966" stroke-width="3"/><path d="M-15-94 0-106 15-94Z" fill="#c85340"/><path d="M-3 0v-10q3-5 6 0V0M-2-56h4v8h-4" fill="#315b73"/><path d="M-16-74v-9h32v9m-16 0v-20" stroke="#274a71" stroke-width="1.7" fill="none"/></g>
+<path d="M774 339v-24h34v22Z" fill="#fffcf3"/><path d="m770 317 11-14h20l11 14z" fill="#eb7152"/><path d="M782 339v-14h6v13m7-14h7v7h-7z" fill="#34617b"/>
+<path d="M0 389 83 400 96 419 157 438 186 481H0zm900-8-45 18-21 33-47 4-55 44H900Z" fill="#194867"/>
+${[[-1,428,3],[29,424,2.3],[63,451,2.5],[88,445,1.5],[116,466,1.6],[153,485,1.2],[899,429,3.1],[868,430,2.7],[845,444,1.7],[818,465,2.25],[787,474,1.5],[753,490,1.1]].map(([x,y,s])=>tree(x,y,s,'#154960')).join('')}
+<path d="M0 419q42-4 66 22 35-11 59 22l52 17H0zm900-1-39 10-16 25-52 5-42 22h149z" fill="#257c7d"/></svg>`}
+const art=scene(),key="wordcove_v1",date=()=>{let d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
+const fresh=()=>({v:1,records:{},days:{},stars:{},goal:20,mode:0,ch:0,auto:false,accent:'en-GB',random:false,queue:null,speed:.86,dark:false})
+let s=fresh(),page=0,q='',filter=0,pn=0,reveal=false,mark=null,opts=[],toastTimer,activeDay=date(),historyMode=0
+try{let a=JSON.parse(localStorage.getItem(key));if(a?.v===1)s={...fresh(),...a}}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('warning').textContent='当前浏览器无法保存进度，离开前请在设置中导出备份。'}}
+function toast(t){$('msg').textContent=t;$('msg').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('msg').hidden=true,2100)}
+const rec=i=>s.records[i],byCh=c=>all.filter(i=>!c||words[i][3].includes(c)),due=()=>all.filter(i=>rec(i)?.next<=date()).sort((a,b)=>rec(a).next-rec(b).next),today=()=>s.days[date()]||{n:0,r:0},num=n=>String(n).padStart(2,'0')
+function shuffle(ar){for(let i=ar.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ar[i],ar[j]]=[ar[j],ar[i]]}return ar}
+function streak(){let d=date(),n=0;if(!s.days[d])d--;while(s.days[d--])n++;return n}
+function resetView(){mark=null;reveal=false;opts=[]}
+function batch(kind='new',ids=null){
+ let a=ids|| (kind==='new'?byCh(s.ch).filter(i=>!rec(i)):due())
+ if(s.random)shuffle(a)
+ s.queue={kind,ids:a.slice(0,kind==='new'?Math.max(0,s.goal-today().n):kind==='again'?100:50),pos:0,score:0,day:date()}
+ resetView();page=0;save()
+}
+function home(){if(!waiting)go(0)}
+function go(n){if(window.speechSynthesis) speechSynthesis.cancel();if(n!==page){q='';filter=0;pn=0;historyMode=0}page=n;render();window.scrollTo(0,0)}
+function start(kind,ids){if(kind!=='new')rememberNew();else s.savedSet=null;batch(kind,ids);go(0);playCurrent()}
+function shell(){
+ $('nav').innerHTML=['学习','词库','错词本','收藏'].map((n,i)=>`<button class="${i===page?'on':''}" onclick="go(${i})">${icon(['learn','book','wrong','star'][i])}${n}</button>`).join('')
+ $('tools').innerHTML=`<button class="row streak" aria-label="查看学习记录" onclick="stats()">${icon('fire')}连续 ${streak()} 天</button><button class="icon" aria-label="${s.dark?'浅色模式':'夜间模式'}" onclick="night()">${icon(s.dark?'sun':'moon')}</button><button class="icon" aria-label="学习设置"  onclick="settings()">${icon('settings')}</button>`
+}
+function speak(i,speed){
+ if(!window.speechSynthesis || !window.SpeechSynthesisUtterance)return toast('当前浏览器不支持朗读，请用 Safari 或 Chrome 打开')
+ speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(words[i][0]);u.lang=s.accent;u.rate=speed||s.speed||.86;let voices=speechSynthesis.getVoices();let v=voices.find(v=>v.lang.replace('_','-')===s.accent)||voices.find(v=>v.lang.startsWith('en'));if(v)u.voice=v
+ u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))toast('朗读不可用，请检查系统英语语音包和网络')};speechSynthesis.speak(u)
+}
+function sound(i){return `<button class="sound" onclick="speak(${i})" aria-label="播放发音">${icon('sound')}</button>`}
+function star(i,cls='star'){return `<button class="${cls} ${s.stars[i]?'saved':''}" aria-label="${s.stars[i]?'取消收藏':'收藏单词'}" aria-pressed="${!!s.stars[i]}" onclick="toggleStar(${i},this)">${icon('star')}</button>`}
+function toggleStar(i,btn){if(s.stars[i])delete s.stars[i];else s.stars[i]=1;save();if(dlg.open){btn.outerHTML=star(i,'icon');if(page)listBody();else render();return}if(page===3)listBody();else btn.outerHTML=star(i,page?'icon':'star');toast(s.stars[i]?'已加入收藏':'已取消收藏')}
+function mode(n){if(mark||s.mode===n)return;s.mode=n;softReset()}
+function render(auto=false){
+ if(s.queue?.pending){mark=s.queue.pending.mark;opts=s.queue.pending.opts}
+ theme();shell();if(page)return list()
+ if(!s.queue||s.queue.day!==date())batch()
+ let b=s.queue,i=b.ids[b.pos],isnew=b.kind==='new',count=today().n,total=s.goal,done=i===undefined,steps=due().length
+ let labels={review:'到期复习',errors:'错词重练',stars:'收藏练习',custom:'词库练习',extra:'加练新词',again:'再练一轮'}
+ let status=isnew?'今日新词':labels[b.kind]
+ let now=isnew?count:b.pos+(mark?1:0),goal=isnew?total:b.ids.length
+ app.innerHTML=`<div class="spread"><div class="meter">${icon('target')}${status} <strong>${now}</strong> / ${goal}</div>${isnew?`<button class="mutebtn" onclick="review()">${icon('review')}待复习 ${steps} 词</button>`:'<button class="mutebtn" onclick="resumeNew()">返回今日学习</button>'}</div><div class="track"><div style="width:${Math.min(100,100*now/Math.max(1,goal))}%"></div></div>
+ <div class="spread panelhead"><div class="mode">${['单词卡','选释义','练拼写','听写'].map((m,k)=>`<button ${mark?'disabled':''} class="${s.mode===k?'on':''}" onclick="mode(${k})">${icon(['cards','check','pen','sound'][k])}${m}</button>`).join('')}</div>
+ <button class="mutebtn" ${mark?'disabled':''} onclick="switchOrder()">${icon('shuffle')}<span class="orderText">${s.random?'随机顺序':'顺序学习'}</span><span class="miniorder">${s.random?'乱序':'顺序'}</span></button></div>
+ <div id="body"></div>`
+ if(done)return finish()
+ let [w,m,p,cs]=words[i],c=(isnew||b.kind==='extra')&&s.ch?s.ch:cs[0],sp=s.mode>=2,mc=s.mode===1,listen=s.mode===3
+ let front=`<h1 class="word ${w.length>11?'long':''}" style="--len:${w.length}">${esc(w)}</h1><div class="phon">${esc(p)}${sound(i)}</div>`
+ if(mc&&!opts.length){
+  let pool=shuffle(byCh(c)),taken=new Set([m]);opts=[i]
+  for(let j of pool){if(taken.has(words[j][1]))continue;taken.add(words[j][1]);opts.push(j);if(opts.length===4)break}shuffle(opts)
+ }
+ let content=sp?`<div class="meaning">${esc(m.replace(/[（(]\s*=.*?[）)]/g,'').replace(new RegExp('\\b'+w+'\\b','ig'),'…'))}</div>${mark?front:`<div class="quick">${sound(i)}<span>${w.replace(/[^a-zñ]/gi,'').length} 个字母</span><button id="letters" onclick="hintWord(${i})">首字母提示</button></div><input id="spell" maxlength="52" enterkeyhint="done" class="spell" aria-label="拼写单词" placeholder="输入英文" autocorrect="off" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en">`}`:front
+ if(listen&&!mark)content=listenPrompt(i)+content.slice(content.indexOf('<div class="quick">'))
+ if(!s.mode&&reveal)content+=`<div class="meaning revealed">${esc(m)}${variants(i).length?'<div class="meta">也可拼作 '+esc(variants(i).join(' / '))+'</div>':''}</div>`
+ if(mc)content+='<div class="options">'+opts.map((j,k)=>`<button class="option ${mark?j===i?'correct':j===mark.guess?'wrong':'':''}" ${mark?'disabled':''} onclick="answer(${j})"><small>${'ABCD'[k]}</small><span>${esc(words[j][1])}</span></button>`).join('')+'</div>'
+ if(mark){
+  let detail=mark.ok?(sp&&norm(mark.guess)!==norm(w)?'拼写正确 · '+esc(mark.guess)+' 也是正确拼法':'回答正确'):(sp&&mark.guess?diffSpelling(i,mark.guess):'')+'已加入错词本'
+  content+=`<div role="status" class="fb ${mark.ok?'correct':'wrong'}">${detail}</div>`
+ }
+ let action=mark?`<button class="primary wide" onclick="next()">${b.pos+1===b.ids.length?'查看本组结果':'下一个'}<span class="key">Enter</span></button>`:sp?`<button class="light" onclick="answer(null)">不会</button><button class="primary wide" onclick="spell()">检查拼写<span class="key">Enter</span></button>`:mc?'':reveal?`<button class="grade no" onclick="rate(0)">不认识<span class="rating">本组后重练</span></button><button class="grade maybe" onclick="rate(1)">有点模糊<span class="rating">加入错词本</span></button><button class="grade yes" onclick="rate(2)">认识<span class="rating">${rec(i)&&!rec(i).bad&&rec(i).next>date()?'保持计划':(rec(i)&&!rec(i).bad?[1,2,4,7,15,30,30][rec(i).stage]:1)+' 天后复习'}</span></button>`:`<button class="primary wide" onclick="flip()">查看释义<span class="key">空格</span></button>`
+ let info=mark?'按 Enter 继续':sp?'空格与连字符也要写对':mc?'按数字键 1 – 4 选择答案':reveal?'按 1、2、3 选择熟悉程度':'按空格键或点击卡片查看释义'
+ $('body').innerHTML=`<section class="card ${listen&&!mark?'dictation':''} ${sp?'writing':''} ${mc?'choice':''}" id="card">${art}<div class="cardtop"><button class="chip" onclick="pick()">${icon('book')}第 ${num(c)} 章 · ${chapters[c]}${icon('down')}</button>${star(i)}</div><div class="focus">${content}</div></section>
+ ${action?'<div class="controls">'+action+'</div>':''}<div class="hint" style="margin-top:${action?0:15}px"><span class="desktop">${info}　·　</span>本组第 ${b.pos+1} / ${b.ids.length} 词<span class="mobile">${sp&&!mark?' · 注意空格':''}</span>${undoLink()}</div>`
+ if(innerWidth<=760&&(mark||reveal)){
+   let end=app.querySelector('.hint'),limit=innerHeight-($('nav').offsetHeight+8)
+   if(end&&end.getBoundingClientRect().bottom>limit)end.scrollIntoView({block:'nearest'})
+ }
+ if(!s.mode)$('card').onclick=e=>{if(!e.target.closest('button'))flip()}
+ if(sp&&!mark&&innerWidth>760)$('spell').focus({preventScroll:true})
+ if(auto&&!mark&&(listen||s.auto&&!sp))speak(i)
+}
+function flip(){if(s.mode!==0)return;reveal=!reveal;render()}
+function spell(){let val=$('spell').value.trim();if(!val)return toast('请先输入单词，或选择「不会」');answer(val)}
+const norm=w=>w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').replace(/[’‘]/g,"'").replace(/[‐–—]/g,'-')
+function answer(guess){if(mark)return;let b=s.queue,i=b.ids[b.pos],ok=guess!==null&&(s.mode===1?guess===i:valid(i,guess));mark={ok,guess};b.pending={mark,opts};record(ok?2:0,true);render();if(s.auto&&s.mode>=2)speak(i)}
+function record(n,pending=false){
+ let b=s.queue,i=b.ids[b.pos],old=rec(i),d=date()
+ b.undo={day:d,id:i,old:old||null,daily:s.days[d]?{...s.days[d]}:null,score:b.score,pos:b.pos,mode:s.mode}
+ b.undo.wasToday=todayGroup().includes(i)
+ stampDaily(i)
+ let e=s.days[d]??={n:0,r:0}
+ if(!old)e.n++;else e.r++
+ let wrong=n!==2,stage=wrong?0:!old||old.bad?1:old.next<=d?Math.min(6,old.stage+1):old.stage
+ let nextDay=wrong?d:old&&!old.bad&&old.next>d?old.next:d+[0,1,2,4,7,15,30][stage]
+ s.records[i]={stage,next:nextDay,bad:wrong,errors:(old?.errors||0)+(wrong?1:0)}
+ b.score+=wrong?0:1;if(pending)save();else advance()
+}
+function next(){if(mark)advance()}
+function advance(){if(innerWidth<=760)window.scrollTo(0,0);if(window.speechSynthesis)speechSynthesis.cancel();s.queue.pos++;delete s.queue.pending;resetView();save();render(true)}
+function rate(n){if(reveal&&!s.mode)record(n)}
+function finish(){
+ let b=s.queue,n=b.ids.length,rest=byCh(s.ch).filter(i=>!rec(i)),bad=b.ids.filter(i=>rec(i)?.bad),title=n?'本组已完成':today().n>=s.goal?'今日目标已完成':'所选章节已学完'
+ let summary=n?'本组答对 '+b.score+' / '+n+' 词':'今日已学 '+today().n+' 个新词'
+ $('body').innerHTML=`<section class="card">${art}<div class="focus result" style="padding-bottom:98px"><h2>${title}</h2><p>${summary} · ${bad.length?'本组待巩固 '+bad.length+' 词':'待复习 '+due().length+' 词'}</p><div class="row">${due().length?'<button class="primary" onclick="retry()">'+(bad.length?'只练本组错词':'开始复习')+'</button>':''}<button class="${due().length?'light':'primary'}" onclick="more()">${rest.length?'继续学新词':'切换章节'}</button></div></div></section>
+ <div class="controls">${n?'<button class="light" onclick="repeatSet()">再练一轮</button>':''}<button class="light" onclick="go(2)">查看错词本</button></div><div class="hint">${undoLink()}</div>${n?recap():''}`
+}
+function repeatSet(){start('again',s.queue.ids.slice())}
+function more(){let rest=byCh(s.ch).filter(i=>!rec(i));if(!rest.length)return pick();if(today().n<s.goal)resumeNew();else start('extra',(s.random?shuffle(rest):rest).slice(0,s.goal))}
+function review(){if(due().length)return start('review');let dates=Object.values(s.records).map(r=>r.next);toast(dates.length?'今天已没有到期词，下一次复习在 '+(Math.min(...dates)-date())+' 天后':'还没有待复习词，先学几个新词吧')}
+function list(){
+ const count=page===1?all.length:page===2?all.filter(i=>historyMode?rec(i)?.errors:rec(i)?.bad).length:Object.keys(s.stars).length
+ app.innerHTML=`<div class="spread listhead"><div><h1>${['','全部词库','错词本','我的收藏'][page]}</h1><div class="meta">${page===1?'已学 '+Object.keys(s.records).length+' / '+count+' 词':count+' 个词'}</div></div><button class="primary" id="practice" onclick="practice()">开始练习</button></div>
+  ${page===2?`<div class="mode history"><button class="${historyMode?'':'on'}" onclick="wrongTab(0)">待巩固</button><button class="${historyMode?'on':''}" onclick="wrongTab(1)">全部错词记录</button></div>`:''}
+ <div class="search"><input id="search"  type="search" placeholder="搜索英文或中文" aria-label="搜索词库"><select id="f" aria-label="筛选章节">${chapters.map((c,i)=>`<option value="${i}" ${filter===i?'selected':''}>${i?num(i)+' · ':''}${c}</option>`).join('')}</select></div><div id="results"></div>`
+ $('search').value=q;$('search').oninput=e=>{q=e.target.value;pn=0;listBody()};$('f').onchange=e=>{filter=+e.target.value;pn=0;listBody()};listBody()
+}
+function matches(){let v=norm(q);return byCh(filter).filter(i=>(page===1||page===2&&(historyMode?rec(i)?.errors:rec(i)?.bad)||page===3&&s.stars[i])&&(!v||norm(words[i][0]+' '+words[i][1]).includes(v)))}
+function listBody(){
+ let ids=matches();if(page===2)ids.sort((a,b)=>rec(b).errors-rec(a).errors);let n=ids.length,last=Math.max(0,Math.ceil(n/25)-1)
+ pn=Math.min(last,pn);$('practice').disabled=!n;$('practice').textContent='练习本页'+(n?' '+(Math.min(n-pn*25,25)):'')
+ if(page===3)app.querySelector('.meta').textContent=Object.keys(s.stars).length+' 个词'
+ let lines=ids.slice(pn*25,pn*25+25).map(i=>{
+ let [w,m,p,c]=words[i],r=rec(i)
+ return `<div class="entry"><div><button class="details" onclick="showDetail(${i})"><b>${esc(w)}</b><small>${esc(p)}</small><p>${esc(m)}</p><span class="meta">${c.map(c=>chapters[c]).join(' · ')}${page===2?' · 累计错 '+r.errors+' 次':''}</span></button></div><span class="tag">${!r?'未学':r.next<=date()?'待复习':(r.next-date())+' 天后复习'}</span>${sound(i)}${star(i,'icon')}</div>`
+ }).join('')
+ $('results').innerHTML=n?`${exportBar(n)}<div class="list">${lines}</div><div class="row pager"><button class="light" onclick="turn(-1)" ${pn?'':'disabled'}>上一页</button><span class="meta">${pn+1} / ${last+1} 页</span><button class="light" onclick="turn(1)" ${pn===last?'disabled':''}>下一页</button></div>`:`<div class="list empty"><h3>${q||filter?'没有匹配的词':page===3?'还没有收藏':'暂时没有错词'}</h3><p>${q||filter?'试试其他关键词或章节':page===3?'点击单词旁的星标，即可在这里集中练习。':'答错的词会出现在这里。重练答对后，可在全部错词记录中查看。'}</p><button class="light" onclick="home()">返回学习</button></div>`
+}
+function turn(n){pn+=n;listBody();window.scrollTo(0,0)}
+function practice(){let ids=matches();if(page===2)ids.sort((a,b)=>rec(b).errors-rec(a).errors);ids=ids.slice(pn*25,pn*25+25);if(ids.length)start(['','custom','errors','stars'][page],ids)}
+function modal(title,html){dlg.innerHTML=`<div class="dhead spread">${title}<button class="icon" aria-label="关闭" onclick="dlg.close()">${icon('x')}</button></div><div class="inside">${html}</div>`;dlg.showModal();dlg.scrollTop=0}
+dlg.onclick=e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}}
+function pick(){modal('切换学习章节',chapters.map((c,n)=>{let a=byCh(n);return `<button class="chapter ${s.ch===n?'on':''}" onclick="choose(${n})">${n?num(n)+'　':''}${c}<small>已学 ${a.filter(i=>rec(i)).length} / ${a.length}</small></button>`}).join(''))}
+function choose(n){s.ch=n;s.savedSet=null;dlg.close();moreOrRestart()}
+function moreOrRestart(){if(today().n>=s.goal&&byCh(s.ch).some(i=>!rec(i)))more();else start('new')}
+function settings(){modal('学习设置',`
+ <label class="setting">每日新词<select id="goal">${[5,10,15,20,30,50,80,100].map(n=>'<option '+(s.goal===n?'selected':'')+' value="'+n+'">'+n+' 词</option>').join('')}</select></label>
+ <label class="setting">朗读口音<select id="accent"><option value="en-GB">英式英语</option><option value="en-US" ${s.accent==='en-US'?'selected':''}>美式英语</option></select></label>
+ <label class="setting">发音语速<select id="speed">${[.7,.86,1,1.15].map(v=>'<option value="'+v+'" '+(s.speed===v?'selected':'')+'>'+v+' 倍</option>').join('')}</select></label>
+ <label class="setting">切换新词时自动朗读<input type="checkbox" id="auto" ${s.auto?'checked':''}></label>
+ <button class="chapter" onclick="applySettings();pick()">学习章节 <small>${chapters[s.ch]} ${icon('down')}</small></button>
+ <button class="primary wide" style="margin:18px 0" onclick="applySettings()">保存设置</button>
+ <h3>复习与进度</h3><p class="meta">听写时可慢速重播，或点「看中文提示」。答错或选「有点模糊」后，当天就可重练。记住后按 1、2、4、7、15、30 天的间隔复习。提前练习不会推迟下次复习。</p>
+ <p class="meta">学习记录保存在当前浏览器中。清理缓存或换设备前请先导出。发音由设备的英语语音服务提供。</p>
+ <div class="row"><button class="light" onclick="backup()">导出进度</button><button class="light" onclick="$('upload').click()">导入进度</button></div>
+ <p class="meta">词表来自 <a href="https://github.com/LynnShaw/vocabulary_for_ielts" target="_blank" rel="noopener noreferrer">LynnShaw 的公开整理版</a>，已合并跨章重复词并修订部分释义。仅供个人自学。</p>`)}
+function applySettings(){let goal=+$('goal').value,changed=s.goal!==goal;s.goal=goal;s.speed=+$('speed').value;s.auto=$('auto').checked;s.accent=$('accent').value;dlg.close();if(changed&&s.queue.kind==='new'){let old=page;batch();page=old}save();render()}
+function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({...s,queue:s.queue?{...s.queue,undo:null,pending:!!s.queue.pending}:null})],{type:'application/json'}));a.href=u;a.download='词屿_学习进度_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+$('upload').onchange=async e=>{
+ let file=e.target.files[0];e.target.value='';if(!file)return
+ try{
+ if(file.size>5000000)throw Error()
+ let t=parseBackup(JSON.parse(await file.text()))
+ if(confirm('将用备份中的 '+Object.keys(t.records).length+' 个已学词覆盖当前进度。继续吗？')){dlg.close();s=t;resetView();go(0);save();toast('已恢复学习记录')}
+ }catch{dlg.close();toast('无法读取，请选择词屿导出的 JSON 备份')}
+}
+document.addEventListener('keydown',e=>{
+ if(page||dlg.open||e.isComposing||e.repeat||e.altKey)return
+ if(e.metaKey||e.ctrlKey){if(e.key.toLowerCase()==='z'&&e.target.tagName!=='INPUT'){e.preventDefault();undo()}return}
+ let b=s.queue,i=b.ids[b.pos];if(i===undefined)return
+ if(e.target.tagName==='INPUT'){if(e.key==='Enter'){e.preventDefault();spell()}return}
+ if(e.key.toLowerCase()==='r'){speak(i);return}
+ if(mark&&e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();next();return}
+ if(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible')&&(e.key===' '||e.key==='Enter'))return
+ if(e.code==='Space'&&!s.mode){e.preventDefault();flip()}
+ if(!s.mode&&reveal&&/^[123]$/.test(e.key))rate(+e.key-1)
+ if(s.mode===1&&/^[1234]$/.test(e.key))answer(opts[+e.key-1])
+})
+document.addEventListener('visibilitychange',()=>{if(!waiting&&!document.hidden&&date()!==activeDay){activeDay=date();resetView();render()}})
+const alternate={}
+for(const pair of ('jeopardise jeopardize|fertilise fertilize|hybridisation hybridization|plough plow|favourable favorable|hybridise hybridize|behaviour behavior|synthesise synthesize|instil instill|emphasise emphasize|enrol enroll|catalogue catalog|recognise recognize|specialise specialize|vapour vapor|scrutinise scrutinize|plagiarise plagiarize|analyse analyze|utilise utilize|civilisation civilization|archaeology archeology|rumour rumor|fibre fiber|colour color|flavour flavor|parlour parlor|harbour harbor|organisation organization|labour labor|manoeuvre maneuver|honour honor|baptise baptize|mesmerise mesmerize|paralyse paralyze|favour favor|apologise apologize|tyre tire|grey gray|theatre theater|centre center|travelling traveling|traveller traveler|defence defense|offence offense|aeroplane airplane|programme program|jewellery jewelry|aluminium aluminum|enrolment enrollment|judgement judgment|encyclopedia encyclopaedia|license licence|dialogue dialog|sulphur sulfur|cheque check|adviser advisor|yoghurt yogurt|mould mold|metre meter|practise practice|yogurt yoghurt|neighbour neighbor|neighbourhood neighborhood|centre center|favourite favorite|kilometre kilometer|modelling modeling|ageing aging|cancelled canceled|skillful skilful|counselling counseling|behavioural behavioral|speciality specialty|odor odour|organise organize|apologize apologise|traveled travelled|honourable honorable|labelling labeling|optimise optimize|memorise memorize|storey story|analogue analog|counsellor counselor|sceptical skeptical|cosy cozy|savour savor|moustache mustache|fulfil fulfill|utilisation utilization|defenceless defenseless|criticise criticize|sympathise sympathize|realise realize|socialise socialize|civilised civilized|calibre caliber|woollen woolen').split('|')){
+ let [a,b]=pair.split(' ');if(a===b)continue
+ alternate[a]=b;if(!['tire','check','story','meter','practice','program','license','mold'].includes(b))alternate[b]=a
+}
+function variants(i){
+ let [w,m]=words[i],a=alternate[norm(w)],eq=m.match(/[（(]\s*=\s*([a-z-]+)\s*[）)]/i)?.[1]
+ return [...new Set([a,eq].filter(x=>x&&x!==norm(w)&&!['lab','co-educational','mathematics','sewage','memo'].includes(x)))]
+}
+function valid(i,x){let a=norm(x);return a===norm(words[i][0])||variants(i).includes(a)}
+function hintWord(i){
+ let el=$('letters');if(!el)return
+ el.textContent=words[i][0].split(/([ -])/).map(p=>p.length>1?p[0]+'·'.repeat(p.length-1):p).join('')
+ $('spell').focus({preventScroll:true})
+}
+function diffSpelling(i,guess){
+ let w=words[i][0],a=norm(w),b=norm(guess),start=0,end=0
+ while(start<a.length&&a[start]===b[start])start++
+ while(end<Math.min(a.length,b.length)-start&&a[a.length-end-1]===b[b.length-end-1])end++
+ function line(x){return esc(x.slice(0,start))+'<b>'+esc(x.slice(start,x.length-end)||'▏')+'</b>'+esc(x.slice(x.length-end))}
+ return '<div class="diff"><div>你的拼写　'+line(b)+'</div><div>正确拼写　'+line(w)+'</div></div>'
+}
+function undo(){
+ let b=s.queue,r=b.undo;if(!r||r.day!==date())return
+ if(r.old)s.records[r.id]=r.old;else delete s.records[r.id]
+ if(r.daily)s.days[r.day]=r.daily;else delete s.days[r.day]
+ if(!r.wasToday&&s.todayIds?.day===date())s.todayIds.ids=s.todayIds.ids.filter(i=>i!==r.id)
+ b.score=r.score;b.pos=r.pos;s.mode=r.mode;delete b.pending;delete b.undo
+ resetView();save();render();toast('已撤销，请重新作答')
+}
+function undoLink(){return s.queue.undo?'<button class="undo" onclick="undo()" title="撤销上一次作答">'+icon('undo')+'撤销</button>':''}
+function theme(){document.documentElement.classList.toggle('night',!!s.dark)}
+function night(){s.dark=!s.dark;theme();shell();save()}
+function stats(){
+ let d=date(),span=Array.from({length:7},(_,j)=>d+j-6),hi=Math.max(1,...span.map(v=>(s.days[v]?.n||0)+(s.days[v]?.r||0)))
+ let graph=span.map(v=>{let a=s.days[v]||{n:0,r:0},day=new Date(v*86400000);return `<div><small>${a.r+a.n}</small><div class="stick"><div style="height:${100*a.r/hi}%"></div><div style="height:${100*a.n/hi}%"></div></div><small>${v===d?'今天':day.getUTCMonth()+1+'/'+day.getUTCDate()}</small></div>`}).join('')
+ let total=Object.keys(s.records).length,now=today()
+ modal('学习记录',`<div class="spread"><b>词库进度</b><span>${total} / ${words.length} 词</span></div><div class="track"><div style="width:${100*total/words.length}%"></div></div><p class="meta">今天新学 ${now.n} 词，复习 ${now.r} 次，连续学习 ${streak()} 天</p>
+ <div class="spread week"><b>最近七天</b><span class="legend">新学　 <em>复习</em></span></div><div class="graph">${graph}</div>
+ <div class="setting">今日待复习 <b>${due().length} 词</b></div><div class="setting">明日新增复习 <b>${all.filter(i=>rec(i)?.next===d+1).length} 词</b></div>
+ ${todayGroup().length?`<button class="light wide todayAgain" onclick="todaySession()">复练${todayGroup().length>100?'最近 100':'今日 '+todayGroup().length} 词</button>`:''}
+ <button class="primary wide" style="margin-top:18px" onclick="dlg.close();${due().length?'review()':'home()'}">${due().length?'开始复习':'继续学习'}</button>`)
+}
+function softReset(){if(window.speechSynthesis)speechSynthesis.cancel();resetView();save();render(true)}
+
+function switchOrder(){
+ if(mark)return
+ s.random=!s.random
+ let b=s.queue,arr=b.ids.slice(b.pos)
+ if(b.kind==='new'||b.kind==='extra'){
+   let available=byCh(s.ch).filter(i=>!rec(i))
+   arr=(s.random?shuffle(available):available).slice(0,arr.length)
+ }else if(s.random)shuffle(arr);else arr.sort((a,b)=>a-b)
+ b.ids.splice(b.pos,arr.length,...arr);softReset()
+}
+function retry(){
+ let ids=s.queue.ids.filter(i=>rec(i)?.bad)
+ if(ids.length)start('errors',ids);else review()
+}
+function leap(id){
+ let b=s.queue
+ if(!mark&&b?.kind==='new'&&b.ids.slice(b.pos).includes(id)){
+   let original=b.ids.indexOf(id);b.ids.splice(original,1);b.ids.splice(b.pos,0,id);resetView();save();go(0)
+ }else start('custom',[id])
+}
+function showDetail(i){
+ let [w,m,p,cs]=words[i],r=rec(i)
+ modal('单词详情',`<div class="detail"><div class="spread"><span class="meta">${cs.map(x=>chapters[x]).join(' · ')}</span>${star(i,'icon')}</div>
+ <h2>${esc(w)}</h2><div class="phon">${esc(p)}${sound(i)}</div><p>${esc(m)}</p>
+ ${variants(i).length?'<p class="meta">也接受 '+esc(variants(i).join(' / '))+'</p>':''}
+ <div class="setting"><span>累计错次</span><b>${r?.errors||0}</b></div>
+ <div class="setting"><span>下次复习</span><b>${!r?'未学习':r.next<=date()?'今天':(r.next-date())+' 天后'}</b></div></div>
+ <button class="primary wide" style="margin:18px 0 0" onclick="dlg.close();leap(${i})">练习这个词</button>`)
+}
+function wrongTab(n){historyMode=n;pn=0;list()}
+function parseBackup(a){
+ let ok=(v,min=0,max=99999)=>Number.isInteger(v)&&v>=min&&v<=max
+ if(a.v!==1||![5,10,15,20,30,50,80,100].includes(a.goal)||!ok(a.mode,0,3)||!ok(a.ch,0,22)||!['en-US','en-GB'].includes(a.accent))throw Error()
+ let t={...fresh(),mode:a.mode,ch:a.ch,goal:a.goal,auto:!!a.auto,random:!!a.random,accent:a.accent,dark:!!a.dark,speed:[.7,.86,1,1.15].includes(a.speed)?a.speed:.86}
+ for(let [k,v] of Object.entries(a.records)){if(!ok(+k,0,all.length-1)||!ok(v.next)||!ok(v.stage,0,6)||!ok(v.errors)||typeof v.bad!=='boolean')throw Error();t.records[+k]={next:v.next,stage:v.stage,errors:v.errors,bad:v.bad}}
+ for(let [k,v] of Object.entries(a.days)){if(!ok(+k)||!ok(v.n)||!ok(v.r))throw Error();t.days[+k]={n:v.n,r:v.r}}
+ for(let k of Object.keys(a.stars)){if(!ok(+k,0,all.length-1))throw Error();t.stars[+k]=1}
+ let validIndices=x=>Array.isArray(x)&&x.length<=words.length&&x.every(i=>ok(i,0,words.length-1))&&new Set(x).size===x.length
+ if(a.todayIds?.day===date()&&validIndices(a.todayIds.ids))t.todayIds={day:date(),ids:a.todayIds.ids.filter(i=>t.records[i])}
+ if(a.savedSet?.day===date()&&validIndices(a.savedSet.ids)&&a.savedSet.ch===t.ch&&a.savedSet.random===t.random)t.savedSet={day:date(),ch:t.ch,random:t.random,ids:a.savedSet.ids}
+ let b=a.queue
+ if(b&&b.day===date()&&['new','review','errors','stars','custom','extra','again'].includes(b.kind)&&Array.isArray(b.ids)&&b.ids.length<=100&&new Set(b.ids).size===b.ids.length&&b.ids.every(i=>ok(i,0,words.length-1))&&ok(b.pos,0,b.ids.length)&&ok(b.score,0,b.pos+1)){
+ let pos=Math.min(b.pos+(b.pending?1:0),b.ids.length)
+ t.queue={kind:b.kind,day:b.day,ids:b.ids,pos,score:Math.min(b.score,pos)}
+ }
+ return t
+}
+
+function listenPrompt(i){
+ const clean=words[i][1].replace(/[（(]\s*=.*?[）)]/g,'').trim()
+ return `<div class="audioPrompt">
+ <div class="listenKeys"><button class="hear" onclick="speak(${i})" aria-label="听单词">${icon('sound')}听单词</button>
+ <button class="slow" onclick="speak(${i},.62)" aria-label="慢速重播">慢速重播</button></div>
+ <button class="clue" onclick="this.hidden=true;$('listenClue').hidden=false">看中文提示</button>
+ <div class="listenClue" id="listenClue" hidden>${esc(clean)}</div></div>`
+}
+function rememberNew(){
+ const b=s.queue
+ if(b?.kind==='new'&&b.day===date()){
+  const rest=b.ids.slice(b.pos+(b.pending?1:0)).filter(i=>!rec(i))
+  s.savedSet={day:b.day,ch:s.ch,random:s.random,ids:rest}
+ }
+}
+function resumeNew(){
+ const b=s.savedSet
+ if(!b||b.day!==date()||b.ch!==s.ch||b.random!==s.random)return start('new')
+ const rest=b.ids.filter(i=>!rec(i))
+ s.savedSet=null
+ if(!rest.length)return start('new')
+ const limit=Math.max(0,s.goal-today().n),fill=byCh(s.ch).filter(i=>!rec(i)&&!rest.includes(i))
+ if(s.random)shuffle(fill)
+ s.queue={kind:'new',day:date(),score:0,pos:0,ids:rest.concat(fill).slice(0,limit)}
+ resetView();save();go(0);playCurrent()
+}
+function playCurrent(){
+ const b=s.queue,id=b?.ids?.[b.pos]
+ if(id!==undefined&&page===0&&!mark&&(s.mode===3||s.auto&&s.mode<2))speak(id)
+}
+function recapRows(ids){
+ return ids.filter(i=>rec(i)).map(i=>{
+   const [w,m,p]=words[i],r=rec(i)
+   return `<div class="entry"><div><button class="details" onclick="showDetail(${i})"><b>${esc(w)}</b><small>${esc(p)}</small><p>${esc(m)}</p><span class="meta ${r?.bad?'needs':''}">${r?.bad?'待巩固 · 累计错 '+r.errors+' 次':'下次复习 · '+Math.max(0,r.next-date())+' 天后'}</span></button></div>${sound(i)}${star(i,'icon')}</div>`
+ }).join('')
+}
+function recap(){
+ let ids=s.queue.ids,flagged=ids.filter(i=>rec(i)?.bad),ordered=[...flagged,...ids.filter(i=>!rec(i)?.bad)]
+ return `<div class="report"><div class="spread"><h3>本组回顾</h3><button class="mutebtn" onclick="takeDictation()">${icon('sound')}本组听写</button></div><div class="list">${recapRows(ordered)}</div></div>`
+}
+function takeDictation(){let ids=s.queue.ids.slice();if(!ids.length)return;s.mode=3;start('again',ids)}
+function saveVocabulary(){
+ const ids=matches().sort((a,b)=>(rec(b)?.errors||0)-(rec(a)?.errors||0))
+ if(!ids.length)return
+ const cells=x=>'"'+String(x??'').replaceAll('"','""').replace(/^[=+@-]/,"'$&")+'"'
+ const lines=[['单词','音标','释义','所属章节','累计错误','状态'],...ids.map(i=>{
+ const [w,m,p,c]=words[i],r=rec(i)
+ return [w,p,m,c.map(k=>chapters[k]).join(' / '),r?.errors||0,!r?'未学':r.bad?'待巩固':'已练习']
+ })]
+ const file=new Blob(['\uFEFF'+lines.map(row=>row.map(cells).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})
+ const a=document.createElement('a'),u=URL.createObjectURL(file)
+ a.href=u;a.download='词屿_'+(page===3?'收藏':historyMode?'全部错词':'待巩固')+'_'+ids.length+'词.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)
+}
+function exportBar(n){
+ return page===1?'':`<div class="spread exportbar"><span class="meta">当前筛选共 ${n} 词</span><button class="mutebtn" onclick="saveVocabulary()">${icon('download')}导出词表</button></div>`
+}
+function stampDaily(i){
+ let d=date(),r=s.todayIds
+ if(!r||r.day!==d)r=s.todayIds={day:d,ids:[]}
+ if(!r.ids.includes(i))r.ids.push(i)
+}
+function todayGroup(){return s.todayIds?.day===date()?s.todayIds.ids:[]}
+function todaySession(){
+ let a=todayGroup();if(!a.length)return
+ dlg.close();start('again',a.slice(-100))
+}
+
+async function fetchList(url){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),13000)
+ try{
+ let r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal})
+ if(!r.ok)throw Error()
+ const t=await r.text()
+ if(t.length!==178850)throw Error()
+ if(window.crypto?.subtle){
+ let digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t))
+ if(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')!=='b67cc4b77657bdd2b08576aec35dce05027b9762ae7e03a33fc040e3ecde7c58')throw Error()
+ }
+ return {t,pair:parseDeck(t)}
+ }finally{clearTimeout(timer)}
+}
+async function loadWords(){
+ const box=$('sourceState')
+ box.innerHTML='正在载入 22 章词表，可先练习入门词卡'
+ const root='LynnShaw/vocabulary_for_ielts',rev='77c83600ed743637792995b6f363fd619aeb6786'
+ const paths=['https://lynnshaw.github.io/vocabulary_for_ielts/word_list.csv','https://cdn.jsdelivr.net/gh/'+root+'@'+rev+'/word_list.csv','https://raw.githubusercontent.com/'+root+'/'+rev+'/word_list.csv']
+ try{
+ const {t,pair}=await Promise.any(paths.map(fetchList))
+ setDeck(pair)
+ all.splice(0,all.length,...words.map((_,i)=>i))
+ try{localStorage.setItem(srcKey,t)}catch{}
+ box.hidden=true
+ if(waiting){waiting=false;render();return}
+ if(s.queue?.kind==='new'&&s.goal>basic.length&&s.queue.ids.length<=basic.length&&!s.ch){
+ const ids=byCh(0).filter(i=>!rec(i)&&!s.queue.ids.includes(i))
+ s.queue.ids.push(...(s.random?shuffle(ids):ids).slice(0,Math.max(0,s.goal-today().n-s.queue.ids.length+s.queue.pos)))
+ save()
+ }
+ if(page||s.queue?.pos>=s.queue?.ids.length)render()
+ if(dlg.open&&dlg.innerText.includes('切换学习章节')){dlg.close();pick()}
+ }catch{
+ box.innerHTML='完整词表暂未载入，已保留学习进度。<button onclick="loadWords()">重新载入</button>'
+ if(!waiting)box.innerHTML='已开启 40 词入门练习。<button onclick="loadWords()">重新载入完整词表</button>'
+ }
+}
+let waiting=words.length===basic.length&&(s.ch>1||Object.keys(s.records).concat(Object.keys(s.stars),s.queue?.ids||[]).some(n=>+n>=basic.length))
+if(waiting){theme();app.innerHTML='<div class="empty">正在恢复学习进度…</div>'}
+else render()
+if(words.length===basic.length)loadWords()
+
+</script></body></html>
