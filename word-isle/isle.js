@@ -88,7 +88,7 @@ function accepts(w,s){return [w.en,...(wordVariants[w.en]||[])].includes(s.trim(
 function festival(i){
  seq++;stopVoice();fx('flip')
  let items=selectedWords().slice(0,[8,4,4,6,8,6][i])
- if(!items.length){selection='chapter';return festivalInfo(i)}
+ if(!items.length){arcade(0);msg('这组已经练完了，换一组试试');return}
  run={extra:true,special:true,review:isReview(),i,n:0,hits:0,gain:0,items,pool:items,wrong:new Set(),combo:0,best:0,still:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches}
  fairTurn()
 }
@@ -201,7 +201,7 @@ function finishFair(){
  if(first){state.stars[r.i]=true;r.gain+=15;state.coins+=15}
  save();draw();celebrate(win)
  let [ic,n]=extraGames[r.i]
- panel(n,ic,`<div class="center stack">${iconWrap(win?'star':'cat',72)}<h2>${first?'获得「'+n+'」奖章':win?'闯关成功！':'再试一局吧'}</h2><b>答对 ${r.hits} / ${r.items.length} · 最长 ${r.best} 连击</b><p>${icon('coin')} +${r.gain} ${first?'（含首次获奖 15 金币）':''}</p>${r.wrong.size?btn('重练错词 · '+r.wrong.size,'retry()','green'):''}${btn('再玩一次','festival('+r.i+')','')}${btn('回游戏厅','arcade(0)')}</div>`,1)
+ panel(n,ic,`<div class="center stack">${iconWrap(win?'star':'cat',72)}<h2>${first?'获得「'+n+'」奖章':win?'闯关成功！':'再试一局吧'}</h2><b>答对 ${r.hits} / ${r.items.length} · 最长 ${r.best} 连击</b><p>${icon('coin')} +${r.gain} ${first?'（含首次获奖 15 金币）':''}</p>${cardSummary(r)}${r.wrong.size?btn('重练错词 · '+r.wrong.size,'retry()','green'):''}${btn('再玩一次','festival('+r.i+')','')}${btn('回游戏厅','arcade(0)')}</div>`,1)
 }
 document.addEventListener('keydown',e=>{if(!run?.extra||run.busy||run.finished||e.repeat)return
  if(run.i===4&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();verdict(e.key==='ArrowRight')}

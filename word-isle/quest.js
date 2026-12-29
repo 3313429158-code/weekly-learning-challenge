@@ -124,7 +124,7 @@ let note=ok?['命中！','命中！连击 × '+r.streak,'拼对了！','获得�
 let review=!ok||r.relax||i===0
 if(review){
 let html=`<div class="answer ${ok?'':'wrong'}"><b>${note} ${ok?'+2 金币':''}</b><p><strong>${w.en}</strong>　${w.cn} ${soundButton(w)}</p><p>${sentence(w)}</p><p class="muted">${w.zh}</p></div>`
-if(ok&&i===0){$('#report').innerHTML='<div class="hitNote">'+(r.n===2||r.n===5||r.n===8?'击败小怪！':'命中！')+' '+w.phrase+'　+2</div>';later(drawTurn,740)}
+if(ok&&i===0){$('#report').innerHTML='<div class="hitNote">'+(r.n===2||r.n===5||r.n===r.goal?'击败小怪！':'命中！')+' '+w.phrase+'　+2</div>';later(drawTurn,740)}
 else{
 let last=!r.hearts||r.n===r.goal||i===3&&!r.relax&&r.remain===0
 later(()=>{panel(specials[i][1],specials[i][0],html+btn(last?'查看结果':'继续挑战','advanceQuest()','wide mt'),1)},260)
@@ -144,7 +144,7 @@ let result=won?['草原守住了！','泡泡神射手！','拼词成功！','逃
 let note=i===1?'最长连击 '+r.max+' 次':i===3&&!r.relax?'剩余 '+Math.ceil(r.remain/1000)+' 秒':'失误 '+r.flaws+' 次'
 let best=state.bests[id]===undefined||i===3&&r.relax?'':' · 最佳 '+state.bests[id]+(i===1?' 连击':i===3?' 秒':' 颗心')
 let actions=(r.wrong.size?btn('重练本轮错词 · '+r.wrong.size,'retry()','green'):'')+btn('再玩一次','playQuest('+i+','+r.relax+')','')+btn('回游戏厅','arcade()')
-panel(specials[i][1],specials[i][0],`<div class="center stack">${iconWrap(won?'chest':'cat',68)}<h2>${result}</h2><b>完成 ${r.hits} / ${r.goal}　${icon('coin',24)} +${r.gain}　${icon('fish',28)} +${state.food-r.food}</b><p class="muted">${note}${best}</p>${actions}</div>`,1)
+panel(specials[i][1],specials[i][0],`<div class="center stack">${iconWrap(won?'chest':'cat',68)}<h2>${result}</h2><b>完成 ${r.hits} / ${r.goal}　${icon('coin',24)} +${r.gain}　${icon('fish',28)} +${state.food-r.food}</b><p class="muted">${note}${best}</p>${cardSummary(r)}${actions}</div>`,1)
 }
 document.addEventListener('keydown',e=>{
 let r=run

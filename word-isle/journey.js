@@ -5,7 +5,7 @@ carriage|猫咪专用座位现在在哪一节车厢？|Your ticket says carriage
 fare|你想知道带一只猫要额外付多少钱。|The standard ticket covers one adult.|Is there an extra fare for my cat?|Does the train have a dining carriage?|Where can I put my luggage?|extra fare 是额外车费，另外两句问的是餐车和行李。
 transfer|选一条不需要换乘的路线。|Take the train to Flower Hill without having to transfer.|Lake Line · direct to Flower Hill|Pine Line · change at Lake Town|Sky Line · bus from West End|direct 表示直达。change 和 transfer 都可以表示换乘。
 #晚霞机场|明信片上有一枚云朵邮戳。去晚霞机场找找它的来历。|小猫把爪子贴在玻璃上，飞机刚好从爪缝里穿过去。|A plane slipped between two tiny paws.
-boarding|登机口临时改到了哪里？|Boarding was due to begin at gate eighteen. Please go to gate eighty instead. Boarding starts at six.|Gate 80|Gate 18|Gate 6|听清 eighteen 和 eighty。instead 后的八十号是新登机口，六点是时间。
+boarding|登机口临时改到了哪里？|Boarding was due to begin at gate eighteen. Please go to gate eighty instead. Boarding starts at six.|Gate 80|Gate 18|Gate 6|听清 eighteen 和 eighty。听到 instead，要改去八十号登机口，六点是时间。
 aisle|你想坐靠过道的位置，方便起身。|Would you like a window seat?|Could I have an aisle seat instead?|A seat by the window would be perfect.|Is there a seat in the middle?|aisle 是过道，发音里的 s 不发音。window 和 middle 分别是窗边和中间。
 allowance|你有一件 18 公斤的托运行李，选最便宜且不用补费的票。|Check the baggage allowance before choosing your ticket.|Plus · £55 · 20 kg|Light · £40 · 15 kg|Flex · £80 · 25 kg|15 公斤不够，20 和 25 公斤都够，55 英镑的票更便宜。
 #雪松旅馆|雪下大了。前台说，曾有一位旅人把一封信留在壁炉旁。|我们在雪夜借宿，醒来时，窗上多了一排猫爪印。|We woke to tiny paw prints on the frosty window.
@@ -22,7 +22,7 @@ summit|你想问离山顶还有多远。|Do you need help with the map?|How far 
 altitude|找到海拔高于 1200 米、又低于 1500 米的拍照点。|Look for a viewpoint at an altitude above 1,200 metres but below 1,500 metres.|Cat Rock · 1,380 m|Lake View · 1,150 m|East Peak · 1,560 m|altitude 表示海拔。只有猫岩同时满足上下限。
 #海风灯塔|猫岩背面刻着一盏灯。小猫听见了远处渡船的汽笛声。|灯塔每亮一次，小猫就眨一下眼。|The cat blinked in time with the lighthouse.
 ferry|下一班渡船实际几点出发？|The nine fifteen ferry is delayed. It will now depart at nine fifty, and the crossing takes twenty minutes.|9:50|9:15|10:10|九点十五是原定时间，九点五十才出发。十点十分是预计到达时间。
-visibility|船长说海上浓雾弥漫，怎么确认能见度？|There is heavy fog in the harbour.|How far can we see in this fog?|How deep is the water here?|How long is the ferry?|visibility 指能看清多远，how deep 问水深，how long 在这里问船长。
+visibility|船长说海上浓雾弥漫，怎么确认能见度？|There is heavy fog in the harbour.|How far can we see in this fog?|How deep is the water here?|How long is the ferry?|visibility 指能看清多远，how deep 问水深，how long 在这里问船有多长。
 lighthouse|根据灯光规律，找到写信人标记的灯塔。|The lighthouse on the postcard flashes twice every ten seconds.|East · 2 flashes / 10 sec|West · 1 flash / 10 sec|North · 2 flashes / 5 sec|twice every ten seconds 是每十秒闪两次，次数和时间都要匹配。
 #恐龙博物馆|灯塔管理员认出了那枚邮戳。照片里的老邮车正在博物馆展出。|远古巨兽和一只小猫，今天站在了同一张照片里。|A tiny cat and a giant dinosaur shared a frame.
 admission|今天成人参观常设展要多少钱？|Adult admission normally costs twelve pounds. Today the permanent collection is free. Only the special exhibition costs five pounds.|£0|£12|£5|问的是今天的常设展。十二英镑是平日入场费，五英镑是特展票。
@@ -55,7 +55,17 @@ function practicePassport(w){
  let i=w.topic-40
  if(state.cards[i])return
  state.routes[w.id]=true
- if(islandCount(i)===8){collect(i);msg('已收集「'+stops[i].name+'」明信片！')}
+ if(islandCount(i)===8&&collect(i)){
+  run.gain+=12
+  let active=run
+  active.postcards??=[]
+  active.postcards.push(i)
+  setTimeout(()=>{if(run===active)msg('收到「'+stops[i].name+'」明信片，+12 金币、+1 小鱼')},0)
+ }
+}
+function cardSummary(r){
+ if(!r.postcards?.length)return ''
+ return '<p class="muted">收到'+r.postcards.map(i=>'「'+stops[i].name+'」').join('、')+'明信片，已含奖励 '+12*r.postcards.length+' 金币，另得 '+r.postcards.length+' 条小鱼。</p>'
 }
 function islandCount(i){return words.filter(w=>w.topic===i+40&&state.routes[w.id]).length}
 function collect(i){
@@ -96,14 +106,18 @@ function tripPick(k){
  let r=run;if(!r?.trip||r.busy||r.finished)return
  r.busy=true;stopVoice();let s=stops[r.station],t=s.steps[r.n],choice=r.options[k],ok=choice===t.correct
  if(ok){r.hits++;r.gain+=2}else r.wrong.add(t.w.id)
+ if(r.n===2){
+  state.routeScore[r.station]=Math.max(state.routeScore[r.station]||0,r.hits)
+  r.earned=r.hits>=2&&collect(r.station)
+ }
  record(t.w,ok);markAnswer(ok,'key')
  panel(s.name,'rail',`<div class="stack"><div class="answer ${ok?'':'wrong'}"><b>${ok?'拿到线索！ +2 金币':'线索藏在这里'}</b><p>${t.line} <button aria-label="朗读题目" onclick="tripSay('line')">${icon('sound',19)}</button></p>${ok?'':'<p class="muted">你选了 '+choice+'</p>'}<p><strong>${t.correct}</strong> <button onclick="tripSay('answer')" aria-label="朗读答案">${icon('sound',19)}</button></p><p>${t.note}</p></div><div class="topicline"><b>${t.w.en}</b> ${soundButton(t.w)}　${t.w.cn}<p class="muted">${t.w.phrase}</p></div>${btn(r.n===2?'结束本站':'继续旅行','tripNext()','wide')}</div>`,1)
 }
 function tripNext(){if(!run?.trip||!run.busy||run.finished)return;run.n++;tripTask()}
 function tripEnd(){
  let r=run;if(r.finished)return;r.finished=true
- let i=r.station,s=stops[i],ok=r.hits>=2,first=ok&&collect(i)
- state.routeScore[i]=Math.max(state.routeScore[i]||0,r.hits);save();draw();celebrate(ok)
+ let i=r.station,s=stops[i],ok=r.hits>=2,first=r.earned
+ draw();celebrate(ok)
  panel(s.name,'flag',`<div class="stack center">${tripPic(i,'bigPic',cat(66))}<h2>${first?'收到一张明信片！':ok?'本站任务完成！':'再找找线索'}</h2><b>答对 ${r.hits}/3　${icon('coin',20)} +${r.gain+(first?12:0)} ${first?icon('fish',25)+' +1':''}</b><p class="muted">${ok?s.cn:'答对 2 题即可收集明信片。'}</p>${state.cards[i]?btn('翻看明信片','viewCard('+i+')',''):''}${r.wrong.size?btn('重练错词 · '+r.wrong.size,'retry()','green'):''}${btn('再来一次','journeyStart('+i+')')}${btn('去其他站','travelDesk()')}</div>`,1)
 }
 function album(){
@@ -127,8 +141,7 @@ function wordList(which=selection){
 function poolName(){return [themes[topic()],'全书混合','我的错词','我的收藏','待复习'][sources.indexOf(selection)]}
 function isReview(){return selection==='miss'||selection==='due'}
 function selectedWords(){
- let used=new Set()
- return shuffle(wordList()).filter(w=>{if(used.has(w.meaning))return false;used.add(w.meaning);return true})
+ return shuffle(wordList())
 }
 function sourceTabs(i=-1){
  return `<div class="pooloptions" role="group" aria-label="选择词库">${sources.map((key,k)=>{let count=wordList(key).length;return `<button class="${selection===key?'chosen':''}" aria-pressed="${selection===key}" onclick="setPool(${i},${k})" ${count?'':'disabled'}>${['本章','全书','错词','收藏','到期'][k]} <small>${count}</small></button>`}).join('')}</div>`

@@ -94,14 +94,16 @@ $('#list').innerHTML=list.length?list.map(w=>`<article class="listword"><div cla
 }
 function review(){start(4,false,shuffle(filterWords()).slice(0,8))}
 function sentence(w){return w.s.replace('_','<b class="highlight">'+w.en+'</b>')}
-function record(w,correct,assisted=false){
+function record(w,correct,assisted=false,independent=true){
 let i=w.id,d=day(),s=state.due[i]
 state.seen[i]=true;state.days[d]=true
 if(!correct||assisted){state.miss[i]=(state.miss[i]||0)+1;state.due[i]={level:-1,date:d}}
 else{
+state.coins+=2
+if(!independent){save();drawHeader();return}
 let tally=state.daily[d]??={ids:{},count:0}
 if(!tally.ids[i]){tally.ids[i]=1;tally.count++}
-state.coins+=2;state.points++;practicePassport(w);if(state.points%5===0)state.food++
+state.points++;practicePassport(w);if(state.points%5===0)state.food++
 if((!s||s.date<=d)&&(!state.miss[i]||run.review)){let level=Math.min((s?.level??-1)+1,4);state.due[i]={level,date:d+[1,3,7,14,30][level]}}
 if(run.review)delete state.miss[i]
 }
@@ -121,10 +123,18 @@ let r=run,g=games[r.mode],total=r.items.length
 panel(r.review&&!r.free?'复习挑战':(r.story?'第 '+pad(r.mode+1)+' 关 · ':'')+g[1],g[0],`<div class="row"><div class="progressbar"><i id="bar" style="width:${r.n/total*100}%"></i></div><b id="counter">${r.n} / ${total}</b><span class="tag" id="streak">${r.story?(r.mode===0?'主线':'答对 6 题通关'):r.review?'复习':'自由练习'}</span></div>${body}`,r.story?0:r.review&&!r.free?2:1)
 }
 function later(f,ms){let id=seq;setTimeout(()=>{if(seq===id&&run)f()},ms)}
+function cardLabel(v){
+ if(v.en)return v.w.en
+ let w=v.w
+ if(run.deck.some(o=>o.w!==w&&o.w.meaning===w.meaning)){
+  return w.meaning+'（'+themes[w.topic]+'）'
+ }
+ return w.meaning
+}
 function board(){
 let r=run,blind=r.mode===5,part=r.items.slice(r.round*4,r.round*4+4)
 r.deck=shuffle(part.flatMap(w=>[{w,en:true},{w,en:false}]));r.first=null;r.busy=false
-gamePanel(`<div class="between space"><span class="muted">${blind?'翻开词卡，找出中英文配对':'依次点选配对的英文和中文'}</span><b class="mini">第 ${r.round+1} / ${Math.ceil(r.items.length/4)} 轮</b></div><div class="grid tiles">${r.deck.map((v,i)=>`<button class="tile ${blind?'back':''}" id="card${i}" onclick="pick(${i})" aria-label="${blind?'卡片 '+(i+1):v.en?v.w.en:v.w.meaning}">${blind?icon('star',24):v.en?v.w.en:v.w.meaning}</button>`).join('')}</div><div class="between mt"><span id="feedback" class="muted" aria-live="polite">每次匹配成功获得 2 金币</span><b id="clock"></b></div>`)
+gamePanel(`<div class="between space"><span class="muted">${blind?'翻开词卡，找出中英文配对':'依次点选配对的英文和中文'}</span><b class="mini">第 ${r.round+1} / ${Math.ceil(r.items.length/4)} 轮</b></div><div class="grid tiles">${r.deck.map((v,i)=>`<button class="tile ${blind?'back':''}" id="card${i}" onclick="pick(${i})" aria-label="${blind?'卡片 '+(i+1):cardLabel(v)}">${blind?icon('star',24):cardLabel(v)}</button>`).join('')}</div><div class="between mt"><span id="feedback" class="muted" aria-live="polite">配对得 2 金币，错后重配不计入每日和旅行进度</span><b id="clock"></b></div>`)
 clock()
 }
 function clock(){if(run&&$('#clock'))$('#clock').textContent=run.mode===5?run.flips+' 次翻牌':((Date.now()-run.started)/1000+run.penalty).toFixed(1)+' s'}
@@ -134,7 +144,7 @@ let r=run,a=r.first,v=r.deck[i],el=$('#card'+i),blind=r.mode===5
 if(r.busy||el.disabled)return
 function cover(k){let b=$('#card'+k);b.className='tile'+(blind?' back':'');if(blind){b.innerHTML=icon('star',24);b.ariaLabel='卡片 '+(k+1)}}
 if(a===i){if(!blind){cover(i);r.first=null}return}
-if(blind){fx("flip");el.classList.add("turning");r.flips++;el.textContent=v.en?v.w.en:v.w.meaning;el.ariaLabel=el.textContent}
+if(blind){fx("flip");el.classList.add("turning");r.flips++;el.textContent=cardLabel(v);el.ariaLabel=el.textContent}
 el.className='tile selected'+(blind?' turning':'')
 if(a===null){r.first=i;return}
 let u=r.deck[a],other=$('#card'+a)
@@ -142,7 +152,7 @@ if(!blind&&u.en===v.en){cover(a);r.first=i;return}
 let ok=v.w.id===u.w.id;r.busy=true;markAnswer(ok,blind?"flip":"hit")
 for(let b of [el,other])b.className='tile '+(ok?'good':'bad')
 if(ok){
-r.n++;r.gain+=2;let rev=r.review;if(r.wrong.has(v.w.id))r.review=false;record(v.w,true);r.review=rev;if(!r.wrong.has(v.w.id))r.hits++
+r.n++;r.gain+=2;record(v.w,true,false,!r.wrong.has(v.w.id));if(!r.wrong.has(v.w.id))r.hits++
 $('#feedback').textContent=v.w.en+' · '+v.w.meaning+'  +2'
 $('#counter').textContent=r.n+' / '+r.items.length;$('#bar').style.width=r.n*100/r.items.length+'%'
 }else{
@@ -219,6 +229,6 @@ let actions=''
 if(r.wrong.size)actions+=btn('重练本轮错词 · '+r.wrong.size,'retry()','green')
 if(r.story&&win)actions+=btn(r.mode<4?'进入下一关':'选择其他章节',r.mode<4?'openStage('+(r.mode+1)+')':'chapters()','')
 actions+=btn(r.story&&!win?'重新挑战':'再玩一次','replay()',r.story&&!win?'':'soft')+btn(r.review&&!r.free?'返回单词本':r.story?'返回地图':'返回游戏厅',r.review&&!r.free?'book()':r.story?'home()':'arcade()')
-gamePanel(`<div class="center result mt">${icon(win?r.mode===4?'chest':'star':'cat',64)}<h2>${title}</h2><p class="space"><b>${stat}　${icon('coin',21)} +${r.gain}</b></p><p class="muted">${desc}</p></div><div class="stack mt">${actions}</div>`)
+gamePanel(`<div class="center result mt">${icon(win?r.mode===4?'chest':'star':'cat',64)}<h2>${title}</h2><p class="space"><b>${stat}　${icon('coin',21)} +${r.gain}</b></p><p class="muted">${desc}</p>${cardSummary(r)}</div><div class="stack mt">${actions}</div>`)
 }
 if(!storage)msg('此浏览器仅能在本次打开期间保存进度')
