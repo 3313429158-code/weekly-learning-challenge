@@ -3,8 +3,10 @@
  --sky:#cee6e8;--ink:#244352;--soft:#395966;--accent:#236262;--rose:#c36346;
  --paper:#fffdf6;--line:#2a566223;--wash:#ffffff59;--text-on-button:#fffef4;
  --horizon:url(shore-day.webp);--focus:#98402d;
- --edge:clamp(22px,5.5vw,132px);--dock:clamp(108px,16svh,170px)
+ --edge:clamp(22px,5.5vw,132px);--vh:1vh;--dock:clamp(108px,16 * var(--vh),170px);
+ --hero:calc(100 * var(--vh) - var(--dock) - env(safe-area-inset-bottom,0px))
 }
+@supports(height:1svh){:root{--vh:1svh}}
 :root[data-shore=night]{
  color-scheme:dark;
  --sky:#334b65;--ink:#fff6e3;--soft:#d6e5e9;--accent:#ffdfa5;--rose:#ffc09f;
@@ -14,7 +16,7 @@
 body{color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body:has(dialog[open]){overflow:hidden}
 .bay{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-.sky{position:relative;isolation:isolate;flex:1;overflow:hidden;min-height:435px;background:var(--sky);container-type:size}
+.sky{position:relative;isolation:isolate;flex:1 0 auto;overflow:hidden;min-height:435px;background:var(--sky)}
 .scene{position:absolute;width:100%;aspect-ratio:1672/941;right:0;bottom:0}
 .land{position:absolute;inset:0;background:var(--horizon) center/100% 100% no-repeat;pointer-events:none}
 .scene button{position:absolute;border-radius:45%;padding:0;min-height:44px;min-width:44px}
@@ -22,15 +24,14 @@ body:has(dialog[open]){overflow:hidden}
 .box{left:82%;width:15%;top:30%;height:53%}
 .crescent{left:56%;width:9%;top:13.5%;height:14%}
 .speech{right:26%;top:24%;max-width:min(65vw,18em);line-height:1.6}
-@container (min-aspect-ratio: 1672/941){
- .scene{width:min(100%,225cqh);bottom:50%;transform:translateY(50%)}
+/* The art and its three touch targets always share the same box. */
+.land{mask-image:linear-gradient(transparent,#000 13%)}
+@media(min-aspect-ratio:149/100){
+ .scene{width:min(100%,max(334px,var(--hero)) * 2.23);bottom:50%;transform:translateY(50%)}
+ .land{mask-image:none}
 }
-@container (min-aspect-ratio: 225/100){
- .land{mask-image:linear-gradient(to right,transparent,#000 24%)}
- .scene{right:0}
-}
-@container (max-aspect-ratio: 1672/941){
- .land{mask-image:linear-gradient(transparent,#000 13%)}
+@media(min-aspect-ratio:183/100){
+ .land{mask-image:linear-gradient(to right,transparent,#000 25%)}
 }
 .bay button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 header,nav,header button,.logo,.date,.intro-tools,h1{display:flex;align-items:center}
@@ -86,13 +87,13 @@ h1 svg{width:1.04em;color:var(--rose);margin:0 0 -.12em .16em;transform:rotate(-
  .intro-tools button{font-size:.94rem;padding:.64em .94em;min-height:44px;gap:.4em}
  nav{gap:4px}
 }
-@media(max-aspect-ratio:1/1),(max-width:690px) and (min-height:530px){
- :root{--edge:4%;--dock:clamp(94px,13svh,136px)}
- .sky{min-height:525px}
- .scene{width:min(157%,max(100%,(100cqh - 258px)*1.777));bottom:0}
+@media(max-aspect-ratio:1/1),(max-width:690px) and (min-height:581px){
+ :root{--edge:4%;--dock:clamp(94px,13 * var(--vh),136px);--sky-min:470px}
+ .sky{min-height:var(--sky-min)}
+ .scene{width:min(157%,max(100%,(max(var(--sky-min),var(--hero)) - 258px)*1.777));bottom:0;transform:none}
  .land{mask-image:linear-gradient(transparent,#000 14%)}
  header{top:calc(env(safe-area-inset-top) + clamp(11px,2.35svh,22px))}
- .intro{top:calc(50% - min(30vw,25cqh) + 24px);left:0;width:100%;max-width:none;text-align:center}
+ .intro{top:calc(50% - min(30vw,25%) + 24px);left:0;width:100%;max-width:none;text-align:center}
  .date,h1,.intro-tools{justify-content:center}
  .date{font-size:clamp(.87rem,2.2vw,1.1rem);gap:.8em}
  .date span,.date:before{content:"";width:1.5em;height:1px;background:currentColor;opacity:.36}
@@ -118,12 +119,12 @@ h1 svg{width:1.04em;color:var(--rose);margin:0 0 -.12em .16em;transform:rotate(-
  .games button{font-size:.83rem}
 }
 @media(max-height:725px) and (max-aspect-ratio:1/1){
- .intro{top:calc(50% - 25cqh + 38px)}
+ .intro{top:calc(25% + 38px)}
  h1{font-size:min(1.96rem,8vw);margin:.17em 0}
  #quote{font-size:1rem;line-height:1.68}
  .intro-tools{margin-top:13px}
 }
-@media(min-aspect-ratio:1/1) and (max-height:580px){
+@media(orientation:landscape) and (max-height:580px){
  :root{--dock:82px}
  .sky{min-height:334px}
  header{top:8px}.intro{top:50%;left:6%}
@@ -135,7 +136,7 @@ h1 svg{width:1.04em;color:var(--rose);margin:0 0 -.12em .16em;transform:rotate(-
  .intro-tools button{font-size:.91rem;padding:.6em .84em;min-height:42px}
  .games i{width:37px}.games button{font-size:.96rem;gap:7px}
 }
-@media(max-width:690px) and (orientation:landscape) and (max-height:529px){
+@media(max-width:690px) and (orientation:landscape) and (max-height:580px){
  .intro{left:4%;max-width:49%}
  .intro-tools button{font-size:.85rem}.intro-tools button i,.intro-tools button svg{display:none}
  .games button{font-size:.82rem;gap:4px}.games i{width:27px}
@@ -265,11 +266,21 @@ dialog .actions button,.isle:not(.quiet) .ir button:not(.ia):not(.plain),.isle #
 [data-shore="night"] .wave-level input{accent-color:#ffdfa9}
 [data-shore="night"] .crown{color:white}
 @media(max-aspect-ratio:1/1) and (min-width:540px){
- .scene{width:min(155%,max(100%,(100cqh - 318px)*1.777))}
- .intro{top:calc(25cqh + 14px)}
+ .scene{width:min(155%,max(100%,(max(var(--sky-min),var(--hero)) - 318px)*1.777))}
+ .intro{top:calc(25% + 14px)}
 }
 @media(max-aspect-ratio:1/1) and (max-height:800px) and (min-width:540px){
- .intro{top:calc(25cqh + 21px)}h1{font-size:2.1rem;margin:.14em 0}
+ .intro{top:calc(25% + 21px)}h1{font-size:2.1rem;margin:.14em 0}
  #quote{font-size:1.14rem}.intro-tools{margin-top:15px}
  .intro-tools button{min-height:44px;font-size:1rem}
+}
+@media(max-height:625px) and (orientation:portrait){
+ .scene{width:min(157%,max(100%,(max(var(--sky-min),var(--hero)) - 240px)*1.777))}
+ .intro{top:calc(25% + 40px)}
+ .intro-tools button{min-height:44px;padding-block:.5em}
+ header{top:calc(8px + env(safe-area-inset-top))}
+}
+@media(min-width:851px) and (orientation:portrait){
+ .games button{flex-direction:row;gap:8px}
+ .games i{width:52px}
 }
