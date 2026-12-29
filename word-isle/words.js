@@ -1,4 +1,4 @@
-const themes='自然与环境 教育与学习 科技与创新 城市与交通 健康与生活 工作与就业 经济与消费 文化与媒体 社会与政策 科学与研究 图表与趋势 观点与论证 农业与食品 旅游与住宿 人口与家庭 太空与探索 法律与社会 国际贸易 心理与行为 学术表达 气候变化 海洋生态 能源转型 垃圾与回收 校园事务 语言与交流 建筑与住房 健康与医疗 职场沟通 商业与品牌 物流与售后 金融与理财 数据与网络 历史与考古 音乐与艺术 体育与休闲 公共服务 研究方法 图表进阶 论证与评价'.split(' ')
+const themes='自然与环境 教育与学习 科技与创新 城市与交通 健康与生活 工作与就业 经济与消费 文化与媒体 社会与政策 科学与研究 图表与趋势 观点与论证 农业与食品 旅游与住宿 人口与家庭 太空与探索 法律与社会 国际贸易 心理与行为 学术表达 气候变化 海洋生态 能源转型 垃圾与回收 校园事务 语言与交流 建筑与住房 健康与医疗 职场沟通 商业与品牌 物流与售后 金融与理财 数据与网络 历史与考古 音乐与艺术 体育与休闲 公共服务 研究方法 图表进阶 论证与评价 铁路出行 机场与航班 旅馆入住 餐厅点单 山地地理 港口与航海 博物馆探访 星夜观测 野外露营 节庆与活动'.split(' ')
 const words=`habitat|n. 栖息地|the natural home of a species|natural habitat|The wetland provides a vital _ for migrating birds.|这片湿地为候鸟提供了重要的栖息地。
 conserve|v. 节约，保护|protect or use carefully|conserve water|Fixing leaking taps can help households _ water.|修好漏水的龙头能帮助家庭节水。
 emissions|n. 排放物|gases released into the air|carbon emissions|Electric buses can reduce carbon _ from traffic.|电动公交车可以减少交通碳排放。
@@ -318,4 +318,84 @@ compelling|adj. 令人信服的|strong enough to persuade|compelling evidence|Th
 feasible|adj. 切实可行的|possible to carry out|a feasible solution|The project is technically _ but very expensive.|该项目技术上可行，但成本很高。
 implication|n. 潜在影响，含义|a possible consequence or meaning|a practical implication|One practical _ is that schools may need more staff.|一个实际影响是学校可能需要更多员工。
 contradict|v. 与…矛盾|be inconsistent with|contradict a claim|These results _ the earlier claim that costs fell.|这些结果与早先声称成本下降的说法矛盾。
-perspective|n. 视角，观点|a particular way of viewing something|a different perspective|The study examines housing from a historical _.|这项研究从历史角度考察住房问题。`.split('\n').map((line,id)=>{let [en,cn,def,phrase,s,zh]=line.split('|');return {id,en,cn,def,phrase,s,zh,meaning:cn.split(' ')[1],topic:Math.floor(id/8)}})
+perspective|n. 视角，观点|a particular way of viewing something|a different perspective|The study examines housing from a historical _.|这项研究从历史角度考察住房问题。
+carriage|n. 列车车厢|a section of a train for passengers|the front carriage|Our seats are in the second _ behind the engine.|我们的座位在车头后的第二节车厢。
+timetable|n. 时刻表|a list of scheduled travel times|a revised timetable|The new _ lists three evening trains.|新时刻表列出了三班晚间列车。
+fare|n. 车费|the price of a journey|a reduced fare|Students pay a lower _ on weekdays.|学生在工作日乘车可享受较低票价。
+transfer|v. 换乘|change from one service to another|transfer to another train|Passengers must _ to a local train at York.|乘客必须在约克换乘慢车。
+delay|n. 延误|a period of waiting beyond the planned time|a short delay|A signalling fault caused a twenty-minute _.|信号故障造成了二十分钟的延误。
+express|adj. 快速直达的|making few stops on the way|an express train|The _ service skips most small stations.|这趟快车会跳过大部分小站。
+luggage|n. 行李|bags carried on a journey|a luggage rack|Please place heavy _ under your seat.|请把沉重的行李放在座位下。
+conductor|n. 列车员|a person who checks tickets on a train|a train conductor|The _ walked through the train checking tickets.|列车员穿过车厢查票。
+terminal|n. 航站楼|an airport building used by passengers|the international terminal|All overseas flights leave from the international _.|所有国际航班都从国际航站楼出发。
+boarding|n. 登机|the process of getting on a plane|a boarding pass|Please show your _ pass at the gate.|请在登机口出示登机牌。
+baggage|n. 行李|bags taken on a flight|checked baggage|Collect your checked _ from belt six.|请到六号转盘领取托运行李。
+allowance|n. 允许的限额|an amount you are permitted to have|a baggage allowance|The ticket includes a baggage _ of twenty kilos.|机票包含二十公斤行李额度。
+aisle|n. 过道|a passage between rows of seats|an aisle seat|The passenger crossed the _ to reach the opposite row.|乘客穿过过道到达对面那排。
+runway|n. 飞机跑道|the strip where planes take off and land|a second runway|The plane landed on the newly built _.|飞机降落在新修的跑道上。
+connection|n. 转乘的航班|a later service that continues a journey|miss a connection|Our first flight was late so we missed our _.|第一趟航班晚点，我们错过了转机航班。
+declare|v. 申报|officially report goods at a border|declare goods|Travellers must _ certain goods on arrival.|旅客抵达时须申报某些物品。
+reception|n. 接待处|the desk where guests check in|hotel reception|Leave the room key at _ before you go.|离开前请把房间钥匙交到前台。
+vacancy|n. 空房|a room available for a guest|a last-minute vacancy|A cancellation left one _ at the inn.|一位客人取消预订，旅馆空出了一间房。
+complimentary|adj. 免费赠送的|provided at no extra charge|complimentary breakfast|The hotel offers a _ breakfast at no extra cost.|酒店免费提供早餐。
+amenities|n. 便利设施|features that make a stay comfortable|modern amenities|The hotel offers _ such as a gym and a pool.|酒店提供健身房、泳池等设施。
+balcony|n. 阳台|a raised outdoor area attached to a building|a private balcony|We stepped onto the _ to enjoy the mountain view.|我们走到阳台上欣赏山景。
+cancellation|n. 取消|the act of calling off an arrangement|a cancellation fee|The hotel charges a fee for late _.|酒店对临时取消预订收取费用。
+extend|v. 延长|make something last longer|extend a stay|We decided to _ our stay by two nights.|我们决定多住两晚。
+suite|n. 套房|a set of connected rooms|a family suite|The family _ includes two bedrooms and a lounge.|家庭套房有两间卧室和一个客厅。
+ingredient|n. 原料，食材|one of the foods used in a dish|the main ingredient|Flour is the main _ in this bread.|面粉是这种面包的主要原料。
+portion|n. 一份，分量|an amount of food served to one person|a generous portion|Each guest received a generous _ of pasta.|每位客人都得到了一大份意面。
+substitute|v. 用…替代|use one thing in place of another|substitute honey for sugar|You can _ oat milk for dairy milk.|你可以用燕麦奶代替牛奶。
+beverage|n. 饮料|a drink|a hot beverage|The set meal includes one hot _.|套餐包含一杯热饮。
+allergy|n. 过敏症|an immune reaction to a particular substance|a food allergy|She told the waiter about her nut _.|她告诉服务员自己对坚果过敏。
+receipt|n. 收据|a written record of payment|a printed receipt|The cashier handed me a _ after I paid.|我付款后收银员递给我一张收据。
+recommend|v. 推荐|suggest a suitable choice|recommend a dish|Could you _ a dessert made with fresh fruit?|你能推荐一款用新鲜水果做的甜点吗？
+seasonal|adj. 时令的，季节性的|available at a particular time of year|seasonal produce|The menu changes each month to feature _ fruit.|菜单每月更新，主打时令水果。
+summit|n. 山顶|the highest point of a mountain|reach the summit|We reached the _ after a three-hour climb.|攀登三小时后，我们到达了山顶。
+altitude|n. 海拔高度|height above sea level|at high altitude|The village lies at an _ of 1800 metres.|村庄位于海拔一千八百米处。
+trail|n. 山径，小路|a marked path through the countryside|a hiking trail|A narrow _ leads from the village to the lake.|一条小径从村庄通往湖边。
+slope|n. 斜坡|a surface that rises or falls at an angle|a steep slope|The children rolled a ball down the grassy _.|孩子们让球顺着草坡滚下去。
+valley|n. 山谷|low land between hills or mountains|a river valley|A river winds through the _ between two mountains.|河流蜿蜒穿过两山之间的谷地。
+terrain|n. 地形，地势|the physical features of a stretch of land|rugged terrain|The rocky _ made the journey slow.|崎岖多石的地形让行程变慢。
+descend|v. 下山，下降|move to a lower position|descend the mountain|We began to _ towards the village at sunset.|日落时我们开始往山下的村庄走。
+scenic|adj. 风景优美的|offering attractive natural views|a scenic route|We chose the longer but more _ route along the lake.|我们选了沿湖那条更远但风景更美的路线。
+harbour|n. 港湾|a sheltered area of water for boats|a sheltered harbour|Fishing boats returned to the _ before sunset.|渔船在日落前回到港湾。
+lighthouse|n. 灯塔|a tower with a light to guide ships|a coastal lighthouse|The _ sends a beam across the bay every ten seconds.|灯塔每十秒向海湾投出一道光。
+ferry|n. 渡船|a boat carrying passengers across water|a ferry service|We took the morning _ to the island.|我们搭早班渡船去岛上。
+vessel|n. 船舶|a ship or large boat|a cargo vessel|The port can handle a cargo _ of this size.|这座港口可以接纳这种大小的货船。
+anchor|n. 锚|a heavy object that holds a boat in place|drop anchor|The crew dropped _ in a quiet bay.|船员在安静的海湾抛锚。
+navigate|v. 导航，确定航向|find and follow a route|navigate by the stars|Sailors once used the stars to _ at night.|水手曾利用星星在夜间确定航向。
+visibility|n. 能见度|how far one can see clearly|poor visibility|Thick fog reduced _ to fifty metres.|浓雾使能见度降至五十米。
+shoreline|n. 岸线|the boundary between land and water|a rocky shoreline|Waves gradually reshape the rocky _.|海浪逐渐改变岩石岸线的形状。
+admission|n. 入场，入场费|the right or cost of entering a place|free admission|The museum offers free _ on Sundays.|这家博物馆周日免费开放。
+exhibit|n. 展品|an object on public display|an interactive exhibit|The most popular _ is a working model of a volcano.|最受欢迎的展品是一座能演示喷发的火山模型。
+specimen|n. 标本|a sample kept for scientific study|a plant specimen|The oldest plant _ was collected in 1820.|最古老的植物标本采集于一八二〇年。
+curator|n. 馆藏负责人，策展人|a person who manages a museum collection|a museum curator|The _ selected twelve paintings for the new show.|策展人为新展览挑选了十二幅画。
+skeleton|n. 骨架|the set of bones forming a body|a dinosaur skeleton|A complete dinosaur _ fills the main hall.|一副完整的恐龙骨架占满了主厅。
+replica|n. 复制品|a close copy of an original object|a full-scale replica|Visitors can touch a _ of the original statue.|游客可以触摸原雕像的复制品。
+restore|v. 修复|return something to its former condition|restore a painting|Experts spent a year trying to _ the damaged painting.|专家花了一年时间修复受损画作。
+donation|n. 捐赠|a gift given to support a cause|a voluntary donation|A private _ paid for the new gallery.|一笔私人捐赠资助了新展厅。
+observatory|n. 天文台|a building equipped to study the sky|a mountain observatory|Astronomers work at an _ high above the town.|天文学家在镇上方的高山天文台工作。
+constellation|n. 星座|a group of stars forming a recognised pattern|identify a constellation|Orion is a _ named after a hunter.|猎户座是以一位猎人命名的星座。
+galaxy|n. 星系|a vast system of stars held together by gravity|a distant galaxy|The Milky Way is the _ we live in.|银河系是我们所在的星系。
+lunar|adj. 月球的|related to the moon|the lunar surface|The spacecraft collected rocks from the _ surface.|航天器从月球表面采集了岩石。
+meteor|n. 流星|a streak of light caused by material entering the atmosphere|a meteor shower|A bright _ streaked across the night sky.|一颗明亮的流星划过夜空。
+optical|adj. 光学的|related to light or sight|an optical instrument|A microscope is an _ instrument that magnifies small objects.|显微镜是能放大微小物体的光学仪器。
+rotate|v. 旋转，自转|turn around an axis|rotate slowly|The dome can _ to face any direction.|穹顶可以转向任何方向。
+phenomenon|n. 现象|an event or fact that can be observed|a natural phenomenon|The northern lights are a natural _.|北极光是一种自然现象。
+shelter|n. 遮蔽处|a place protected from bad weather|take shelter|The hikers took _ from the rain in a hut.|徒步者在小屋里避雨。
+equipment|n. 装备，器材|the things needed for an activity|camping equipment|The shop rents out tents and other camping _.|商店出租帐篷和其他露营装备。
+permission|n. 许可|official agreement allowing an action|obtain permission|Visitors need written _ to camp here.|游客在这里露营需取得书面许可。
+temporary|adj. 临时的|lasting for a limited period|a temporary closure|The campsite announced a _ closure for two days.|营地宣布临时关闭两天。
+remote|adj. 偏远的|far from towns or other people|a remote location|The camp is in a _ area far from any town.|营地位于远离城镇的偏远地区。
+nocturnal|adj. 夜间活动的|active mainly at night|nocturnal animals|Most bats are _ and rest during the day.|大多数蝙蝠昼伏夜出。
+wildlife|n. 野生动植物|animals and plants living in nature|protect wildlife|The reserve protects local _ including rare birds.|保护区保护包括珍稀鸟类在内的当地野生动植物。
+designated|adj. 指定的|officially chosen for a particular purpose|a designated area|Visitors may camp only in the _ area marked on the map.|游客只能在地图标出的指定区域露营。
+festival|n. 节庆，节日|a series of events celebrating something|a summer festival|The annual flower _ attracts thousands of visitors.|一年一度的花卉节吸引了成千上万的游客。
+parade|n. 庆祝游行|a public procession celebrating an occasion|a street parade|Dancers led the _ through the town centre.|舞者带领游行队伍穿过镇中心。
+stall|n. 摊位|a small stand selling goods|a market stall|We bought handmade postcards at a market _.|我们在集市摊位买了手工明信片。
+volunteer|n. 志愿者|someone who offers to help without pay|a local volunteer|A _ handed out maps without receiving any pay.|一名志愿者无偿为大家分发地图。
+sponsor|v. 赞助|support an event with money or goods|sponsor an event|Local businesses agreed to _ the concert.|当地企业同意赞助音乐会。
+souvenir|n. 纪念品|an object kept as a reminder of a visit|buy a souvenir|I kept the painted shell as a _ of our trip.|我留着这枚彩绘贝壳作为旅行纪念品。
+ceremony|n. 仪式，典礼|a formal event marking an occasion|the opening ceremony|The mayor gave a speech at the opening _.|市长在开幕式上发表了讲话。
+postpone|v. 推迟|arrange for an event to happen later|postpone a performance|Heavy rain forced organisers to _ the outdoor show until Sunday.|大雨迫使主办方把户外演出推迟到周日。`.split('\n').map((line,id)=>{let [en,cn,def,phrase,s,zh]=line.split('|');return {id,en,cn,def,phrase,s,zh,meaning:cn.split(' ')[1],topic:Math.floor(id/8)}})

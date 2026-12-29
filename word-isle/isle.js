@@ -71,25 +71,25 @@ function daily(){
 }
 function claimDaily(){let d=state.daily[day()];if(!d||d.count<8||d.taken)return;d.taken=true;state.coins+=20;state.food+=2;save();draw();daily();celebrate(true)}
 function arcade(which=shelf){
- seq++;stopVoice();run=null;shelf=which
- let chooser=`<div class="topicline between"><b>第 ${pad(topic()+1)} 章 · ${themes[topic()]}</b><button class="textbtn" onclick="chapters(true)">换章节</button></div><div class="tabs band space">${['夜游集市 · 6','小猫冒险 · 4','经典练习 · 8'].map((name,i)=>`<button onclick="arcade(${i})" class="${i===shelf?'on':''}">${name}</button>`).join('')}</div>`
- let view=shelf===0?`<div class="grid special">${extraGames.map(([ic,n,d],i)=>`<button class="tile adventure a${[1,3,0,2,3,1][i]}" onclick="festivalInfo(${i})">${icon(ic,42)}<b>${n}</b><span class="muted">${d}</span>${state.stars[i]?'<i class="medal">'+icon('star',22)+'</i>':''}</button>`).join('')}</div><p class="center muted mt">可选本章、混合或错词 · 集市奖章 ${Object.keys(state.stars).length} / 6</p>`:shelf===1?arcadeShelf():`<div class="grid classic">${games.map(([ic,n,d],i)=>`<button class="tile" onclick="start(${i})">${icon(ic,30)}<b>${n}</b><span class="muted">${d}</span></button>`).join('')}</div>`
- panel('游戏厅','pad',chooser+view,1)
+ seq++;stopVoice();run=null;shelf=which;if(!wordList().length)selection='chapter'
+ let chooser=`<div class="topicline between"><b>第 ${pad(topic()+1)} 章 · ${themes[topic()]}</b><button class="textbtn" onclick="chapters(true)">换章节</button></div>${sourceTabs()}<div class="tabs band space">${['夜游集市 · 6','小猫冒险 · 4','经典练习 · 8'].map((name,i)=>`<button onclick="arcade(${i})" class="${i===shelf?'on':''}">${name}</button>`).join('')}</div>`
+ let view=shelf===0?`<div class="grid special">${extraGames.map(([ic,n,d],i)=>`<button class="tile adventure a${[1,3,0,2,3,1][i]}" onclick="festivalInfo(${i})">${icon(ic,42)}<b>${n}</b><span class="muted">${d}</span>${state.stars[i]?'<i class="medal">'+icon('star',22)+'</i>':''}</button>`).join('')}</div><p class="center muted mt">集市奖章 ${Object.keys(state.stars).length} / 6</p>`:shelf===1?arcadeShelf():`<div class="grid classic">${games.map(([ic,n,d],i)=>`<button class="tile" onclick="start(${i},false,null,true)">${icon(ic,30)}<b>${n}</b><span class="muted">${d}</span></button>`).join('')}</div>`
+ panel('游戏厅','pad',chooser+view+travelLink(),1)
 }
 function festivalInfo(i){
  let [ic,name]=extraGames[i]
  let desc=['点中意思相符的鱼。鱼会在水里来回游动，可以随时让它们停住。','从第一个字母出发，依次点相邻的星星。上下左右都能走，每颗星只能踩一次。','根据中文排列车厢，按原句顺序拼好后发车。点击已选车厢可把它放回。','有一个字母被人偷偷换掉了。先点出错字母，再选出正确的替换字母。','判断单词与中文是否匹配。点按钮、左右滑动或用键盘方向键都可以。','点击收音机听英文例句，写出缺失的单词。可以慢放或切换成看中文填词。'][i]
- if(selection==='miss'&&!errors().length)selection='chapter'
- panel(name,ic,`<div class="letter center a${i%4}">${icon(ic,58)}<p class="mt">${desc}</p></div><div class="tabs space band">${['本章','全书混合','错词 '+errors().length].map((n,k)=>`<button onclick="setPool(${i},${k})" class="${['chapter','all','miss'][k]===selection?'on':''}" ${k===2&&!errors().length?'disabled':''}>${n}</button>`).join('')}</div><p class="center muted space">${selection==='chapter'?themes[topic()]:selection==='all'?'40 章随机抽词':'使用当前错词'} · 每局最多 ${[8,4,4,6,8,6][i]} 题 · 独立答对 75% 获奖章</p><div class="stack">${btn('开始游戏','festival('+i+')','')}${btn('回游戏厅','arcade(0)')}</div>`,1)
+ if(!wordList().length)selection='chapter'
+ panel(name,ic,`<div class="letter center a${i%4}">${icon(ic,58)}<p class="mt">${desc}</p></div>${sourceTabs(i)}<p class="center muted space">${poolName()} · 每局最多 ${[8,4,4,6,8,6][i]} 题 · 独立答对 75% 获奖章</p><div class="stack">${btn('开始游戏','festival('+i+')','')}${btn('回游戏厅','arcade(0)')}</div>`,1)
 }
-function setPool(i,k){selection=['chapter','all','miss'][k];festivalInfo(i)}
-const wordVariants={analyse:['analyze'],wellbeing:['well-being'],behaviour:['behavior'],offence:['offense'],enrol:['enroll'],artefact:['artifact'],civilisation:['civilization'],dispatch:['despatch']}
+function setPool(i,k){selection=sources[k];if(i===-1)arcade();else if(i>=6)intro(i-6);else festivalInfo(i)}
+const wordVariants={analyse:['analyze'],wellbeing:['well-being'],behaviour:['behavior'],offence:['offense'],enrol:['enroll'],artefact:['artifact'],civilisation:['civilization'],dispatch:['despatch'],harbour:['harbor']}
 function accepts(w,s){return [w.en,...(wordVariants[w.en]||[])].includes(s.trim().toLowerCase())}
 function festival(i){
  seq++;stopVoice();fx('flip')
- let items=shuffle(selection==='miss'?errors():selection==='all'?words:group()).slice(0,[8,4,4,6,8,6][i])
+ let items=selectedWords().slice(0,[8,4,4,6,8,6][i])
  if(!items.length){selection='chapter';return festivalInfo(i)}
- run={extra:true,special:true,review:selection==='miss',i,n:0,hits:0,gain:0,items,pool:items,wrong:new Set(),combo:0,best:0,still:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches}
+ run={extra:true,special:true,review:isReview(),i,n:0,hits:0,gain:0,items,pool:items,wrong:new Set(),combo:0,best:0,still:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches}
  fairTurn()
 }
 function fairPanel(content){

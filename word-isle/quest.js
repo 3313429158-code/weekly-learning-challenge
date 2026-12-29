@@ -23,20 +23,23 @@ return `<div class="between shelf"><h3>小猫冒险</h3><button class="row" oncl
 }
 function intro(i){
 seq++;stopVoice();run=null
+if(!wordList().length)selection='chapter'
 let [ic,name,d,desc]=specials[i]
-panel(name,ic,`<div class="center letter a${i}">${icon(ic,60)}<h3 class="mt">${themes[topic()]}</h3></div><p class="space">${desc}</p><div class="stack">${btn(i?'开始挑战':'出发讨伐','playQuest('+i+',false)','')}${i?btn('不限时练习','playQuest('+i+',true)','green'):''}${btn('返回游戏厅','arcade()')}</div>`,1)
+let count=Math.min(wordList().length,[8,8,4,6][i])
+if(count<[8,8,4,6][i])desc=['答对就能攻击，答错扣一颗心。完成全部搭配即可过关。','点击与英文匹配的气泡，本轮命中 '+Math.ceil(count*.75)+' 个就能过关。','按顺序接住字母，拼完本轮单词即可过关。','每题收集一把钥匙，全部收齐就能逃出钟楼。计时模式答错扣 5 秒。'][i]
+panel(name,ic,`<div class="center letter a${i}">${icon(ic,60)}<h3 class="mt">${poolName()} · ${count} 题</h3></div>${sourceTabs(6+i)}<p class="space">${desc}</p><div class="stack">${btn(i?'开始挑战':'出发讨伐','playQuest('+i+',false)','')}${i?btn('不限时练习','playQuest('+i+',true)','green'):''}${btn('返回游戏厅','arcade()')}</div>`,1)
 }
 function playQuest(i,relax){
 seq++;stopVoice()
-let pool=shuffle(group()),total=[8,8,4,6][i]
-run={special:true,kind:i,relax,pool,items:pool.slice(0,total),n:0,goal:total,hearts:3,streak:0,max:0,flaws:0,hits:0,wrong:new Set(),gain:0,food:state.food,busy:false,part:0,remain:90000,active:false,finished:false}
+let pool=selectedWords(),total=Math.min(pool.length,[8,8,4,6][i]);if(!total){arcade();msg('这组已练完');return}
+run={special:true,review:isReview(),kind:i,relax,pool,items:pool.slice(0,total),n:0,goal:total,hearts:3,streak:0,max:0,flaws:0,hits:0,wrong:new Set(),gain:0,food:state.food,busy:false,part:0,remain:90000,active:false,finished:false}
 drawTurn()
 }
-function distract(w,k){return shuffle([w,...shuffle(run.pool.filter(a=>a.id!==w.id)).slice(0,k-1)])}
+function distract(w,k){return shuffle([w,...shuffle(words.filter(a=>a.id!==w.id&&a.topic===w.topic&&a.meaning!==w.meaning&&!(run.kind===3&&['sustainable','renewable'].includes(w.en)&&['sustainable','renewable'].includes(a.en)))).slice(0,k-1)])}
 function gap(w){return w.phrase.replace(new RegExp(w.en,'i'),'<span class="blank">_____</span>')}
 function hud(r){
 let index=r.kind,heart=Array.from({length:3},(_,i)=>'<span style="opacity:'+(r.hearts>i?1:.2)+'">'+icon('heart',21)+'</span>').join('')
-return `<div class="between hud"><span class="row">${[heart,'连击 × '+r.streak,heart,icon('key',28)+' '+r.n+' / 6'][index]}</span>${index!==3?'<b>'+r.n+' / '+r.goal+'</b>':''}${index&&!r.relax?'<button class="time" aria-label="暂停挑战" onclick="restQuest()"><span id="remaining"></span> Ⅱ</button>':'<b class="tag">'+(r.relax?'不限时':names[state.buddy])+'</b>'}</div>`
+return `<div class="between hud"><span class="row">${[heart,'连击 × '+r.streak,heart,icon('key',28)+' '+r.n+' / '+r.goal][index]}</span>${index!==3?'<b>'+r.n+' / '+r.goal+'</b>':''}${index&&!r.relax?'<button class="time" aria-label="暂停挑战" onclick="restQuest()"><span id="remaining"></span> Ⅱ</button>':'<b class="tag">'+(r.relax?'不限时':names[state.buddy])+'</b>'}</div>`
 }
 function drawTurn(){
 let r=run
@@ -47,7 +50,7 @@ let i=r.kind,[ic,name]=specials[i],w=r.w=r.items[r.n],body='',timed=i>0&&!r.rela
 r.options=distract(w,4)
 let picks=()=>'<div class="grid">'+r.options.map((v,k)=>`<button class="tile option" onclick="judge(${k})"><small>${k+1}</small>${v.en}</button>`).join('')+'</div>'
 if(i===0){
-let foe=r.n<2?0:r.n<5?1:2,hp=[2,5,8][foe]-r.n
+let foe=r.n<2?0:r.n<5?1:2,hp=Math.min(r.goal,[2,5,8][foe])-r.n
 body=`<div class="battle"><div class="fighter">${cat(73)}</div><div class="foe foe${foe}"><span>${['青苔团','蓝莓团','熔岩团'][foe]} · ${hp} HP</span>${icon('slime',65+9*foe)}</div></div>
 <div class="center space"><b>${w.cn}</b><div class="phrase">${gap(w)}</div></div>${picks()}`
 }
@@ -57,7 +60,7 @@ r.remain=8000
 }
 if(i===2){
 let n=r.part,left=w.en.length-n,len=left===3?3:2,target=w.en.slice(n,n+len),choices=new Set([target])
-for(let v of shuffle(r.pool)){let start=Math.floor(Math.random()*(v.en.length-target.length+1));choices.add(v.en.slice(start,start+target.length));if(choices.size===3)break}
+for(let v of shuffle(r.pool.slice(0,10))){let start=Math.floor(Math.random()*(v.en.length-target.length+1));choices.add(v.en.slice(start,start+target.length));if(choices.size===3)break}
 for(let part of ['th','re','al','con','ion','ing'])if(choices.size<3&&part.length===target.length)choices.add(part)
 r.blocks=shuffle([...choices]);r.target=target
 body=`<div class="center space"><h3>${w.cn} ${soundButton(w)}</h3><div class="assembly">${w.en.slice(0,n)}<span>${'·'.repeat(left)}</span></div></div><div class="shaft"><div class="falling">${r.blocks.map((v,k)=>`<button class="tile drop a${k}" onclick="judge(${k})">${v}</button>`).join('')}</div><div class="ledge"></div></div><p class="center muted mt">接住接下来的字母 · 可按 1、2、3</p>`
@@ -65,7 +68,7 @@ r.remain=5500
 }
 if(i===3){
 let door=Math.floor(r.n/2)
-body=`<div class="doors">${[0,1,2].map(k=>`<div class="${k===door?'now':''}">${icon(k<door?'star':'door',48)}<b>${['释义门','语境门','拼写门'][k]}</b></div>`).join('')}</div><div class="question">${[w.def,w.s.replace('_','_____'),w.cn][door]}</div>${door===2?`<p class="muted space">${gap(w)}</p><form onsubmit="event.preventDefault();escapeWord()"><input class="entry typed" id="codeword" placeholder="拼出完整单词" aria-label="拼出完整单词" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">${btn('用单词开锁','void 0','mt wide')}</form>`:picks()}`
+body=`<div class="doors">${[0,1,2].slice(0,Math.ceil(r.goal/2)).map(k=>`<div class="${k===door?'now':''}">${icon(k<door?'star':'door',48)}<b>${['释义门','语境门','拼写门'][k]}</b></div>`).join('')}</div><div class="question">${[w.def,w.s.replace('_','_____'),w.cn][door]}</div>${door===2?`<p class="muted space">${gap(w)}</p><form onsubmit="event.preventDefault();escapeWord()"><input class="entry typed" id="codeword" placeholder="拼出完整单词" aria-label="拼出完整单词" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">${btn('用单词开锁','void 0','mt wide')}</form>`:picks()}`
 }
 panel(name,ic,hud(r)+(timed?'<div class="countdown"><i id="sand"></i></div>':'')+body+'<div id="report" role="status"></div>',1)
 if(i===3&&r.n>=4&&innerWidth>760)$('#codeword').focus()
@@ -133,7 +136,7 @@ function endQuest(){
 let r=run
 if(r.finished)return
 r.finished=true;r.active=false;stopVoice()
-let i=r.kind,won=r.hits>=(i===1?6:r.goal),id=topic()+'q'+i+(r.relax?'free':'timed'),bonus=won?5:0
+let i=r.kind,won=r.hits>=(i===1?Math.ceil(r.goal*.75):r.goal),id=(selection==='chapter'?topic():selection+r.goal)+'q'+i+(r.relax?'free':'timed'),bonus=won?5:0
 let score=i===1?r.max:i===3&&!r.relax?Math.ceil(r.remain/1000):r.hearts
 if(won){state.bests[id]=Math.max(state.bests[id]||0,score);state.coins+=bonus;r.gain+=bonus}
 save();draw();celebrate(won)
