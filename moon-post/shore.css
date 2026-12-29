@@ -88,12 +88,27 @@ h1 svg{width:1.04em;color:var(--rose);margin:0 0 -.12em .16em;transform:rotate(-
  nav{gap:4px}
 }
 @media(max-aspect-ratio:1/1),(max-width:690px) and (min-height:581px){
- :root{--edge:4%;--dock:clamp(94px,13 * var(--vh),136px);--sky-min:470px}
- .sky{min-height:var(--sky-min)}
- .scene{width:min(157%,max(100%,(max(var(--sky-min),var(--hero)) - 258px)*1.777));bottom:0;transform:none}
+ :root{--edge:4%;--dock:clamp(94px,13 * var(--vh),136px)}
+ /* Keep the copy in flow. The top wash of the picture can sit behind it. */
+ .sky{
+  display:flex;flex-direction:column;min-height:470px;
+  --reserved:clamp(296px,148px + 33vw,384px);--span:157%;
+  --scene-height:calc(max(470px,var(--hero)) - var(--reserved) - env(safe-area-inset-top,0px))
+ }
+ .scene{
+  position:relative;align-self:flex-end;flex:none;
+  width:min(var(--span),max(100%,var(--scene-height) * 1.777));
+  margin-top:calc(0px - min(5vw,5 * var(--vh)));bottom:0;transform:none
+ }
  .land{mask-image:linear-gradient(transparent,#000 14%)}
- header{top:calc(env(safe-area-inset-top) + clamp(11px,2.35svh,22px))}
- .intro{top:calc(50% - min(30vw,25%) + 24px);left:0;width:100%;max-width:none;text-align:center}
+ header{
+  position:relative;flex:none;inset:auto;
+  margin:calc(env(safe-area-inset-top,0px) + clamp(11px,2.35 * var(--vh),22px)) var(--edge) 0
+ }
+ .intro{
+  position:relative;flex:none;transform:none;inset:auto;width:100%;max-width:none;
+  padding-top:14px;margin:auto 0;text-align:center
+ }
  .date,h1,.intro-tools{justify-content:center}
  .date{font-size:clamp(.87rem,2.2vw,1.1rem);gap:.8em}
  .date span,.date:before{content:"";width:1.5em;height:1px;background:currentColor;opacity:.36}
@@ -118,8 +133,8 @@ h1 svg{width:1.04em;color:var(--rose);margin:0 0 -.12em .16em;transform:rotate(-
  .intro-tools{gap:8px}.intro-tools button{font-size:.92rem;padding:.68em .95em}
  .games button{font-size:.83rem}
 }
-@media(max-height:725px) and (max-aspect-ratio:1/1){
- .intro{top:calc(25% + 38px)}
+@media(max-height:725px) and (orientation:portrait),(min-height:581px) and (max-height:725px) and (max-width:690px){
+ .sky{--reserved:254px}
  h1{font-size:min(1.96rem,8vw);margin:.17em 0}
  #quote{font-size:1rem;line-height:1.68}
  .intro-tools{margin-top:13px}
@@ -290,20 +305,19 @@ dialog.night .stamp{color:#ffdf9e}
 [data-shore="night"] dialog.book .close{background:#19324899}
 [data-shore="night"] .wave-level input{accent-color:#ffdfa9}
 [data-shore="night"] .crown{color:white}
-@media(max-aspect-ratio:1/1) and (min-width:540px){
- .scene{width:min(155%,max(100%,(max(var(--sky-min),var(--hero)) - 318px)*1.777))}
- .intro{top:calc(25% + 14px)}
+@media(orientation:portrait) and (min-width:540px){
+ .sky{--span:155%}
 }
-@media(max-aspect-ratio:1/1) and (max-height:800px) and (min-width:540px){
- .intro{top:calc(25% + 21px)}h1{font-size:2.1rem;margin:.14em 0}
+@media(orientation:portrait) and (max-height:800px) and (min-width:540px),
+      (max-width:690px) and (min-height:581px) and (orientation:landscape){
+ .sky{--reserved:291px}
+ h1{font-size:2.1rem;margin:.14em 0}
  #quote{font-size:1.14rem}.intro-tools{margin-top:15px}
  .intro-tools button{min-height:44px;font-size:1rem}
 }
 @media(max-height:625px) and (orientation:portrait){
- .scene{width:min(157%,max(100%,(max(var(--sky-min),var(--hero)) - 240px)*1.777))}
- .intro{top:calc(25% + 40px)}
  .intro-tools button{min-height:44px;padding-block:.5em}
- header{top:calc(8px + env(safe-area-inset-top))}
+ header{margin-top:calc(8px + env(safe-area-inset-top,0px))}
 }
 @media(min-width:851px) and (orientation:portrait){
  .games button{flex-direction:row;gap:8px}
