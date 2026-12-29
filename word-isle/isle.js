@@ -9,32 +9,35 @@ const extraGames=[
 ]
 let shelf=0,selection='chapter',chain=0
 function fx(name){
- if(!state.sound)return
+ if(!state.sound||state.volume===0||studioSession?.recording)return
  try{
  const ctx=audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)()
  if(ctx.state==='suspended')ctx.resume()
  const sweep=(f,to,d=.1,vol=.06,t=0,shape='sine')=>{
+ vol*= (state.volume??70)/80
  let a=ctx.currentTime+t,o=ctx.createOscillator(),g=ctx.createGain()
  o.type=shape;o.frequency.setValueAtTime(f,a);o.frequency.exponentialRampToValueAtTime(to,a+d)
  g.gain.setValueAtTime(.0001,a);g.gain.linearRampToValueAtTime(vol,a+.008);g.gain.exponentialRampToValueAtTime(.0001,a+d)
  o.connect(g);g.connect(ctx.destination);o.start(a);o.stop(a+d+.01)
  }
  switch(name){
+ case 'page':sweep(850,312,.055,.035,0,'triangle');sweep(410,280,.058,.025,.032);break
+ case 'launch':sweep(340,1100,.215,.05,0,'triangle');sweep(1410,1680,.19,.023,.116);break
  case 'tap':sweep(460,270,.07,.035);break
  case 'flip':sweep(220,710,.095,.044,0,'triangle');break
  case 'bubble':sweep(360,1380,.15,.085);sweep(570,1620,.1,.045,.067);break
  case 'strike':sweep(162,36,.2,.09,0,'triangle');sweep(890,100,.10,.033,0,'sawtooth');break
  case 'key':sweep(1190,1180,.31,.04);sweep(2300,2320,.2,.016,.025);break
- case 'miss':sweep(248,83,.24,.075,0,'triangle');break
- case 'combo':sweep(680,1570,.28,.07);sweep(1800,2050,.2,.022,.1);break
+ case 'miss':sweep(380,240,.13,.042,0,'triangle');sweep(245,180,.18,.032,.09);break
+ case 'combo':sweep(635,1270,.17,.055);sweep(1150,1820,.22,.04,.08);sweep(2022,2380,.25,.018,.145);break
  case 'feed':sweep(490,850,.14,.075,0,'triangle');sweep(850,440,.26,.055,.102,'triangle');break
- case 'win':for(let j=0;j<9;j++)sweep(650+Math.random()*1100,2100+Math.random()*400,.23,.025,j*.046);sweep(140,50,.3,.05);break
- default:sweep(620,1030,.18,.063)
+ case 'win':sweep(160,62,.33,.05,0,'triangle');for(let j=0;j<6;j++)sweep(550+j*165,900+j*201,.25,.024,j*.048);sweep(1670,1660,.52,.026,.31);break
+ default:sweep(532,820,.14,.052);sweep(1120,1230,.19,.028,.058)
  }
  }catch{}
 }
 function confetti(big=false){
- if(!box.open||!box.animate||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
+ if(!box.open||!box.animate||!hasMotion())return
  let wrap=document.createElement('div');wrap.className='confetti';wrap.setAttribute('aria-hidden','true')
  wrap.style.top=box.scrollTop+'px';wrap.style.height=box.clientHeight+'px'
  box.append(wrap)
@@ -54,7 +57,7 @@ function markAnswer(ok,cue='hit'){
  let id=seq
  setTimeout(()=>{
  if(id!==seq||!box.open||!run||!box.animate)return
- if(!ok){if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)box.animate([{translate:'-4px 0'},{translate:'4px 0'},{translate:'-3px 0'},{translate:'0 0'}],{duration:180});return}
+ if(!ok){if(hasMotion())box.animate([{translate:'-4px 0'},{translate:'4px 0'},{translate:'-3px 0'},{translate:'0 0'}],{duration:180});return}
  if(combo)confetti()
  let label=document.createElement('span');label.className='earn';label.textContent=combo?chain+' 连击！':'+2';label.style.top=(box.scrollTop+50)+'px'
  box.append(label);setTimeout(()=>label.remove(),810)
@@ -74,7 +77,7 @@ function arcade(which=shelf){
  seq++;stopVoice();run=null;shelf=which;if(!wordList().length)selection='chapter'
  let chooser=`<div class="topicline between"><b>第 ${pad(topic()+1)} 章 · ${themes[topic()]}</b><button class="textbtn" onclick="chapters(true)">换章节</button></div>${sourceTabs()}<div class="tabs band space">${['夜游集市 · 6','小猫冒险 · 4','经典练习 · 8'].map((name,i)=>`<button onclick="arcade(${i})" class="${i===shelf?'on':''}">${name}</button>`).join('')}</div>`
  let view=shelf===0?`<div class="grid special">${extraGames.map(([ic,n,d],i)=>`<button class="tile adventure a${[1,3,0,2,3,1][i]}" onclick="festivalInfo(${i})">${icon(ic,42)}<b>${n}</b><span class="muted">${d}</span>${state.stars[i]?'<i class="medal">'+icon('star',22)+'</i>':''}</button>`).join('')}</div><p class="center muted mt">集市奖章 ${Object.keys(state.stars).length} / 6</p>`:shelf===1?arcadeShelf():`<div class="grid classic">${games.map(([ic,n,d],i)=>`<button class="tile" onclick="start(${i},false,null,true)">${icon(ic,30)}<b>${n}</b><span class="muted">${d}</span></button>`).join('')}</div>`
- panel('游戏厅','pad',chooser+view+travelLink(),1)
+ panel('游戏厅','pad',chooser+view+talkLink()+travelLink(),1)
 }
 function festivalInfo(i){
  let [ic,name]=extraGames[i]
@@ -89,7 +92,7 @@ function festival(i){
  seq++;stopVoice();fx('flip')
  let items=selectedWords().slice(0,[8,4,4,6,8,6][i])
  if(!items.length){arcade(0);msg('这组已经练完了，换一组试试');return}
- run={extra:true,special:true,review:isReview(),i,n:0,hits:0,gain:0,items,pool:items,wrong:new Set(),combo:0,best:0,still:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches}
+ run={extra:true,special:true,review:isReview(),i,n:0,hits:0,gain:0,items,pool:items,wrong:new Set(),combo:0,best:0,still:!hasMotion()}
  fairTurn()
 }
 function fairPanel(content){
@@ -191,6 +194,7 @@ function fairCheck(ok,guess=''){
  markAnswer(got,['bubble','key','flip','key','strike','hit'][r.i]);r.best=Math.max(r.best,r.combo)
  later(()=>{
  fairPanel(`<div class="answer ${got?'':'wrong'}"><b>${got?'答对了！ +2 金币':ok?'借助提示完成，稍后重练':'再记一次'}</b><p id="guess3"></p><p class="bigword">${w.en} ${soundButton(w)}</p><b>${w.cn}</b><p>${w.def}</p><p><b>${w.phrase}</b></p><p>${sentence(w)} <button aria-label="朗读例句" onclick="speak(${w.id},true)">${icon('sound',18)}</button></p><p class="muted">${w.zh}</p></div>${btn(r.n===r.items.length?'查看结果':'下一题','fairTurn()','mt wide','id="forward"')}`)
+ if(!ok&&r.i===5&&guess)$('#guess3').insertAdjacentHTML?.('afterend',spellNote(w,guess))
  if(!ok&&guess)$('#guess3').textContent='你的答案　'+guess
  $('#forward').focus({preventScroll:true})
  },r.i===2&&ok?640:390)

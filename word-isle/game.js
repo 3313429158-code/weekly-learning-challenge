@@ -22,8 +22,8 @@ const due=()=>words.filter(w=>state.due[w.id]?.date<=day()), errors=()=>words.fi
 const btn=(title,action,kind='soft',extra='')=>'<button class="btn '+kind+'" onclick="'+action+'" '+extra+'>'+title+'</button>'
 function msg(t){clearTimeout(notice);(box.open?box:document.body).append(toast);toast.textContent=t;toast.className='show';notice=setTimeout(()=>toast.className='',2600)}
 function ping(ok=true){fx(ok?'hit':'miss')}
-function stopVoice(){if(window.speechSynthesis)speechSynthesis.cancel();voice=null}
-function speak(id,line=false,slow=false){stopVoice();if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return msg('本浏览器不支持朗读，可换用系统浏览器');let u=voice=new SpeechSynthesisUtterance(line?words[id].s.replace("_",words[id].en):words[id].en);u.lang='en-GB';u.rate=slow ? .63 : .89;u.onerror=e=>{if(voice===u&&e.error!=='canceled'&&e.error!=='interrupted')msg('没有可用的英语语音，请使用文字提示或切换浏览器')};speechSynthesis.speak(u)}
+function stopVoice(){let active=voice;voice=null;if(active){window.speechSynthesis?.cancel();duck(false)}}
+function speak(id,line=false,slow=false){let w=words[id];sayText(line?w.s.replace('_',w.en):w.en,slow)}
 const soundButton=(w)=>'<button class="miniicon" aria-label="朗读单词" onclick="speak('+w.id+')">'+icon('sound',23)+'</button>'
 const scarves=[['莓果红','#ff6351','#ad4d32',0],['薄荷绿','#64efbb','#25785e',25],['晴空蓝','#68ceff','#305ab4',60],['葡萄紫','#cf96ff','#71479e',120],['星芒金','#ffef53','#ed8118',200]]
 function cat(size,index=state.scarf,id=state.buddy){
@@ -45,21 +45,22 @@ function dressRoom(){
 return `<div class="between mt"><h3>小猫衣橱</h3><b>${icon('coin',20)} ${state.coins}</b></div><p class="muted">用闯关金币给小猫换一条围巾。</p><div class="wardrobe">${scarves.map(([color,,,price],i)=>`<button class="tile ${state.scarf===i?'selected':''}" onclick="dress(${i})" ${state.scarf===i?'disabled':''}>${cat(44,i)}<b>${color}</b><span class="muted">${state.scarf===i?'穿戴中':state.unlocked.includes(i)?'穿戴':price+' 金币'}</span></button>`).join('')}</div>`
 }
 function drawHeader(){
-header.innerHTML='<button class="brand" onclick="home()">'+cat(44)+'词屿冒险</button><nav>'+['冒险地图','游戏厅','单词本'].map((n,i)=>'<button class="nav '+(nav===i?'on':'')+'" onclick="'+['home()','arcade()','book()'][i]+'">'+icon(['map','pad','book'][i],25)+n+'</button>').join('')+'</nav><div class="row right"><button class="square friend" title="我的小猫" aria-label="我的小猫" onclick="petRoom()">'+icon('heart',23)+(state.food?'<i></i>':'')+'</button><button class="pill"  title="用金币给小猫换围巾" aria-label="金币、衣橱与冒险记录" onclick="records()">'+icon('coin',25)+state.coins+'</button><button class="square" title="切换答题音效" aria-label="答题音效" aria-pressed="'+state.sound+'" onclick="toggleSound()">'+icon(state.sound?'sound':'mute',24)+'</button></div>'
+header.innerHTML='<button class="brand" onclick="home()">'+cat(44)+'词屿冒险</button><nav>'+['冒险地图','今日航线','游戏厅','单词本'].map((n,pos)=>{let i=[0,3,1,2][pos];return '<button class="nav '+(nav===i?'on':'')+'" onclick="'+['home()','arcade()','book()','voyage()'][i]+'">'+icon(['map','pad','book','flag'][i],25)+n+'</button>'}).join('')+'</nav><div class="row right"><button class="square friend" title="我的小猫" aria-label="我的小猫" onclick="petRoom()">'+icon('heart',23)+(state.food?'<i></i>':'')+'</button><button class="pill"  title="用金币给小猫换围巾" aria-label="金币、衣橱与冒险记录" onclick="records()">'+icon('coin',25)+state.coins+'</button><button class="square" title="声音与动画" aria-label="声音与动画" onclick="prefs()">'+icon(state.sound?'sound':'mute',24)+'</button></div>'
 }
 function toggleSound(){state.sound=!state.sound;save();drawHeader();ping();msg('答题音效已'+(state.sound?'开启':'关闭'))}
 function draw(){
+document.body.classList.toggle("calm",!!state.calm)
 document.body.classList.toggle("dusk",state.night)
 drawHeader()
 let p=progress(),c=current(),g=games[c]
-world.innerHTML=`<div class="skyTools">${tripPortal()}<button class="square" aria-label="切换昼夜" title="切换昼夜" onclick="switchSky()">${icon(state.night?'star':'moon',26)}</button><button class="square" aria-label="每日任务" title="每日任务" onclick="daily()">${icon('chest',28)}${(state.daily[day()]?.count||0)>=8&&!state.daily[day()]?.taken?'<i></i>':''}</button></div><section class="scene" aria-label="关卡地图">${[[6,58],[22,52],[40,43],[56,66],[72,39],[80,54],[90,43],[22,70],[41,61],[63,52]].map(([x,y],i)=>'<i class="glint" style="left:'+x+'%;top:'+y+'%;animation-delay:-'+i*.43+'s"></i>').join('')}${[[14,62],[31,49],[49,58],[67,45],[84,41]].map(([x,y],i)=>{
+world.innerHTML=`<div class="skyTools">${tripPortal()}<button class="square" aria-label="切换昼夜" title="切换昼夜" onclick="switchSky()">${icon(state.night?'star':'moon',26)}</button><button class="square" aria-label="每日任务" title="每日任务" onclick="daily()">${icon('chest',28)}${(state.daily[day()]?.count||0)>=8&&!state.daily[day()]?.taken?'<i></i>':''}</button></div><section class="scene" aria-label="关卡地图">${fleet()}${[[6,58],[22,52],[40,43],[56,66],[72,39],[80,54],[90,43],[22,70],[41,61],[63,52]].map(([x,y],i)=>'<i class="glint" style="left:'+x+'%;top:'+y+'%;animation-delay:-'+i*.43+'s"></i>').join('')}${[[14,62],[31,49],[49,58],[67,45],[84,41]].map(([x,y],i)=>{
 let locked=i>p,done=i<p
 return `<button class="stage ${locked?'locked':done?'done':'current'}" style="left:${x}%;top:${y}%" onclick="openStage(${i})" aria-label="第${i+1}关 ${games[i][1]} ${locked?'未解锁':done?'已完成':'开始'}">${i===c?'<span class="pet">'+cat(80)+'</span>':''}<span class="disc">${icon(games[i][0],45)}<span class="badge">${locked?icon('lock',28):done?icon('star',30):''}</span></span><span class="label">${games[i][1]}</span></button>`
 }).join('')}</section>
 <button class="panel chapter" onclick="chapters()"><div class="between"><span class="eyebrow">IELTS · 第 ${pad(topic()+1)} 章</span><span class="switch">换章节 <i class="chev"></i></span></div><h1>${themes[topic()]}</h1><div class="row"><div class="progress">${[0,1,2,3,4].map(i=>'<i class="'+(i<p?'lit':'')+'"></i>').join('')}</div><span class="count">${p}/5</span></div></button>
 <div class="panel mission row">${icon(p===5?'chest':'flag',48)}<div class="questtext"><h2>${p===5?'本章宝箱已开启':'第 '+pad(c+1)+' 关 · '+g[1]}</h2><p>${p===5?'已完成本章 8 个词的挑战':g[3]+' · 8 词'}</p></div>${btn(p===5?'切换章节':'开始闯关',p===5?'chapters()':'openStage('+c+')','primary')}</div>`
 }
-function home(){seq++;stopVoice();run=null;nav=0;document.body.append(toast);toast.className='';box.close();draw()}
+function home(){closeStudio();seq++;stopVoice();run=null;nav=0;document.body.append(toast);toast.className='';box.close();draw()}
 box.addEventListener('cancel',e=>{e.preventDefault();home()})
 box.addEventListener('click',e=>{if(e.target===box){let b=box.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)home()}})
 function panel(name,sprite,body,which=0){
@@ -120,6 +121,7 @@ if(mode===0||mode===5)board();else question()
 }
 function gamePanel(body){
 let r=run,g=games[r.mode],total=r.items.length
+if(r.sailing)return panel('今日航线','flag','<div class="row"><div class="progressbar"><i style="width:'+r.n*100/total+'%"></i></div><b>'+r.n+' / '+total+'</b><span class="tag">'+(r.n>r.count||r.n===r.count&&!r.busy?'错词再练':'随时可续')+'</span></div>'+body,3)
 panel(r.review&&!r.free?'复习挑战':(r.story?'第 '+pad(r.mode+1)+' 关 · ':'')+g[1],g[0],`<div class="row"><div class="progressbar"><i id="bar" style="width:${r.n/total*100}%"></i></div><b id="counter">${r.n} / ${total}</b><span class="tag" id="streak">${r.story?(r.mode===0?'主线':'答对 6 题通关'):r.review?'复习':'自由练习'}</span></div>${body}`,r.story?0:r.review&&!r.free?2:1)
 }
 function later(f,ms){let id=seq;setTimeout(()=>{if(seq===id&&run)f()},ms)}
@@ -165,6 +167,7 @@ if(r.n===r.items.length)finish();else if(r.n===4){r.round++;board()}}
 else{cover(a);cover(i)}},ok?310:blind?1080:760)
 }
 function question(){
+stopVoice()
 let r=run,w=r.items[r.n],m=r.types[r.n]
 r.busy=false;r.assist=false;r.w=w;r.m=m
 let body='<div class="between space"><span class="tag">'+games[m][1]+'</span><span class="muted">'+themes[w.topic]+'</span></div>'
@@ -199,17 +202,17 @@ else if(run.m===1&&/^[a-z]$/i.test(e.key)){e.preventDefault();let i=run.letters.
 else if(/^[1-4]$/.test(e.key)&&$('#opt0'))$('#opt'+(Number(e.key)-1)).click()
 })
 function answer(id){
-let r=run;if(r.busy)return;r.busy=true;stopVoice()
+let r=run;if(!r||r.busy)return;r.busy=true;stopVoice()
 let w=r.w,ok=id===w.id,full=ok&&!r.assist
 if(full){r.hits++;r.gain+=2}else r.wrong.add(w.id)
-r.n++;record(w,ok,r.assist);markAnswer(full)
+r.n++;record(w,ok,r.assist);progressSail(r,w,full);markAnswer(full)
 gamePanel(`<div class="answer mt ${full?'':'wrong'}"><div class="between"><div class="correctmark">${full?'答对了！ +2 金币':ok?'提示后答对，稍后再练':id===-1?'把这个词记下来':'再记一次'}</div>${icon(full?'star':'book',30)}</div>
-${!ok&&id>=0?'<p>你选了 '+words[id].en+' · '+words[id].meaning+'</p>':''}${id===-2?'<p id="guess" style="overflow-wrap:anywhere"></p>':''}
-<p class="bigword">${w.en} ${soundButton(w)}</p><b>${w.cn}</b><p>${w.def}</p><p><b>搭配　${w.phrase}</b></p><p>${sentence(w)} <button class="miniicon" aria-label="朗读例句" onclick="speak(${w.id},true)">${icon('sound',18)}</button></p><p class="muted">${w.zh}</p></div>${btn(r.n===r.items.length?'查看结果':'下一题','next()','wide mt','id="next"')}`)
+${!ok&&id>=0?'<p>你选了 '+words[id].en+' · '+words[id].meaning+'</p>':''}${id===-2?'<p id="guess" style="overflow-wrap:anywhere"></p>'+spellNote(w,r.guess):''}
+<div class="between"><p class="bigword">${w.en} ${soundButton(w)}</p><button class="textbtn" onclick="favHere(${w.id},this)">${state.fav[w.id]?'★ 已收藏':'☆ 收藏'}</button></div><b>${w.cn}</b><p>${w.def}</p><p><b>搭配　${w.phrase}</b></p><p>${sentence(w)} <button class="miniicon" aria-label="朗读例句" onclick="speak(${w.id},true)">${icon('sound',18)}</button></p><p class="muted">${w.zh}</p></div>${btn(r.n===r.items.length?'查看结果':'下一题','next()','wide mt','id="next"')}`)
 if(id===-2)$('#guess').textContent='你的拼写　'+r.guess
 $('#next').focus({preventScroll:true})
 }
-function next(){stopVoice();if(run.n===run.items.length)finish();else question()}
+function next(){stopVoice();if(run.n===run.items.length){if(run.sailing)endSail();else finish()}else question()}
 function retry(){let a=run.wrong.size?[...run.wrong].map(i=>words[i]):run.pool;start(4,false,shuffle(a))}
 function replay(){let r=run;start(r.mode,r.story,r.review&&!r.free?r.pool:null,r.free)}
 function finish(){

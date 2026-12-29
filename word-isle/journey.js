@@ -91,8 +91,7 @@ function journeyStart(i){
 function tripSay(type,slow=false){
  let r=run,s=stops[r.station],t=s.steps[Math.min(2,r.n)]
  let line=type==='card'?s.en:type==='answer'?t.correct:t.line
- stopVoice();if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){msg('设备不支持朗读，可以展开原文');return}
- let u=voice=new SpeechSynthesisUtterance(line);u.lang='en-GB';u.rate=slow ? .64 : .9;u.onerror=()=>{if(voice===u)msg('没有可用的英语语音，可以查看文字')};window.speechSynthesis.speak(u)
+ sayText(line,slow)
 }
 function tripTask(){
  stopVoice();let r=run,i=r.station,s=stops[i],k=r.n

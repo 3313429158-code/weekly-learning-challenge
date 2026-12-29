@@ -1,0 +1,108 @@
+header nav{position:static;transform:none;gap:7px}
+header .nav{padding-inline:14px;white-space:nowrap}
+header .nav:nth-child(2):not(.on){background:#ffe193;border-color:var(--ink);box-shadow:inset 0 -4px #ecb34e,0 2px var(--ink)}
+header .brand,header .pill{white-space:nowrap}
+@media(min-width:761px) and (max-width:1120px){
+ header{padding-inline:2.4vw;gap:8px}header nav{gap:3px}header .nav{padding-inline:7px;font-size:15px;gap:4px}header .right{gap:6px}
+ header .brand{font-size:19px;gap:6px}
+}
+@media(min-width:761px) and (max-width:925px){
+ header .nav{font-size:14px;padding-inline:5px}
+ header .nav .sprite{width:17px!important;height:17px!important}
+ header .brand .sprite{width:31px!important}
+}
+@media(max-width:760px){
+ header nav{position:absolute;left:3vw;right:3vw;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;bottom:8px}
+ header .nav{padding:7px 0 9px;justify-content:center;font-size:14px;gap:3px}
+}
+@media(max-width:410px){header .nav .sprite{width:15px!important;height:15px!important}header nav{gap:3px}header .nav{font-size:13px}}
+@media(max-width:355px){header .nav .sprite{display:none}}
+.farSky,.meteor{pointer-events:none;position:absolute}
+.farSky{width:76px;height:37px;left:0;top:17%;animation:flight 33s linear infinite;opacity:.82}
+.farSky i{position:absolute;width:17px;height:11px;filter:drop-shadow(0 2px #39738380)}
+.farSky i:before,.farSky i:after{content:"";position:absolute;width:9px;height:3px;background:#fffce3;box-shadow:2px -2px #fffce3;transform-origin:right;animation:flap .95s steps(4) infinite alternate}
+.farSky i:after{left:9px;animation-name:flap2;transform-origin:left;box-shadow:-2px -2px #fffce3}
+.farSky i:nth-child(2){left:26px;top:-14px;scale:.76}
+.farSky i:nth-child(3){left:53px;top:9px;scale:1.1}
+.farSky i:nth-child(2):before,.farSky i:nth-child(2):after{animation-delay:-.53s}
+.farSky i:nth-child(3):before,.farSky i:nth-child(3):after{animation-delay:-.25s}
+@keyframes flap{from{transform:rotate(34deg)}to{transform:rotate(-20deg)}}
+@keyframes flap2{from{transform:rotate(-34deg)}to{transform:rotate(20deg)}}
+@keyframes flight{0%{transform:translate(-90px,0)}38%{transform:translate(40vw,-7vh)}70%{transform:translate(75vw,1vh)}100%{transform:translate(110vw,-6vh)}}
+.dusk .farSky,.meteor{display:none}
+.dusk .meteor{display:block;top:0;left:61%;height:3px;width:8vw;border-radius:10px;rotate:-23deg;background:linear-gradient(90deg,#fff6ac,#c2eaff70,transparent);animation:meteor 11s ease-in infinite}
+.meteor:before{content:'';position:absolute;inset:-2px auto auto -2px;width:7px;height:7px;background:#fff7ba;box-shadow:0 0 9px #fff}
+@keyframes meteor{0%,68%,78%,100%{opacity:0;transform:translateX(0)}69%{opacity:1}77%{transform:translateX(-27vw);opacity:0}}
+.cruise{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:112px;padding:15px 22px;background:linear-gradient(95deg,#123d56ed 5%,#124761bb 42%,transparent 83%),url(island.webp) center 69%/cover;color:#fffbe3;border:3px solid var(--ink);border-radius:14px;overflow:hidden;text-shadow:0 2px 2px #183846}
+.dusk .cruise{background-image:linear-gradient(95deg,#252458ed 5%,#292354b0 42%,transparent 83%),url(night.webp)}
+.cruise b{display:block;font-size:22px;margin-bottom:3px}
+.cruise p{font-size:15px;font-weight:600}
+.cruise>.sprite{animation:sailCat 2.8s steps(12) infinite;filter:drop-shadow(0 4px #14384b69)}
+@keyframes sailCat{0%,100%{transform:rotate(-4deg) translateY(2px)}50%{transform:rotate(5deg) translateY(-5px)}}
+.micDoor,.resume,.voiceRow{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:2px solid;border-radius:13px;background:#dcdefe;box-shadow:inset 0 -4px #b7b7f0,0 2px var(--ink);padding:12px 16px 15px}
+.micDoor:hover,.voiceRow:hover{filter:brightness(1.04)}
+.micDoor>span:nth-child(2),.voiceRow>span{flex:1;min-width:0}
+.micDoor .chev{transform:rotate(-45deg)}
+.micDoor small,.voiceRow small{display:block;color:#514362;font-size:14px;font-weight:500;line-height:1.4;margin-top:3px}
+.grid+.micDoor,.center+.micDoor,.special+.micDoor{margin-top:16px}
+.resume{justify-content:space-between;background:#fff2c4;box-shadow:none}
+.logbook{border-top:2px dashed #ddcba2;padding-top:12px;margin-top:5px}
+.week{display:flex;gap:5px;justify-content:space-around;margin-top:10px}
+.week>div{display:grid;justify-items:center;gap:4px;font-size:13px;color:#6c564b}
+.week>div>div{display:flex;align-items:end;height:45px;background:#efdfc0;border-radius:5px;overflow:hidden;width:19px}
+.week i{width:100%;background:#51ae92;animation:fillMeter .48s ease-out;transform-origin:bottom}
+.week>div:last-child{font-weight:800;color:#3a654f}
+.week>div:last-child i{background:#f49748}
+@keyframes fillMeter{from{transform:scaleY(0)}}
+.studyCard{display:grid;gap:12px;place-content:center;min-height:260px;overflow-wrap:anywhere;background:#fff6d0;border:3px solid;border-radius:16px;padding:23px 18px;box-shadow:inset 0 -6px #edca77,0 3px var(--ink);animation:turnCard .32s ease both}
+.reverseFace{background:#ebf9db;box-shadow:inset 0 -6px #a9d899,0 3px var(--ink)}
+.studyCard strong{font-size:clamp(24px,6vw,32px)}
+.studyCard b{font-size:21px}
+.studyCard span{font-weight:550}
+@keyframes turnCard{from{transform:perspective(700px) rotateY(-74deg);opacity:.2}to{transform:perspective(700px) rotateY(0);opacity:1}}
+.logline{padding:3px 0 9px;border-bottom:1px dashed #dbc5a3}
+.logline span.tag{flex:none}
+.typoNote{margin-top:8px;padding:10px;background:#fff9e9;border-radius:10px;overflow-wrap:anywhere}
+.typoNote div{font:700 21px monospace;margin-top:6px}.typoNote mark{background:#ffda73;padding:1px 3px;border-radius:4px}
+.answer .textbtn{flex:none}
+.answer .between>p.bigword{min-width:0}
+.answer{animation:answerIn .24s ease-out}
+@keyframes answerIn{from{opacity:.38;transform:translateY(8px)}}
+.voiceRow{background:#fffdf2;box-shadow:inset 0 -4px #f0dbab,0 2px var(--ink);padding:9px 12px 13px}
+.voiceRow>.travelPic{width:28%;aspect-ratio:1.49;border-radius:8px}
+.talkRoom h3{font-size:21px;line-height:1.45}
+.talkRoom details{border:2px solid #dbc899;padding:11px 15px;border-radius:11px;background:#fffbef}
+.talkRoom summary{font-weight:750;color:#325d4d;cursor:pointer}
+.talkRoom details p,.talkRoom details label{display:block;line-height:1.6;margin:9px 0 5px}
+.talkRoom details input{width:18px;height:18px;accent-color:#247858;vertical-align:middle}
+.onair{position:absolute;top:10px;right:10px;font:bold 14px monospace;letter-spacing:1px;padding:6px 9px;border:2px solid var(--ink);border-radius:9px;background:#fff6d9}
+.recZone{display:grid;gap:10px;background:#f1e7cd;padding:12px;border-radius:14px}
+.recZone p{font-size:14px}
+.recZone audio{width:100%;display:block}
+.recZone .btn.hot{background:#ffb497;box-shadow:inset 0 -4px #e5816c,0 2px var(--ink)}
+.voiceBars{display:flex;align-items:center;gap:3px;height:22px}
+.voiceBars i{width:4px;height:6px;border-radius:3px;background:#966f57}
+.recZone:has(.hot) .voiceBars i{animation:waveBar .6s ease-in-out infinite alternate;background:#b04537}
+.voiceBars i:nth-child(even){animation-delay:-.4s!important}.voiceBars i:nth-child(3){animation-delay:-.2s!important}
+@keyframes waveBar{to{height:21px}}
+.mix{display:flex;align-items:center;gap:12px}.mix input{flex:1;min-width:70px;accent-color:#247653}
+.mix span{width:3em}
+@media(max-width:530px){
+ .cruise{padding:12px;min-height:96px}.cruise b{font-size:18px}.cruise p{font-size:13px}
+ .micDoor{gap:9px;padding:10px 9px 12px}.micDoor small{font-size:13px}
+ .voiceRow{gap:9px;padding:8px 8px 12px}.voiceRow small{font-size:13px}.talkRoom h3{font-size:18px}
+ .logbook .between{font-size:14px;flex-wrap:wrap}.recZone .between{flex-wrap:wrap;gap:4px}
+ .studyCard{padding:14px 10px;min-height:225px}.answer .between{flex-wrap:wrap;gap:4px}
+ .logline b{overflow-wrap:anywhere}.stack,.stack>*{min-width:0}
+}
+@media(max-width:370px){.stack>.row{flex-wrap:wrap}.voiceRow>.travelPic{width:23%}.cruise>.sprite{width:41px!important}}
+body.calm *,body.calm *:before,body.calm *:after{animation:none!important;transition:none!important}
+body.calm .falling{top:35%!important}
+body.calm .farSky,body.calm .meteor,body.calm .earn{display:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.farSky,.dusk .meteor,.earn{display:none}}
+@keyframes foundTreasure{0%{transform:translateY(10px) scale(.65) rotate(-12deg)}60%{transform:translateY(-5px) scale(1.12) rotate(5deg)}100%{transform:none}}
+@keyframes stampIn{from{scale:1.55;opacity:0;rotate:-26deg}to{scale:1;opacity:1;rotate:0deg}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.calm) .result>.sprite:first-child,body:not(.calm) .stack.center>.sprite:first-child{animation:foundTreasure .56s cubic-bezier(.19,.68,.16,1)}
+ body:not(.calm) .seal,body:not(.calm) .postmark{animation:stampIn .35s ease-out both}
+}
