@@ -13,7 +13,7 @@ const places=[
  ['未来航线','future',71.5,75,20,19,'往前走一步'],
  ['猫咪花园','cats',48.5,94,20,21,'去摸摸猫']
 ];
-let showNames=true;
+let showNames=true,lastPlace;
 function placeLink([name,route,x,y,width,height,detail]){
  return '<button type="button" aria-label="'+name+'" title="'+(detail||name)+'" style="left:'+x+'%;top:'+y+'%;width:'+width+'%;height:'+height+'%" data-isle="'+route+'"><span>'+name+'</span></button>'
 }
@@ -395,7 +395,13 @@ function go(q){
  };if(Object.prototype.hasOwnProperty.call(pick,cmd))pick[cmd]()
 }
 panel.addEventListener('click',e=>{
- const b=e.target.closest('[data-isle]');if(!b)return;go(b.dataset.isle)
+ const b=e.target.closest('[data-isle]');if(!b)return;
+ if(b.closest('.is-map,.is-short'))lastPlace=b.dataset.isle;
+ go(b.dataset.isle);
+ if(b.dataset.isle==='map'&&lastPlace){
+  const anchor=Array.from(panel.querySelectorAll('[data-isle]')).find(el=>el.dataset.isle===lastPlace);
+  anchor?.focus();
+ }
 });
 
 function draftKey(k,g,old,d){return 'moonyuan.draft.'+k+'.'+(old?.id||(k==='diary'?d:'new'))}

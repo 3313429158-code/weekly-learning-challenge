@@ -30,7 +30,31 @@ function button(cmd,txt,cls='',sym=''){return '<button class="'+cls+'" data-do="
 const actions=(...a)=>'<div class="actions">'+a.join('')+'</div>';
 const title=t=>'<h2 id="modalTitle" tabindex="-1">'+t+'</h2>';
 const tag=(t,s='star')=>'<div class="stamp"><i>'+icon(s)+'</i>'+t+'</div>';
+// Some mobile keyboards shrink only the visual viewport, others resize the page.
+const viewport=window.visualViewport;
+let fieldFrame;
+function fitEditor(){
+ cancelAnimationFrame(fieldFrame);
+ fieldFrame=requestAnimationFrame(()=>{
+  const field=document.activeElement;
+  const editing=panel.open&&panel.contains(field)&&field.matches('textarea,input:not([type=range]),select');
+  if(viewport&&viewport.scale===1&&innerHeight-viewport.height>90&&panel.open&&
+     (editing||panel.hasAttribute('data-keyboard'))){
+   panel.style.setProperty('--visible-top',viewport.offsetTop+6+'px');
+   panel.style.setProperty('--visible-height',Math.max(1,viewport.height-12)+'px');
+   panel.setAttribute('data-keyboard','');
+  }else panel.removeAttribute('data-keyboard');
+  if(editing){
+   const box=panel.getBoundingClientRect(),r=field.getBoundingClientRect();
+   if(r.top<box.top||r.bottom>box.bottom)field.scrollIntoView({block:'center'});
+  }
+ });
+}
+window.addEventListener('resize',fitEditor);
+viewport?.addEventListener('resize',fitEditor);
+panel.addEventListener('focusin',fitEditor);
 function openView(html,kind=''){
+ panel.removeAttribute('data-keyboard');
  $('.speech').classList.remove('visible');$('.toast').classList.remove('visible');
  panel.className=kind;content.innerHTML=html;
  if(!panel.open)panel.showModal();
@@ -45,11 +69,19 @@ function saveLabel(){
 let folder=0;
 const subjects=[['全部',[]],['在意一个人',[0,2,5,6,10,15,17,20,23,24]],['想被抱抱',[7,12,13,14,21,28,30]],['总拿自己比较',[1,3,9,16,19,25,26]],['想歇一歇',[4,8,11,18,22,27,29]]];
 function inbox(){
+ const returning=panel.open&&panel.classList.contains('letter-sheet');
  refreshFavorites();
  const shown=folder?subjects[folder][1]:letters.map((_,i)=>i);
  const groups=subjects.map(([name],i)=>'<button type="button" data-do="folder-'+i+'" aria-pressed="'+(i===folder)+'">'+name+'</button>').join('');
  const rows=shown.map(i=>'<button class="mail-row" data-do="letter-'+i+'"><span class="number">'+String(i+1).padStart(2,'0')+'</span><span>'+letters[i][0]+'</span>'+(i===day?'<small>今天</small>':'')+(favorites.includes(i)?'<i aria-label="已收藏">'+icon('heart')+'</i>':'')+'</button>').join('');
  openView(title('来信目录')+'<div class="mail-filters" role="group" aria-label="按心情选信">'+groups+'</div><div class="mail-rows">'+rows+'</div>'+actions(button('bottle','写给海浪'),button('today','拆开今日来信','main')),'inbox')
+ if(returning){
+  const row=content.querySelector('[data-do="letter-'+draw+'"]');
+  if(row){
+   row.focus({preventScroll:true});
+   row.scrollIntoView({block:'nearest'});
+  }
+ }
 }
 function letter(i){
  refreshFavorites();draw=i;
@@ -165,5 +197,15 @@ document.addEventListener('click',e=>{
  else if(cmd==='pop'){pop(+n,b)}
  else commands[cmd]?.()
 });
-panel.addEventListener('close',()=>{content.replaceChildren();$('.toast').classList.remove('visible');document.body.append($('.toast'))});
+function leaveBottle(){
+ return !content.querySelector('[data-do=send]')||!content.querySelector('textarea')?.value.trim()||
+  window.confirm('关闭后，漂流瓶里的字会被清空。确定关闭吗？');
+}
+panel.addEventListener('cancel',e=>{if(!leaveBottle())e.preventDefault()});
+panel.addEventListener('click',e=>{
+ if(e.target.closest('[data-do=close]')&&!leaveBottle()){
+  e.preventDefault();e.stopPropagation()
+ }
+});
+panel.addEventListener('close',()=>{if(panel.open)return;panel.removeAttribute('data-keyboard');content.replaceChildren();$('.toast').classList.remove('visible');document.body.append($('.toast'))});
 panel.addEventListener('click',e=>{if(e.target===panel&&!$('textarea')?.value){let r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}});
