@@ -59,9 +59,31 @@ main{max-width:876px;margin:0 auto;padding:clamp(28px,5vh,60px) 24px 45px}.meter
 }
 @media(max-width:360px){.panelhead{gap:5px}.panelhead .mode button{font-size:13px}.panelhead .mutebtn .i{display:none}.panelhead .mutebtn{min-width:37px}.dictation .focus{padding:10px 10px 53px}.hear,.slow{padding:9px 13px}.listenKeys{gap:7px}}
 @media(min-width:761px){.miniorder{display:none}.report .entry b,.report .entry small{display:inline}.report .entry small{margin-left:12px}}
-#sourceState:not(:empty){padding:6px 14px;color:var(--muted);font-size:14px;text-align:center}#sourceState button{font-weight:600;color:var(--blue);padding:5px}</style></head><body>
+#sourceState:not(:empty){padding:6px 14px;color:var(--muted);font-size:14px;text-align:center}#sourceState button{font-weight:600;color:var(--blue);padding:5px}
+#shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:876px;margin:0 auto;padding:23px 24px 0}
+#shelf button{text-align:left;gap:13px;border:1px solid var(--line);border-radius:15px;padding:11px 4px;background:#fff;color:var(--muted);font-weight:600;line-height:1.34;font-size:16px}
+#shelf i{width:27px;height:35px;display:block;position:relative;border-radius:3px 5px 5px 3px;background:linear-gradient(90deg,#0002 13%,#fff3 15%,transparent 21%),var(--cover);box-shadow:0 2px 2px #16395922}
+#shelf i:after,#shelf i:before{content:"";position:absolute;right:12%;left:25%;height:11%;background:#fff;top:24%;border-radius:1px;box-shadow:0 5px #fff7}
+#shelf i:after{top:auto;bottom:5%;height:7%;left:10%;right:5%;box-shadow:none}
+#shelf small{font-size:12px;display:block;font-weight:400;margin-top:2px;font-variant-numeric:tabular-nums}
+#shelf [aria-pressed=true]{background:#e8f2ff;border-color:#72aff8;box-shadow:inset 0 0 0 .5px #72aff8;color:#1358b7}
+.night #shelf button{background:#172a40}.night #shelf [aria-pressed=true]{background:#223f60;color:#a7d1ff}
+main{padding-top:18px}#shelf button:focus-visible{outline-offset:1px}
+@media(max-width:760px){#shelf{padding:13px 16px 0;gap:6px}#shelf button{gap:6px;font-size:14px;padding:8px 1px;border-radius:11px}#shelf i{width:19px;height:27px}#shelf small{font-size:10.5px}main{padding-top:12px}.panelhead{margin:12px 0}.track{margin-top:7px}}
+@media(max-width:380px){#shelf{padding-inline:12px}#shelf i{display:none}#shelf button{text-align:center}}
+@media(max-height:740px){#shelf{padding-top:8px}#shelf button{padding-block:5px}main{padding-top:8px}.panelhead{margin:8px 0}}
+.context,.exrow{font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#294a68;background:#ffffffde;padding:8px 14px;max-width:570px;border-radius:13px;overflow-wrap:anywhere;text-align:left}
+.context strong,.context button,.exrow a,.exrow button{color:var(--blue)}
+.context button{vertical-align:middle;padding:3px}
+.exrow{font-size:13px;padding:2px 10px}
+.detail .context,.detail .exrow{margin:12px auto;background:#eef6ff}
+.night .context,.night .exrow{color:#ddedff;background:#142e48e6}
+.card:has(.context) .focus{padding-bottom:45px}
+@media(min-width:761px){.panelhead .mode button{padding-inline:12px}}
+@media(max-width:760px){.context{font-size:15px;line-height:1.4}.panelhead .mode button{padding-inline:1px;font-size:clamp(12px,3.4vw,14px)}.panelhead .mode{min-width:0}.panelhead .mutebtn .i{display:none}.card:has(.context) .focus{padding-bottom:28px}}
+</style></head><body>
 <header><div class="bar"><button class="logo" onclick="home()" aria-label="词屿首页"><svg viewBox="0 0 46 40" width="44" height="40" aria-hidden="true"><circle cx="32" cy="10" r="7" fill="#ffb657"/><path d="M2 28 17 6q2-3 4 0l13 20z" fill="#2465d7"/><path d="M19 23 30 14 44 29H15z" fill="#36b3c6"/><path d="M2 29q8-6 20-1t22-1v7q-11 6-22 1T2 36" stroke="white" stroke-width="2" fill="#2677ea"/></svg>词屿<span>IELTS</span></button><nav id="nav"></nav><div id="tools" class="tools"></div></div></header>
-<div id="sourceState" role="status"></div><div id="warning"></div><main id="app"></main><dialog id="dlg"></dialog><div id="msg" class="toast" hidden role="status"></div><input id="upload" type="file" accept=".json,application/json" hidden>
+<div role="group" aria-label="选择词书" id="shelf"></div><div id="sourceState" role="status"></div><div id="warning"></div><main id="app"></main><dialog id="dlg"></dialog><div id="msg" class="toast" hidden role="status"></div><input id="upload" type="file" accept=".json,application/json" hidden>
 <script>
 const basic=[
 ['atmosphere','n. 大气；氛围','/ˈætməsfɪə/'],['hydrosphere','n. 水圈','/ˈhaɪdrəsfɪə/'],['lithosphere','n. 岩石圈','/ˈlɪθəsfɪə/'],['oxygen','n. 氧，氧气','/ˈɒksɪdʒən/'],['oxide','n. 氧化物','/ˈɒksaɪd/'],['carbon dioxide','n. 二氧化碳','/ˌkɑːbən daɪˈɒksaɪd/'],['hydrogen','n. 氢，氢气','/ˈhaɪdrədʒən/'],['core','n. 地核；中心部分','/kɔː/'],['crust','n. 地壳；硬壳','/krʌst/'],['mantle','n. 地幔；覆盖层','/ˈmæntl/'],
@@ -69,7 +91,132 @@ const basic=[
 ['destructive','adj. 有破坏力的','/dɪˈstrʌktɪv/'],['El Niño','n. 厄尔尼诺现象','/el ˈniːnjəʊ/'],['greenhouse','n. 暖房，温室','/ˈɡriːnhaʊs/'],['phenomenon','n. 现象；非凡的人或事物','/fəˈnɒmɪnən/'],['pebble','n. 小圆石','/ˈpebl/'],['magnet','n. 磁铁；有吸引力的事物','/ˈmæɡnət/'],['ore','n. 矿石','/ɔː/'],['mineral','n. 矿物；矿物质','/ˈmɪnərəl/'],['marble','n. 大理石；玻璃弹珠','/ˈmɑːbl/'],['quartz','n. 石英','/kwɔːts/'],
 ['granite','n. 花岗岩','/ˈɡrænɪt/'],['gust','n. 一阵强风','/ɡʌst/'],['breeze','n. 微风；轻而易举的事','/briːz/'],['monsoon','n. 季风；雨季','/ˌmɒnˈsuːn/'],['gale','n. 大风，烈风','/ɡeɪl/'],['hurricane','n. 飓风','/ˈhʌrɪkən/'],['tornado','n. 龙卷风','/tɔːˈneɪdəʊ/'],['typhoon','n. 台风','/taɪˈfuːn/'],['volcano','n. 火山','/vɒlˈkeɪnəʊ/'],['erupt','v. 火山喷发；突然爆发','/ɪˈrʌpt/']
 ]
-const srcKey='wordcove_csv_77c83600', chapters=['全部章节','自然地理'],words=basic.map(x=>[...x,[1]])
+const coreCards=[["considerable","adj. 相当大的","/kənˈsɪdərəb(ə)l/"],["debate","n. 争论","/dɪˈbeɪt/"],["detect","v. 探测到","/dɪˈtekt/"],["signal","n. 信号","/ˈsɪɡnəl/"],["civilisation","n. 文明","/ˌsɪvəlaɪˈzeɪʃ(ə)n/"],["interrupt","v. 中断","/ˌɪntəˈrʌpt/"],["supply","n. 供应","/səˈplaɪ/"],["raw material","n. 原材料","/rɔːməˈtiəriəl/"],["stifle","v. 抑制","/ˈstaɪfl/"],["industry","n. 工业","/ˈɪndəstrɪ/"],["migration","n. 迁徙","/maɪˈgreɪʃn/"],["complex","adj. 复杂的","/ˈkɒmpleks/"],["issue","n. 议题","/ˈɪʃuː/"],["biologist","n. 生物学家","/baɪˈɒlədʒɪst/"],["define","v. 界定","/dɪˈfaɪn/"],["organise","v. 组织","/ˈɔːɡənaɪz/"],["backstage","adj. 后台的","/ˌbækˈsteɪdʒ/"],["tour","n. 参观","/tʊə/"],["theatre","n. 剧院","/ˈθɪətə/"],["operate","v. 运作","/ˈɒpəreɪt/"],["afraid","adj. 担心的","/əˈfreɪd/"],["magazine","n. 杂志","/ˌmæɡəˈziːn/"],["disappear","v. 消失","/ˌdɪsəˈpɪə(r)/"],["row","n. 一排","/rəʊ/"],["computer","n. 计算机","/kəmˈpjuːtə/"],["psychological","adj. 心理的","/ˌsaɪkəˈlɒdʒɪkl/"],["laboratory","n. 实验室","/ləˈbɒrətri/"],["legitimacy","n. 正当性","/lɪˈdʒɪtɪməsɪ/"],["evoke","v. 唤起","/ɪˈvəuk/"],["confidence","n. 信心","/ˈkɒnfɪdəns/"],["display","n. 展览","/dɪˈspleɪ/"],["emerge","v. 出现","/ɪˈmɜːdʒ/"],["spontaneous","adj. 自发的","/spɒnˈteɪniəs/"],["criticism","n. 批评","/ˈkrɪtɪsɪzəm/"],["suppress","v. 压制","/səˈpres/"],["vertical","adj. 垂直的","/ˈvɜːtɪk(ə)l/"],["farming","n. 农业种植","/ˈfɑːmɪŋ/"],["attempt","n. 尝试","/əˈtempt/"],["address","v. 着手解决","/əˈdres/"],["population","n. 人口","/ˌpɒpjuˈleɪʃ(ə)n/"],["hollow","adj. 空心的","/ˈhɒləʊ/"],["container","n. 容器","/kənˈteɪnə/"],["core","n. 核心","/kɔː(r)/"],["layer","n. 一层","/ˈleɪə(r)/"],["molten","adj. 熔化的","/ˈməultən/"],["theorist","n. 理论家","/ˈθɪərɪst/"],["ideal","adj. 理想的","/aɪˈdɪəl/"],["collective","adj. 集体的","/kəˈlektɪv/"],["accomplishment","n. 成就","/əˈkʌmplɪʃmənt/"],["credit","n. 功劳","/ˈkredɪt/"],["essentially","adv. 本质上","/ɪˈsenʃəli/"],["visual","adj. 视觉的","/ˈvɪʒuəl/"],["experience","n. 体验","/ɪkˈspɪəriəns/"],["afford","v. 承担得起","/əˈfɔːd/"],["underestimate","v. 低估","/ˌʌndərˈestɪmeɪt/"],["goods","n. 货物","/ɡʊdz/"],["transport","n. 运输","/ˈtrænspɔːt/"],["extent","n. 程度","/ɪkˈstent/"],["economy","n. 经济","/ɪˈkɒnəmi/"],["production","n. 生产","/prəˈdʌkʃn/"],["track","v. 追踪","/træk/"],["temporal","adj. 时间的","/ˈtempərəl/"],["sundial","n. 日晷","/ˈsʌndaɪəl/"],["indicate","v. 指示","/ˈɪndɪkeɪt/"],["shadow","n. 影子","/ˈʃædəʊ/"],["analysis","n. 分析","/əˈnæləsɪs/"],["figure","n. 数字","/ˈfɪɡə(r)/"],["proportion","n. 比例","/prəˈpɔːʃ(ə)n/"],["germinate","v. 发芽","/ˈdʒɜːmɪneɪt/"],["impressive","adj. 令人印象深刻的","/ɪmˈpresɪv/"],["starve","v. 挨饿","/stɑːv/"],["hunt","v. 狩猎","/hʌnt/"],["curtail","v. 削减","/kɜːˈteɪl/"],["climate","n. 气候","/ˈklaɪmət/"],["impact","n. 影响","/ˈɪmpækt/"],["image","n. 图像","/ˈɪmɪdʒ/"],["puzzle","n. 谜题","/ˈpʌz(ə)l/"],["decipher","v. 破译","/dɪˈsaɪfə(r)/"],["rewarding","adj. 有成就感的","/rɪˈwɔːdɪŋ/"],["recognition","n. 识别","/ˌrekəgˈnɪʃn/"],["comparatively","adv. 相对而言","/kəmˈpærətɪvli/"],["trivial","adj. 微不足道的","/ˈtrɪvɪəl/"],["effect","n. 作用","/ɪˈfekt/"],["supplier","n. 供应商","/səˈplaɪə/"],["customer","n. 顾客","/ˈkʌstəmə(r)/"],["flow","v. 流动","/fləʊ/"],["tin","n. 锡","/tɪn/"],["surface","n. 表面","/ˈsɜːfɪs/"],["horizontal","adj. 水平的","/ˌhɔrɪˈzɔntl/"],["parallel","adj. 平行的","/ˈpærəlel/"],["assume","v. 假设","/əˈsjuːm/"],["improvement","n. 改善","/ɪmˈpruːvmənt/"],["telecommunications","n. 电信","/ˌtelikəˌmjuːnɪˈkeɪʃənz/"],["dispersal","n. 分散","/disˈpəːsəl/"],["force","v. 迫使","/fɔːs/"],["invention","n. 发明","/ɪnˈvenʃn/"],["significance","n. 重要性","/sɪɡˈnɪfɪkəns/"],["achieve","v. 实现","/əˈtʃiːv/"],["depend on","短语 依赖","/dɪˈpend ɒn/"],["originate","v. 源自","/əˈrɪdʒɪneɪt/"],["regulation","n. 法规","/ˌreɡjuˈleɪʃ(ə)n/"],["mercury","n. 汞","/ˈmɜːkjəri/"],["emission","n. 排放物","/ɪˈmɪʃ(ə)n/"],["power plant","n. 发电厂","/ˈpaʊə plɑːnt/"],["implement","v. 实施","/ˈɪmplɪment/"],["assist","v. 协助","/əˈsɪst/"],["apply","v. 应用","/əˈplaɪ/"],["accessible","adj. 容易获取的","/əkˈsesəbl/"],["consciousness","n. 意识","/ˈkɒnʃəsnəs/"],["task","n. 任务","/tɑːsk/"],["conflict","n. 冲突","/ˈkɒnflɪkt/"],["mouthpiece","n. 代言人","/ˈmaʊθpiːs/"],["executive","n. 高管","/ɪɡˈzekjətɪv/"],["external","adj. 外部的","/ɪkˈstɜːn(ə)l/"],["mediator","n. 调解人","/ˈmiːdieɪtə/"],["chlorophyll","n. 叶绿素","/ˈklɒrəfɪl/"],["molecule","n. 分子","/ˈmɒlɪkjuːl/"],["capture","v. 捕获","/ˈkæptʃə(r)/"],["convert","v. 转化","/kənˈvɜːt/"],["energy","n. 能量","/ˈenədʒi/"],["standard","n. 标准","/ˈstændəd/"],["determine","v. 确定","/dɪˈtɜːmɪn/"],["employee","n. 雇员","/ɪmˈplɔɪiː/"],["supervisor","n. 主管","/ˈsuːpəvaɪzə(r)/"],["inappropriate","adj. 不合适的","/ˌɪnəˈprəʊpriət/"],["participant","n. 参与者","/pɑːˈtɪsɪpənt/"],["beforehand","adv. 事先","/bɪˈfɔːhænd/"],["tune","n. 曲调","/tjuːn/"],["compose","v. 作曲","/kəmˈpəʊz/"],["rate","v. 评分","/reɪt/"],["identical","adj. 相同的","/aɪˈdentɪk(ə)l/"],["ailment","n. 小病","/ˈeɪlmənt/"],["fraternal twins","n. 异卵双胞胎","/frəˈtɜːnl twɪnz/"],["vulnerability","n. 易受伤害性","/ˌvʌlnərəˈbɪləti/"],["heredity","n. 遗传","/həˈredəti/"],["graphic","adj. 生动的","/ˈgræfɪk/"],["expression","n. 表达","/ɪkˈspreʃ(ə)n/"],["self-awareness","n. 自我意识","/ˌself əˈweənəs/"],["rage","n. 暴怒","/reɪdʒ/"],["common","adj. 常见的","/ˈkɒmən/"],["geography","n. 地理","/dʒiˈɒɡrəfi/"],["affect","v. 影响","/əˈfekt/"],["treat","v. 治疗","/triːt/"],["disease","n. 疾病","/dɪˈziːz/"],["prevent","v. 预防","/prɪˈvent/"],["collect","v. 收集","/kəˈlekt/"],["doll","n. 玩偶","/dɒl/"],["enlarge","v. 扩大","/ɪnˈlɑːdʒ/"],["collection","n. 藏品","/kəˈlekʃn/"],["material","n. 材料","/məˈtɪərɪəl/"],["suspense","n. 悬念","/səˈspens/"],["distance","n. 距离","/ˈdɪstəns/"],["initial","adj. 最初的","/ɪˈnɪʃl/"],["impression","n. 印象","/ɪmˈpreʃn/"],["shape","n. 形状","/ʃeɪp/"],["regard","n. 重视","/rɪˈɡɑːd/"],["comparison","n. 比较","/kəmˈpærɪsn/"],["sense","n. 感官","/sens/"],["feeble","adj. 微弱的","/ˈfiːb(ə)l/"],["undeveloped","adj. 未充分发展的","/ˌʌndɪˈveləpt/"],["suggest","v. 建议","/səˈdʒest/"],["confess","v. 承认","/kənˈfes/"],["book","v. 预订","/bʊk/"],["plenty of","短语 大量","/ˈplenti əv/"],["opportunity","n. 机会","/ˌɒpəˈtjuːnəti/"],["ancestral","adj. 祖先的","/ænˈsestrəl/"],["tortoise","n. 陆龟","/ˈtɔːtəs/"],["adapt","v. 适应","/əˈdæpt/"],["unique","adj. 独特的","/juˈniːk/"],["subspecies","n. 亚种","/ˈsʌbspiːʃiːz/"],["reckless","adj. 不计后果的","/ˈrekləs/"],["synthetic","adj. 合成的","/sɪnˈθetɪk/"],["pest","n. 害虫","/pest/"],["threat","n. 威胁","/θret/"],["counter-productive","adj. 适得其反的","/ˌkaʊntəprəˈdʌktɪv/"],["cognitive","adj. 认知的","/ˈkɒɡnətɪv/"],["laughter","n. 笑声","/ˈlɑːftə(r)/"],["expressive","adj. 有表现力的","/ɪkˈspresɪv/"],["emotion","n. 情绪","/ɪˈməʊʃ(ə)n/"],["circuit","n. 回路","/ˈsɜːkɪt/"],["opinion poll","n. 民意调查","/əˈpɪnjən pəʊl/"],["nurture","v. 培养","/ˈnɜːtʃə(r)/"],["decline","n./v. 下降","/dɪˈklaɪn/"],["perception","n. 感知","/pəˈsepʃn/"],["reality","n. 现实","/riˈæləti/"],["fertility","n. 肥力","/fəˈtɪləti/"],["fertiliser","n. 肥料","/ˈfɜːtəlaɪzə/"],["pesticide","n. 杀虫剂","/ˈpestɪsaɪd/"],["algae","n. 藻类","/ˈældʒiː/"],["run-off","n. 地表径流","/ˈrʌnɒf/"],["span","n. 时间跨度","/spæn/"],["stretch","v. 延伸","/stretʃ/"],["boundary","n. 边界","/ˈbaʊndri/"],["volcano","n. 火山","/vɒlˈkeɪnəʊ/"],["coral","n. 珊瑚","/ˈkɔrəl/"],["insurance","n. 保险","/ɪnˈʃʊərəns/"],["cover","v. 承保","/ˈkʌvə(r)/"],["pre-existing","adj. 原已存在的","/ˌpriːɪɡˈzɪstɪŋ/"],["illness","n. 疾病","/ˈɪlnəs/"],["disability","n. 残障","/ˌdɪsəˈbɪləti/"],["grapple with","短语 努力应对","/ˈɡræpl wɪð/"],["acceptable","adj. 可接受的","/əkˈseptəbl/"],["scrutinise","v. 仔细审查","/ˈskruːtɪnaɪz/"],["marketing","n. 市场营销","/ˈmɑːkɪtɪŋ/"],["strategy","n. 策略","/ˈstrætədʒi/"],["reasoning","n. 推理","/ˈriːzənɪŋ/"],["replenish","v. 补充","/rɪˈplenɪʃ/"],["latitude","n. 纬度","/ˈlætɪtjuːd/"],["reflect","v. 反射","/rɪˈflekt/"],["atmosphere","n. 大气层","/ˈætməsfɪə(r)/"],["theory","n. 理论","/ˈθɪəri/"],["behaviour","n. 行为","/bɪˈheɪvjə(r)/"],["mammal","n. 哺乳动物","/ˈmæm(ə)l/"],["distinguish","v. 区分","/dɪˈstɪŋɡwɪʃ/"],["inevitable","adj. 不可避免的","/ɪnˈevɪtəb(ə)l/"],["childhood","n. 童年","/ˈtʃaɪldhʊd/"],["numeration","n. 计数法","/ˌnjuːməˈreɪʃn/"],["feat","n. 壮举","/fiːt/"],["imagination","n. 想象力","/ɪˌmædʒɪˈneɪʃn/"],["facility","n. 能力","/fəˈsɪlətɪ/"],["purpose","n. 目的","/ˈpɜːpəs/"],["reader","n. 读者","/ˈriːdə/"],["mathematics","n. 数学","/ˌmæθəˈmætɪks/"],["chance","n. 机会","/tʃɑːns/"],["appreciate","v. 欣赏","/əˈpriːʃieɪt/"],["negotiate","v. 协商","/nɪˈɡəʊʃieɪt/"],["benefit","n. 福利","/ˈbenɪfɪt/"],["purchase","v. 购买","/ˈpɜːtʃəs/"],["scheme","n. 计划","/skiːm/"],["one-off","adj. 一次性的","/ˌwʌnˈɒf/"],["enthusiast","n. 爱好者","/ɪnˈθjuːziæst/"],["ultimate","adj. 终极的","/ˈʌltɪmət/"],["fantasy","n. 幻想","/ˈfæntəsi/"],["equipment","n. 设备","/ɪˈkwɪpmənt/"],["enable","v. 使能够","/ɪˈneɪb(ə)l/"],["high-pitched","adj. 音调高的","/ˌhaɪˈpɪtʃt/"],["exaggerated","adj. 夸张的","/ɪɡˈzædʒəreɪtɪd/"],["repetitious","adj. 重复的","/ˌrepəˈtɪʃəs/"],["fascination","n. 着迷","/ˌfæsɪˈneɪʃn/"],["linguist","n. 语言学家","/ˈlɪŋɡwɪst/"],["character","n. 性格","/ˈkærəktə(r)/"],["undergo","v. 经历","/ˌʌndəˈɡəʊ/"],["transformation","n. 转变","/ˌtrænsfəˈmeɪʃn/"],["trait","n. 特征","/treɪt/"],["personality","n. 个性","/ˌpɜːsəˈnælətɪ/"],["hull","n. 船体","/hʌl/"],["frame","n. 框架","/freɪm/"],["seabed","n. 海床","/ˈsiːbed/"],["suction","n. 吸力","/ˈsʌkʃn/"],["salvage","n. 打捞","/ˈsælvɪdʒ/"],["rapidly","adv. 迅速地","/ˈræpɪdli/"],["stable","adj. 稳定的","/ˈsteɪb(ə)l/"],["arrival","n. 到来","/əˈraɪvl/"],["deadly","adj. 致命的","/ˈdedli/"],["immunity","n. 免疫力","/ɪˈmjuːnəti/"],["crude","adj. 粗略的","/kruːd/"],["provide","v. 提供","/prəˈvaɪd/"],["awareness","n. 意识，认识","/əˈweənəs/"],["matter","v. 事关紧要","/ˈmætə(r)/"],["political","adj. 政治的","/pəˈlɪtɪk(ə)l/"],["primitive","adj. 原始的","/ˈprɪmətɪv/"],["set out","短语 出发","/set ˈaʊt/"],["traverse","v. 穿越","/trəˈvɜːs/"],["game","n. 猎物","/ɡeɪm/"],["survival","n. 生存","/səˈvaɪvl/"],["composer","n. 作曲家","/kəmˈpəʊzə/"],["introduce","v. 引入","/ˌɪntrəˈdjuːs/"],["studious","adj. 刻意的","/ˈstjuːdɪəs/"],["avoidance","n. 回避","/əˈvɔɪdəns/"],["pattern","n. 模式","/ˈpæt(ə)n/"],["prescriptivism","n. 语言规范主义","/prɪˈskrɪptɪvɪzəm/"],["variety","n. 变体","/vəˈraɪətɪ/"],["inherently","adv. 内在地","/ɪnˈherəntli/"],["impose","v. 强加","/ɪmˈpəʊz/"],["community","n. 群体","/kəˈmjuːnəti/"],["species","n. 物种","/ˈspiːʃiːz/"],["indication","n. 迹象","/ˌɪndɪˈkeɪʃn/"],["process","n. 过程","/ˈprəʊses/"],["rural","adj. 乡村的","/ˈrʊərəl/"],["urban","adj. 城市的","/ˈɜːbən/"],["announce","v. 宣布","/əˈnaʊns/"],["reveal","v. 揭示","/rɪˈviːl/"],["associate","v. 联系","/əˈsəʊsieɪt/"],["afflict","v. 折磨","/əˈflɪkt/"],["strike","v. 突然侵袭","/straɪk/"],["consolidation","n. 巩固","/kənˌsɒlɪˈdeɪʃən/"],["episodic","adj. 情景的","/ˌepɪˈsɒdɪk/"],["encode","v. 编码","/ɪnˈkəud/"],["facilitate","v. 促进","/fəˈsɪlɪteɪt/"],["retrieval","n. 提取","/rɪˈtriːvl/"],["conduct","v. 开展","/kənˈdʌkt/"],["profound","adj. 深刻的","/prəˈfaʊnd/"],["trend","n. 趋势","/trend/"],["consumer","n. 消费者","/kənˈsjuːmə(r)/"],["aspiration","n. 愿望","/ˌæspəˈreɪʃn/"],["conviction","n. 坚定信念","/kənˈvɪkʃn/"],["relic","n. 遗物","/ˈrelɪk/"],["infallible","adj. 不会出错的","/ɪnˈfæləbl/"],["testimony","n. 证据","/ˈtestɪməni/"],["objective","adj. 客观的","/əbˈdʒektɪv/"],["automated","adj. 自动化的","/ˈɔːtəmeɪtɪd/"],["variant","n. 变体形式","/ˈveərɪənt/"],["technique","n. 技术","/tekˈniːk/"],["random","adj. 随机的","/ˈrændəm/"],["selection","n. 选择","/sɪˈlekʃn/"],["available","adj. 可用的","/əˈveɪləb(ə)l/"],["fare","n. 车费","/feə(r)/"],["produce","v. 出示","/prəˈdjuːs/"],["valid","adj. 有效的","/ˈvælɪd/"],["inspection","n. 检查","/ɪnˈspekʃn/"],["output","n. 产量","/ˈautput/"],["productivity","n. 生产率","/ˌprɔdʌkˈtɪvətɪ/"],["soar","v. 激增","/sɔː/"],["withdraw","v. 抽取","/wɪðˈdrɔː/"],["aquifer","n. 含水层","/ˈækwɪfə/"],["achiever","n. 取得成就的人","/əˈtʃiːvə/"],["self-regulatory","adj. 自我调节的","/ˌself ˈreɡjələtəri/"],["effectively","adv. 有效地","/ɪˈfektɪvli/"],["transfer","v. 迁移","/trænsˈfɜː(r)/"],["unfamiliar","adj. 陌生的","/ˌʌnfəˈmɪliə/"],["bilingual","adj. 双语的","/ˌbaɪˈlɪŋgwəl/"],["mechanism","n. 机制","/ˈmekənɪzəm/"],["recruit","v. 调动","/rɪˈkruːt/"],["alternate","adj. 替代的","/ɔːlˈtɜːnət/"],["compensate for","短语 弥补","/ˈkɒmpenseɪt fɔː/"],["monopoly","n. 垄断","/məˈnɔpəlɪ/"],["cinnamon","n. 肉桂","/ˈsɪnəmən/"],["spice","n. 香料","/spaɪs/"],["diminish","v. 减弱","/dɪˈmɪnɪʃ/"],["supersede","v. 取代","/ˌsuːpəˈsiːd/"],["interactive","adj. 互动的","/ˌɪntərˈæktɪv/"],["blockbuster","n. 大片","/ˈblɒkbʌstə/"],["stunning","adj. 美不胜收的","/ˈstʌnɪŋ/"],["scenery","n. 风景","/ˈsiːnərɪ/"],["backdrop","n. 背景","/ˈbækdrɒp/"],["treatment","n. 疗法","/ˈtriːtmənt/"],["molecular","adj. 分子的","/məˈlekjələ/"],["cellular","adj. 细胞的","/ˈseljələ/"],["damage","n. 损伤","/ˈdæmɪdʒ/"],["infirmity","n. 衰弱","/ɪnˈfɜːmətɪ/"],["humanity","n. 人类","/hjuːˈmænətɪ/"],["mercy","n. 仁慈，怜悯（at the mercy of 受……支配）","/ˈmɜːsi/"],["existence","n. 存在","/ɪɡˈzɪstəns/"],["glacial","adj. 冰川的","/ˈgleɪsɪəl/"],["episode","n. 时期","/ˈepɪsəʊd/"],["reptile","n. 爬行动物","/ˈreptaɪl/"],["ancestor","n. 祖先","/ˈænsestə(r)/"],["marine","adj. 海洋的","/məˈriːn/"],["primeval","adj. 远古的","/praɪˈmiːvl/"],["bacteria","n. 细菌","/bækˈtɪəriə/"],["manufacture","v. 制造","/ˌmænjʊˈfæktʃə(r)/"],["dominate","v. 主导","/ˈdɒmɪneɪt/"],["lightweight","adj. 轻质的","/ˈlaɪtweɪt/"],["component","n. 零部件","/kəmˈpəʊnənt/"],["bulky","adj. 笨重的","/ˈbʌlki/"],["construction","n. 建造","/kənˈstrʌkʃn/"],["harmful","adj. 有害的","/ˈhɑːmf(ə)l/"],["massive","adj. 巨大的","/ˈmæsɪv/"],["concrete","n. 混凝土","/ˈkɒŋkriːt/"],["carbon dioxide","n. 二氧化碳","/ˌkɑːbən daɪˈɒksaɪd/"],["evidence","n. 证据材料","/ˈevɪdəns/"],["anecdote","n. 轶事","/ˈænɪkdəʊt/"],["apparent","adj. 表面上的","/əˈpærənt/"],["similarity","n. 相似之处","/ˌsɪməˈlærəti/"],["exception","n. 例外","/ɪkˈsepʃn/"],["ethnography","n. 民族志","/eθˈnɒɡrəfi/"],["insight","n. 洞察力","/ˈɪnsaɪt/"],["valuable","adj. 有价值的","/ˈvæljuəb(ə)l/"],["attitude","n. 态度","/ˈætɪtjuːd/"],["existing","n. 现有的","/ɪɡˈzɪstɪŋ/"],["requirement","n. 要求","/rɪˈkwaɪəmənt/"],["employment","n. 就业","/ɪmˈplɔɪmənt/"],["document","n. 文件","/ˈdɔkjumənt/"],["attain","v. 取得","/əˈteɪn/"],["recognise","v. 认可","/ˈrekəɡnaɪz/"],["logical","adj. 合乎逻辑的","/ˈlɒdʒɪkl/"],["comprehensive","adj. 全面的","/ˌkɔmprɪˈhensɪv/"],["coverage","n. 涵盖范围","/ˈkʌvərɪdʒ/"],["homogeneity","n. 同质性","/ˌhɒmədʒəˈniːəti/"],["render","v. 使变得","/ˈrendə(r)/"],["availability","n. 可用情况","/əˌveɪləˈbɪlətɪ/"],["reservation","n. 预订记录","/ˌrezəˈveɪʃn/"],["berth","n. 卧铺铺位","/bɜːθ/"],["cabin","n. 隔间","/ˈkæbɪn/"],["sleeper","n. 卧铺列车","/ˈsliːpə/"],["principle","n. 原理","/ˈprɪnsəp(ə)l/"],["turbine","n. 涡轮机","/ˈtɜːbaɪn/"],["tidal","adj. 潮汐的","/ˈtaɪdl/"],["blade","n. 叶片","/bleɪd/"],["predictable","adj. 可预测的","/prɪˈdɪktəbl/"],["discovery","n. 发现","/dɪˈskʌvərɪ/"],["field","n. 研究领域","/fiːld/"],["demand","v. 要求具备","/dɪˈmɑːnd/"],["innovation","n. 创新","/ˌɪnəˈveɪʃn/"],["competitor","n. 竞争者","/kəmˈpetɪtə(r)/"],["detrimental","adj. 不利的","/ˌdetrɪˈmentl/"],["limit","v. 限制","/ˈlɪmɪt/"],["processing","n. 处理","/ˈprəʊsesɪŋ/"],["verbal","adj. 言语的","/ˈvɜːb(ə)l/"],["vulnerable","adj. 易受影响的","/ˈvʌlnərəbl/"],["transit","n. 凌日","/ˈtrænzɪt/"],["astronomer","n. 天文学家","/əˈstrɒnəmə/"],["calculate","v. 计算","/ˈkælkjuleɪt/"],["parallax","n. 视差","/ˈpærəlæks/"],["observer","n. 观察者","/əbˈzɜːvə/"],["interpersonal","adj. 人际的","/ˌɪntəˈpɜːsənl/"],["persistently","adv. 持续地","/pəˈsɪstəntli/"],["bully","v. 欺凌","/ˈbʊli/"],["violent","adj. 暴力的","/ˈvaɪələnt/"],["offence","n. 违法行为","/əˈfens/"],["negative","adj. 负面的","/ˈneɡətɪv/"],["organisation","n. 组织机构","/ˌɔːɡənaɪˈzeɪʃ(ə)n/"],["act","v. 采取行动","/ækt/"],["decision","n. 决定","/dɪˈsɪʒn/"],["influence","v. 影响，左右","/ˈɪnfluəns/"],["database","n. 数据库","/ˈdeɪtəbeɪs/"],["measurement","n. 测量值","/ˈmeʒəmənt/"],["survey","n. 调查","/ˈsɜːveɪ/"],["drone","n. 无人机","/drəʊn/"],["imagery","n. 影像","/ˈɪmɪdʒəri/"],["conservator","n. 文物修复师","/ˈkɒnsəveɪtə/"],["mobilise","v. 动员","/ˈməʊbəlaɪz/"],["stationer","n. 文具商","/ˈsteɪʃənə/"],["bulk","n. 大批量","/bʌlk/"],["blotting paper","n. 吸墨纸","/ˈblɒtɪŋ ˌpeɪpə/"],["contribution","n. 贡献","/ˌkɒntrɪˈbjuːʃn/"],["immense","adj. 极大的","/ɪˈmens/"],["demonstrate","v. 证明","/ˈdemənstreɪt/"],["subsequent","adj. 随后的","/ˈsʌbsɪkwənt/"],["nuclear","adj. 原子核的","/ˈnjuːkliə(r)/"],["taxonomist","n. 分类学家","/tækˈsɒnəmɪst/"],["overlook","v. 忽略","/ˌəʊvəˈlʊk/"],["ecologist","n. 生态学家","/iˈkɒlədʒɪst/"],["specimen","n. 标本","/ˈspesɪmən/"],["investigation","n. 研究调查","/ɪnˌvestɪˈɡeɪʃn/"],["opposing","adj. 相反的","/əˈpəʊzɪŋ/"],["characteristic","n. 特性","/ˌkærəktəˈrɪstɪk/"],["capable","n. 有能力的","/ˈkeɪpəb(ə)l/"],["anxiety","adj. 焦虑","/æŋˈzaɪəti/"],["target","n. 目标","/ˈtɑːɡɪt/"],["radical","adj. 根本性的","/ˈrædɪk(ə)l/"],["solution","n. 解决方案","/səˈluːʃn/"],["extensive","adj. 广泛的","/ɪkˈstensɪv/"],["board","n. 董事会","/bɔːd/"],["dedicated","adj. 专职的","/ˈdedɪkeɪtɪd/"],["prescribe","v. 规定","/prɪˈskraɪb/"],["diversity","n. 多样性","/daɪˈvɜːsəti/"],["evaluate","v. 评价","/ɪˈvæljueɪt/"],["variation","n. 变化","/ˌveəriˈeɪʃ(ə)n/"],["halt","v. 使停止","/hɔːlt/"],["interdisciplinary","adj. 跨学科的","/ˌɪntədɪsəˈplɪnəri/"],["contradictory","adj. 相互矛盾的","/ˌkɒntrəˈdɪktəri/"],["lively","adj. 有活力的","/ˈlaɪvli/"],["pavement","n. 人行道","/ˈpeɪvmənt/"],["intrusive","adj. 扰人的","/ɪnˈtruːsɪv/"],["pagoda","n. 宝塔","/pəˈɡəʊdə/"],["taper","v. 逐渐变窄","/ˈteɪpə/"],["successive","adj. 连续的","/səkˈsesɪv/"],["pillar","n. 柱子","/ˈpɪlə(r)/"],["corresponding","adj. 对应的","/ˌkɒrəˈspɒndɪŋ/"],["establishment","n. 设立","/ɪˈstæblɪʃmənt/"],["aviation","n. 航空","/ˌeɪviˈeɪʃ(ə)n/"],["regulate","v. 管制","/ˈreɡjuleɪt/"],["oversee","v. 监督","/ˌəʊvəˈsiː/"],["congested","adj. 拥挤的","/kənˈdʒestɪd/"],["flock","v. 成群前往","/flɒk/"],["far-flung","adj. 偏远的","/ˌfɑːˈflʌŋ/"],["marvel","n. 奇观","/ˈmɑːv(ə)l/"],["ingenuity","n. 独创巧思","/ˌɪndʒəˈnjuːətɪ/"],["artistry","n. 艺术技巧","/ˈɑːtɪstri/"],["antiseptic","adj. 防腐的","/ˌæntɪˈseptɪk/"],["ingredient","n. 成分","/ɪnˈɡriːdiənt/"],["flourish","v. 繁荣","/ˈflʌrɪʃ/"],["succumb to","短语 屈服于","/səˈkʌm tuː/"],["dysentery","n. 痢疾","/ˈdɪsəntri/"],["breakthrough","n. 突破","/ˈbreɪkθruː/"],["maximum","n. 最大值","/ˈmæksɪməm/"],["transmit","v. 传输","/trænzˈmɪt/"],["reliably","adv. 可靠地","/rɪˈlaɪəbli/"],["revolution","n. 变革","/ˌrevəˈluːʃn/"],["life span","n. 寿命","/ˈlaɪf spæn/"],["genetically","adv. 从遗传角度","/dʒəˈnetɪkli/"],["biological","adj. 生物的","/ˌbaɪəˈlɔdʒɪkl/"],["propose","v. 提出","/prəˈpəʊz/"],["internal","adj. 内部的","/ɪnˈtɜːn(ə)l/"],["underlying","adj. 根本的","/ˌʌndəˈlaɪɪŋ/"],["agricultural","adj. 农业的","/ˌæɡrɪˈkʌltʃərəl/"],["sufficient","adj. 充足的","/səˈfɪʃ(ə)nt/"],["dependency","n. 依赖性","/dɪˈpendənsi/"],["fossil fuel","n. 化石燃料","/ˈfɒsl ˌfjuːəl/"],["trial","n. 试验","/ˈtraɪəl/"],["neutralise","v. 抵消","/ˈnjuːtrəlaɪz/"],["thunderstorm","n. 雷暴","/ˈθʌndəstɔːm/"],["discharge","v. 放电","/dɪsˈtʃɑːdʒ/"],["lightning","n. 闪电","/ˈlaɪtnɪŋ/"],["eliminate","v. 消除","/ɪˈlɪmɪneɪt/"],["remuneration","n. 报酬","/rɪˌmjuːnəˈreɪʃ(ə)n/"],["bonus","n. 奖金","/ˈbəunəs/"],["allocate","v. 分配","/ˈæləkeɪt/"],["lump sum","n. 一次性付款","/ˌlʌmp ˈsʌm/"]]
+const contexts=["A single signal can spark considerable debate about how to detect a lost civilisation.","A strike could interrupt the supply of raw material and stifle growth in the textile industry.","A biologist helped us define migration, a complex issue in the study of birds.","We plan to organise a backstage tour to see how the lights in a theatre operate.","I was afraid the last row of magazine covers would disappear from my computer screen.","A certificate cannot give a psychological laboratory legitimacy, but clear methods can evoke confidence.","Attempts to suppress spontaneous criticism of the display made new questions emerge.","The town's first attempt at vertical farming may address the needs of a growing population.","A layer of molten wax cooled around the hollow core of the container.","For this theorist, an ideal prize gives everyone credit for a collective accomplishment.","We cannot afford to underestimate the music in what seems to be an essentially visual experience.","To what extent does the local economy rely on the production and transport of goods?","A sundial uses a shadow to indicate the time and track temporal changes.","Our analysis showed that an impressive proportion of seeds could germinate in shade, a figure worth checking.","A warmer climate may curtail the time owls can hunt, and one impact is that chicks may starve.","To decipher the puzzle, try image recognition first. The result is surprisingly rewarding.","A comparatively trivial error by a supplier had a costly effect on one customer.","Watch the liquid tin flow across a horizontal surface between two parallel lines.","Do not assume that an improvement in telecommunications will force a dispersal of jobs.","The significance of an invention may depend on what it can achieve and where its parts originate.","Each power plant must implement the new regulation on mercury emission levels.","Your task is to assist patients as they regain consciousness and apply a simple, accessible test.","An external mediator in a conflict should never become a mouthpiece for either executive.","A chlorophyll molecule can capture light energy that plants convert into chemical energy.","The supervisor asked an employee to determine whether the label was inappropriate under the new standard.","Each participant had to compose a tune beforehand and rate a partner’s work.","Even with identical diets, fraternal twins can differ in their vulnerability to an ailment partly because of heredity.","The actor’s graphic expression of rage shows a lack of self-awareness common to both characters.","Can geography affect how we treat disease or prevent its spread?","To enlarge her collection, she began to collect a doll made from each local material.","The strange shape in the distance created suspense and changed my initial impression of the town.","We have little regard for the animal’s undeveloped sense of sight, which seems feeble in comparison with ours.","I must confess I forgot to book a room, though I had plenty of opportunity to suggest a date.","This subspecies of tortoise had to adapt to conditions unique to its ancestral home.","Reckless use of a synthetic spray against a minor pest can be counter-productive and pose a threat to bees.","A cognitive task involving expressive faces helped us study a brain circuit that links emotion to laughter.","An opinion poll can nurture the perception that standards are in decline even when reality is more complex.","A farmer tested pesticide levels in run-off and studied how fertiliser affected soil fertility and algae in a pond.","In the span of a decade, coral began to stretch beyond the boundary of the reef near the volcano.","Will the insurance cover a disability caused by a pre-existing illness?","We must grapple with what is acceptable as we scrutinise the company’s marketing strategy.","The reasoning was simple. Replenish the snow at this latitude to reflect more light through the atmosphere.","A theory about mammal behaviour helps us distinguish a learned response from an inevitable one.","As a reader in childhood, I saw numeration as a feat of imagination rather than a basic facility.","The purpose of the puzzle is to give the reader a chance to appreciate mathematics.","Staff can negotiate a one-off benefit under a scheme to purchase bicycles.","For a diving enthusiast, the ultimate fantasy is equipment that will enable people to breathe underwater.","The bird’s high-pitched, exaggerated and repetitious calls held a special fascination for one linguist.","Can a character undergo a transformation without losing a familiar personality trait?","A salvage team used a steel frame to lift the hull against the suction of the seabed.","After the arrival of a deadly virus, immunity rose rapidly and then remained stable.","Even a crude poster can provide facts and raise awareness of a political issue that should matter to us all.","For survival, hunters with primitive tools would set out at dawn and traverse the hills in search of game.","The composer chose to introduce silence after a long pattern of studious avoidance of pauses.","Supporters of prescriptivism may impose rules on a speech community without proving that one variety is inherently better.","The return of this species is an indication that the recovery process works in both urban and rural areas.","Doctors will announce findings that reveal why conditions we associate with winter can strike in summer and afflict young adults.","Good sleep may facilitate consolidation and retrieval of the episodic memories we encode each day.","We conduct interviews to see how a trend can have a profound impact on a consumer’s aspiration to own a home.","Her conviction that a relic offers infallible testimony changed after an objective review.","An automated variant of this technique uses random selection to pick a winner.","Keep a valid pass available to produce for inspection or pay the full fare.","As output and productivity soar, growers may withdraw more water from the aquifer.","A high achiever can transfer self-regulatory skills to an unfamiliar task effectively.","A bilingual speaker may recruit an alternate mechanism to compensate for a forgotten word.","A new spice could supersede cinnamon and diminish the value of the merchant’s monopoly.","The stunning scenery in this blockbuster forms the backdrop for an interactive game.","The treatment targets cellular damage at the molecular level to reduce infirmity.","One glacial episode left humanity at the mercy of the weather and threatened its very existence.","Could the ancestor of a marine reptile have fed on bacteria in a primeval sea?","Factories that manufacture bulky machines still dominate the market for one lightweight component.","The construction firm uses less concrete to reduce harmful releases of carbon dioxide on a massive scale.","An anecdote is no exception to the rule that apparent similarity alone is weak evidence.","Ethnography gave us valuable insight into the attitude of existing customers.","To attain this qualification, you need a document that employers recognise as proof of an employment requirement.","The homogeneity of the sample could render a logical argument weak despite comprehensive coverage of the topic.","Check availability before making a reservation for a berth in a shared cabin on the sleeper.","The predictable tidal flow turns each blade of the turbine on the same basic principle.","Our discovery put us ahead of a competitor in a field where buyers demand innovation.","Long delays in processing verbal instructions may limit participation and be detrimental to vulnerable pupils.","During the transit, an astronomer asked a second observer to calculate the parallax.","Pupils who persistently bully others may struggle with interpersonal skills, but few commit a violent offence.","A negative review may influence an organisation’s decision to act.","We stored each measurement from the survey in a database alongside drone imagery.","A conservator asked a stationer to mobilise suppliers and buy blotting paper in bulk.","These letters demonstrate her immense contribution to subsequent work in nuclear physics.","An ecologist and a taxonomist might overlook the same specimen during a field investigation.","Two opposing views share one characteristic. Both assume that anxiety makes us less capable of meeting a target.","Our dedicated team offered the board a radical solution after extensive research.","Rather than prescribe a rule to halt variation, we evaluate the benefits of linguistic diversity.","An interdisciplinary study produced contradictory views on whether a lively pavement café was too intrusive.","Each successive pillar of the pagoda begins to taper at the same height as the corresponding one opposite.","The establishment of an aviation agency helped regulate flights and oversee congested air routes.","Visitors flock to this far-flung village to see a marvel of local ingenuity and artistry.","May a community flourish rather than succumb to dysentery simply by adding an antiseptic ingredient to its water?","A breakthrough in optics raised the maximum speed at which we can transmit data reliably and sparked a revolution.","We propose that an internal biological process helps explain why life span varies among genetically similar animals.","An underlying problem is our dependency on fossil fuel to produce sufficient food on agricultural land.","A field trial will test whether rods that discharge electricity can neutralise the risk of lightning in a thunderstorm.","To eliminate confusion, we allocate each bonus as a lump sum and list it separately from other remuneration."]
+const sampleIndex={"atmosphere":"The atmosphere traps some of the heat that escapes from Earth.","hydrosphere":"The hydrosphere includes ice as well as liquid water.","lithosphere":"A crack formed in the lithosphere beneath the ocean.","oxygen":"The fish died when oxygen levels in the lake fell.","oxide":"A thin layer of oxide protects the metal.","carbon dioxide":"Growing trees absorb carbon dioxide from the air.","hydrogen":"The bus runs on hydrogen instead of diesel.","core":"An iron core sits inside the coil of wire.","crust":"The crust beneath the ocean is relatively thin.","mantle":"Heat moves slowly through Earth's mantle.","longitude":"The ship's clock helped the crew calculate longitude.","latitude":"Day length varies with latitude.","horizon":"A fishing boat appeared on the horizon.","altitude":"Water boils at a lower temperature at high altitude.","disaster":"The flood was the worst disaster in living memory.","mishap":"A small mishap delayed our departure by ten minutes.","catastrophic":"The consequences of a dam failure could be catastrophic.","calamity":"Losing the harvest was a calamity for the village.","endanger":"Bright lights can endanger young sea turtles.","jeopardise":"A single error could jeopardise the entire project.","destructive":"The storm was especially destructive near the coast.","El Niño":"El Niño can change rainfall patterns far from the Pacific.","greenhouse":"We grow tomatoes in a greenhouse in winter.","phenomenon":"Scientists observed the same phenomenon in a second lake.","pebble":"A smooth pebble lay at the bottom of the stream.","magnet":"A magnet held the map against the fridge.","ore":"The mine produces enough ore to supply two factories.","mineral":"Each mineral leaves a different mark on the tile.","marble":"The steps are carved from white marble.","quartz":"The watch uses a tiny quartz crystal.","granite":"The kitchen counter is made of granite.","gust":"A gust of wind carried my hat across the road.","breeze":"A cool breeze came through the open window.","monsoon":"The farmers plant rice when the monsoon arrives.","gale":"The gale tore the roof off the shed.","hurricane":"The town built new shelters after the hurricane.","tornado":"A tornado crossed the field in less than a minute.","typhoon":"The ferry was cancelled because of the typhoon.","volcano":"A cloud of ash rose above the volcano.","erupt":"Some volcanoes erupt under the sea.","emperor":"The emperor ordered a bridge to be built across the river.","exact":"Can you tell me the exact time of the interview?","traditional":"The chef uses a traditional method to preserve fish.","lack":"A lack of sleep can affect your memory.","pardon":"I beg your pardon. Could you say that again?","regent":"The regent governed until the young king came of age.","burgeon":"Small cafés began to burgeon around the new campus.","argue":"Some researchers argue that the sample is too small.","barely":"We could barely see the shore through the mist.","methane":"Food waste produces methane as it breaks down.","hierarchy":"The diagram shows the hierarchy of the company.","guidance":"We asked our tutor for guidance on the project.","easy-going":"My easy-going roommate rarely complains about noise.","electrical":"An electrical fault caused the delay.","electronic":"Passengers can show an electronic ticket at the gate.","roll film":"This old camera still takes roll film.","philosophy":"She studied philosophy before training as a lawyer.","chronic":"The clinic treats people with chronic pain.","desirable":"Work experience is desirable but not essential.","consortium":"A consortium of universities funded the research.","buckle":"Check the buckle on your backpack before we leave.","curry":"We made a vegetable curry for dinner.","subliminal":"The study examined the effect of subliminal messages.","chamber":"The samples are stored in a sealed chamber.","frequent":"Frequent delays have discouraged commuters.","prosperous":"Trade turned the small port into a prosperous town.","purpose":"What is the main purpose of the survey?","variety":"The library offers a wide variety of courses.","immigration":"The report examines the impact of immigration on housing.","natural":"The park protects the natural habitat of several birds.","bet":"I bet the last train will be crowded.","consumer":"The survey tracks changes in consumer spending.","physician":"Her physician advised her to rest for a week.","equal":"Each team received an equal share of the prize.","resort":"The ski resort closes in April.","leadership":"Under her leadership, the team doubled its output.","equity":"The report calls for greater equity in education.","excavate":"The team plans to excavate the site in June.","nuclear":"The country relies heavily on nuclear power.","mutual":"Their friendship was built on mutual respect.","hectare":"The garden covers just over one hectare.","density":"The map shows population density by district.","massive":"The repair required a massive investment.","congratulate":"We stopped to congratulate the winner.","companion":"My dog was a loyal companion on long walks.","rig":"A supply boat sailed out to the oil rig.","input":"The team welcomed input from local residents.","merely":"The graph merely shows a link between the two factors.","impart":"Good teachers do more than impart knowledge.","forfeit":"If you cancel now, you may forfeit your deposit.","considerable":0,"debate":0,"detect":0,"signal":0,"civilisation":0,"interrupt":1,"supply":1,"raw material":1,"stifle":1,"industry":1,"migration":2,"complex":2,"issue":2,"biologist":2,"define":2,"organise":3,"backstage":3,"tour":3,"theatre":3,"operate":3,"afraid":4,"magazine":4,"disappear":4,"row":4,"computer":4,"psychological":5,"laboratory":5,"legitimacy":5,"evoke":5,"confidence":5,"display":6,"emerge":6,"spontaneous":6,"criticism":6,"suppress":6,"vertical":7,"farming":7,"attempt":7,"address":7,"population":7,"hollow":8,"container":8,"layer":8,"molten":8,"theorist":9,"ideal":9,"collective":9,"accomplishment":9,"credit":9,"essentially":10,"visual":10,"experience":10,"afford":10,"underestimate":10,"goods":11,"transport":11,"extent":11,"economy":11,"production":11,"track":12,"temporal":12,"sundial":12,"indicate":12,"shadow":12,"analysis":13,"figure":13,"proportion":13,"germinate":13,"impressive":13,"starve":14,"hunt":14,"curtail":14,"climate":14,"impact":14,"image":15,"puzzle":15,"decipher":15,"rewarding":15,"recognition":15,"comparatively":16,"trivial":16,"effect":16,"supplier":16,"customer":16,"flow":17,"tin":17,"surface":17,"horizontal":17,"parallel":17,"assume":18,"improvement":18,"telecommunications":18,"dispersal":18,"force":18,"invention":19,"significance":19,"achieve":19,"depend on":19,"originate":19,"regulation":20,"mercury":20,"emission":20,"power plant":20,"implement":20,"assist":21,"apply":21,"accessible":21,"consciousness":21,"task":21,"conflict":22,"mouthpiece":22,"executive":22,"external":22,"mediator":22,"chlorophyll":23,"molecule":23,"capture":23,"convert":23,"energy":23,"standard":24,"determine":24,"employee":24,"supervisor":24,"inappropriate":24,"participant":25,"beforehand":25,"tune":25,"compose":25,"rate":25,"identical":26,"ailment":26,"fraternal twins":26,"vulnerability":26,"heredity":26,"graphic":27,"expression":27,"self-awareness":27,"rage":27,"common":27,"geography":28,"affect":28,"treat":28,"disease":28,"prevent":28,"collect":29,"doll":29,"enlarge":29,"collection":29,"material":29,"suspense":30,"distance":30,"initial":30,"impression":30,"shape":30,"regard":31,"comparison":31,"sense":31,"feeble":31,"undeveloped":31,"suggest":32,"confess":32,"book":32,"plenty of":32,"opportunity":32,"ancestral":33,"tortoise":33,"adapt":33,"unique":33,"subspecies":33,"reckless":34,"synthetic":34,"pest":34,"threat":34,"counter-productive":34,"cognitive":35,"laughter":35,"expressive":35,"emotion":35,"circuit":35,"opinion poll":36,"nurture":36,"decline":36,"perception":36,"reality":36,"fertility":37,"fertiliser":37,"pesticide":37,"algae":37,"run-off":37,"span":38,"stretch":38,"boundary":38,"coral":38,"insurance":39,"cover":39,"pre-existing":39,"illness":39,"disability":39,"grapple with":40,"acceptable":40,"scrutinise":40,"marketing":40,"strategy":40,"reasoning":41,"replenish":41,"reflect":41,"theory":42,"behaviour":42,"mammal":42,"distinguish":42,"inevitable":42,"childhood":43,"numeration":43,"feat":43,"imagination":43,"facility":43,"reader":44,"mathematics":44,"chance":44,"appreciate":44,"negotiate":45,"benefit":45,"purchase":45,"scheme":45,"one-off":45,"enthusiast":46,"ultimate":46,"fantasy":46,"equipment":46,"enable":46,"high-pitched":47,"exaggerated":47,"repetitious":47,"fascination":47,"linguist":47,"character":48,"undergo":48,"transformation":48,"trait":48,"personality":48,"hull":49,"frame":49,"seabed":49,"suction":49,"salvage":49,"rapidly":50,"stable":50,"arrival":50,"deadly":50,"immunity":50,"crude":51,"provide":51,"awareness":51,"matter":51,"political":51,"primitive":52,"set out":52,"traverse":52,"game":52,"survival":52,"composer":53,"introduce":53,"studious":53,"avoidance":53,"pattern":53,"prescriptivism":54,"inherently":54,"impose":54,"community":54,"species":55,"indication":55,"process":55,"rural":55,"urban":55,"announce":56,"reveal":56,"associate":56,"afflict":56,"strike":56,"consolidation":57,"episodic":57,"encode":57,"facilitate":57,"retrieval":57,"conduct":58,"profound":58,"trend":58,"aspiration":58,"conviction":59,"relic":59,"infallible":59,"testimony":59,"objective":59,"automated":60,"variant":60,"technique":60,"random":60,"selection":60,"available":61,"fare":61,"produce":61,"valid":61,"inspection":61,"output":62,"productivity":62,"soar":62,"withdraw":62,"aquifer":62,"achiever":63,"self-regulatory":63,"effectively":63,"transfer":63,"unfamiliar":63,"bilingual":64,"mechanism":64,"recruit":64,"alternate":64,"compensate for":64,"monopoly":65,"cinnamon":65,"spice":65,"diminish":65,"supersede":65,"interactive":66,"blockbuster":66,"stunning":66,"scenery":66,"backdrop":66,"treatment":67,"molecular":67,"cellular":67,"damage":67,"infirmity":67,"humanity":68,"mercy":68,"existence":68,"glacial":68,"episode":68,"reptile":69,"ancestor":69,"marine":69,"primeval":69,"bacteria":69,"manufacture":70,"dominate":70,"lightweight":70,"component":70,"bulky":70,"construction":71,"harmful":71,"concrete":71,"evidence":72,"anecdote":72,"apparent":72,"similarity":72,"exception":72,"ethnography":73,"insight":73,"valuable":73,"attitude":73,"existing":73,"requirement":74,"employment":74,"document":74,"attain":74,"recognise":74,"logical":75,"comprehensive":75,"coverage":75,"homogeneity":75,"render":75,"availability":76,"reservation":76,"berth":76,"cabin":76,"sleeper":76,"principle":77,"turbine":77,"tidal":77,"blade":77,"predictable":77,"discovery":78,"field":78,"demand":78,"innovation":78,"competitor":78,"detrimental":79,"limit":79,"processing":79,"verbal":79,"vulnerable":79,"transit":80,"astronomer":80,"calculate":80,"parallax":80,"observer":80,"interpersonal":81,"persistently":81,"bully":81,"violent":81,"offence":81,"negative":82,"organisation":82,"act":82,"decision":82,"influence":82,"database":83,"measurement":83,"survey":83,"drone":83,"imagery":83,"conservator":84,"mobilise":84,"stationer":84,"bulk":84,"blotting paper":84,"contribution":85,"immense":85,"demonstrate":85,"subsequent":85,"taxonomist":86,"overlook":86,"ecologist":86,"specimen":86,"investigation":86,"opposing":87,"characteristic":87,"capable":87,"anxiety":87,"target":87,"radical":88,"solution":88,"extensive":88,"board":88,"dedicated":88,"prescribe":89,"diversity":89,"evaluate":89,"variation":89,"halt":89,"interdisciplinary":90,"contradictory":90,"lively":90,"pavement":90,"intrusive":90,"pagoda":91,"taper":91,"successive":91,"pillar":91,"corresponding":91,"establishment":92,"aviation":92,"regulate":92,"oversee":92,"congested":92,"flock":93,"far-flung":93,"marvel":93,"ingenuity":93,"artistry":93,"antiseptic":94,"ingredient":94,"flourish":94,"succumb to":94,"dysentery":94,"breakthrough":95,"maximum":95,"transmit":95,"reliably":95,"revolution":95,"life span":96,"genetically":96,"biological":96,"propose":96,"internal":96,"underlying":97,"agricultural":97,"sufficient":97,"dependency":97,"fossil fuel":97,"trial":98,"neutralise":98,"thunderstorm":98,"discharge":98,"lightning":98,"eliminate":99,"remuneration":99,"bonus":99,"allocate":99,"lump sum":99}
+function rootsDeck(t){
+ const titles=['全部分组'],out=[]
+ const clean=t.replace(/\r/g,'').replace(/^orientation-meeting 新生报到会/m,'orientation-meeting:\n  text: n. 新生报到会')
+ const sections=clean.split(/^# Word List \d+.*$/m).slice(1)
+ sections.forEach((part,j)=>{
+  titles.push('第 '+String(j+1).padStart(2,'0')+' 组')
+  for(let e of part.split(/^(?=[a-zA-Z'-]+:)/m).slice(1)){
+   let key=e.split(':')[0],name=key,title=(e.match(/^  title: *(.*)$/m)||[])[1]||''
+   if((title.trim().includes(' ')||['snap-up','orientation-meeting','inductive-reasoning'].includes(key))&&key!=='up-to-date')name=key.replaceAll('-',' ')
+   let ipa='',ms=[]
+   for(let line of e.split('\n').slice(1)){
+    let a=line.trim().replace(/^text:\s*/,'')
+    if(!a||a==='|'||/^(#|title:)/.test(a))continue
+    let ph=a.match(/^.{0,45}?\[([^\]]+)\]/)
+    if(ph&&!/[一-龥]/.test(ph[0])&&!ph[1].includes('~')&&!ph[1].startsWith('the ')){
+     ipa=ipa||'/'+ph[1].replaceAll('ˏ','ˌ').replaceAll("'",'ˈ').replaceAll(':','ː').trim()+'/'
+     a=a.slice(ph[0].length).trim()
+    }
+    a=a.replace(/^[_a-zA-Z' -]*_(?:\s|$)/,'').replaceAll('_','').replace(/^([A-Za-z'-]+ +)+(?=[一-龥])/,'').trim()
+    if(/[一-龥]/.test(a)&&!/^\d+\./.test(a))ms.push(a)
+   }
+   let m=ms.join(' / ').replace('仿佛as-if/though','仿佛')
+   if(name==='contaminate'&&m.startsWith('n.')){name='contaminant';ipa='/kənˈtæmɪnənt/'}
+   if(name==='sliver')m='n. 薄片，碎片'
+   if(name==='tab')m='n. 标签，选项卡'
+   m=m.replace(/[,;]?\s*\[[^\]]*[ːˈ][^\]]*\]/g,'').replace('post-mortem  ','').replace('as for; as to ','').replace('无效例','无效').replace(/: \//,' /')
+   if(name==='premier')m='n. 总理，首相 adj. 首要的'
+   if(name==='bypass')m='v. 绕过 n. 旁路，分流手术'
+   if(name.includes(' ')&&!/^[a-z]+\./i.test(m))m='短语 '+m
+   out.push([name,m,ipa,[j+1]])
+  }
+ })
+ if(out.length!==3610||titles.length!==49||out.some(([k,m])=>!m||!/^[a-zA-Z' -]+$/.test(k)))throw Error('Invalid word list')
+ return [titles,out]
+}
+const books=[null,
+ {label:'词汇真经',name:'雅思词汇真经',size:'22 章 · 3592 词',color:'#e37537',key:'wordcove_v1',cache:'wordcove_csv_77c83600',source:'LynnShaw/vocabulary_for_ielts',note:'合并跨章重复词，修订了部分释义。'},
+ {label:'词根联想',name:'雅思词汇词根＋联想记忆法',size:'48 组 · 3610 词',color:'#23936c',key:'wordcove_roots_v1',cache:'wordcove_yaml_9327ec0f',source:'sxwang1991/ielts-word-list',note:'按乱序便携版的 48 组编排，修订了部分拼写和音标。'},
+ {label:'100 句',name:'100 个句子记完 7000 个雅思单词 · 核心词选练',size:'精选 500 词',color:'#e2a32d',key:'wordcove_100_v1',source:'lucavance/memorize_7000_IELTS_words_in_100_sentences',note:'从 100 个例句中每句选取 5 个词或搭配，按句编号练习。未收录全书扩展词表。'}
+]
+const chapterName=()=>['','章节','分组','例句'][book]
+const chapters=[],words=[],memory={}
+let key,book,waiting=true,edition=0
+function shelf(){
+ $('shelf').innerHTML=books.slice(1).map((b,i)=>`<button type="button" aria-pressed="${book===i+1}" onclick="openBook(${i+1})" title="${b.name}" style="--cover:${b.color}"><i aria-hidden="true"></i><span>${b.label}<small>${b.size}</small></span></button>`).join('')
+}
+function openBook(n){
+ if(book===n)return
+ if(window.speechSynthesis)window.speechSynthesis.cancel()
+ if(book)memory[book]=s
+ if(dlg.open)dlg.close()
+ $('msg').hidden=true; $('warning').textContent='';$('sourceState').innerHTML='';$('sourceState').hidden=true
+ $('nav').innerHTML=''; $('tools').innerHTML=''
+ book=n;key=books[n].key;edition++;activeDay=date();page=filter=pn=historyMode=0;q='';resetView()
+ let dark=s.dark
+ s=memory[n]||fresh()
+ try{
+  if(!memory[n]){let a=JSON.parse(localStorage.getItem(key));if(a?.v===1)s={...s,...a}}
+  localStorage.setItem('wordcove_currentBook',n)
+ }catch{}
+ if(Object.keys(memory).length)s.dark=dark
+ let pair=null
+ if(n===3)pair=[['全部例句',...Array.from({length:100},(_,i)=>'第 '+num(i+1)+' 句')],coreCards.map((r,i)=>[...r,[Math.floor(i/5)+1]])]
+ else try{let t=localStorage.getItem(books[n].cache);if(t)pair=n===2?rootsDeck(t):parseDeck(t)}catch{}
+ setDeck(pair||(n===1?[['全部章节','自然地理'],basic.map(x=>[...x,[1]])]:[[],[]]))
+ all.splice(0,all.length,...words.map((_,i)=>i))
+ waiting=!pair&&(n===2||s.ch>1||[...Object.keys(s.records),...Object.keys(s.stars),...(s.queue?.ids||[]),...(s.savedSet?.ids||[]),...(s.queue?.pending?.opts||[])].some(id=>+id>=basic.length))
+ shelf();theme();window.scrollTo(0,0)
+ if(waiting)app.innerHTML='<div class="empty">正在恢复《'+books[n].label+'》学习进度…</div>'
+ else render()
+ if(!pair)loadWords()
+}
+function boot(){
+ let n=1
+ try{const last=Number(localStorage.getItem('wordcove_currentBook'));if([1,2,3].includes(last))n=last}catch{}
+ openBook(n)
+}
+const phraseCache=new Map()
+function sampleSentence(i){
+ const w=words[i][0],x=sampleIndex[w]
+ return book===3?contexts[words[i][3][0]-1]:typeof x==='number'?contexts[x]:typeof x==='string'?x:phraseCache.get(w)
+}
+function sampleHtml(i,line){
+ const word=words[i][0],at=line.toLowerCase().indexOf(word.toLowerCase())
+ let str=at<0?esc(line):esc(line.slice(0,at))+'<strong>'+esc(line.slice(at,at+word.length))+'</strong>'+esc(line.slice(at+word.length))
+ return '<div class="context" lang="en">'+str+' <button aria-label="朗读例句" onclick="speak('+i+',0,true)">'+icon('sound')+'</button></div>'
+}
+function example(i){
+ const line=sampleSentence(i)
+ return line?sampleHtml(i,line):'<div class="exrow"><button class="mutebtn" onclick="lookup(this,'+i+')">'+icon('book')+'查英文例句</button></div>'
+}
+async function lookup(btn,i){
+ const w=words[i][0],ver=edition,box=btn.parentElement
+ btn.disabled=true;btn.textContent='查询中…'
+ const cancel=new AbortController(),timer=setTimeout(()=>cancel.abort(),6500)
+ try{
+  const resp=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w.toLowerCase()),{credentials:'omit',referrerPolicy:'no-referrer',signal:cancel.signal})
+  if(!resp.ok)throw Error()
+  const rows=await resp.json()
+  if(ver!==edition||!btn.isConnected)return
+  const line=rows.flatMap(r=>r.meanings.flatMap(x=>x.definitions.map(y=>y.example))).filter(t=>t&&t.length<180&&t.toLowerCase().includes(w.toLowerCase())).sort((a,b)=>a.length-b.length)[0]
+  if(!line)throw Error()
+  phraseCache.set(w,line)
+  box.innerHTML=sampleHtml(i,line)
+ }catch{
+  if(ver===edition&&btn.isConnected)box.innerHTML='未取得例句 · <a href="https://dictionary.cambridge.org/dictionary/english/'+encodeURIComponent(w.toLowerCase().replaceAll(' ','-'))+'" rel="noreferrer noopener" target="_blank">查剑桥词典 ↗</a>'
+ }finally{clearTimeout(timer)}
+}
+function accuracy(){
+ const totals=Object.values(s.days).reduce((a,b)=>[a[0]+(b.correct||0),a[1]+(b.tests||0)],[0,0])
+ let [hits,total]=totals
+ return '<div class="setting">测试正确率 <b>'+(total?Math.round(100*hits/total)+'% · '+hits+' / '+total+' 题':'暂无测试')+'</b></div><p class="meta">统计本书的双向选择、拼写和听写。单词卡自评不计入。</p>'
+}
+function tidy(row){
+ let [w,m,p]=row
+ if(!p)p='/'+({'roll film':'ˈrəʊl fɪlm','notice board':'ˈnəʊtɪs bɔːd','bring around':'brɪŋ əˈraʊnd','in accordance with':'ɪn əˈkɔːdəns wɪð','get off track':'ɡet ɒf træk','pull up stakes':'pʊl ʌp steɪks','and so forth':'ənd səʊ fɔːθ','spot on':'spɒt ɒn','snap up':'snæp ʌp','hang on':'hæŋ ɒn','in favour of':'ɪn ˈfeɪvər əv','as for':'æz fɔː','on the horizon':'ɒn ðə həˈraɪzn','for the sake of':'fə ðə seɪk əv','in vain':'ɪn veɪn','orientation meeting':'ˌɔːriənˈteɪʃn ˈmiːtɪŋ','ID card':'ˌaɪ ˈdiː kɑːd','for instance':'fər ˈɪnstəns','as though':'æz ðəʊ','at least':'ət liːst','track and field':'træk ən fiːld','in addition':'ɪn əˈdɪʃn','lead to':'liːd tuː','in comparison with':'ɪn kəmˈpærɪsn wɪð','in addition to':'ɪn əˈdɪʃn tuː'})[w]+'/'
+ m=m.replace(/^ｎ/,'n').replace(/^V(?=[一-龥])/,'v').replace(/^([nv]|adj)(?: *[.，,·] *)?(?=[(（一-龥])/,'$1. ').replace('发苔','发誓').replace('意昧','意味').replace('平涉','干涉')
+ if(w==='excavate'&&book===1)m='v. 挖掘，发掘'
+ if(w==='instalment')m='n. 分期付款的一期款项（= installment）'
+ row[1]=m;row[2]=p
+ return row
+}
+
 function parseDeck(csv){
  const fixes={"core": "n. 核心；地核；果核", "pole": "n. 地极；杆", "current": "n. 水流，气流；潮流 adj. 当前的", "flat": "adj. 平坦的 n. 公寓", "range": "n. 范围；山脉 v. 变动", "mould": "n. 霉菌；模具 v. 发霉；塑造", "field": "n. 田地；领域", "trunk": "n. 树干；象鼻；躯干", "root": "n. 根；词根；根源", "absorb": "v. 吸收；理解，掌握", "cricket": "n. 蟋蟀；板球", "bear": "n. 熊 v. 忍受；承担；生育", "swallow": "n. 燕子 v. 吞咽", "harness": "n. 挽具 v. 控制，利用", "motion": "n. 运动；提议 v. 示意", "item": "n. 项目，条目；一件物品", "hydrosphere": "n. 水圈，地球上所有水体的总称", "pitch": "n. 球场；音高；沥青 v. 投掷", "crew": "n. 全体机组人员；全体船员；工作组", "shade-tolerant": "adj. 耐阴的", "oxygen": "n. 氧；氧气", "nitrogen": "n. 氮；氮气", "hydrogen": "n. 氢；氢气", "mishap": "n. 小事故；不幸的小事", "flash": "v. 闪现；快速发送 n. 闪光；闪光灯", "junior": "adj. 年纪较小的；职位较低的 n. 美国大学或高中的三年级学生", "coed": "adj. 男女同校的 n. 男女同校大学的女生", "sewerage": "n. 污水处理系统；排污工程", "memorandum": "n. 备忘录，便笺", "convict": "v. 判定有罪 n. 已决犯"}
  let out=[],map=new Map(),titles=['全部章节']
@@ -94,8 +241,8 @@ function parseDeck(csv){
  if(out.length!==3592||titles.length!==23||basic.some((v,i)=>v[0]!==out[i][0]))throw Error('unexpected word list')
  return [titles,out]
 }
-function setDeck(pair){chapters.splice(0,chapters.length,...pair[0]);words.splice(0,words.length,...pair[1])}
-try{let cached=localStorage.getItem(srcKey);if(cached)setDeck(parseDeck(cached))}catch{}
+function setDeck(pair){chapters.splice(0,chapters.length,...pair[0]);words.splice(0,words.length,...pair[1].map(tidy))}
+
 
 const $=id=>document.getElementById(id),app=$('app'),dlg=$('dlg'),all=words.map((_,i)=>i),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const icons={
@@ -150,10 +297,10 @@ ${trees}
 <path d="M0 389 83 400 96 419 157 438 186 481H0zm900-8-45 18-21 33-47 4-55 44H900Z" fill="#194867"/>
 ${[[-1,428,3],[29,424,2.3],[63,451,2.5],[88,445,1.5],[116,466,1.6],[153,485,1.2],[899,429,3.1],[868,430,2.7],[845,444,1.7],[818,465,2.25],[787,474,1.5],[753,490,1.1]].map(([x,y,s])=>tree(x,y,s,'#154960')).join('')}
 <path d="M0 419q42-4 66 22 35-11 59 22l52 17H0zm900-1-39 10-16 25-52 5-42 22h149z" fill="#257c7d"/></svg>`}
-const art=scene(),key="wordcove_v1",date=()=>{let d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
+const art=scene(),date=()=>{let d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
 const fresh=()=>({v:1,records:{},days:{},stars:{},goal:20,mode:0,ch:0,auto:false,accent:'en-GB',random:false,queue:null,speed:.86,dark:false})
 let s=fresh(),page=0,q='',filter=0,pn=0,reveal=false,mark=null,opts=[],toastTimer,activeDay=date(),historyMode=0
-try{let a=JSON.parse(localStorage.getItem(key));if(a?.v===1)s={...fresh(),...a}}catch{}
+
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('warning').textContent='当前浏览器无法保存进度，离开前请在设置中导出备份。'}}
 function toast(t){$('msg').textContent=t;$('msg').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('msg').hidden=true,2100)}
 const rec=i=>s.records[i],byCh=c=>all.filter(i=>!c||words[i][3].includes(c)),due=()=>all.filter(i=>rec(i)?.next<=date()).sort((a,b)=>rec(a).next-rec(b).next),today=()=>s.days[date()]||{n:0,r:0},num=n=>String(n).padStart(2,'0')
@@ -173,9 +320,9 @@ function shell(){
  $('nav').innerHTML=['学习','词库','错词本','收藏'].map((n,i)=>`<button class="${i===page?'on':''}" onclick="go(${i})">${icon(['learn','book','wrong','star'][i])}${n}</button>`).join('')
  $('tools').innerHTML=`<button class="row streak" aria-label="查看学习记录" onclick="stats()">${icon('fire')}连续 ${streak()} 天</button><button class="icon" aria-label="${s.dark?'浅色模式':'夜间模式'}" onclick="night()">${icon(s.dark?'sun':'moon')}</button><button class="icon" aria-label="学习设置"  onclick="settings()">${icon('settings')}</button>`
 }
-function speak(i,speed){
+function speak(i,speed,sentence=false){
  if(!window.speechSynthesis || !window.SpeechSynthesisUtterance)return toast('当前浏览器不支持朗读，请用 Safari 或 Chrome 打开')
- speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(words[i][0]);u.lang=s.accent;u.rate=speed||s.speed||.86;let voices=speechSynthesis.getVoices();let v=voices.find(v=>v.lang.replace('_','-')===s.accent)||voices.find(v=>v.lang.startsWith('en'));if(v)u.voice=v
+ speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(sentence?sampleSentence(i):words[i][0]);u.lang=s.accent;u.rate=speed||s.speed||.86;let voices=speechSynthesis.getVoices();let v=voices.find(v=>v.lang.replace('_','-')===s.accent)||voices.find(v=>v.lang.startsWith('en'));if(v)u.voice=v
  u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))toast('朗读不可用，请检查系统英语语音包和网络')};speechSynthesis.speak(u)
 }
 function sound(i){return `<button class="sound" onclick="speak(${i})" aria-label="播放发音">${icon('sound')}</button>`}
@@ -191,27 +338,29 @@ function render(auto=false){
  let status=isnew?'今日新词':labels[b.kind]
  let now=isnew?count:b.pos+(mark?1:0),goal=isnew?total:b.ids.length
  app.innerHTML=`<div class="spread"><div class="meter">${icon('target')}${status} <strong>${now}</strong> / ${goal}</div>${isnew?`<button class="mutebtn" onclick="review()">${icon('review')}待复习 ${steps} 词</button>`:'<button class="mutebtn" onclick="resumeNew()">返回今日学习</button>'}</div><div class="track"><div style="width:${Math.min(100,100*now/Math.max(1,goal))}%"></div></div>
- <div class="spread panelhead"><div class="mode">${['单词卡','选释义','练拼写','听写'].map((m,k)=>`<button ${mark?'disabled':''} class="${s.mode===k?'on':''}" onclick="mode(${k})">${icon(['cards','check','pen','sound'][k])}${m}</button>`).join('')}</div>
+ <div class="spread panelhead"><div class="mode">${['单词卡','英选中','中选英','拼写','听写'].map((m,j)=>{const k=[0,1,4,2,3][j];return `<button ${mark?'disabled':''} class="${s.mode===k?'on':''}" onclick="mode(${k})">${icon(['cards','check','pen','sound','check'][k])}${m}</button>`}).join('')}</div>
  <button class="mutebtn" ${mark?'disabled':''} onclick="switchOrder()">${icon('shuffle')}<span class="orderText">${s.random?'随机顺序':'顺序学习'}</span><span class="miniorder">${s.random?'乱序':'顺序'}</span></button></div>
  <div id="body"></div>`
  if(done)return finish()
- let [w,m,p,cs]=words[i],c=(isnew||b.kind==='extra')&&s.ch?s.ch:cs[0],sp=s.mode>=2,mc=s.mode===1,listen=s.mode===3
+ let [w,m,p,cs]=words[i],c=(isnew||b.kind==='extra')&&s.ch?s.ch:cs[0],rev=s.mode===4,sp=s.mode===2||s.mode===3,mc=s.mode===1||rev,listen=s.mode===3
  let front=`<h1 class="word ${w.length>11?'long':''}" style="--len:${w.length}">${esc(w)}</h1><div class="phon">${esc(p)}${sound(i)}</div>`
  if(mc&&!opts.length){
   let pool=shuffle(byCh(c)),taken=new Set([m]);opts=[i]
   for(let j of pool){if(taken.has(words[j][1]))continue;taken.add(words[j][1]);opts.push(j);if(opts.length===4)break}shuffle(opts)
  }
  let content=sp?`<div class="meaning">${esc(m.replace(/[（(]\s*=.*?[）)]/g,'').replace(new RegExp('\\b'+w+'\\b','ig'),'…'))}</div>${mark?front:`<div class="quick">${sound(i)}<span>${w.replace(/[^a-zñ]/gi,'').length} 个字母</span><button id="letters" onclick="hintWord(${i})">首字母提示</button></div><input id="spell" maxlength="52" enterkeyhint="done" class="spell" aria-label="拼写单词" placeholder="输入英文" autocorrect="off" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en">`}`:front
+ if(rev)content=`<div class="meaning">${esc(m.replace(/[（(]\s*=.*?[）)]/g,''))}</div>`+(mark?front:'')
  if(listen&&!mark)content=listenPrompt(i)+content.slice(content.indexOf('<div class="quick">'))
  if(!s.mode&&reveal)content+=`<div class="meaning revealed">${esc(m)}${variants(i).length?'<div class="meta">也可拼作 '+esc(variants(i).join(' / '))+'</div>':''}</div>`
- if(mc)content+='<div class="options">'+opts.map((j,k)=>`<button class="option ${mark?j===i?'correct':j===mark.guess?'wrong':'':''}" ${mark?'disabled':''} onclick="answer(${j})"><small>${'ABCD'[k]}</small><span>${esc(words[j][1])}</span></button>`).join('')+'</div>'
+ if(mc)content+='<div class="options">'+opts.map((j,k)=>`<button class="option ${mark?j===i?'correct':j===mark.guess?'wrong':'':''}" ${mark?'disabled':''} onclick="answer(${j})"><small>${'ABCD'[k]}</small><span>${esc(words[j][rev?0:1])}</span></button>`).join('')+'</div>'
  if(mark){
   let detail=mark.ok?(sp&&norm(mark.guess)!==norm(w)?'拼写正确 · '+esc(mark.guess)+' 也是正确拼法':'回答正确'):(sp&&mark.guess?diffSpelling(i,mark.guess):'')+'已加入错词本'
   content+=`<div role="status" class="fb ${mark.ok?'correct':'wrong'}">${detail}</div>`
  }
+ if((!s.mode&&reveal)||mark)content+=example(i)
  let action=mark?`<button class="primary wide" onclick="next()">${b.pos+1===b.ids.length?'查看本组结果':'下一个'}<span class="key">Enter</span></button>`:sp?`<button class="light" onclick="answer(null)">不会</button><button class="primary wide" onclick="spell()">检查拼写<span class="key">Enter</span></button>`:mc?'':reveal?`<button class="grade no" onclick="rate(0)">不认识<span class="rating">本组后重练</span></button><button class="grade maybe" onclick="rate(1)">有点模糊<span class="rating">加入错词本</span></button><button class="grade yes" onclick="rate(2)">认识<span class="rating">${rec(i)&&!rec(i).bad&&rec(i).next>date()?'保持计划':(rec(i)&&!rec(i).bad?[1,2,4,7,15,30,30][rec(i).stage]:1)+' 天后复习'}</span></button>`:`<button class="primary wide" onclick="flip()">查看释义<span class="key">空格</span></button>`
  let info=mark?'按 Enter 继续':sp?'空格与连字符也要写对':mc?'按数字键 1 – 4 选择答案':reveal?'按 1、2、3 选择熟悉程度':'按空格键或点击卡片查看释义'
- $('body').innerHTML=`<section class="card ${listen&&!mark?'dictation':''} ${sp?'writing':''} ${mc?'choice':''}" id="card">${art}<div class="cardtop"><button class="chip" onclick="pick()">${icon('book')}第 ${num(c)} 章 · ${chapters[c]}${icon('down')}</button>${star(i)}</div><div class="focus">${content}</div></section>
+ $('body').innerHTML=`<section class="card ${listen&&!mark?'dictation':''} ${sp?'writing':''} ${mc?'choice':''}" id="card">${art}<div class="cardtop"><button class="chip" onclick="pick()">${icon('book')}${book===1?'第 '+num(c)+' 章 · ':''}${chapters[c]}${icon('down')}</button>${star(i)}</div><div class="focus">${content}</div></section>
  ${action?'<div class="controls">'+action+'</div>':''}<div class="hint" style="margin-top:${action?0:15}px"><span class="desktop">${info}　·　</span>本组第 ${b.pos+1} / ${b.ids.length} 词<span class="mobile">${sp&&!mark?' · 注意空格':''}</span>${undoLink()}</div>`
  if(innerWidth<=760&&(mark||reveal)){
    let end=app.querySelector('.hint'),limit=innerHeight-($('nav').offsetHeight+8)
@@ -219,12 +368,12 @@ function render(auto=false){
  }
  if(!s.mode)$('card').onclick=e=>{if(!e.target.closest('button'))flip()}
  if(sp&&!mark&&innerWidth>760)$('spell').focus({preventScroll:true})
- if(auto&&!mark&&(listen||s.auto&&!sp))speak(i)
+ if(auto&&!mark&&(listen||s.auto&&!sp&&!rev))speak(i)
 }
 function flip(){if(s.mode!==0)return;reveal=!reveal;render()}
 function spell(){let val=$('spell').value.trim();if(!val)return toast('请先输入单词，或选择「不会」');answer(val)}
 const norm=w=>w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').replace(/[’‘]/g,"'").replace(/[‐–—]/g,'-')
-function answer(guess){if(mark)return;let b=s.queue,i=b.ids[b.pos],ok=guess!==null&&(s.mode===1?guess===i:valid(i,guess));mark={ok,guess};b.pending={mark,opts};record(ok?2:0,true);render();if(s.auto&&s.mode>=2)speak(i)}
+function answer(guess){if(mark)return;let b=s.queue,i=b.ids[b.pos],ok=guess!==null&&((s.mode===1||s.mode===4)?guess===i:valid(i,guess));mark={ok,guess};b.pending={mark,opts};record(ok?2:0,true);render();if(s.auto&&s.mode>=2)speak(i)}
 function record(n,pending=false){
  let b=s.queue,i=b.ids[b.pos],old=rec(i),d=date()
  b.undo={day:d,id:i,old:old||null,daily:s.days[d]?{...s.days[d]}:null,score:b.score,pos:b.pos,mode:s.mode}
@@ -232,6 +381,7 @@ function record(n,pending=false){
  stampDaily(i)
  let e=s.days[d]??={n:0,r:0}
  if(!old)e.n++;else e.r++
+ if(pending){e.tests=(e.tests||0)+1;e.correct=(e.correct||0)+(n===2?1:0)}
  let wrong=n!==2,stage=wrong?0:!old||old.bad?1:old.next<=d?Math.min(6,old.stage+1):old.stage
  let nextDay=wrong?d:old&&!old.bad&&old.next>d?old.next:d+[0,1,2,4,7,15,30][stage]
  s.records[i]={stage,next:nextDay,bad:wrong,errors:(old?.errors||0)+(wrong?1:0)}
@@ -241,9 +391,9 @@ function next(){if(mark)advance()}
 function advance(){if(innerWidth<=760)window.scrollTo(0,0);if(window.speechSynthesis)speechSynthesis.cancel();s.queue.pos++;delete s.queue.pending;resetView();save();render(true)}
 function rate(n){if(reveal&&!s.mode)record(n)}
 function finish(){
- let b=s.queue,n=b.ids.length,rest=byCh(s.ch).filter(i=>!rec(i)),bad=b.ids.filter(i=>rec(i)?.bad),title=n?'本组已完成':today().n>=s.goal?'今日目标已完成':'所选章节已学完'
+ let b=s.queue,n=b.ids.length,rest=byCh(s.ch).filter(i=>!rec(i)),bad=b.ids.filter(i=>rec(i)?.bad),title=n?'本组已完成':today().n>=s.goal?'今日目标已完成':'所选范围已学完'
  let summary=n?'本组答对 '+b.score+' / '+n+' 词':'今日已学 '+today().n+' 个新词'
- $('body').innerHTML=`<section class="card">${art}<div class="focus result" style="padding-bottom:98px"><h2>${title}</h2><p>${summary} · ${bad.length?'本组待巩固 '+bad.length+' 词':'待复习 '+due().length+' 词'}</p><div class="row">${due().length?'<button class="primary" onclick="retry()">'+(bad.length?'只练本组错词':'开始复习')+'</button>':''}<button class="${due().length?'light':'primary'}" onclick="more()">${rest.length?'继续学新词':'切换章节'}</button></div></div></section>
+ $('body').innerHTML=`<section class="card">${art}<div class="focus result" style="padding-bottom:98px"><h2>${title}</h2><p>${summary} · ${bad.length?'本组待巩固 '+bad.length+' 词':'待复习 '+due().length+' 词'}</p><div class="row">${due().length?'<button class="primary" onclick="retry()">'+(bad.length?'只练本组错词':'开始复习')+'</button>':''}<button class="${due().length?'light':'primary'}" onclick="more()">${rest.length?'继续学新词':'切换'+chapterName()}</button></div></div></section>
  <div class="controls">${n?'<button class="light" onclick="repeatSet()">再练一轮</button>':''}<button class="light" onclick="go(2)">查看错词本</button></div><div class="hint">${undoLink()}</div>${n?recap():''}`
 }
 function repeatSet(){start('again',s.queue.ids.slice())}
@@ -251,9 +401,9 @@ function more(){let rest=byCh(s.ch).filter(i=>!rec(i));if(!rest.length)return pi
 function review(){if(due().length)return start('review');let dates=Object.values(s.records).map(r=>r.next);toast(dates.length?'今天已没有到期词，下一次复习在 '+(Math.min(...dates)-date())+' 天后':'还没有待复习词，先学几个新词吧')}
 function list(){
  const count=page===1?all.length:page===2?all.filter(i=>historyMode?rec(i)?.errors:rec(i)?.bad).length:Object.keys(s.stars).length
- app.innerHTML=`<div class="spread listhead"><div><h1>${['','全部词库','错词本','我的收藏'][page]}</h1><div class="meta">${page===1?'已学 '+Object.keys(s.records).length+' / '+count+' 词':count+' 个词'}</div></div><button class="primary" id="practice" onclick="practice()">开始练习</button></div>
+ app.innerHTML=`<div class="spread listhead"><div><h1>${['',books[book].label+'词库','错词本','我的收藏'][page]}</h1><div class="meta">${page===1?'已学 '+Object.keys(s.records).length+' / '+count+' 词':count+' 个词'}</div></div><button class="primary" id="practice" onclick="practice()">开始练习</button></div>
   ${page===2?`<div class="mode history"><button class="${historyMode?'':'on'}" onclick="wrongTab(0)">待巩固</button><button class="${historyMode?'on':''}" onclick="wrongTab(1)">全部错词记录</button></div>`:''}
- <div class="search"><input id="search"  type="search" placeholder="搜索英文或中文" aria-label="搜索词库"><select id="f" aria-label="筛选章节">${chapters.map((c,i)=>`<option value="${i}" ${filter===i?'selected':''}>${i?num(i)+' · ':''}${c}</option>`).join('')}</select></div><div id="results"></div>`
+ <div class="search"><input id="search"  type="search" placeholder="搜索英文或中文" aria-label="搜索词库"><select id="f" aria-label="筛选${chapterName()}">${chapters.map((c,i)=>`<option value="${i}" ${filter===i?'selected':''}>${i&&book===1?num(i)+' · ':''}${c}</option>`).join('')}</select></div><div id="results"></div>`
  $('search').value=q;$('search').oninput=e=>{q=e.target.value;pn=0;listBody()};$('f').onchange=e=>{filter=+e.target.value;pn=0;listBody()};listBody()
 }
 function matches(){let v=norm(q);return byCh(filter).filter(i=>(page===1||page===2&&(historyMode?rec(i)?.errors:rec(i)?.bad)||page===3&&s.stars[i])&&(!v||norm(words[i][0]+' '+words[i][1]).includes(v)))}
@@ -271,32 +421,32 @@ function turn(n){pn+=n;listBody();window.scrollTo(0,0)}
 function practice(){let ids=matches();if(page===2)ids.sort((a,b)=>rec(b).errors-rec(a).errors);ids=ids.slice(pn*25,pn*25+25);if(ids.length)start(['','custom','errors','stars'][page],ids)}
 function modal(title,html){dlg.innerHTML=`<div class="dhead spread">${title}<button class="icon" aria-label="关闭" onclick="dlg.close()">${icon('x')}</button></div><div class="inside">${html}</div>`;dlg.showModal();dlg.scrollTop=0}
 dlg.onclick=e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}}
-function pick(){modal('切换学习章节',chapters.map((c,n)=>{let a=byCh(n);return `<button class="chapter ${s.ch===n?'on':''}" onclick="choose(${n})">${n?num(n)+'　':''}${c}<small>已学 ${a.filter(i=>rec(i)).length} / ${a.length}</small></button>`}).join(''))}
+function pick(){modal('切换学习'+chapterName(),chapters.map((c,n)=>{let a=byCh(n);return `<button class="chapter ${s.ch===n?'on':''}" onclick="choose(${n})">${n&&book===1?num(n)+'　':''}${c}<small>已学 ${a.filter(i=>rec(i)).length} / ${a.length}</small></button>`}).join(''))}
 function choose(n){s.ch=n;s.savedSet=null;dlg.close();moreOrRestart()}
 function moreOrRestart(){if(today().n>=s.goal&&byCh(s.ch).some(i=>!rec(i)))more();else start('new')}
-function settings(){modal('学习设置',`
+function settings(){modal('学习设置',`<p class="meta">${books[book].name} · ${books[book].size}</p>
  <label class="setting">每日新词<select id="goal">${[5,10,15,20,30,50,80,100].map(n=>'<option '+(s.goal===n?'selected':'')+' value="'+n+'">'+n+' 词</option>').join('')}</select></label>
  <label class="setting">朗读口音<select id="accent"><option value="en-GB">英式英语</option><option value="en-US" ${s.accent==='en-US'?'selected':''}>美式英语</option></select></label>
  <label class="setting">发音语速<select id="speed">${[.7,.86,1,1.15].map(v=>'<option value="'+v+'" '+(s.speed===v?'selected':'')+'>'+v+' 倍</option>').join('')}</select></label>
  <label class="setting">切换新词时自动朗读<input type="checkbox" id="auto" ${s.auto?'checked':''}></label>
- <button class="chapter" onclick="applySettings();pick()">学习章节 <small>${chapters[s.ch]} ${icon('down')}</small></button>
+ <button class="chapter" onclick="applySettings();pick()">学习${chapterName()} <small>${chapters[s.ch]} ${icon('down')}</small></button>
  <button class="primary wide" style="margin:18px 0" onclick="applySettings()">保存设置</button>
  <h3>复习与进度</h3><p class="meta">听写时可慢速重播，或点「看中文提示」。答错或选「有点模糊」后，当天就可重练。记住后按 1、2、4、7、15、30 天的间隔复习。提前练习不会推迟下次复习。</p>
  <p class="meta">学习记录保存在当前浏览器中。清理缓存或换设备前请先导出。发音由设备的英语语音服务提供。</p>
  <div class="row"><button class="light" onclick="backup()">导出进度</button><button class="light" onclick="$('upload').click()">导入进度</button></div>
- <p class="meta">词表来自 <a href="https://github.com/LynnShaw/vocabulary_for_ielts" target="_blank" rel="noopener noreferrer">LynnShaw 的公开整理版</a>，已合并跨章重复词并修订部分释义。仅供个人自学。</p>`)}
+ <p class="meta">本书单独保存进度、错词和收藏。<a href="https://github.com/${books[book].source}" target="_blank" rel="noopener noreferrer">学习资料来源</a> · ${books[book].note} 例句含自编练习，在线查询使用 Free Dictionary API，可能展示其他义项。仅供个人自学。</p>`)}
 function applySettings(){let goal=+$('goal').value,changed=s.goal!==goal;s.goal=goal;s.speed=+$('speed').value;s.auto=$('auto').checked;s.accent=$('accent').value;dlg.close();if(changed&&s.queue.kind==='new'){let old=page;batch();page=old}save();render()}
-function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({...s,queue:s.queue?{...s.queue,undo:null,pending:!!s.queue.pending}:null})],{type:'application/json'}));a.href=u;a.download='词屿_学习进度_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({...s,book,queue:s.queue?{...s.queue,undo:null,pending:!!s.queue.pending}:null})],{type:'application/json'}));a.href=u;a.download='词屿_'+books[book].label+'_学习进度_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 $('upload').onchange=async e=>{
  let file=e.target.files[0];e.target.value='';if(!file)return
  try{
  if(file.size>5000000)throw Error()
  let t=parseBackup(JSON.parse(await file.text()))
  if(confirm('将用备份中的 '+Object.keys(t.records).length+' 个已学词覆盖当前进度。继续吗？')){dlg.close();s=t;resetView();go(0);save();toast('已恢复学习记录')}
- }catch{dlg.close();toast('无法读取，请选择词屿导出的 JSON 备份')}
+ }catch{dlg.close();toast('请切换到对应词书，再导入它的 JSON 备份')}
 }
 document.addEventListener('keydown',e=>{
- if(page||dlg.open||e.isComposing||e.repeat||e.altKey)return
+ if(waiting||page||dlg.open||e.isComposing||e.repeat||e.altKey)return
  if(e.metaKey||e.ctrlKey){if(e.key.toLowerCase()==='z'&&e.target.tagName!=='INPUT'){e.preventDefault();undo()}return}
  let b=s.queue,i=b.ids[b.pos];if(i===undefined)return
  if(e.target.tagName==='INPUT'){if(e.key==='Enter'){e.preventDefault();spell()}return}
@@ -305,7 +455,7 @@ document.addEventListener('keydown',e=>{
  if(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible')&&(e.key===' '||e.key==='Enter'))return
  if(e.code==='Space'&&!s.mode){e.preventDefault();flip()}
  if(!s.mode&&reveal&&/^[123]$/.test(e.key))rate(+e.key-1)
- if(s.mode===1&&/^[1234]$/.test(e.key))answer(opts[+e.key-1])
+ if((s.mode===1||s.mode===4)&&/^[1234]$/.test(e.key))answer(opts[+e.key-1])
 })
 document.addEventListener('visibilitychange',()=>{if(!waiting&&!document.hidden&&date()!==activeDay){activeDay=date();resetView();render()}})
 const alternate={}
@@ -346,7 +496,7 @@ function stats(){
  let graph=span.map(v=>{let a=s.days[v]||{n:0,r:0},day=new Date(v*86400000);return `<div><small>${a.r+a.n}</small><div class="stick"><div style="height:${100*a.r/hi}%"></div><div style="height:${100*a.n/hi}%"></div></div><small>${v===d?'今天':day.getUTCMonth()+1+'/'+day.getUTCDate()}</small></div>`}).join('')
  let total=Object.keys(s.records).length,now=today()
  modal('学习记录',`<div class="spread"><b>词库进度</b><span>${total} / ${words.length} 词</span></div><div class="track"><div style="width:${100*total/words.length}%"></div></div><p class="meta">今天新学 ${now.n} 词，复习 ${now.r} 次，连续学习 ${streak()} 天</p>
- <div class="spread week"><b>最近七天</b><span class="legend">新学　 <em>复习</em></span></div><div class="graph">${graph}</div>
+ ${accuracy()}<div class="spread week"><b>最近七天</b><span class="legend">新学　 <em>复习</em></span></div><div class="graph">${graph}</div>
  <div class="setting">今日待复习 <b>${due().length} 词</b></div><div class="setting">明日新增复习 <b>${all.filter(i=>rec(i)?.next===d+1).length} 词</b></div>
  ${todayGroup().length?`<button class="light wide todayAgain" onclick="todaySession()">复练${todayGroup().length>100?'最近 100':'今日 '+todayGroup().length} 词</button>`:''}
  <button class="primary wide" style="margin-top:18px" onclick="dlg.close();${due().length?'review()':'home()'}">${due().length?'开始复习':'继续学习'}</button>`)
@@ -376,7 +526,7 @@ function leap(id){
 function showDetail(i){
  let [w,m,p,cs]=words[i],r=rec(i)
  modal('单词详情',`<div class="detail"><div class="spread"><span class="meta">${cs.map(x=>chapters[x]).join(' · ')}</span>${star(i,'icon')}</div>
- <h2>${esc(w)}</h2><div class="phon">${esc(p)}${sound(i)}</div><p>${esc(m)}</p>
+ <h2>${esc(w)}</h2><div class="phon">${esc(p)}${sound(i)}</div><p>${esc(m)}</p>${example(i)}
  ${variants(i).length?'<p class="meta">也接受 '+esc(variants(i).join(' / '))+'</p>':''}
  <div class="setting"><span>累计错次</span><b>${r?.errors||0}</b></div>
  <div class="setting"><span>下次复习</span><b>${!r?'未学习':r.next<=date()?'今天':(r.next-date())+' 天后'}</b></div></div>
@@ -385,10 +535,10 @@ function showDetail(i){
 function wrongTab(n){historyMode=n;pn=0;list()}
 function parseBackup(a){
  let ok=(v,min=0,max=99999)=>Number.isInteger(v)&&v>=min&&v<=max
- if(a.v!==1||![5,10,15,20,30,50,80,100].includes(a.goal)||!ok(a.mode,0,3)||!ok(a.ch,0,22)||!['en-US','en-GB'].includes(a.accent))throw Error()
+ if((a.book??1)!==book||a.v!==1||![5,10,15,20,30,50,80,100].includes(a.goal)||!ok(a.mode,0,4)||!ok(a.ch,0,chapters.length-1)||!['en-US','en-GB'].includes(a.accent))throw Error()
  let t={...fresh(),mode:a.mode,ch:a.ch,goal:a.goal,auto:!!a.auto,random:!!a.random,accent:a.accent,dark:!!a.dark,speed:[.7,.86,1,1.15].includes(a.speed)?a.speed:.86}
  for(let [k,v] of Object.entries(a.records)){if(!ok(+k,0,all.length-1)||!ok(v.next)||!ok(v.stage,0,6)||!ok(v.errors)||typeof v.bad!=='boolean')throw Error();t.records[+k]={next:v.next,stage:v.stage,errors:v.errors,bad:v.bad}}
- for(let [k,v] of Object.entries(a.days)){if(!ok(+k)||!ok(v.n)||!ok(v.r))throw Error();t.days[+k]={n:v.n,r:v.r}}
+ for(let [k,v] of Object.entries(a.days)){if(!ok(+k)||!ok(v.n)||!ok(v.r))throw Error();t.days[+k]={n:v.n,r:v.r};if(ok(v.tests,0,v.n+v.r)&&ok(v.correct,0,v.tests))Object.assign(t.days[+k],{tests:v.tests,correct:v.correct})}
  for(let k of Object.keys(a.stars)){if(!ok(+k,0,all.length-1))throw Error();t.stars[+k]=1}
  let validIndices=x=>Array.isArray(x)&&x.length<=words.length&&x.every(i=>ok(i,0,words.length-1))&&new Set(x).size===x.length
  if(a.todayIds?.day===date()&&validIndices(a.todayIds.ids))t.todayIds={day:date(),ids:a.todayIds.ids.filter(i=>t.records[i])}
@@ -452,7 +602,7 @@ function saveVocabulary(){
  })]
  const file=new Blob(['\uFEFF'+lines.map(row=>row.map(cells).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})
  const a=document.createElement('a'),u=URL.createObjectURL(file)
- a.href=u;a.download='词屿_'+(page===3?'收藏':historyMode?'全部错词':'待巩固')+'_'+ids.length+'词.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)
+ a.href=u;a.download='词屿_'+books[book].label+'_'+(page===3?'收藏':historyMode?'全部错词':'待巩固')+'_'+ids.length+'词.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)
 }
 function exportBar(n){
  return page===1?'':`<div class="spread exportbar"><span class="meta">当前筛选共 ${n} 词</span><button class="mutebtn" onclick="saveVocabulary()">${icon('download')}导出词表</button></div>`
@@ -468,31 +618,33 @@ function todaySession(){
  dlg.close();start('again',a.slice(-100))
 }
 
-async function fetchList(url){
+async function fetchList(url,n){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),13000)
  try{
  let r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal})
  if(!r.ok)throw Error()
- const t=await r.text()
- if(t.length!==178850)throw Error()
+ const raw=await r.text(),t=n===2?raw.replace(/\r/g,''):raw
+ if(t.length!==(n===2?322828:178850))throw Error()
  if(window.crypto?.subtle){
  let digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t))
- if(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')!=='b67cc4b77657bdd2b08576aec35dce05027b9762ae7e03a33fc040e3ecde7c58')throw Error()
+ if(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')!==(n===2?'eb17f9731ad7bcf42d0f7c1248d1350fd3b40416966b6ae6ab319be2d4b4a967':'b67cc4b77657bdd2b08576aec35dce05027b9762ae7e03a33fc040e3ecde7c58'))throw Error()
  }
- return {t,pair:parseDeck(t)}
+ return {t,pair:n===2?rootsDeck(t):parseDeck(t)}
  }finally{clearTimeout(timer)}
 }
 async function loadWords(){
- const box=$('sourceState')
- box.innerHTML='正在载入 22 章词表，可先练习入门词卡'
+ const box=$('sourceState'),token=edition,n=book,srcKey=books[n].cache;box.hidden=false
+ box.innerHTML=n===2?'首次载入 48 组词表，成功后自动保存在本机':'正在载入 22 章词表，可先练习入门词卡'
  const root='LynnShaw/vocabulary_for_ielts',rev='77c83600ed743637792995b6f363fd619aeb6786'
- const paths=['https://lynnshaw.github.io/vocabulary_for_ielts/word_list.csv','https://cdn.jsdelivr.net/gh/'+root+'@'+rev+'/word_list.csv','https://raw.githubusercontent.com/'+root+'/'+rev+'/word_list.csv']
+ const repo='sxwang1991/ielts-word-list',ref='9327ec0fb38a30178149e8a99662451368a3b4fb'
+ const paths=n===2?['https://cdn.jsdelivr.net/gh/'+repo+'@'+ref+'/word-list.yaml','https://raw.githubusercontent.com/'+repo+'/'+ref+'/word-list.yaml','https://fastly.jsdelivr.net/gh/'+repo+'@'+ref+'/word-list.yaml']:['https://lynnshaw.github.io/vocabulary_for_ielts/word_list.csv','https://cdn.jsdelivr.net/gh/'+root+'@'+rev+'/word_list.csv','https://raw.githubusercontent.com/'+root+'/'+rev+'/word_list.csv']
  try{
- const {t,pair}=await Promise.any(paths.map(fetchList))
+ const {t,pair}=await Promise.any(paths.map(url=>fetchList(url,n)))
+ if(token!==edition)return
  setDeck(pair)
  all.splice(0,all.length,...words.map((_,i)=>i))
  try{localStorage.setItem(srcKey,t)}catch{}
- box.hidden=true
+ box.innerHTML='';box.hidden=true
  if(waiting){waiting=false;render();return}
  if(s.queue?.kind==='new'&&s.goal>basic.length&&s.queue.ids.length<=basic.length&&!s.ch){
  const ids=byCh(0).filter(i=>!rec(i)&&!s.queue.ids.includes(i))
@@ -502,13 +654,11 @@ async function loadWords(){
  if(page||s.queue?.pos>=s.queue?.ids.length)render()
  if(dlg.open&&dlg.innerText.includes('切换学习章节')){dlg.close();pick()}
  }catch{
+ if(token!==edition)return
+ if(waiting)app.innerHTML='<div class="empty">暂时无法连接词表。可先切换到「100 句」练习。</div>'
  box.innerHTML='完整词表暂未载入，已保留学习进度。<button onclick="loadWords()">重新载入</button>'
  if(!waiting)box.innerHTML='已开启 40 词入门练习。<button onclick="loadWords()">重新载入完整词表</button>'
  }
 }
-let waiting=words.length===basic.length&&(s.ch>1||Object.keys(s.records).concat(Object.keys(s.stars),s.queue?.ids||[]).some(n=>+n>=basic.length))
-if(waiting){theme();app.innerHTML='<div class="empty">正在恢复学习进度…</div>'}
-else render()
-if(words.length===basic.length)loadWords()
-
+boot()
 </script></body></html>
