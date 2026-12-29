@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d50">
+<title>月亮邮局 · 给媛媛的信</title>
+<link rel="icon" href="moon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="bay">
+<picture><source media="(max-aspect-ratio: 9/10)" srcset="mobile.png"><img src="bay.png" alt="月光下，一只戴着邮差帽的小白猫在海边的红邮筒旁等你。"></picture>
+<div id="stars" aria-hidden="true"></div>
+<header>
+<div class="logo"><img src="moon.svg" alt="">月亮邮局</div>
+<nav>
+<button class="glass" data-do="library"><i data-i="heart"></i><span>我的收藏</span></button>
+<button class="glass" data-do="sound" id="sound" title="听海浪" aria-label="听海浪" aria-pressed="false"><i data-i="muted"></i></button>
+</nav>
+</header>
+<section class="intro">
+<div class="date"><i data-i="star"></i><time></time><span></span></div>
+<h1>媛媛，见字如面<svg aria-hidden="true" viewBox="0 0 69 54"><path d="M3 44C22 49 56 29 59 13C62 0 46 5 36 24C36 3 19 5 23 22C26 34 43 45 60 43" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg></h1>
+<div id="quote"></div>
+<button class="gold" data-do="today"><i data-i="mail"></i>拆开今日来信</button>
+</section>
+<button data-do="pet" class="pet" aria-label="摸摸猫咪邮差" title="摸摸猫咪邮差"></button>
+<button data-do="bottle" class="box" aria-label="把心事投进邮筒" title="把心事投进邮筒"></button>
+<div class="speech" role="status"></div>
+<section class="games" aria-label="邮局里的小角落">
+<button data-do="topics"><i data-i="love"></i><span>恋爱解忧室<small>聊聊感情里的小纠结</small></span></button>
+<button data-do="bottle"><i data-i="bottle"></i><span>心事漂流瓶<small>写下来，让海浪带走</small></span></button>
+<button data-do="game"><i data-i="bubbles"></i><span>烦恼泡泡机<small>戳破脑袋里的小剧场</small></span></button>
+</section>
+</main>
+<dialog aria-labelledby="modalTitle"><button class="close" data-do="close" aria-label="关闭"><i data-i="x"></i></button><article></article></dialog>
+<div class="toast" role="status"></div>
+<script src="icons.js"></script>
+<script src="letters.js"></script>
+<script src="app.js"></script>
+</body></html>
