@@ -21,12 +21,15 @@ function markButton(){
 }
 const showStar=()=>{const e=$('[data-do="bookmark"]');if(e){e.outerHTML=markButton();$('[data-do="bookmark"]').focus({preventScroll:true})}};
 function toggle(){
- let id=pages[index][0];if(!volatile)loadStars();
- stars=stars.includes(id)?stars.filter(n=>n!==id):[id,...stars];
+ // Apply the action shown on this page, even if another tab just saved the same bookmark.
+ const id=pages[index][0],keep=!stars.includes(id);
+ if(!volatile)loadStars();
+ stars=keep?[id,...stars.filter(n=>n!==id)]:stars.filter(n=>n!==id);
  if(!volatile)try{localStorage.setItem(storeKey,JSON.stringify(stars))}catch{volatile=true}
  showStar();if(volatile)warn('当前浏览器限制存储，书签仅本次有效。')
 }
 function book(){
+ if(!volatile)loadStars();
  const [id,bookName,sentence,note,english]=pages[index],category=Math.floor(index/6);
  const serial=mode<0?index+1:index%6+1;
  const moodButtons=moods.map((m,i)=>'<button data-do="shelf'+i+'" aria-pressed="'+(mode===i)+'">'+m+'</button>').join('');
@@ -60,10 +63,10 @@ function libraryWithPages(){
  library();
  const header=content.querySelector('.hint');
  header.insertAdjacentHTML('afterend','<div class="saved-tabs">'+button('pageSaved','收藏的书签 · '+stars.length,'','heart')+button('readbook','月光书签')+'</div><h3 class="saved-title">收藏的信 · '+favorites.length+'</h3>');
- if(volatile)header.textContent='书签暂时只能保存在本次页面里。'
+ if(volatile)header.textContent=temporary?'这次对信件和书签收藏的更改只在当前页面有效。':'信件收藏保存在当前浏览器里。书签的更改只在当前页面有效。'
 }
 Object.assign(commands,{
- readbook:()=>{if(!volatile)loadStars();show(daily())},
+ readbook:()=>show(daily()),
  library:libraryWithPages,
  pageNext:()=>flip(1),pageBack:()=>flip(-1),pageCurrent:book,
  pageToday:()=>show(daily()),pageAll:()=>listTable(false),pageSaved:()=>listTable(true),bookmark:toggle

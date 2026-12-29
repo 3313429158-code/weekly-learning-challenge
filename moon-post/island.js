@@ -216,30 +216,59 @@ function editor(k,g,old=null,d=today()){
  const key=draftKey(k,g,old,d);
  const values=[...form.querySelectorAll('textarea')];
  const date=form.querySelector('input[type=date]');
- form.dataset.draft=key;
  const tip=document.createElement('div');tip.className='draftline';
  form.insertBefore(tip,form.firstChild);
  try{
  const previous=JSON.parse(sessionStorage.getItem(key)||'null');
  if(previous&&Array.isArray(previous.text)&&previous.text.length===values.length&&previous.text.every(t=>typeof t==='string'&&t.length<=2000)){
- tip.innerHTML='这页还有未保存的草稿。<button type="button" class="plain">恢复草稿</button><button type="button" class="plain">丢弃</button>';
+ form.dataset.draft=key;
+ // Keep the stored draft intact until the writer decides what to do with it.
+ const controls=[...values,form.querySelector('[type=submit]')];
+ if(date)controls.push(date);
+ controls.forEach(el=>el.disabled=true);
+ tip.innerHTML='上次还有一份草稿。恢复后可以接着写。<button type="button" class="plain">恢复草稿</button><button type="button" class="plain">丢弃草稿</button>';
  const choices=tip.querySelectorAll('button');
- choices[0].onclick=()=>{values.forEach((v,i)=>v.value=previous.text[i]);if(date&&goodDate(previous.date))date.value=previous.date;form.dataset.backed="1";tip.textContent='草稿已恢复，记得保存。'};
- choices[1].onclick=()=>{clearDraft();tip.textContent='草稿已丢弃。'}
+ function resume(message){
+  controls.forEach(el=>el.disabled=false);
+  tip.textContent=message;
+  values[0].focus()
+ }
+ choices[0].onclick=()=>{
+  values.forEach((v,i)=>v.value=previous.text[i]);
+  if(date&&goodDate(previous.date))date.value=previous.date;
+  form.dataset.backed='1';
+  resume('草稿已恢复，写好后记得保存。')
+ };
+ choices[1].onclick=()=>{
+  if(!window.confirm('丢弃这份草稿后就找不回来了。确定丢弃吗？'))return;
+  if(clearDraft())resume('草稿已丢弃。');
+  else warn('暂时无法清除草稿，请先恢复并保存。')
+ }
  }
  }catch{}
  form.addEventListener('input',()=>{
  const text=values.map(x=>x.value);
- if(!dirty()){clearDraft();tip.textContent='';return}
- delete form.dataset.backed;try{sessionStorage.setItem(key,JSON.stringify({text,date:date?.value||d}));form.dataset.backed='1';tip.textContent='草稿暂存在此标签页，刷新后可回来恢复。'}catch{tip.textContent='浏览器无法暂存草稿，请及时保存。'}
+ if(!dirty()){
+  delete form.dataset.backed;
+  tip.textContent=clearDraft()?'':'旧草稿还在，重新打开时请留意。';
+  return
+ }
+ delete form.dataset.backed;
+ try{
+  sessionStorage.setItem(key,JSON.stringify({text,date:date?.value||d}));
+  form.dataset.draft=key;
+  form.dataset.backed='1';
+  tip.textContent='草稿已暂存，刷新后可以恢复。关闭标签页前，请记得保存。'
+ }catch{tip.textContent='浏览器无法暂存草稿，请及时保存。'}
  })
  }
  form.onsubmit=e=>{
  e.preventDefault();const a=[...form.querySelectorAll('textarea,input[type=text]')].map(x=>x.value.trim()),date=form.querySelector('input[type=date]')?.value||old?.date||d;
  if(!a.some(Boolean)||k==='goal'&&!a[0]){warn(k==='goal'?'写下一个想做的愿望吧。':'请先写下一点内容。');return}
  if(!save(make(k,g,a,date,old)))return;
- clearDraft();
- if(k==='diary'){month=date.slice(0,7);night();warn('这一天，有一颗星星了。')}else{go(back);warn('在这台设备上收好了。')}
+ const cleared=clearDraft();
+ if(k==='diary'){month=date.slice(0,7);night()}else go(back);
+ warn(!cleared?'记录已保存，但浏览器未能清除旧草稿。':k==='diary'?'这一天，有一颗星星了。':'在这台设备上收好了。')
  }
 }
 function remove(id){
@@ -333,13 +362,18 @@ function applyMerge(before,pack){
  if(JSON.stringify(rawPack())!==JSON.stringify(before))throw Error();
  for(const k of keys){
  const value=pack[k]===null?null:JSON.stringify(pack[k]);
- if(value!==before[k]&&value!==null){
- localStorage.setItem(pk[k],value);changed.push(k)
+ if(value!==before[k]&&value!==null&&!(before[k]===null&&value==='[]')){
+ if(localStorage.getItem(pk[k])!==before[k])throw Error();
+ localStorage.setItem(pk[k],value);changed.push([k,value])
  }
  }
  }catch{
- for(const k of changed.reverse()){
- try{if(before[k]===null)localStorage.removeItem(pk[k]);else localStorage.setItem(pk[k],before[k])}catch{}
+ // Roll back only writes still owned by this import, never a newer edit from another tab.
+ for(const [k,value] of changed.reverse()){
+  try{
+   if(localStorage.getItem(pk[k])!==value)continue;
+   if(before[k]===null)localStorage.removeItem(pk[k]);else localStorage.setItem(pk[k],before[k])
+  }catch{}
  }
  return false
  }
@@ -349,17 +383,19 @@ function archive(){
  let pack;
  try{pack=parsePack(rawPack())}catch{view('邮局备份',words('暂时无法读取全部本机记录，未改动现有数据。请检查浏览器是否允许储存，并在原来的浏览器打开。'));return}
  view('邮局备份','<dl class="post-totals">'+['小岛记录（含昵称）','成长足迹','收藏的信','月光书签'].map((t,i)=>'<div><dt>'+t+'</dt><dd>'+pack[keys[i]].length+'</dd></div>').join('')+'</dl>'+
- hint('换设备前，先导出一份完整备份。在新设备打开月亮邮局，进入小岛的「备份」再导入。换景偏好也一起带走。')+
+ hint('换设备前，先把草稿保存为正式记录，再导出备份。备份包含上面四类已保存的内容和小岛景色，不含未保存的草稿、临时收藏和漂流瓶。')+
  line(prime('backup','导出完整备份'),btn('restore','导入备份'))+
  '<input type="file" id="idata" accept=".json,application/json" hidden><div id="confirmImport"></div>'+
- hint('也可以导入旧版小岛或技能树备份。相同编号、猫咪昵称和景色选择优先保留本机版本。')+
+ hint('在新设备上打开小岛的「备份」，选择「导入备份」。也支持旧版小岛和技能树备份。相同编号、猫咪昵称和景色选择优先保留本机版本。')+
  hint('备份是可直接阅读的文件，包含日记和信件，请自己保管。记录只在当前浏览器保存，没有密码保护。'))
  $('#idata').onchange=async e=>{
  const f=e.target.files[0],target=$('#confirmImport');e.target.value='';if(!f)return;
  target.replaceChildren();
  try{
  if(f.size>16000000)throw Error();
- const incoming=cleanPack(JSON.parse(await f.text())),before=rawPack(),local=parsePack(before),next=merged(local,incoming);
+ const raw=await f.text();
+ if(!panel.open||!target.isConnected)return;
+ const incoming=cleanPack(JSON.parse(raw)),before=rawPack(),local=parsePack(before),next=merged(local,incoming);
  const diff=keys.slice(0,4).map(k=>next[k].length-local[k].length);
  if(!diff.some(Boolean)&&next.scenery===local.scenery){warn('没有新的内容，本机记录已保留。');return}
  target.innerHTML='<div class="inote">'+words('将新增 '+diff[0]+' 条小岛记录、'+diff[1]+' 条成长足迹、'+diff[2]+' 封收藏来信及 '+diff[3]+' 枚书签。'+(next.scenery!==local.scenery?'还会恢复换景偏好。':''))+'<button type="button" class="ia">确认合并</button></div>';
@@ -407,16 +443,19 @@ panel.addEventListener('click',e=>{
 function draftKey(k,g,old,d){return 'moonyuan.draft.'+k+'.'+(old?.id||(k==='diary'?d:'new'))}
 function clearDraft(){
  const id=$('#iform')?.dataset?.draft;
- if(id)try{sessionStorage.removeItem(id)}catch{}
+ if(id)try{sessionStorage.removeItem(id);delete $('#iform').dataset.draft}catch{return false}
+ return true
 }
 function dirty(){
  const f=$('#iform')||$('#growthForm');
- return f&&Array.from(f.querySelectorAll('textarea,input')).some(t=>!t.disabled&&t.value!==t.defaultValue)
+ return f&&Array.from(f.querySelectorAll('textarea,input,select')).some(t=>
+  !t.disabled&&t.value!==(t.dataset.initial??t.defaultValue))
 }
 function testLeave(){
  if(!dirty())return true;
  if(!window.confirm('还没有保存，要放弃刚写的内容吗？'))return false;
- clearDraft();return true
+ if(!clearDraft())window.alert('浏览器未能清除旧草稿。重新打开时请留意。');
+ return true
 }
 panel.addEventListener('click',e=>{
  if(!dirty())return;let b=e.target.closest('[data-isle],[data-growth],[data-do=close]');

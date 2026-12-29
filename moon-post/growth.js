@@ -32,15 +32,20 @@ let notes=[],branch=0,selected='',failed=false;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 const valid=n=>n&&typeof n.id==='string'&&/^[a-z0-9]{5,50}$/.test(n.id)&&Number.isInteger(n.b)&&groups[n.b]&&typeof n.s==='string'&&n.s.trim()&&n.s.length<=30&&typeof n.msg==='string'&&n.msg.trim()&&n.msg.length<=500&&typeof n.d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(n.d)&&n.d>='1900-01-01'&&Number.isFinite(Date.parse(n.d))&&new Date(n.d+'T00:00:00Z').toISOString().slice(0,10)===n.d&&n.d<=today();
+function readNotes(){
+ const a=JSON.parse(localStorage.getItem(key)??'[]');
+ if(!Array.isArray(a)||!a.every(valid)||new Set(a.map(n=>n.id)).size!==a.length)throw Error();
+ return a
+}
 function loadNotes(){
- try{const a=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(a)||!a.every(valid)||new Set(a.map(n=>n.id)).size!==a.length)throw Error();notes=a;failed=false}
- catch{failed=true}
+ try{notes=readNotes();failed=false}
+ catch{notes=[];failed=true}
 }
 function persist(a){
  try{
  if(failed)throw Error();
- let before=JSON.parse(localStorage.getItem(key)||'[]');
- if(JSON.stringify(before)!==JSON.stringify(notes)){warn('记录在别的页面改过了，请重新打开技能树。');return false}
+ const before=readNotes();
+ if(JSON.stringify(before)!==JSON.stringify(notes)){warn('其他页面更新了记录。请先复制刚写的内容，再重新打开技能树。');return false}
  localStorage.setItem(key,JSON.stringify(a));notes=a;return true
  }catch{warn('浏览器无法保存。请先复制这段文字，以免丢失。');return false}
 }
@@ -89,7 +94,9 @@ function editor(index=-1,old=null){
  choices.innerHTML=entries(+area.value).map(x=>'<option value="'+esc(x.s)+'">'+esc(x.s)+(x.lit?'':' · 待点亮')+'</option>').join('')+'<option value="">＋ 添加新技能</option>';
  if(v!=null)choices.value=v;custom()
  }
- setOptions(s);area.onchange=()=>setOptions();choices.onchange=custom;
+ setOptions(s);
+ for(const select of [area,choices])select.dataset.initial=select.value;
+ area.onchange=()=>setOptions();choices.onchange=custom;
  $('#growthForm').onsubmit=e=>{
  e.preventDefault();let a=+area.value,skill=(choices.value||name.value).trim(),msg=desc.value.trim();
  if(!skill||!msg){warn('写下技能和一件具体的小事吧。');return}
@@ -111,7 +118,10 @@ function history(){
  $('#recover').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;e.target.value='';
  try{
- if(f.size>10000000)throw Error();let data=JSON.parse(await f.text());
+ if(f.size>10000000)throw Error();
+ const raw=await f.text();
+ if(!panel.open||!e.target.isConnected)return;
+ const data=JSON.parse(raw);
  if(data.type!=='moon-post-growth-v1'||!Array.isArray(data.notes)||!data.notes.every(valid))throw Error();
  let ids=new Set(notes.map(n=>n.id)),extra=[];
  for(const {id,d,b,s,msg} of data.notes){if(!ids.has(id)){extra.push({id,d,b,s,msg});ids.add(id)}}
@@ -121,6 +131,11 @@ function history(){
  }
 }
 function backup(){
+ let current;
+ try{current=readNotes()}catch{warn('暂时读不到成长记录，未导出备份。');return}
+ if(JSON.stringify(current)!==JSON.stringify(notes)){
+  notes=current;history();warn('成长足迹有更新，请核对后再导出。');return
+ }
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({type:'moon-post-growth-v1',notes},null,2)],{type:'application/json'}));
  a.download='月亮邮局_成长足迹_'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
