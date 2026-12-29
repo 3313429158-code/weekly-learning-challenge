@@ -126,11 +126,15 @@ function play(){
  left=6;active=pairs.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,6);
  openView(tag('烦恼泡泡机')+title('戳一戳，让它散开')+'<p id="count">还有 6 颗泡泡，挑一颗试试。</p><div class="play">'+active.map(i=>button('pop-'+i,pairs[i][0],'bubble')).join('')+'</div><div id="reply" class="center" aria-live="polite">不计时，慢慢玩就好。</div><div id="again"></div>','night')
 }
-function pop(i,b){
+function pop(i,b,keyboard){
  if(b.disabled)return;
  b.disabled=true;b.classList.add('gone');left--;
  $('#reply').textContent=pairs[i][1];$('#count').textContent=left?'还剩 '+left+' 颗泡泡。':'最后一颗也飘走了。';
  if(!left){$('.play').innerHTML='<i class="big" style="grid-column:1/-1;color:#ffdf9e">'+icon('star')+'</i>';$('#again').innerHTML=actions(button('game','再玩一次','', 'shuffle'),button('close','回到海边'))}
+ if(keyboard){
+  const next=left?$('.bubble:not(:disabled)'):$('#again button');
+  next?.focus()
+ }
 }
 const pets=['喵～今天也有一封信等你。','摸摸我的头，今天的辛苦分我一半。','不想说话的话，就一起看海。','邮差偷偷夹带了一点猫毛。','今天的鱼干和拥抱，各分你一半。','我的小挎包里，还有一颗星星给你。'];
 function pet(){
@@ -194,7 +198,7 @@ document.addEventListener('click',e=>{
  else if(cmd==='remove'){setFavorite(+n,false);commands.library()}
  else if(cmd==='letter')letter(+n)
  else if(cmd==='folder'){folder=+n;inbox();$('[data-do="folder-'+n+'"]').focus({preventScroll:true})}
- else if(cmd==='pop'){pop(+n,b)}
+ else if(cmd==='pop'){pop(+n,b,e.detail===0)}
  else commands[cmd]?.()
 });
 function leaveBottle(){

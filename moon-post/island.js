@@ -101,13 +101,19 @@ function mirror(i){
  view(n,words(a)+'<div class="inote">'+words(b)+'</div>'+line(prime(where,label),btn('rest:0','休息一会儿')),'reflect:0')
 }
 const field=(lab,hold,value='',limit=2000)=>'<label>'+esc(lab)+'<textarea autocomplete="off" spellcheck="false" maxlength="'+limit+'" placeholder="'+esc(hold)+'">'+esc(value)+'</textarea></label>';
-function unfold(i){
- let [, ,a,b,c,d]=care[i];$('#unfold').innerHTML=field(a,b,'',400)+field(c,d,'',400)+hint('不用填完。这里的字只留在这一页，离开就清空。')+line(prime('finish:'+i,'想到这里就好'),btn('rest:0','先歇歇'));$('#unfold').scrollIntoView({block:'nearest'})
+function unfold(i,keyboard){
+ let [, ,a,b,c,d]=care[i];$('#unfold').innerHTML=field(a,b,'',400)+field(c,d,'',400)+hint('不用填完。这里的字只留在这一页，离开就清空。')+line(prime('finish:'+i,'想到这里就好'),btn('rest:0','先歇歇'));$('#unfold').scrollIntoView({block:'nearest'});
+ if(keyboard)$('#unfold textarea').focus()
 }
-function finish(i){
+function finish(i,keyboard){
  const list=[['museum','看看我拥有的'],['proud','去夸夸树下'],['stage','换一种想法'],['stage','去内心剧场'],['rest:0','陪我看海'],['future','去未来航线'],['rest:0','先陪我坐一会儿']];
  let vals=[...content.querySelectorAll('textarea')].map(e=>e.value.trim());
  $('#unfold').innerHTML=(vals[1]?'<div class="inote">'+words(vals[1])+'</div>':'')+words(care[i][6])+line(prime(...list[i]),btn('map','到这里就好'))
+ if(keyboard){
+  const result=$('#unfold');
+  result.tabIndex=-1;
+  result.focus()
+ }
 }
 function rest(n){
  view(n?'想哭也可以':'陪你坐一会儿','<div class="sea"><img src="shore-night.webp" alt="猫咪邮差陪你看夜色里的海湾"></div>'+words(n?'不用急着解释。这里可以安静一会儿。':'月亮还在。暂时没有要完成的事。')+line(btn('surf',ocean?'关掉海浪声':'听听海浪声'),btn('cats','去摸摸猫')),'calm','quiet')
@@ -128,7 +134,7 @@ function act(i,choice){
  const end=paths[choice];
  view(t,'<p>'+s+'</p><div class="idialog"><b>担心的小猫</b>'+words(a)+'</div><div class="idialog blue"><b>想陪你想想的小猫</b>'+words(b)+'</div>'+(end?'<h3>'+end[0]+'</h3>'+words(end[1])+line(prime(end[2],end[3]),btn('act:'+i,'试试另一条路')):stack(...paths.map((x,j)=>tile('act:'+i+':'+j,x[0])))),'stage')
 }
-const porch=(hug=false)=>'<div class="porch"><img src="porch-night.webp" alt="夜色下坐在门廊的小女孩和两只猫咪"><button aria-label="摸摸左边的猫" data-isle="petcat:0"></button><button aria-label="摸摸右边的猫" data-isle="petcat:1"></button>'+(hug?'<button class="kid" aria-label="抱抱小女孩" data-isle="cuddle"></button>':'')+'<div class="tiny" aria-live="polite"></div></div>';
+const porch=(hug=false)=>'<div class="porch"><img src="porch-night.webp" alt="夜色下坐在门廊的小女孩和两只猫咪"><button aria-label="摸摸左边的猫" data-isle="petcat:0"></button><button aria-label="摸摸右边的猫" data-isle="petcat:1"></button>'+(hug?'<button class="kid" aria-label="抱抱小女孩" data-isle="cuddle"></button>':'')+'<div class="tiny" aria-hidden="true"></div></div>';
 const roomsRoute={memory:'museum',good:'proud',letter:'child',goal:'future',diary:'night',cats:'cats'};
 const returnTo=(k,g)=>k==='memory'?'room:'+g:k==='goal'?'track:'+g:roomsRoute[k];
 function records(k,g){
@@ -148,17 +154,30 @@ function lucky(){
 }
 const nick=i=>entries('cats')[0]?.text[i]||['金色小猫','奶油小猫'][i];
 function cats(){
- view('猫咪花园',porch()+'<div id="catbar">'+[0,1].map(i=>btn('selectcat:'+i,esc(nick(i)),i===cat?'ia':'')).join('')+'</div><div id="catwords" class="inote" role="status">'+esc(nick(cat))+'正等你陪它玩。</div>'+line(btn('petcat:'+cat,'摸摸头'),btn('feed:'+cat,'喂点零食'),btn('toy:'+cat,'逗猫棒'))+line(btn('names','给它们取名','plain'),btn('room:2','猫咪纪念册','plain')),'museum')
+ view('猫咪花园',porch()+'<div id="catbar">'+[0,1].map(i=>btn('selectcat:'+i,esc(nick(i)),i===cat?'ia':'')).join('')+'</div><div id="catwords" class="inote" role="status"></div>'+line(btn('petcat:'+cat,'摸摸头'),btn('feed:'+cat,'喂点零食'),btn('toy:'+cat,'逗猫棒'))+line(btn('names','给它们取名','plain'),btn('room:2','猫咪纪念册','plain')),'museum');
+ selectCat(cat)
+}
+// Update in place so the active control and the live status survive each interaction.
+function selectCat(i,message){
+ cat=i;
+ document.querySelectorAll('#catbar button').forEach((b,n)=>{
+  b.classList.toggle('ia',i===n);
+  b.setAttribute('aria-pressed',String(i===n))
+ });
+ document.querySelectorAll('#catwords + .ir button').forEach(b=>{
+  b.dataset.isle=b.dataset.isle.split(':')[0]+':'+i
+ });
+ $('#catwords').textContent=message||nick(cat)+'正等你陪它玩。'
 }
 let pat=0;
 function pet(i,what){
  const sayings={petcat:['把小脑袋靠了过来。','舒服得眯起了眼睛。','翻了个身，把小爪子搭在你手上。'],feed:['舔舔胡须，开心地打了个滚。','把最后一粒零食叼到垫子上。'],toy:['悄悄压低身子，扑到了羽毛！','蹦了起来，又假装什么都没发生。']};
  cat=i;let t=sayings[what];let s=nick(i)+t[pat++%t.length];
- if($('#catbar')){cats();$('#catwords').textContent=s}else if($('.porch'))warn(s);
- const tip=$('.porch .tiny');if(tip){tip.style.left=i?'78%':'60%';tip.textContent=what==='feed'?'好香！':what==='toy'?'喵！':'♥';tip.animate?.([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-32px)'}],{duration:1250,fill:'forwards'})}
+ if($('#catbar'))selectCat(i,s);else if($('.porch'))warn(s);
+ const tip=$('.porch .tiny');if(tip&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){tip.style.left=i?'78%':'60%';tip.textContent=what==='feed'?'好香！':what==='toy'?'喵！':'♥';tip.animate?.([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-32px)'}],{duration:1250,fill:'forwards'})}
 }
 function child(){
- view('童年小屋',porch(true)+'<div id="little">'+words('如果小时候的你刚被拿来和别人比较，她最想听你说什么？')+'</div>'+line(btn('cuddle','抱抱她'),prime('new:letter:0','给她写封信'))+records('letter',0))
+ view('童年小屋',porch(true)+'<div id="little" role="status">'+words('如果小时候的你刚被拿来和别人比较，她最想听你说什么？')+'</div>'+line(btn('cuddle','抱抱她'),prime('new:letter:0','给她写封信'))+records('letter',0))
 }
 const reassurances=['你不用赢过谁。今天我来接你回家。','你已经很努力了。现在想跟小猫玩一会儿吗？','就算今天答错了题，回家也有你最喜欢的那个位置。','我听见你说委屈了。我愿意听你慢慢说完。'];
 let cuddle=0;
@@ -193,7 +212,8 @@ function night(){
  for(let i=0;i<first;i++)cells+='<span></span>';
  for(let i=1;i<=days;i++){
  const date=month+'-'+pad(i),has=dots.find(r=>r.date===date);
- cells+='<button aria-label="'+date+(has?' 已记录':'')+'" '+(date>today()?'disabled':'')+' data-isle="day:'+date+'" class="'+(has?'glint ':'')+(date===today()?'now':'')+'">'+(has?'<i>'+icon('star')+'</i>':'')+i+'</button>'
+ const label=y+' 年 '+m+' 月 '+i+' 日'+(has?'，已记录':'');
+ cells+='<button aria-label="'+label+'" '+(date===today()?'aria-current="date" ':'')+(date>today()?'disabled':'')+' data-isle="day:'+date+'" class="'+(has?'glint ':'')+(date===today()?'now':'')+'">'+(has?'<i>'+icon('star')+'</i>':'')+i+'</button>'
  }
  view('晚安日记','<div class="starmonth">'+(month>'1900-01'?btn('month:-1','上月'):'<span>一月</span>')+'<strong>'+y+' 年 '+m+' 月</strong>'+(month<today().slice(0,7)?btn('month:1','下月'):'<span>本月</span>')+'</div>'+cells+'</div>'+hint('一颗星记一天。点亮过的日期可以重读，空白的日子也可以补记。')+line(prime('day:'+today(),cur?'重读今天':'写下今天'),btn('diaries','全部 · '+diaries.length),btn('weekly','七日回信')),'map','quiet')
 }
@@ -413,17 +433,20 @@ function backup(){
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
  }catch{warn('无法导出，请在原浏览器中检查记录和下载权限。')}
 }
-function go(q){
+function go(q,keyboard=false){
  const [cmd,p,v]=q.split(':'),i=Number(p);
  const pick={map:island,calm,museum,stage,proud,night,child,future,cats,lucky,diaries,archive,backup,
  season:setScenery,weekly,labels:toggleLabels,
- mirror:()=>mirror(i),reflect:()=>reflect(i),unfold:()=>unfold(i),finish:()=>finish(i),rest:()=>rest(i),
+ mirror:()=>mirror(i),reflect:()=>reflect(i),unfold:()=>unfold(i,keyboard),finish:()=>finish(i,keyboard),rest:()=>rest(i),
  surf:async()=>{await sound();const el=panel.querySelector('[data-isle="surf"]');if(el)el.textContent=ocean?'关掉海浪声':'听听海浪声'},
  act:()=>act(i,v),room:()=>room(i),track:()=>track(i),
- petcat:()=>pet(i,'petcat'),feed:()=>pet(i,'feed'),toy:()=>pet(i,'toy'),selectcat:()=>{cat=i;cats()},
+ petcat:()=>pet(i,'petcat'),feed:()=>pet(i,'feed'),toy:()=>pet(i,'toy'),selectcat:()=>selectCat(i),
  cuddle:()=>{$('#little').innerHTML='<div class="inote">'+words(reassurances[cuddle++%reassurances.length])+'</div>';$('.porch').classList.add('embrace')},
  names:()=>editor('cats',0,entries('cats')[0]),
- day:()=>day(p),month:()=>{let [y,m]=month.split('-').map(Number);month=stampDay(new Date(y,m-1+i,1)).slice(0,7);night()},
+ day:()=>day(p),month:()=>{let [y,m]=month.split('-').map(Number);month=stampDay(new Date(y,m-1+i,1)).slice(0,7);night();
+  const nav=panel.querySelector('.starmonth [data-isle="month:'+i+'"]')||$('.starmonth button');
+  nav.setAttribute('aria-label',nav.textContent+'，当前为'+$('.starmonth strong').textContent);
+  nav.focus({preventScroll:true})},
  new:()=>editor(p,Number(v)),edit:()=>{const r=one(p);if(r)editor(r.kind,r.group,r)},
  done:()=>{const r=one(p);if(r&&save({...r,done:!r.done})){track(r.group);warn(r.done?'下一段路，慢慢来。':'海面上又亮起一盏灯。')}},
  remove:()=>remove(p),erase:()=>{const r=one(p);if(r&&write(rows.filter(x=>x.id!==p))){try{sessionStorage.removeItem(draftKey(r.kind,r.group,r,r.date))}catch{}go(returnTo(r.kind,r.group))}},
@@ -433,7 +456,7 @@ function go(q){
 panel.addEventListener('click',e=>{
  const b=e.target.closest('[data-isle]');if(!b)return;
  if(b.closest('.is-map,.is-short'))lastPlace=b.dataset.isle;
- go(b.dataset.isle);
+ go(b.dataset.isle,e.detail===0);
  if(b.dataset.isle==='map'&&lastPlace){
   const anchor=Array.from(panel.querySelectorAll('[data-isle]')).find(el=>el.dataset.isle===lastPlace);
   anchor?.focus();

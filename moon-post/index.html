@@ -9,12 +9,19 @@
 <link rel="icon" href="moon.svg">
 <script>
 try { if(localStorage.getItem('moonyuan.shore.v1')==='night') document.documentElement.dataset.shore='night' } catch {}
+// Start just the active cover before the browser finishes loading the stylesheets.
+const coverLink=document.createElement('link');
+coverLink.rel='preload';
+coverLink.as='image';
+coverLink.href=document.documentElement.dataset.shore==='night'?'shore-night.webp':'shore-day.webp';
+coverLink.fetchPriority='high';
+document.head.append(coverLink);
 </script>
 <link rel="stylesheet" href="style.css?v=5">
 <link rel="stylesheet" href="growth.css?v=5">
 <link rel="stylesheet" href="book.css?v=5">
 <link rel="stylesheet" href="island.css?v=5">
-<link rel="stylesheet" href="shore.css?v=5.4">
+<link rel="stylesheet" href="shore.css?v=5.6">
 </head>
 <body>
 <main class="bay">
@@ -54,10 +61,10 @@ try { if(localStorage.getItem('moonyuan.shore.v1')==='night') document.documentE
 <div class="toast" role="status"></div>
 <script src="icons.js"></script>
 <script src="letters.js"></script>
-<script src="app.js?v=5.4"></script>
+<script src="app.js?v=5.6"></script>
 <script src="growth.js?v=5.5"></script>
 <script src="pages.js"></script>
 <script src="book.js?v=5.5"></script>
-<script src="island.js?v=5.5"></script>
+<script src="island.js?v=5.6"></script>
 <script src="shore.js?v=5"></script>
 </body></html>

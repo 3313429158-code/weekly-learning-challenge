@@ -161,7 +161,15 @@ dialog{color:#2c4550;background:#fffdf6;border:none;border-radius:20px;box-shado
 dialog::backdrop{background:#112f435e;backdrop-filter:blur(5px)}
 dialog h2{outline:none}
 dialog:not(.atlas):not(.book):not(.wide):not(.letter-sheet) h2{margin-right:27px}
-dialog button:focus-visible,dialog summary:focus-visible{outline:2px solid #af7436;outline-offset:-2px}
+/* The inner light edge stays visible on dark illustrations and the dark line on paper. */
+dialog :is(button,summary,a,textarea,select,input):focus-visible{
+ outline:2px solid #173847;outline-offset:-2px;box-shadow:inset 0 0 0 4px #fff5cf
+}
+dialog .is-map button:focus-visible{outline-offset:-2px;outline-color:#173847}
+dialog .book-source a:focus-visible{outline-offset:2px;outline-color:var(--focus);box-shadow:none}
+@media(forced-colors:active){
+ dialog :is(button,summary,a,textarea,select,input):focus-visible{outline-color:Highlight}
+}
 dialog .close{color:inherit;background:#2a56620b}
 dialog .actions button,.isle:not(.quiet) .ir button:not(.ia):not(.plain),.isle #catbar button:not(.ia){background:#edf1eb;color:#2e5153}
 .actions .main,.option.selected,.isle .ia,.isle #catbar .ia,.book .book-controls .next,.moods [aria-pressed=true],.moods button:hover{background:#255f60;color:#fffdf6}
@@ -229,7 +237,7 @@ dialog .actions button,.isle:not(.quiet) .ir button:not(.ia):not(.plain),.isle #
 .growth .g-link{color:#235e61}
 .growth .g-head{background:#f5f9f3}
 .branch-head{background:#fffdf6}
-.growth .grove{background-color:#cde5df}
+.growth .grove{background-color:#26534c}
 .crown{color:#fffee8;text-shadow:0 1px 3px #143d3c}
 .crown span{color:#f2f7df}
 .crown[aria-pressed=true]{color:#ffe6ac}
