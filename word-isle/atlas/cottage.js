@@ -38,6 +38,7 @@ function cottage(id=-1){
   ${id<0?`<div class="row pet-tools">${btn('喂小鱼','feed12()','flex',state.food?'':'disabled')}${btn('陪它玩','act12(1)','soft flex')}${btn('换猫与围巾','petRoom()','soft flex')}</div><p class="muted pet-note" id="pet-note">点小猫摸摸头。喂食 3 次升级，Lv. 2 学会追蝶，Lv. 3 获得星冠，Lv. 5 获得宝石冠。</p>`:
   `<div class="between room-tools"><b>${props12[id][0]}</b>${btn('收起','putAway()')}${btn('完成','cottage()','green')}</div><p class="muted">点地板空位挪动，也可以用方向键微调。</p>`}
   ${id<0?`<div class="mailbar14">${invite14()}${btn('旅行衣橱','outfit14()','soft')}</div>`:''}
+  ${id<0?`<div class="townbar15">${townLink15()}</div>`:''}
   <div class="between"><b>家具铺</b><button class="textbtn" onclick="playroom(3)">去餐厅和农场 →</button></div><div class="furniture12">${shop}</div>`)
 }
 function shop12(i){

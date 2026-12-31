@@ -204,14 +204,14 @@ function daily(){
     <div class="choose12">${[20,40,60,100].map(g=>`<button aria-pressed="${state.goal===g}" onclick="state.goal=${g};save();daily()">${g} 词</button>`).join('')}</div></div>
     <div class="grid">${btn(left?'学新词 · '+Math.min(left,8):'新词已完成',"practicePlan('new')",'',left?'':'disabled')}${btn('到期复习 · '+pool.length,"practicePlan('due')",'green',pool.length?'':'disabled')}</div>
     <p class="muted">从「${themeName()}」当前组起学。到期词中有 ${forgotten} 个错词。答错当天重练，按正确率和用时调整复习间隔。</p>
-    ${drillLink13()}${invite14()}${readingLink()}
+    ${townLink15()}${drillLink13()}${invite14()}${readingLink()}
     ${num>=state.goal||state.gifts[day()]?btn(state.gifts[day()]?'重读今日猫咪来信':'拆开猫咪来信 · 领取小鱼','readLetter()','gold'):''}
     <div class="paper12"><div class="between"><b>今日报告</b><span>独立答对 ${log.ok}/${log.total}</span></div>
     <p>复习 ${log.reviews.length} 词 · 平均作答 ${log.total?(log.time/log.total/1000).toFixed(1)+' 秒':'—'}</p>
-    <div class="heat12">${diary}</div><small>近 28 天 · 颜色越深，当天练习的不同单词越多</small></div>
+    <div class="heat12">${diary}</div><small>近 28 天 · 颜色越深，当天练习的不同单词越多</small><button class="textbtn" onclick="calendar15()">查看未来 7 天复习日历 →</button></div>
     <h3>专项练习</h3><div class="three12">${skill.map(([n,h],i)=>`<button class="tile" onclick="practicePlan(${i})">${axes[i]}<small>${n?Math.round(h/n*100)+'%':'未测试'}</small></button>`).join('')}</div>
     <div class="paper12"><b>记忆分布</b><div class="dist12">${hist.map((n,i)=>`<span>${ranks[i]}<b>${n}</b></span>`).join('')}</div><small>陌生含未学词。太简单的词不再进入自动计划，仍可在原组闯关。</small></div>
-    <div class="grid">${btn('易混词辨析','sideStart(8)','soft')}${btn('查看跳过的词',"book('skip')")}</div>
+    <div class="grid">${btn('易混词对决','pairMenu15()','soft')}${btn('查看跳过的词',"book('skip')")}</div>
     ${btn('备份与恢复进度','backupScreen()','green')}${loadProblem?'<p class="no">'+loadProblem+'</p>':''}</div>`,2)
 }
 function readLetter(){
