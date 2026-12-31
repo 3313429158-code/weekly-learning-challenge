@@ -647,16 +647,16 @@ thick|θɪk|adj. 浓密的|dense|thick fog|The report mentions _ fog.|报告中�
 fog|fɒɡ|n. 雾|mist|thick fog|The team was concerned about thick _.|团队很担心浓雾的问题。
 sudden|ˈsʌdən|adj. 突然的|abrupt|sudden flood|They had to deal with a _ flood.|他们不得不应对突发洪水。
 flood|flʌd|n. 洪水|overflow|sudden flood|We lost a day because of a sudden _.|因为突发洪水，我们耽搁了一天。
-mild|maɪld|adj. 温和的|gentle|mild winter|The documentary explains how the _ winter affects local communities.|纪录片解释了温和的冬季如何影响当地社区。
+mild|maɪld|adj. 温和的|gentle|mild winter|After a _ winter, the roses bloomed early.|暖冬过后，玫瑰早早就开了。
 winter|ˈwɪntə|n. 冬季|coldest season|mild winter|The ranger told us about the mild _.|护林员给我们讲了温和的冬季的情况。
-bright|braɪt|adj. 明亮的|shining|bright sunshine|The plants here depend on the amount of _ sunshine.|这里的植物生长取决于明亮的阳光的多少。
+bright|braɪt|adj. 明亮的|shining|bright sunshine|We stepped out of the cave into _ sunshine.|我们走出山洞，沐浴在灿烂的阳光里。
 sunshine|ˈsʌnʃaɪn|n. 阳光|sunlight|bright sunshine|Our field notes mention bright _.|我们的野外笔记中提到了明亮的阳光。
 light|laɪt|adj. 轻微的|slight|light frost|A _ frost covered the fields at dawn.|黎明时田里覆盖着一层薄霜。
 frost|frɒst|n. 霜|ice crystals|light frost|We woke up to a light _ in the garden.|我们醒来时看到园子里结了一层薄霜。
 tropical|ˈtrɒpɪkəl|adj. 热带的|near the equator|tropical cyclone|We lost a day because of a _ cyclone.|因为热带气旋，我们耽搁了一天。
 cyclone|ˈsaɪkləʊn|n. 气旋|rotating storm|tropical cyclone|Our plans changed because of a tropical _.|因为热带气旋，我们的计划改变了。
 atmospheric|ˌætməsˈferɪk|adj. 大气的|relating to air|atmospheric pressure|The documentary explains how _ pressure affects local communities.|纪录片解释了大气压如何影响当地社区。
-pressure|ˈpreʃə|n. 压力|force|atmospheric pressure|Last night we watched a short film about atmospheric _.|昨晚我们看了一部关于大气压的短片。
+pressure|ˈpreʃə|n. 压力|force|atmospheric pressure|The weather station records atmospheric _ every hour.|气象站每小时记录一次大气压。
 annual|ˈænjʊəl|adj. 每年的|yearly|annual rainfall|The chart shows the _ rainfall in our region.|图表展示了本地区的每年的降雨量。
 rainfall|ˈreɪnfɔːl|n. 降雨量|amount of rain|annual rainfall|Farmers keep records of annual _.|农民会记录每年的降雨量。
 toxic|ˈtɒksɪk|adj. 有毒的|poisonous|toxic waste|We spoke about the effects of _ waste.|我们讨论了有毒的废物的影响。
@@ -676,7 +676,7 @@ lake|leɪk|n. 湖泊|inland water|shallow lake|She pointed out a shallow _ to th
 narrow|ˈnærəʊ|adj. 狭窄的|not wide|narrow stream|Can you find a _ stream in this picture?|你能在这张图里找到狭窄的小溪吗？
 stream|striːm|n. 小溪|small river|narrow stream|We spotted a narrow _ just before sunset.|日落前我们发现了狭窄的小溪。
 river|ˈrɪvə|n. 河流|watercourse|river bank|The first photo shows a _ bank.|第一张照片展示了河岸。
-bank|bæŋk|n. 河岸|riverside|river bank|In the distance we saw a river _.|我们看见远处有河岸。
+bank|bæŋk|n. 河岸|land along the side of a river|river bank|We sat on the river _ and watched the boats go by.|我们坐在河岸边，看船从眼前驶过。
 steep|stiːp|adj. 陡峭的|sharply sloping|steep slope|I drew a _ slope in my notebook.|我在笔记本上画了陡峭的斜坡。
 slope|sləʊp|n. 斜坡|incline|steep slope|In the distance we saw a steep _.|我们看见远处有陡峭的斜坡。
 coral|ˈkɒrəl|n. 珊瑚|reef organism|coral reef|We saw colourful fish near a _ reef.|我们在珊瑚礁附近看到了五颜六色的鱼。
@@ -803,7 +803,7 @@ develop|dɪˈveləp|v. 培养|build|develop creativity|The class made time to _ 
 creativity|ˌkriːeɪˈtɪvɪti|n. 创造力|imagination|develop creativity|The students had to develop _.|学生们不得不培养创造力。
 gain|ɡeɪn|v. 取得|obtain|gain knowledge|My classmates made time to _ knowledge.|我的同学们抽出时间获得知识。
 knowledge|ˈnɒlɪdʒ|n. 知识|understanding|gain knowledge|We practised how to gain _.|我们练习了如何获得知识。
-strengthen|ˈstreŋθən|v. 增强|reinforce|strengthen a skill|The students wanted to _ a skill.|学生们想要增强技能。
+strengthen|ˈstreŋθən|v. 增强|reinforce|strengthen a skill|Regular practice can _ a skill you already have.|经常练习可以巩固已经掌握的技能。
 skill|skɪl|n. 技能|ability|strengthen a skill|The new student needed to strengthen a _.|新同学需要增强技能。
 build|bɪld|v. 建立|create|build independence|It took me a while to learn how to _ independence.|我花了一段时间才学会如何培养独立性。
 independence|ˌɪndɪˈpendəns|n. 独立性|self reliance|build independence|The teacher showed us how to build _.|老师给我们示范了如何培养独立性。
@@ -958,9 +958,9 @@ tower|ˈtaʊə|n. 塔|tall structure|modern tower|They took us to see a modern _
 public|ˈpʌblɪk|adj. 公共的|open to everyone|public square|The first stop was a _ square.|第一站是公共的广场。
 square|skweə|n. 广场|open plaza|public square|I took a photo of a public _.|我拍了一张公共的广场的照片。
 central|ˈsentrəl|adj. 中心的|in the middle|central district|The map shows a _ district by the river.|地图上显示河边有中心的地区。
-district|ˈdɪstrɪkt|n. 地区|area|central district|They took us to see a central _.|他们带我们去看了中心的地区。
-nearby|ˌnɪəˈbaɪ|adj. 附近的|close|nearby neighbourhood|We walked past a _ neighbourhood on our way home.|回家时我们经过了附近的街区。
-neighbourhood|ˈneɪbəhʊd|n. 街区|residential area|nearby neighbourhood|My friend lives close to a nearby _.|我朋友住在附近的街区附近。
+district|ˈdɪstrɪkt|n. 区，地区|part of a town or city|central district|The bus runs through the central _ every ten minutes.|这趟公交车每十分钟经过一次市中心区。
+nearby|ˌnɪəˈbaɪ|adj. 附近的|close|nearby neighbourhood|We moved to a _ neighbourhood last summer.|去年夏天我们搬到了附近的一个街区。
+neighbourhood|ˈneɪbəhʊd|n. 街区|residential area|nearby neighbourhood|People from a nearby _ came to the fair.|附近街区的居民也来赶集了。
 community|kəˈmjuːnɪti|n. 社区|local people|community centre|The map shows a _ centre by the river.|地图上显示河边有社区中心。
 centre|ˈsentə|n. 中心|meeting place|community centre|My friend lives close to a community _.|我朋友住在社区中心附近。
 corner|ˈkɔːnə|n. 街角|street bend|corner shop|The road leads to a _ shop.|这条路通往街角商店。
@@ -1007,10 +1007,10 @@ sore|sɔː|adj. 疼痛的|painful|sore throat|I woke up with a _ throat.|我醒�
 throat|θrəʊt|n. 咽喉|neck passage|sore throat|She missed class because of a sore _.|她因为喉咙痛没能来上课。
 slight|slaɪt|adj. 轻微的|minor|slight headache|He went to the clinic with a _ headache.|他因轻微头痛去了诊所。
 headache|ˈhedeɪk|n. 头痛|head pain|slight headache|The patient complained of a slight _.|病人说自己有轻微头痛。
-measure|ˈmeʒə|v. 测量|determine the value of|measure blood pressure|The specialist made time to _ blood pressure.|专科医生抽出时间测量血压。
+measure|ˈmeʒə|v. 测量|determine the value of|measure blood pressure|The nurse showed us how to _ blood pressure.|护士给我们示范了如何量血压。
 blood|blʌd|n. 血液|circulating fluid|measure blood pressure|The medical team planned to measure _ pressure.|医疗团队计划测量血压。
-take|teɪk|v. 量取|obtain|take a temperature|The specialist had to _ a temperature.|专科医生不得不测量体温。
-temperature|ˈtemprɪtʃə|n. 体温|degree of heat|take a temperature|The doctor managed to take a _.|医生成功地测量体温。
+take|teɪk|v. 测定，量取|obtain a reading|take your temperature|Let me _ your temperature before you go.|走之前，我给你量一下体温。
+temperature|ˈtemprɪtʃə|n. 体温|degree of heat|take your temperature|Use this thermometer to take your _.|用这支体温计量一下体温。
 count|kaʊnt|v. 数|calculate|count the pulse|The specialist wanted to _ the pulse.|专科医生想要数脉搏。
 pulse|pʌls|n. 脉搏|heartbeat|count the pulse|The medical team planned to count the _.|医疗团队计划数脉搏。
 assess|əˈses|v. 评估|evaluate|assess the risk|The medical team planned to _ the risk.|医疗团队计划评估风险。
@@ -1042,7 +1042,7 @@ advice|ədˈvaɪs|n. 建议|guidance|follow advice|When do you need to follow _?
 prescribe|prɪˈskraɪb|v. 开具|order|prescribe medicine|The specialist wanted to _ medicine.|专科医生想要开具药物。
 medicine|ˈmedɪsɪn|n. 药物|medication|prescribe medicine|The specialist found a way to prescribe _.|专科医生找到了办法来开具药物。
 recommend|ˌrekəˈmend|v. 推荐|suggest|recommend treatment|The medical team needed to _ treatment.|医疗团队需要推荐治疗。
-treatment|ˈtriːtmənt|n. 治疗|medical care|recommend treatment|The medical team managed to recommend _.|医疗团队成功地推荐治疗。
+treatment|ˈtriːtmənt|n. 治疗|medical care|recommend treatment|The doctor will examine your knee before deciding whether to recommend _.|医生会先检查你的膝盖，再决定是否建议治疗。
 explain|ɪkˈspleɪn|v. 解释|make clear|explain the procedure|The medical team agreed to _ the procedure.|医疗团队同意解释操作步骤。
 procedure|prəˈsiːdʒə|n. 操作步骤|method|explain the procedure|The doctor managed to explain the _.|医生成功地解释操作步骤。
 review|rɪˈvjuː|v. 审查|reassess|review the prescription|The doctor managed to _ the prescription.|医生成功地审查处方。
@@ -1147,8 +1147,8 @@ pursue|pəˈsjuː|v. 追求|follow|pursue a career|She found a way to _ a career
 career|kəˈrɪə|n. 职业|profession|pursue a career|She decided to pursue a _.|她决定追求职业。
 lead|liːd|v. 带领|direct|lead a workshop|She was ready to _ a workshop.|她准备好带领研讨班了。
 workshop|ˈwɜːkʃɒp|n. 研讨班|practical class|lead a workshop|I planned to lead a _.|我计划带领研讨班。
-prove|pruːv|v. 证明|show|prove ability|Students can _ ability through a portfolio.|学生可以通过作品集证明能力。
-ability|əˈbɪlɪti|n. 能力|capacity|prove ability|The test helps candidates prove _ in a practical setting.|这项测试帮助求职者在实际场景中证明能力。
+prove|pruːv|v. 证明|show|prove their ability|New players can _ their ability in a friendly match.|新球员可以在友谊赛中证明自己的实力。
+ability|əˈbɪlɪti|n. 能力|capacity|prove their ability|Applicants must prove their _ to work independently.|应聘者必须证明自己有独立工作的能力。
 obtain|əbˈteɪn|v. 获得|secure|obtain a licence|My colleague had to _ a licence.|我的同事不得不获得执照。
 licence|ˈlaɪsəns|n. 执照|official permit|obtain a licence|I wanted to obtain a _.|我想要获得执照。
 request|rɪˈkwest|v. 申请|ask for|request leave|My colleague agreed to _ leave.|我的同事同意申请休假。
@@ -1219,8 +1219,8 @@ special|ˈspeʃəl|adj. 特别的|unusual|special sale|We talked about the _ sal
 sale|seɪl|n. 促销|reduced price event|special sale|Our survey included a question about the special _.|我们的调查里有一道关于特别的促销的问题。
 exclusive|ɪksˈkluːsɪv|adj. 专属的|restricted|exclusive deal|Our survey included a question about the _ deal.|我们的调查里有一道关于专属的优惠交易的问题。
 deal|diːl|n. 优惠交易|bargain|exclusive deal|The manager showed us figures related to the exclusive _.|经理向我们展示了与专属的优惠交易有关的数据。
-free|friː|adj. 免费的|at no cost|free delivery|This store offers _ delivery on large orders.|这家店为大额订单提供免费的配送。
-delivery|dɪˈlɪvəri|n. 配送|bringing goods|free delivery|We chose the shop with free _.|我们选了提供免费的配送的那家店。
+free|friː|adj. 免费的|at no cost|free delivery|This store offers _ delivery on large orders.|这家店为大额订单提供免运费服务。
+delivery|dɪˈlɪvəri|n. 配送|bringing goods|free delivery|We chose the shop with free _.|我们选了提供免运费服务的那家店。
 gift|ɡɪft|n. 礼物|present|gift voucher|The team wanted to know more about the _ voucher.|团队希望多了解一下礼物代金券。
 voucher|ˈvaʊtʃə|n. 代金券|redeemable coupon|gift voucher|We talked about the gift _ over lunch.|午饭时我们谈到了礼物代金券。
 calculate|ˈkælkjʊleɪt|v. 计算|work out|calculate profit|The team wanted to _ profit.|团队想要计算利润。
@@ -1283,8 +1283,8 @@ capture|ˈkæptʃə|v. 捕捉|record|capture a moment|My friends had to _ a mome
 moment|ˈməʊmənt|n. 瞬间|instant|capture a moment|The students planned to capture a _.|学生们计划捕捉瞬间。
 photograph|ˈfəʊtəɡrɑːf|v. 拍摄|take a picture of|photograph a landscape|The students took steps to _ a landscape.|学生们采取措施来拍摄风景。
 landscape|ˈlændskeɪp|n. 风景|scenery|photograph a landscape|It took me a while to learn how to photograph a _.|我花了一段时间才学会如何拍摄风景。
-focus|ˈfəʊkəs|v. 对焦|make an image sharp|focus a lens|We found a way to _ a lens.|我们找到了办法来调整镜头焦距。
-lens|lenz|n. 镜头|optical element|focus a lens|The students agreed to focus a _.|学生们同意调整镜头焦距。
+focus|ˈfəʊkəs|v. 使对焦|adjust an image until it is sharp|focus a lens|It is easier to _ a lens in bright light.|光线充足时，镜头更容易对焦。
+lens|lenz|n. 镜头，透镜|a curved optical element|focus a lens|Can you show me how to focus a _ by hand?|你能教我怎么手动给镜头对焦吗？
 select|sɪˈlekt|v. 挑选|choose|select a portrait|She taught me how to _ a portrait.|她教我怎样挑选肖像。
 portrait|ˈpɔːtreɪt|n. 肖像|picture of a person|select a portrait|We practised how to select a _.|我们练习了如何挑选肖像。
 investigate|ɪnˈvestɪɡeɪt|v. 调查|look into|investigate a scandal|She taught me how to _ a scandal.|她教我怎样调查丑闻。
@@ -1461,7 +1461,7 @@ predict|prɪˈdɪkt|v. 预测|forecast|predict an outcome|The students were read
 outcome|ˈaʊtkʌm|n. 结果|result|predict an outcome|The students found a way to predict an _.|学生们找到了办法来预测结果。
 study|ˈstʌdi|v. 研究|examine|study a phenomenon|The students agreed to _ a phenomenon.|学生们同意研究现象。
 phenomenon|fɪˈnɒmɪnən|n. 现象|observable event|study a phenomenon|The students took steps to study a _.|学生们采取措施来研究现象。
-doubt|daʊt|v. 怀疑|question|doubt a belief|What made you _ a belief you once held?|是什么让你开始怀疑信念，甚至怀疑自己曾经的立场呢？
+doubt|daʊt|v. 怀疑|question|doubt a belief|New evidence made her _ a belief she had held for years.|新的证据让她对多年来深信不疑的看法产生了怀疑。
 belief|bɪˈliːf|n. 信念|conviction|doubt a belief|A single discovery can make us doubt a _.|一项发现就可能让我们怀疑信念。
 controlled|kənˈtrəʊld|adj. 受控的|regulated|controlled environment|Our notes include a description of the _ environment.|我们的笔记里有对受控的环境的描述。
 environment|ɪnˈvaɪrənmənt|n. 环境|surroundings|controlled environment|We discussed the controlled _ in the lab.|我们在实验室里讨论了受控的环境。
@@ -1479,10 +1479,10 @@ chemical|ˈkemɪkəl|adj. 化学的|related to chemistry|chemical reaction|Heat 
 reaction|rɪˈækʃən|n. 反应|transformation|chemical reaction|The bubbles are a sign of a chemical _.|这些气泡是发生化学反应的迹象。
 pure|pjʊə|adj. 纯净的|unmixed|pure water|The team recorded details of _ water.|研究小组记录了纯水的细节。
 water|ˈwɔːtə|n. 水|clear liquid|pure water|Our notes include a description of pure _.|我们的笔记里有对纯水的描述。
-magnetic|mæɡˈnetɪk|adj. 磁性的|related to magnets|magnetic force|The team recorded details of _ force.|研究小组记录了磁力的细节。
-force|fɔːs|n. 力|push or pull|magnetic force|The lecturer used a diagram to explain magnetic _.|讲师用示意图讲解了磁力。
-electric|ɪˈlektrɪk|adj. 电的|powered by electricity|electric charge|The team recorded details of _ charge.|研究小组记录了电荷的细节。
-charge|tʃɑːdʒ|n. 电荷|electrical quantity|electric charge|We discussed electric _ in the lab.|我们在实验室里讨论了电荷。
+magnetic|mæɡˈnetɪk|adj. 磁性的|related to magnets|magnetic force|The paper clip moved under the influence of a _ force.|回形针在磁力作用下移动了。
+force|fɔːs|n. 力|push or pull|magnetic force|You can feel the magnetic _ as the two magnets get closer.|两块磁铁靠近时，你能感受到磁力。
+electric|ɪˈlektrɪk|adj. 电的|relating to electricity|electric charge|Rubbing the balloon gave it an _ charge.|摩擦使气球带上了电荷。
+charge|tʃɑːdʒ|n. 电荷|electrical quantity|electric charge|An electron carries a negative electric _.|电子带负电荷。
 sound|saʊnd|n. 声音|audible vibration|sound wave|We discussed the _ wave in the lab.|我们在实验室里讨论了声波。
 wave|weɪv|n. 波|oscillation|sound wave|Our notes include a description of the sound _.|我们的笔记里有对声波的描述。
 absolute|ˈæbsəluːt|adj. 绝对的|complete|absolute zero|Our teacher explained the meaning of _ zero.|老师解释了绝对零度的含义。
@@ -1537,8 +1537,8 @@ brief|briːf|adj. 短暂的|short|brief dip|I marked the _ dip in red.|我用红
 dip|dɪp|n. 小幅下降|slight fall|brief dip|The caption explains the brief _.|图注解释了短暂的小幅下降。
 bar|bɑː|n. 条形|rectangular strip|bar chart|The caption explains the _ chart.|图注解释了条形图表。
 chart|tʃɑːt|n. 图表|visual display|bar chart|Look at the bar _ on the left.|看看左边的条形图表。
-pie|paɪ|n. 馅饼|filled pastry|pie graph|The students compared their notes on the _ graph.|学生们对照了各自关于饼图的笔记。
-graph|ɡrɑːf|n. 图|graphical display|pie graph|Look at the pie _ on the left.|看看左边的饼图。
+pie|paɪ|n. 馅饼，饼状图形|a filled pastry or a circle divided into slices|pie chart|Draw a _ chart to show how the budget is divided.|画一张饼图，展示预算的分配情况。
+graph|ɡrɑːf|n. 图|graphical display|bar graph|The bar _ compares rainfall in six cities.|这张条形图对比了六座城市的降雨量。
 line|laɪn|n. 线条|continuous mark|line diagram|The students compared their notes on the _ diagram.|学生们对照了各自关于折线图的笔记。
 diagram|ˈdaɪəɡræm|n. 图解|illustration|line diagram|The analyst drew our attention to the line _.|分析师提醒我们留意折线图。
 statistical|stəˈtɪstɪkəl|adj. 统计的|related to numerical data|statistical table|The analyst drew our attention to the _ table.|分析师提醒我们留意数据表。
@@ -1795,8 +1795,8 @@ board|bɔːd|v. 登上|get on|board a flight|The visitors had enough time to _ a
 flight|flaɪt|n. 航班|air journey|board a flight|The family still had time to board a _.|那家人还有时间登上航班。
 pass|pɑːs|v. 通过|go through|pass security|The visitors stopped to _ security.|游客们停下来通过安检。
 security|sɪˈkjʊərɪti|n. 安检|safety checks|pass security|The couple had to pass _.|那对夫妇不得不通过安检。
-approach|əˈprəʊtʃ|v. 走近|move towards|approach the gate|The couple still had time to _ the gate.|那对夫妇还有时间走近登机口。
-gate|ɡeɪt|n. 登机口|boarding entrance|approach the gate|The couple decided to approach the _.|那对夫妇决定走近登机口。
+approach|əˈprəʊtʃ|v. 走近|move towards|approach the gate|Please have your boarding pass ready as you _ the gate.|接近登机口时，请准备好登机牌。
+gate|ɡeɪt|n. 登机口|boarding entrance|approach the gate|We heard our names just as we were about to approach the _.|我们正要走向登机口，就听见有人叫我们的名字。
 show|ʃəʊ|v. 出示|display|show identification|The visitors needed to _ identification.|游客们需要出示身份证明。
 identification|aɪˌdentɪfɪˈkeɪʃən|n. 身份证明|proof of identity|show identification|The couple had to show _.|那对夫妇不得不出示身份证明。
 cabin|ˈkæbɪn|n. 客舱|passenger compartment|cabin crew|The film gave us a closer look at the _ crew.|影片让我们近距离看到了客舱乘务组。
@@ -1806,7 +1806,7 @@ shade|ʃeɪd|n. 遮光帘|blind|window shade|The children wanted to see the wind
 airline|ˈeəlaɪn|n. 航空公司|flight operator|airline pilot|The film gave us a closer look at the _ pilot.|影片让我们近距离看到了航空公司飞行员。
 pilot|ˈpaɪlət|n. 飞行员|aircraft operator|airline pilot|The children wanted to see the airline _.|孩子们想看看航空公司飞行员。
 landing|ˈlændɪŋ|n. 着陆|touchdown|landing gear|The film gave us a closer look at the _ gear.|影片让我们近距离看到了着陆装置。
-gear|ɡɪə|n. 装置|equipment|landing gear|The children wanted to see the landing _.|孩子们想看看着陆装置。
+gear|ɡɪə|n. 设备，装置|equipment for a particular purpose|landing gear|The children wanted to see the landing _.|孩子们想看看着陆装置。
 declare|dɪˈkleə|v. 申报|report|declare valuables|The visitors had enough time to _ valuables.|游客们有足够的时间申报贵重物品。
 valuables|ˈvæljuəbəlz|n. 贵重物品|expensive possessions|declare valuables|The visitors decided to declare _.|游客们决定申报贵重物品。
 fill|fɪl|v. 填写|complete|fill in a declaration|You may need to _ in a declaration at customs.|你过海关时可能需要填写申报单。
@@ -1845,8 +1845,8 @@ admire|ədˈmaɪə|v. 欣赏|appreciate|admire the scenery|The family still had 
 scenery|ˈsiːnəri|n. 景色|natural view|admire the scenery|The visitors had enough time to admire the _.|游客们有足够的时间欣赏景色。
 discover|dɪˈskʌvə|v. 发现|find|discover a temple|The family had to _ a temple.|那家人不得不发现寺庙。
 temple|ˈtempəl|n. 寺庙|place of worship|discover a temple|The visitors decided to discover a _.|游客们决定发现寺庙。
-hire|ˈhaɪə|v. 租用|rent|hire a guide|The couple had enough time to _ a guide.|那对夫妇有足够的时间雇一名向导。
-guide|ɡaɪd|n. 向导|tour leader|hire a guide|We still had time to hire a _.|我们还有时间雇一名向导。
+hire|ˈhaɪə|v. 雇用，聘请|pay for a person’s services|hire a guide|We decided to _ a guide to explore the old town.|我们决定请一位向导带我们逛古城。
+guide|ɡaɪd|n. 向导|tour leader|hire a guide|You can hire a _ at the visitor centre.|你可以在游客中心聘请向导。
 sandy|ˈsændi|adj. 多沙的|covered with sand|sandy beach|My friend lives close to a _ beach.|我朋友住在多沙的海滩附近。
 beach|biːtʃ|n. 海滩|seaside strip|sandy beach|The map shows a sandy _ by the river.|地图上显示河边有多沙的海滩。
 peaceful|ˈpiːsfʊl|adj. 宁静的|tranquil|peaceful island|My friend lives close to a _ island.|我朋友住在宁静的岛屿附近。
@@ -1934,7 +1934,7 @@ town|taʊn|n. 城镇|small urban area|reside in a town|We found a way to reside 
 master|ˈmɑːstə|v. 掌握|become skilled in|master a language|My sister planned to _ a language.|我妹妹计划掌握语言。
 language|ˈlæŋɡwɪdʒ|n. 语言|communication system|master a language|My sister wanted to master a _.|我妹妹想要掌握语言。
 look|lʊk|v. 寻找|search|look for work|My parents needed to _ for work.|我的父母需要寻找工作。
-work|wɜːk|n. 工作|employment|look for work|We made time to look for _.|我们抽出时间寻找工作。
+work|wɜːk|n. 工作|employment|look for work|He moved to the coast to look for _.|他搬到海边去找工作。
 former|ˈfɔːmə|adj. 以前的|previous|former resident|I met a _ resident on the train.|我在火车上认识了一位以前的居民。
 resident|ˈrezɪdənt|n. 居民|inhabitant|former resident|They interviewed a former _ for the film.|他们为这部电影采访了一位以前的居民。
 recent|ˈriːsənt|adj. 最近的|new|recent arrival|I sat next to a _ arrival at lunch.|午饭时我坐在一位最近的新来者旁边。
@@ -1959,8 +1959,8 @@ basic|ˈbeɪsɪk|adj. 基本的|essential|basic necessities|We talked about the 
 necessities|nəˈsesətiz|n. 必需品|essentials|basic necessities|He believes in the value of basic _.|他相信基本的必需品很有价值。
 good|ɡʊd|adj. 愉快的|pleasant|good company|We talked about the benefits of _ company.|我们谈到了愉快的陪伴的好处。
 company|ˈkʌmpəni|n. 陪伴|companionship|good company|What can we do to encourage good _?|我们可以做些什么来促进愉快的陪伴呢？
-sun|sʌn|n. 太阳|star at our centre|sun and solar wind|Our science club made a poster about the _ and solar wind.|我们的科学社团做了一张关于太阳和太阳风的海报。
-wind|wɪnd|n. 太阳风|stream of charged particles|sun and solar wind|The lecture covered the sun and solar _.|这堂课讲到了太阳和太阳风。
+sun|sʌn|n. 太阳|the star at the centre of our solar system|rising sun|The rising _ lit up the mountain peaks.|初升的太阳照亮了山巅。
+wind|wɪnd|n. 风|moving air or a stream of particles|solar wind|The probe measures the speed of the solar _.|探测器测量太阳风的速度。
 moon|muːn|n. 月亮|natural satellite|moon phase|I found a diagram showing the _ phase.|我找到了一张展示月相的示意图。
 phase|feɪz|n. 阶段|stage|moon phase|A short animation explains the moon _.|一段短动画讲解了月相。
 red|red|adj. 红色的|crimson|red giant|Our teacher drew the _ giant on the board.|老师在黑板上画出了红巨星。
@@ -2011,8 +2011,8 @@ intense|ɪnˈtens|adj. 强烈的|extreme|intense heat|Nobody was prepared for _ 
 heat|hiːt|n. 热量|warmth|intense heat|Several people complained about intense _.|有几个人抱怨强烈的热量。
 interstellar|ˌɪntəˈstelə|adj. 星际的|between stars|interstellar dust|The report mentions _ dust.|报告中提到了星际的尘埃。
 dust|dʌst|n. 尘埃|fine particles|interstellar dust|The team was concerned about interstellar _.|团队很担心星际的尘埃的问题。
-freezing|ˈfriːzɪŋ|adj. 冰冻的|extremely cold|freezing mist|Several people complained about _ mist.|有几个人抱怨冻雾。
-mist|mɪst|n. 薄雾|tiny droplets in the air|freezing mist|The team was concerned about freezing _.|团队很担心冻雾的问题。
+freezing|ˈfriːzɪŋ|adj. 冰冻的|extremely cold|freezing mist|By dawn, a _ mist had settled over the valley.|到黎明时，山谷已经笼罩在冰冷的雾气中。
+mist|mɪst|n. 薄雾|tiny droplets in the air|freezing mist|The lights were barely visible through the freezing _.|隔着冰冷的薄雾，几乎看不清灯光。
 utter|ˈʌtə|adj. 彻底的|absolute|utter darkness|Nobody was prepared for _ darkness.|谁也没有为彻底的黑暗做好准备。
 darkness|ˈdɑːknəs|n. 黑暗|absence of light|utter darkness|Several people complained about utter _.|有几个人抱怨彻底的黑暗。
 undertake|ˌʌndəˈteɪk|v. 承担|take on|undertake an expedition|The astronauts wanted to _ an expedition.|宇航员想要开展探险考察。
@@ -2248,14 +2248,14 @@ donor|ˈdəʊnə|n. 捐赠者|giver|generous donor|She spent an hour talking to 
 shy|ʃaɪ|adj. 害羞的|timid|shy teenager|They interviewed a _ teenager for the film.|他们为这部电影采访了一位害羞的青少年。
 teenager|ˈtiːˌneɪdʒə|n. 青少年|adolescent|shy teenager|The story begins with a shy _.|故事从一位害羞的青少年讲起。
 win|wɪn|v. 赢得|gain|win trust|My family had to _ trust.|我的家人不得不赢得信任。
-trust|trʌst|n. 信任|faith|win trust|We found a way to win _.|我们找到了办法来赢得信任。
-display|dɪˈspleɪ|v. 展现|show|display kindness|My sister had to _ kindness.|我妹妹不得不展现善意。
+trust|trʌst|n. 信任|faith|win trust|It takes time to win _ in a new team.|在新团队里赢得信任需要时间。
+display|dɪˈspleɪ|v. 展现|show|display kindness|Even a small gesture can _ kindness.|即使是一个小小的举动，也能传递善意。
 kindness|ˈkaɪndnɪs|n. 善意|caring behaviour|display kindness|My family found a way to display _.|我的家人找到了办法来展现善意。
 minimise|ˈmɪnɪmaɪz|v. 尽量减少|reduce|minimise quarrels|My family found a way to _ quarrels.|我的家人找到了办法来尽量减少争吵。
 quarrels|ˈkwɒrəlz|n. 争吵|angry disputes|minimise quarrels|My family agreed to minimise _.|我的家人同意尽量减少争吵。
 nurture|ˈnɜːtʃə|v. 培养|develop|nurture a friendship|My family wanted to _ a friendship.|我的家人想要培养友谊。
 friendship|ˈfrendʃɪp|n. 友谊|friendly bond|nurture a friendship|My family decided to nurture a _.|我的家人决定培养友谊。
-name|neɪm|v. 说出|identify|name your emotions|You should know how to _ your emotions.|你应该知道如何说出情绪。
+name|neɪm|v. 说出|identify|name your emotions|It may help to _ your emotions before you write about them.|动笔描述自己的情绪前，不妨先说说那是一种怎样的感受。
 emotions|ɪˈməʊʃənz|n. 情绪|feelings|name your emotions|You can learn how to name your _.|你可以学习怎样说出情绪。
 pause|pɔːz|v. 暂停|stop briefly|pause for a breath|When do you need to _ for a breath?|什么时候需要停下来喘口气呢？
 breath|breθ|n. 呼吸|single inhalation|pause for a breath|Can you show me how to pause for a _?|你能教我怎么停下来喘口气吗？
@@ -2283,8 +2283,8 @@ break|breɪk|v. 改掉|stop|break the habit of sucking your thumb|It takes time 
 thumb|θʌm|n. 拇指|short thick finger|break the habit of sucking your thumb|Was it hard to break the habit of sucking your _?|要改掉吮吸拇指的习惯很难吗？
 face|feɪs|v. 面对|confront|face rejection|She was afraid to _ rejection again.|她害怕再次面对拒绝。
 rejection|rɪˈdʒekʃən|n. 拒绝|refusal|face rejection|Even experienced writers sometimes face _.|即使是经验丰富的作家有时也要面对拒绝。
-defer|dɪˈfɜː|v. 推迟|put off|defer gratification|The guide shows you how to _ gratification.|这份指南会教你如何推迟满足。
-gratification|ˌɡrætɪfɪˈkeɪʃən|n. 满足|pleasure|defer gratification|Please remember to defer _.|请记得推迟满足。
+defer|dɪˈfɜː|v. 推迟|put off|defer gratification|Saving up for a bike taught me to _ gratification.|攒钱买自行车让我学会了延迟满足。
+gratification|ˌɡrætɪfɪˈkeɪʃən|n. 满足|pleasure|defer gratification|It can be hard to defer _ when you are hungry.|肚子饿的时候，延迟满足可不容易。
 conquer|ˈkɒŋkə|v. 克服|defeat|conquer a phobia|You can learn how to _ a phobia.|你可以学习怎样克服恐惧症。
 phobia|ˈfəʊbɪə|n. 恐惧症|extreme fear|conquer a phobia|How do you conquer a _?|你是怎么克服恐惧症的呢？
 react|rɪˈækt|v. 反应|respond|react calmly|I saw her _ calmly.|我看到她冷静地回应。
@@ -2745,8 +2745,8 @@ cartoon|kɑːˈtuːn|n. 动画片|animated film|cartoon hero|Do you remember the
 hero|ˈhɪərəʊ|n. 英雄|brave main figure|cartoon hero|We chatted about the cartoon _ after practice.|训练结束后我们聊起了动画片英雄。
 excellent|ˈeksələnt|adj. 出色的|outstanding|excellent stamina|Our programme focuses on _ stamina.|我们的项目重视出色的耐力。
 stamina|ˈstæmɪnə|n. 耐力|endurance|excellent stamina|Few people doubt the value of excellent _.|很少有人怀疑出色的耐力的价值。
-muscular|ˈmʌskjʊlə|adj. 肌肉的|related to muscles|muscular strength|She stressed the importance of _ strength.|她强调了肌肉的力量的重要性。
-strength|streŋθ|n. 力量|power|muscular strength|What can we do to encourage muscular _?|我们可以做些什么来促进肌肉的力量呢？
+muscular|ˈmʌskjʊlə|adj. 肌肉的|related to muscles|muscular strength|The coach tested our _ strength before training began.|开始训练前，教练测试了我们的肌肉力量。
+strength|streŋθ|n. 力量|power|muscular strength|The two athletes have similar levels of muscular _.|这两名运动员的肌肉力量相近。
 quick|kwɪk|adj. 快速的|fast|quick reflexes|Our programme focuses on _ reflexes.|我们的项目重视快速的反应能力。
 reflexes|ˈriːfleksɪz|n. 反应能力|automatic responses|quick reflexes|He believes in the value of quick _.|他相信快速的反应能力很有价值。
 psychological|ˌsaɪkəˈlɒdʒɪkəl|adj. 心理的|related to the mind|psychological toughness|She stressed the importance of _ toughness.|她强调了心理的韧性的重要性。
@@ -2768,7 +2768,7 @@ slab|slæb|n. 厚板|thick piece|sandstone slab|We examined the sandstone _ in t
 plywood|ˈplaɪwʊd|n. 胶合板|layered wood|plywood panel|Our instructor asked us to check the _ panel.|指导老师让我们检查胶合板面板。
 panel|ˈpænəl|n. 面板|flat section|plywood panel|The technician pointed out the plywood _.|技术员指出了胶合板面板。
 steel|stiːl|n. 钢|iron alloy|steel plate|The engineer explained the _ plate with a sketch.|工程师用草图说明了钢板。
-plate|pleɪt|n. 板材|flat piece|steel plate|Our instructor asked us to check the steel _.|指导老师让我们检查钢板。
+plate|pleɪt|n. 板材，薄板|flat sheet of metal|steel plate|Our instructor asked us to check the steel _.|指导老师让我们检查钢板。
 copper|ˈkɒpə|n. 铜|reddish metal|copper pipe|We examined the _ pipe in the workshop.|我们在车间检查了铜管。
 pipe|paɪp|n. 管子|hollow tube|copper pipe|The engineer explained the copper _ with a sketch.|工程师用草图说明了铜管。
 aluminium|ˌæljʊˈmɪnɪəm|n. 铝|lightweight metal|aluminium foil|The engineer explained _ foil with a sketch.|工程师用草图说明了铝箔。
@@ -2812,7 +2812,7 @@ adjustment|əˈdʒʌstmənt|n. 调节|modification|focal adjustment|The technici
 reflective|rɪˈflektɪv|adj. 反光的|sending back light|reflective coating|Our instructor asked us to check the _ coating.|指导老师让我们检查反光涂层。
 coating|ˈkəʊtɪŋ|n. 涂层|outer film|reflective coating|We examined the reflective _ in the workshop.|我们在车间检查了反光涂层。
 tempered|ˈtempəd|adj. 钢化的|hardened|tempered glass|The engineer explained _ glass with a sketch.|工程师用草图说明了钢化的玻璃。
-glass|ɡlɑːs|n. 玻璃|transparent material|tempered glass|We examined tempered _ in the workshop.|我们在车间检查了钢化的玻璃。
+glass|ɡlɑːs|n. 玻璃|transparent material|tempered glass|The screen is protected by a layer of tempered _.|屏幕表面有一层钢化玻璃保护。
 prism|ˈprɪzəm|n. 棱镜|light bending solid|prism splitter|The engineer explained the _ splitter with a sketch.|工程师用草图说明了棱镜分离器。
 splitter|ˈsplɪtə|n. 分离器|dividing device|prism splitter|Our instructor asked us to check the prism _.|指导老师让我们检查棱镜分离器。
 calibrate|ˈkælɪbreɪt|v. 校准|adjust for accuracy|calibrate an instrument for measuring torque|The engineer made time to _ an instrument for measuring torque.|工程师抽出时间校准扭矩测量仪器。
@@ -2825,8 +2825,8 @@ eliminate|ɪˈlɪmɪneɪt|v. 消除|remove|eliminate interference|She taught me 
 interference|ˌɪntəˈfɪərəns|n. 干扰|disruption|eliminate interference|The technicians managed to eliminate _.|技术人员成功地消除干扰。
 polish|ˈpɒlɪʃ|v. 抛光|make smooth|polish a blade|The teacher showed us how to _ a blade.|老师给我们示范了如何抛光刀片。
 blade|bleɪd|n. 刀片|cutting edge|polish a blade|It took me a while to learn how to polish a _.|我花了一段时间才学会如何抛光刀片。
-bore|bɔː|v. 钻削|drill|bore a cylinder|She showed her friends how to _ a cylinder.|她给朋友们示范了怎样钻削气缸。
-cylinder|ˈsɪlɪndə|n. 气缸|round chamber|bore a cylinder|The mechanic took steps to bore a _.|机械师采取措施来钻削气缸。
+bore|bɔː|v. 镗削，钻孔|cut or enlarge a cylindrical hole|bore a cylinder|The mechanic used a special tool to _ a cylinder.|机械师用专用工具镗削气缸。
+cylinder|ˈsɪlɪndə|n. 气缸|round chamber|bore a cylinder|How long does it take to bore a _ to this diameter?|把气缸镗到这个直径需要多久？
 engrave|ɪnˈɡreɪv|v. 雕刻|carve|engrave a logo|I watched her _ a logo.|我看着她雕刻标志。
 logo|ˈləʊɡəʊ|n. 标志|brand symbol|engrave a logo|The technicians took steps to engrave a _.|技术人员采取措施来雕刻标志。
 weld|weld|v. 焊接|join|weld a seam|The technicians had to _ a seam.|技术人员不得不焊接接缝。
@@ -2862,7 +2862,7 @@ boiler|ˈbɔɪlə|n. 锅炉|water heater|steam boiler|The diagram shows a steam 
 hydraulic|haɪˈdrɔːlɪk|n. 液压的|powered by fluid|hydraulic pump|The diagram shows a _ pump.|图纸上画着液压的泵。
 pump|pʌmp|n. 泵|fluid mover|hydraulic pump|We need a hydraulic _ for the new machine.|新机器需要用到液压的泵。
 compressor|kəmˈpresə|n. 压缩机|pressure machine|air compressor assembly|We need an air _ assembly for the new machine.|新机器需要用到空气压缩机组。
-assembly|əˈsembli|n. 总成|assembled parts|air compressor assembly|The mechanic brought an air compressor _.|机械师带来了空气压缩机组。
+assembly|əˈsembli|n. 总成，组合件|set of fitted parts|air compressor assembly|The mechanic brought an air compressor _.|机械师带来了空气压缩机组。
 premature|ˈpremətʃə|adj. 过早的|early|premature failure|The engineer explained _ failure with a sketch.|工程师用草图说明了过早的失效。
 failure|ˈfeɪljə|n. 失效|breakdown|premature failure|The technician pointed out premature _.|技术员指出了过早的失效。
 uneven|ʌˈniːvən|adj. 不均匀的|irregular|uneven wear on a tyre|The technician pointed out the _ wear on a tyre.|技术员指出了轮胎的不均匀磨损。
@@ -2944,7 +2944,7 @@ conjunction|kənˈdʒʌŋkʃən|n. 连词|linking word|conditional statement wit
 reported|rɪˈpɔːtɪd|adj. 转述的|retold|reported speech|We spent a few minutes discussing _ speech.|我们花了几分钟讨论间接引语。
 speech|spiːtʃ|n. 引语|spoken words|reported speech|I asked my tutor about reported _ after class.|课后我向导师请教了有关间接引语的问题。
 translate|trɑːnzˈleɪt|v. 翻译|render in another language|translate a manual|The manager wanted to _ a manual.|经理想要翻译手册。
-manual|ˈmænjʊəl|n. 手册|handbook|translate a manual|The new employee decided to translate a _.|新员工决定翻译手册。
+manual|ˈmænjʊəl|n. 手册|handbook|translate a manual|Could you translate a _ from English into Chinese?|你能把一份英文说明书翻译成中文吗？
 proofread|ˈpruːfriːd|v. 校对|check for errors|proofread a transcript|The new employee had to _ a transcript.|新员工不得不校对文字稿。
 transcript|ˈtrɑːnskrɪpt|n. 文字稿|written copy of speech|proofread a transcript|She taught me how to proofread a _.|她教我怎样校对文字稿。
 translation|trænzˈleɪʃən|n. 译文|translated text|compare a translation with the original poem in a textbook|The manager planned to compare a _ with the original poem in a textbook.|经理计划对照译文和教科书中的原诗。
@@ -2997,8 +2997,8 @@ casual|ˈkæʒʊəl|adj. 随意的|informal|casual remark|We spent a few minutes
 remark|rɪˈmɑːk|n. 评论|comment|casual remark|Our teacher gave us an example to explain the casual _.|老师举例解释了随意的评论。
 humorous|ˈhjuːmərəs|adj. 幽默的|funny|humorous anecdote|Did you notice the _ anecdote in that example?|你注意到那个例子里的幽默的趣闻了吗？
 anecdote|ˈænɪkdəʊt|n. 趣闻|short story|humorous anecdote|I asked my tutor about the humorous _ after class.|课后我向导师请教了有关幽默的趣闻的问题。
-vague|veɪɡ|adj. 含糊的|unclear|vague description|We spent a few minutes discussing the _ description.|我们花了几分钟讨论含糊的描述。
-description|dɪˈskrɪpʃən|n. 描述|account|vague description|Did you notice the vague _ in that example?|你注意到那个例子里的含糊的描述了吗？`.split('\n').map((line,id)=>{let [en,ipa,cn,def,phrase,s,zh]=line.split('|');return {id,en,ipa,cn,def,phrase,s,zh,meaning:cn.split(' ')[1],topic:Math.floor(id/8)}})
+vague|veɪɡ|adj. 含糊的|unclear|vague description|The witness gave only a _ description of the car.|目击者对那辆车的描述很模糊。
+description|dɪˈskrɪpʃən|n. 描述|account|detailed description|Please send a detailed _ of the fault with a photo.|请发来故障的详细描述，并附上照片。`.split('\n').map((line,id)=>{let [en,ipa,cn,def,phrase,s,zh]=line.split('|');return {id,en,ipa,cn,def,phrase,s,zh,meaning:cn.split(' ')[1],topic:Math.floor(id/8)}})
 
 // Original group ids 0–19 are stable. New groups are appended to keep word and group IDs stable.
 const studyGroups = [

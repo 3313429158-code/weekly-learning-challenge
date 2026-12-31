@@ -12,13 +12,13 @@ function soundReady(){
       fxOut.connect(audioCtx.destination)
     }
     if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{})
-    fxOut.gain.value=fxLevel()/100
+    audioMix()
     return audioCtx
   }catch{}
 }
 function sfx(name){
   const a=soundReady()
-  if(!a||!fxOut)return
+  if(!a||!fxOut||!fxLevel())return
   const tone=(start,end,ms,amp,delay=0,wave='sine')=>{
     const osc=a.createOscillator(),g=a.createGain(),t=a.currentTime+delay/1000,d=ms/1000
     osc.type=wave
@@ -34,18 +34,29 @@ function sfx(name){
     src.buffer=b;f.type='bandpass';f.frequency.value=freq;src.connect(f);f.connect(fxOut)
     src.start(a.currentTime+lag/1000)
   }
-  if(name==='tick'){tone(520,290,70,.11);rustle(.042,1600,.14)}
+  if(name==='tick'){tone(515,320,63,.085);rustle(.037,1280,.09)}
+  if(name==='flip'){rustle(.095,1450,.16);tone(265,460,74,.081,24)}
+  if(name==='match'){tone(525,1090,104,.13);tone(1370,1360,212,.078,68)}
+  if(name==='strike'){rustle(.15,1140,.22);tone(270,86,135,.16,43,'triangle');tone(930,1250,151,.065,77)}
+  if(name==='key'){rustle(.047,1540,.18);tone(1570,1150,75,.063);tone(685,830,158,.11,53)}
+  if(name==='heart'){tone(415,880,112,.12);tone(1070,1230,134,.08,81)}
+  if(name==='undo'){tone(345,210,61,.085)}
+  if(name==='purr'||name==='level'){
+    for(let j=0;j<10;j++)tone(135+27*Math.sin(j*.4),90,63,.075+Math.sin(j*.32)*.05,310+39*j,'triangle')
+    rustle(.14,840,.2,298)
+    if(name==='level'){tone(680,1500,250,.14,545);tone(1770,1785,290,.054,670)}
+  }
   if(name==='page'){rustle(.17,2500,.13);tone(330,610,90,.064)}
   if(name==='rail'){tone(220,90,82,.21,0,'triangle');rustle(.09,920,.2);rustle(.085,1600,.18,83)}
   if(name==='water'){rustle(.29,2600,.15);tone(390,1180,160,.14);tone(640,1510,130,.09,112)}
   if(name==='drop'){tone(360,920,130,.14);tone(710,1520,100,.072,58)}
-  if(name==='no'){tone(255,112,245,.19,0,'triangle');tone(163,91,164,.12,90,'triangle')}
+  if(name==='no'){tone(322,167,159,.105,0,'triangle');rustle(.069,540,.09,25)}
   if(name==='yes'||name==='win'){
-    tone(830,1320,125,.17);tone(1490,1490,315,.108,65);tone(2990,2980,155,.034,67)
+    tone(670,1010,121,.13);tone(1290,1280,242,.081,56);tone(2140,2120,124,.015,62)
   }
   if(name==='win'){
-    rustle(.48,4200,.15,60)
-    for(let j=0;j<8;j++)tone(1250+Math.random()*1000,1650+Math.random()*1350,275,.048,100+48*j)
+    rustle(.43,2300,.10,60)
+    for(let j=0;j<6;j++)tone(990+Math.random()*470,1450+Math.random()*490,245,.032,100+52*j)
     tone(170,66,285,.14,0,'triangle')
   }
 }
@@ -55,7 +66,7 @@ function fxSlider(n){
   setFxUI()
 }
 function setFxUI(){
-  if(fxOut)fxOut.gain.value=state.sound?fxLevel()/100:0
+  audioMix()
   save();drawHeader()
   for(let b of box.querySelectorAll('.fx-mute')){
     b.innerHTML=icon(state.sound?'sound':'mute',20)
@@ -70,8 +81,8 @@ function glitter(el,win=false,blue=false){
   if(!motionOK()||!box.open||!el||!el.animate)return
   const r=el.getBoundingClientRect(),b=box.getBoundingClientRect()
   let x=r.left+r.width/2-b.left+box.scrollLeft,y=r.top+r.height/2-b.top+box.scrollTop
-  const layer=document.createElement('span');layer.className='fx-layer'
-  layer.style.height=box.scrollHeight+'px';box.append(layer)
+  const layer=document.createElement('span');layer.className='fx-layer';layer.setAttribute('aria-hidden','true')
+  layer.style.height=(box.scrollHeight-1)+'px';box.append(layer)
   const colors=blue?['#adfbff','#5bc8ff','#fbfeff']:['#ffbc32','#f57179','#ffeb64','#7cebc4','#ae8cff']
   for(let i=0;i<(win?42:12);i++){
     let s=document.createElement('i'),theta=Math.random()*Math.PI*2
@@ -97,3 +108,99 @@ function celebrate(){
 document.addEventListener('pointerdown',e=>{
   if(e.target.closest('button')&&state.sound&&(!audioCtx||audioCtx.state==='suspended'))soundReady()
 },{passive:true})
+
+// Keep speech in front of game sounds. A late end event must never stop a newer reading.
+let readingButton, speechTimeout
+function audioMix(){
+  if(!fxOut)return
+  const v=state.sound?fxLevel()/100*(voice?.text?.length ? .12 : 1):0
+  if(fxOut.gain.setTargetAtTime)fxOut.gain.setTargetAtTime(v,audioCtx.currentTime,.012)
+  else fxOut.gain.value=v
+}
+function finishReading(u){
+  if(u!==voice)return
+  clearTimeout(speechTimeout)
+  readingButton?.classList.remove('reading')
+  readingButton?.setAttribute('aria-pressed','false')
+  readingButton=null
+  voice=null
+  audioMix()
+}
+function stopVoice(){
+  const old=voice
+  if(!old)return
+  finishReading(old)
+  window.speechSynthesis?.cancel()
+}
+function speak(id,control=null,line=false,onFailure=null){
+  if(control&&readingButton===control&&voice){stopVoice();return}
+  stopVoice()
+  const synth=window.speechSynthesis
+  function fallback(){
+    if(onFailure)return onFailure()
+    msg('英语朗读暂不可用，可以用系统浏览器再试')
+  }
+  if(!synth||!window.SpeechSynthesisUtterance)return fallback()
+  const w=words[id]
+  const target=w.en==='resume'&&w.cn.includes('简历')?'résumé':w.en
+  const u=voice=new window.SpeechSynthesisUtterance(line?w.s.replace('_',target):target)
+  u.lang='en-GB';u.rate=line ? .9 : .84
+  const gb=synth.getVoices?.().find(v=>/^en[-_]GB$/i.test(v.lang))
+  if(gb)u.voice=gb
+  readingButton=control
+  control?.classList.add('reading')
+  control?.setAttribute('aria-pressed','true')
+  audioMix()
+  u.onend=()=>finishReading(u)
+  u.onerror=e=>{
+    if(u!==voice)return
+    finishReading(u)
+    if(!['canceled','interrupted'].includes(e.error))fallback()
+  }
+  speechTimeout=setTimeout(()=>{if(voice===u){stopVoice();fallback()}},line?28000:10000)
+  try{synth.speak(u)}catch{finishReading(u);fallback()}
+}
+function exampleButton(w){
+  return `<button type="button" class="hear-example" aria-pressed="false" aria-label="朗读例句" title="朗读例句，再点停止" onclick="speak(${w.id},this,true)">${icon('sound',17)}<span>听例句</span></button>`
+}
+function animateNode(el,frames,ms,curve='ease-out'){
+  if(motionOK()&&el?.animate)return el.animate(frames,{duration:ms,easing:curve})
+}
+// A small arc from the actual source to the actual hit target, even if the dialog scrolls.
+function arcTo(zone,from,to,kind,content,ms,lift=0){
+  if(!motionOK()||!zone?.animate||!from||!to)return
+  const a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),rect=zone.getBoundingClientRect()
+  const x=a.left+a.width/2,y=a.top+a.height/2
+  const dx=b.left+b.width/2-x,dy=b.top+b.height/2-y
+  const obj=document.createElement('i')
+  obj.className='flight '+kind;obj.innerHTML=content;obj.setAttribute('aria-hidden','true')
+  obj.style.left=(x-rect.left-zone.clientLeft+zone.scrollLeft)+'px'
+  obj.style.top=(y-rect.top-zone.clientTop+zone.scrollTop)+'px'
+  zone.append(obj)
+  const frames=Array.from({length:17},(_,k)=>{
+    let t=k/16,h=Math.sin(t*Math.PI)
+    return {transform:'translate(-50%,-50%) translate('+dx*t+'px,'+(dy*t-h*lift)+'px) rotate('+(kind==='treat'?270*t:20*h)+'deg) scale('+(.72+h*.52)+')',opacity:Math.min(t*10,1,(1-t)*9)}
+  })
+  obj.animate(frames,{duration:ms,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>obj.remove()
+}
+function matched(a,b){
+  const grid=box.querySelector('.tiles')
+  arcTo(grid,a,b,'match-glow',icon('star',19),280,16)
+  animateNode($('#feedback'),[{transform:'translateY(5px)',opacity:.4},{transform:'none',opacity:1}],180)
+}
+function stageLanding(old){
+  const pet=world.querySelector('.pet'),stages=world.querySelectorAll('.stage')
+  if(!motionOK()||!pet?.animate||!stages[old]||old===current())return
+  const a=stages[old].getBoundingClientRect(),b=stages[current()].getBoundingClientRect()
+  const dx=a.x-b.x,dy=a.y-b.y
+  pet.animate(Array.from({length:25},(_,j)=>{
+    const t=j/24
+    return {transform:'translate('+dx*(1-t)+'px,'+(dy*(1-t)-Math.min(58,b.height*.64)*Math.sin(Math.PI*t))+'px) rotate('+(7*Math.sin(2*t*Math.PI))+'deg)'}
+  }),{duration:540,easing:'ease-in-out'})
+}
+function feedAnimation(levelUp){
+  const area=box.querySelector('.petScene'),cat=box.querySelector('.petCat')
+  arcTo(area,area?.querySelector?.('.fish-start'),cat,'treat',icon('fish',36),405,36)
+  if(motionOK())cat?.animate?.([{transform:'none'},{transform:'translateY(-17px) rotate(-5deg)',offset:.56},{transform:'scale(1.08,.9)',offset:.78},{transform:'none'}],{duration:570,easing:'ease-in-out'})
+  sfx(levelUp?'level':'purr')
+}

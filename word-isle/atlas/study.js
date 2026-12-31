@@ -12,6 +12,7 @@ const collections=[
   ['雅思写作',[10,11,19]]
 ]
 function chapters(arc=false,filter=0){
+  sfx('page')
   stopVoice()
   const total=Object.keys(state.seen).length
   panel('主题词库','map',`<div class="atlas">
@@ -29,6 +30,7 @@ function chapters(arc=false,filter=0){
 }
 function themeGroups(t,arc=false,filter=0,page=activeTheme()===t?Math.floor(unit().unit/5):0){
   stopVoice()
+  sfx('tick')
   const units=groupsFor(t), total=topicWords(t).length
   panel(topicNames[t],'map',`<div class="topic-guide">
     <div class="between guide-nav"><button class="textbtn" onclick="chapters(${arc},${filter})">全部主题</button>
@@ -60,6 +62,7 @@ function storeDeck(){
   save()
 }
 function swapCards(){
+  stopVoice();sfx('flip')
   cardSession.reverse=!cardSession.reverse
   cardSession.revealed=false
   state.reverse=cardSession.reverse
@@ -68,7 +71,7 @@ function swapCards(){
 function markCard(known){
   const d=cardSession, id=d.queue[d.index]
   if(!d.revealed||id===undefined)return
-  sfx(known?'tick':'page');if(!known)d.again.push(id)
+  stopVoice();sfx(known?'match':'page');if(!known)d.again.push(id)
   state.seen[id]=true
   state.days[day()]=true
   d.index++;d.revealed=false
@@ -82,13 +85,13 @@ function cardRetry(){
   storeDeck();renderCard()
 }
 function starCard(id,el){
-  state.fav[id]=!state.fav[id];save()
+  state.fav[id]=!state.fav[id];save();sfx(state.fav[id]?'heart':'undo');if(state.fav[id])glitter(el)
   el.setAttribute('aria-pressed',state.fav[id])
   msg(state.fav[id]?'已加入单词本收藏':'已取消收藏')
 }
 function revealCard(){
   if(!cardSession||cardSession.revealed)return
-  sfx('page');cardSession.revealed=true
+  sfx('flip');cardSession.revealed=true
   storeDeck();renderCard()
 }
 function trainDeck(id){

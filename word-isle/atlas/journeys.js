@@ -59,10 +59,7 @@ function tourAnswer(ok,el){
   if(ok){el?.classList.add('hit');glitter(el||$('.hiker'),false,r.i===2);$('.hiker').classList.add('hop')}
   else el?.classList.add('oops')
   if(ok)$('.panorama').classList.add('solved')
-  if(ok&&r.i===2)sfx('water')
-  if(ok&&r.i===1)sfx('rail')
-  if(ok&&r.i===3)sfx('drop')
-  if(!ok||good)ping(good)
+  sfx(!ok?'no':!good?'page':['match','rail','water','drop'][r.i])
   later(()=>{
     const show=good?'答对了！ +2 金币':ok?'借助提示完成，稍后再练':'再记一次'
     const action=r.n===r.items.length?'查看结果':'下一题'
@@ -158,13 +155,10 @@ function fishBoard(r){
   <p id="catch-clue" class="center" aria-live="polite">听读音，点对应的小鱼</p>
   <div class="grid fishing">${r.options.map((w,j)=>`<button class="tile" onclick="fishPick(${j},this)"><span class="minnow">${icon('fish',43)}</span><b>${w.en}</b></button>`).join('')}</div>`
 }
-function fishClue(){if(!run.busy)$('#catch-clue').textContent=run.w.cn}
+function fishClue(){if(run?.tour&&!run.busy)$('#catch-clue').textContent=run.w.cn}
 function hearFish(){
   if(run.busy)return
-  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){fishClue();return msg('当前设备无法朗读，已切为中文线索')}
-  speak(run.w.id)
-  const v=voice
-  v.onerror=e=>{if(voice===v&&$('#catch-clue')&&!['canceled','interrupted'].includes(e.error)){fishClue();msg('朗读不可用，已切为中文线索')}}
+  speak(run.w.id,$('.fish-call .btn'),false,()=>{if($('#catch-clue')){fishClue();msg('朗读不可用，已切为中文线索')}})
 }
 function fishPick(i,el){tourAnswer(run.options[i].id===run.w.id,el)}
 const lookalikes={a:'eo',b:'dp',c:'sk',d:'bt',e:'ia',f:'pv',g:'jk',h:'kn',i:'ey',j:'gi',k:'cg',l:'ir',m:'nw',n:'mt',o:'ua',p:'bf',q:'gk',r:'ln',s:'cz',t:'df',u:'oa',v:'wf',w:'vu',x:'sc',y:'ie',z:'sx'}

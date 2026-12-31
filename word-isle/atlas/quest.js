@@ -9,15 +9,15 @@ const specials=[
 function petRoom(fed=false){
 let b=state.buddy,n=state.meals[b],lvl=Math.floor(n/3)+1
 let lines=['小鱼干收到了，呼噜呼噜～','蹭蹭你的手，再陪你背一组。','吃饱啦，下一关我来带路！']
-panel('我的小猫','heart',`<div class="petScene">${fed?'<div class="hearts">'+icon('heart',22)+'</div>':''}<div class="petCat">${cat(90)}</div></div>
+panel('我的小猫','heart',`<div class="petScene">${fed?'<i class="fish-start"></i><div class="hearts">'+icon('heart',22)+'</div>':''}<div class="petCat">${cat(90)}</div></div>
 <div class="between space"><h2>${names[b]} <small class="tag">Lv.${lvl}</small></h2><b>${icon('fish',30)} × ${state.food}</b></div>
 <div class="row"><span class="muted">亲密度</span><div class="progressbar"><i style="width:${(n%3)*100/3}%"></i></div><b>${n%3} / 3</b></div>
 <p class="center muted space" role="status">${fed?n%3===0?names[b]+' 升到 Lv.'+lvl+' 了！':lines[n%3]:'再答对 '+(5-state.points%5)+' 次获得一条小鱼。喂食 3 次升一级。'}</p>
 <div class="row">${btn('喂一条鱼','feed()','flex',state.food?'':'disabled')}${btn('换围巾','records()','soft flex')}</div>
 <h3 class="shelf">一起出发</h3><div class="cats">${names.map((name,i)=>`<button class="tile ${b===i?'selected':''}" onclick="companion(${i})">${cat(46,state.scarf,i)}<b>${name}</b><span class="muted">Lv.${1+Math.floor(state.meals[i]/3)}${b===i?' · 同行':''}</span></button>`).join('')}</div>`)
 }
-function companion(id){state.buddy=id;save();draw();petRoom()}
-function feed(){if(state.food<1)return;state.food--;state.meals[state.buddy]++;save();ping();draw();petRoom(true)}
+function companion(id){if(state.buddy===id)return;sfx('heart');state.buddy=id;save();draw();petRoom()}
+function feed(){if(state.food<1)return;state.food--;state.meals[state.buddy]++;save();draw();petRoom(true);feedAnimation(state.meals[state.buddy]%3===0)}
 function arcadeShelf(){
 return `<div class="between shelf"><h3>小猫冒险</h3><button class="row" onclick="petRoom()">${icon('fish',26)} × ${state.food}</button></div><div class="grid special">${specials.map(([ic,name,d],i)=>`<button class="tile adventure a${i}" onclick="intro(${i})">${icon(ic,45)}<b>${name}</b><span class="muted">${d}</span></button>`).join('')}</div>`
 }
@@ -65,13 +65,13 @@ r.remain=5500
 }
 if(i===3){
 let door=Math.floor(r.n/2)
-body=`<div class="doors">${[0,1,2].map(k=>`<div class="${k===door?'now':''}">${icon(k<door?'star':'door',48)}<b>${['释义门','语境门','拼写门'][k]}</b></div>`).join('')}</div><div class="question">${[w.def,w.s.replace('_','_____'),w.cn][door]}</div>${door===2?`<p class="muted space">${gap(w)}</p><form onsubmit="event.preventDefault();escapeWord()"><input class="entry typed" id="codeword" placeholder="拼出完整单词" aria-label="拼出完整单词" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">${btn('用单词开锁','void 0','mt wide')}</form>`:picks()}`
+body=`<div class="doors">${[0,1,2].map(k=>`<div class="${k<door?'past':k===door?'now':''}">${icon(k<door?'star':'door',48)}<b>${['释义门','语境门','拼写门'][k]}</b></div>`).join('')}</div><div class="question">${[w.def,w.s.replace('_','_____'),w.cn][door]}</div>${door===1?usageClue(w):''}${door===2?`<p class="muted space">${gap(w)}</p><form onsubmit="event.preventDefault();escapeWord()"><input class="entry typed" id="codeword" placeholder="拼出完整单词" aria-label="拼出完整单词" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">${btn('用单词开锁','void 0','mt wide')}</form>`:picks()}`
 }
 panel(name,ic,hud(r)+(timed?'<div class="countdown"><i id="sand"></i></div>':'')+body+'<div id="report" role="status"></div>',1,i!==3||r.n<4)
 if(i===3&&r.n>=4&&innerWidth>760)$('#codeword').focus()
 r.budget=[0,8000,5500,90000][i]
 r.active=timed;r.last=performance.now()
-if(timed) tickQuest()
+if(timed){tickQuest();if(document.hidden)restQuest()}
 }
 function tickQuest(){
 let r=run
@@ -86,10 +86,10 @@ setInterval(tickQuest,50)
 function restQuest(){
 let r=run
 if(!r?.special||!r.active||r.busy||r.paused||r.finished)return
-r.paused=true;stopVoice()
+r.paused=true;stopVoice();box.classList.add("paused-game")
 let pause=document.createElement('div');pause.className='pause';pause.innerHTML=icon('cat',60)+'<h2>已暂停</h2>'+btn('继续冒险','resumeQuest()','')+btn('回游戏厅','playroom(1)');box.append(pause);pause.querySelector('button').focus()
 }
-function resumeQuest(){let r=run;if(!r?.paused)return;$('.pause').remove();r.paused=false;r.last=performance.now()}
+function resumeQuest(){let r=run;if(!r?.paused)return;$('.pause').remove();box.classList.remove('paused-game');r.paused=false;r.last=performance.now()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)restQuest()})
 function escapeWord(){
 let v=$('#codeword').value.trim().toLowerCase(),word=run.w.en
@@ -103,11 +103,24 @@ if(r.active){tickQuest();if(r.busy||r.finished)return}
 r.busy=true;r.active=false;stopVoice()
 let i=r.kind,w=r.w,ok=k>=0&&(i===2?r.blocks[k]===r.target:k===9||r.options[k]?.id===w.id)
 let nextBlock=ok&&i===2&&(r.part+=r.target.length)<w.en.length
-if(i===1&&k>=0){let orb=$('.orb'+k);orb.classList.add(ok?'pop':'shake');let beam=document.createElement('i');beam.className='beam';beam.style.setProperty('--x',k%2?'24%':'-24%');beam.style.setProperty('--y',k<2?'-64%':'-27%');$('.water').append(beam)}
-if(i===0)$(ok?'.foe':'.fighter').classList.add('shake')
+if(i===1&&k>=0){
+  const orb=$('.orb'+k)
+  arcTo($('.water'),$('.launch'),orb,'droplet','',166,10)
+  if(ok)orb.classList.add('burst')
+  else orb.classList.add('shake')
+  if(ok)later(()=>glitter(orb,false,true),125)
+}
+if(i===0){
+  const foe=$('.foe'),cat=$('.fighter')
+  const hit=ok?foe:cat
+  arcTo($('.battle'),ok?cat:foe,hit,'bolt',icon(ok?'star':'slime',23),198,27)
+  animateNode(ok?cat:foe,[{transform:'none'},{transform:'translate('+(ok?13:-13)+'px,-8px)'},{transform:'none'}],285)
+  later(()=>{hit.classList.add('shake');if(ok)glitter(foe)},142)
+  if(ok&&[1,4,7].includes(r.n))foe.classList.add('vanish')
+}
 if(i===2&&k>=0)$('.drop.a'+k).classList.add(ok?'pop':'shake')
-if(nextBlock)sfx('tick');else if(ok&&i===1)sfx('water');else ping(ok)
-if(ok&&i===0)glitter($('.foe'));if(ok&&i===1&&k>=0)glitter($('.orb'+k),false,true)
+if(i===3&&ok){$('.doors .now')?.classList.add(r.n%2?'open-lock':'first-key')}
+sfx(nextBlock?'tick':!ok?'no':['strike','water','yes','key'][i])
 if(nextBlock){later(drawTurn,200);return}
 if(ok){
 r.n++;r.hits++;r.gain+=2;r.streak++;r.max=Math.max(r.max,r.streak);r.part=0
@@ -125,9 +138,9 @@ let html=`<div class="answer ${ok?'':'wrong'}"><b>${note} ${ok?'+2 金币':''}</
 if(ok&&i===0){$('#report').innerHTML='<div class="hitNote">'+(r.n===2||r.n===5||r.n===8?'击败小怪！':'命中！')+' '+w.phrase+'　+2</div>';later(drawTurn,740)}
 else{
 let last=!r.hearts||r.n===r.goal||i===3&&!r.relax&&r.remain===0
-later(()=>{panel(specials[i][1],specials[i][0],html+btn(last?'查看结果':'继续挑战','advanceQuest()','wide mt'),1,true)},260)
+later(()=>{panel(specials[i][1],specials[i][0],html+btn(last?'查看结果':'继续挑战','advanceQuest()','wide mt'),1,true)},i===3&&ok?440:330)
 }
-}else{$('#report').innerHTML='<div class="hitNote">'+note+'　+2</div>';later(drawTurn,470)}
+}else{$('#report').innerHTML='<div class="hitNote">'+note+'　+2</div>';later(drawTurn,i===3?590:470)}
 }
 function advanceQuest(){if(!run?.special||!run.busy||run.finished)return;stopVoice();drawTurn()}
 function endQuest(){
