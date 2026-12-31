@@ -1,5 +1,5 @@
 'use strict'
-const lands='风车原野 湖畔学院 云端工坊 花桥电车站 雪山温泉 白钟广场 红帆集市 樱花剧场 山顶议事厅 星镜花园 水渠长街 白石讲堂 麦穗山谷 珊瑚灯塔 橘瓦小镇 星环天文台 暮光城堡 千帆商港 浮空水晶岛 常青书院 森林瀑布 蜂蜜小屋 初雪山庄 蒸汽峡谷 灯火邮局 云上金殿'.split(' ').map((n,i)=>[n,'leaf petal mist leaf snow leaf mist petal leaf petal mist leaf leaf mist petal star leaf mist star leaf mist leaf snow mist petal star'.split(' ')[i]])
+const lands='风车原野 湖畔学院 云端工坊 花桥电车站 雪山温泉 白钟广场 红帆集市 樱花剧场 山顶议事厅 星镜花园 水渠长街 白石讲堂 麦穗山谷 珊瑚灯塔 橘瓦小镇 星环天文台 暮光城堡 千帆商港 浮空水晶岛 常青书院 森林瀑布 蜂蜜小屋 初雪山庄 蒸汽峡谷 灯火邮局 云上金殿 琉璃雪岛'.split(' ').map((n,i)=>[n,'leaf petal mist leaf snow leaf mist petal leaf petal mist leaf leaf mist petal star leaf mist star leaf mist leaf snow mist petal star snow'.split(' ')[i]])
 let ambientSource
 function stopBreeze(){if(ambientSource){try{ambientSource.stop()}catch{}ambientSource=null}}
 function seaToggle(){
@@ -25,14 +25,14 @@ function applyWorld(){
     }
     const f=a.createBiquadFilter(),out=a.createGain()
     f.type='lowpass';f.frequency.value=(shore?1650:420)+(t%5)*115
-    out.gain.value=isDusk()?.38:.55
+    out.gain.value=isDusk() ? .38 : .55
     const src=a.createBufferSource();src.buffer=d;src.loop=true;src.connect(f);f.connect(out);out.connect(fxOut);src.start();ambientSource=src
   }catch{stopBreeze()}
 }
 document.addEventListener('visibilitychange',applyWorld)
 function worldLayers(){
   const i=activeTheme(),[title,type]=lands[i]
-  const bg=i?`<span class="vista12" style="background-image:url(lands${Math.floor(i/9)}.png);background-position:${[.65,50,99.35][i%3]}% ${[.65,50,99.35][Math.floor(i%9/3)]}%"></span>`:''
+  const bg=i?`<span class="vista12" style="background-image:url(lands${Math.floor(i/9)}.webp);background-position:${[.65,50,99.35][i%3]}% ${[.65,50,99.35][Math.floor(i%9/3)]}%"></span>`:''
   return bg+`<span class="weather12 ${type}" aria-hidden="true">${Array.from({length:16},(_,j)=>`<i style="left:${(j*43+i*3)%98}%;animation-delay:-${(j*7.95)%13}s;animation-duration:${8+(j*17)%7}s;top:${type==='star'?j*19%53:-2}%"></i>`).join('')}</span>`
 }
 function ambienceButton(){return `<button class="panel sky-switch ambient12" title="环境声" aria-label="地图环境声" aria-pressed="${!!state.ambience&&state.sound}" onclick="seaToggle()"><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 8h8a3 3 0 1 0-3-3M3 12h15a3 3 0 1 0-3-3M4 16h10a3 3 0 1 1-3 3"/></svg></button>`}

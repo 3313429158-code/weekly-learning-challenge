@@ -33,7 +33,7 @@
 .tabs:has(button:nth-child(5)){display:flex;flex-wrap:wrap;gap:5px}
 .tabs:has(button:nth-child(5)) button{flex:auto;font-size:14px;padding:7px 6px}
 .room-bar,.side-bar{font-size:15px;margin-bottom:12px}
-.attic12,.cafe12,.farm12,.side-k0 .shop-shot,.side-k1 .shop-shot,.side-k4 .shop-shot,.story4{background-image:url('home.png');background-size:201% 201%;background-position:0 0;image-rendering:pixelated}
+.attic12,.cafe12,.farm12,.side-k0 .shop-shot,.side-k1 .shop-shot,.side-k4 .shop-shot,.story4{background-image:url('home.webp');background-size:201% 201%;background-position:0 0;image-rendering:pixelated}
 .attic12,.cafe12,.farm12,.story12,.side-scene,.fight12{position:relative;overflow:hidden;border:3px solid var(--ink);border-radius:14px;isolation:isolate}
 .attic12{height:clamp(220px,40dvh,355px)}
 .floor12{position:absolute;top:56%;bottom:0;width:100%}
@@ -86,15 +86,15 @@
 .plot12{border:3px solid #683e34;background:repeating-linear-gradient(170deg,#a35c36 0 12px,#975433 12px 14px);box-shadow:inset 0 4px #db965d,0 3px #502e28;color:#fff9cd;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:23px;min-height:0}
 .plot12 small{font-size:14px;text-shadow:1px 1px #462825}
 .plot12 svg{width:52%;height:65%;animation:hop .48s ease-out}
-.side-scene,.fight12,.story12{background:linear-gradient(#37346369,#29214590),url('dusk.png') center/cover;color:white;font-weight:800;text-shadow:0 1px 3px #2c2046}
+.side-scene,.fight12,.story12{background:linear-gradient(#37346369,#29214590),url('dusk.webp') center/cover;color:white;font-weight:800;text-shadow:0 1px 3px #2c2046}
 .side-scene{padding:26px;text-align:center}
 .fight12{padding:17px 9%;text-align:center;background-position:50% 40%;margin-bottom:12px}
 .story12{min-height:115px;padding:15px;display:flex;align-items:flex-end}
 .story12 b{background:#fffbeb;color:var(--ink);border:2px solid var(--ink);text-shadow:none;border-radius:10px;padding:5px 8px}
-.story4{background:url('home.png') 100% 85%/201% 320%}
-.story3{background:url('island.png') 70% 22%/cover}
-.story5{background:url('scenes.png') 98% 92%/210% auto}
-.story6{background:url('scenes.png') 0 28%/200% auto}
+.story4{background:url('home.webp') 100% 85%/201% 320%}
+.story3{background:url('island.webp') 70% 22%/cover}
+.story5{background:url('scenes.webp') 98% 92%/210% auto}
+.story6{background:url('scenes.webp') 0 28%/200% auto}
 .q12{font-size:18px;margin:14px 0;line-height:1.5;font-weight:650}
 .option12{text-align:left;padding:10px 13px 13px}
 .dock12 button,.piece12,.homecat12,.item12{touch-action:manipulation}
@@ -142,6 +142,6 @@
 @keyframes rise12{0%{transform:translateY(70vh)}40%{opacity:.7}100%{transform:translate(6vw,24vh);opacity:0}}
 @media(prefers-reduced-motion:reduce){.weather12{display:none}}
 @media(max-width:580px){.map-study{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-items:center}.map-study .card-launch{grid-column:1/3;grid-row:1}.map-study .sky-switch{width:39px;height:36px}.book-head{gap:2px}.book-head .textbtn{padding-inline:4px}}
-.postcard.advanced{background-image:url(lands2.png);background-size:303% 303%;background-position:50% 99.35%}
+.postcard.advanced{background-image:url(lands2.webp);background-size:303% 303%;background-position:50% 99.35%}
 .phzh12,.insight12{font-size:15px;color:#654e76;line-height:1.5}.insight12 summary{cursor:pointer;font-weight:bold}
 

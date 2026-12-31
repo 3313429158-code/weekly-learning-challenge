@@ -1,6 +1,6 @@
 /* A single 2 x 2 illustration sheet, framed at different aspect ratios. */
 .panorama{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:2.25;background:#38467d;display:block;width:100%;border-bottom:2px solid var(--ink)}
-.vista-art{position:absolute;inset:auto 0;top:50%;aspect-ratio:1.5;transform:translateY(-50%);background:url(scenes.png) no-repeat;background-size:201% 201%;background-position:0 0;image-rendering:pixelated}
+.vista-art{position:absolute;inset:auto 0;top:50%;aspect-ratio:1.5;transform:translateY(-50%);background:url(scenes.webp) no-repeat;background-size:201% 201%;background-position:0 0;image-rendering:pixelated}
 .vista1 .vista-art{background-position:100% 0}
 .vista2 .vista-art{background-position:0 100%;transform:translateY(-47%)}
 .vista3 .vista-art{background-position:100% 100%;transform:translateY(-54%)}

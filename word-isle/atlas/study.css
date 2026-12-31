@@ -1,7 +1,7 @@
 
 /* The illustration sheet is a four-by-five contact sheet. */
 .postcard {display:block;position:relative;overflow:hidden;isolation:isolate;background:#e0d5ef}
-.postcard::before {content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:103%;aspect-ratio:1.25;background-image:url('atlas.png');background-repeat:no-repeat;background-size:400% 500%;background-position:calc(var(--col)*100%/3) calc(var(--row)*25%)}
+.postcard::before {content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:103%;aspect-ratio:1.25;background-image:url('atlas.webp');background-repeat:no-repeat;background-size:400% 500%;background-position:calc(var(--col)*100%/3) calc(var(--row)*25%)}
 .map-study {position:absolute;top:5.2%;right:4.5vw}
 .card-launch {display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:850;padding:10px 15px 14px;border-radius:14px}
 .card-launch:hover {transform:translateY(-3px)}
@@ -125,7 +125,7 @@ dialog:has(.atlas) .modalhead {background:#eee9ff;border-color:#c8bbdf}
 
 @media(max-width:450px){.scene .stage:first-of-type .label{transform:translateX(9px)}}
 
-.postcard.plus::before{aspect-ratio:1;background-image:url('more.png');background-size:300% 200%;background-position:calc(var(--col)*50%) calc(var(--row)*100%)}
+.postcard.plus::before{aspect-ratio:1;background-image:url('more.webp');background-size:300% 200%;background-position:calc(var(--col)*50%) calc(var(--row)*100%)}
 .topic-print .guide-counts{justify-content:flex-start;margin-left:5px;color:#53416a;font-size:14px;gap:7px}
 .group-pages button{flex:1;min-height:39px}
 .pager{justify-content:center;gap:10px}

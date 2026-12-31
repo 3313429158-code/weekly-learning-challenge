@@ -1,13 +1,14 @@
 'use strict'
 // One illustrated tile per theme, with the same order as the vocabulary.
 function postcard(i){
+  if(i===26)return '<span class="postcard advanced" aria-hidden="true" style="background-position:99.35% 99.35%"></span>'
   if(i===25)return '<span class="postcard advanced" aria-hidden="true"></span>'
   if(i>=20)return `<span class="postcard plus" aria-hidden="true" style="--col:${(i-20)%3};--row:${Math.floor((i-20)/3)}"></span>`
   return `<span class="postcard" aria-hidden="true" style="--col:${i%4};--row:${Math.floor(i/4)}"></span>`
 }
 const collections=[
   ['全部',topicNames.map((_,i)=>i)],
-  ['生活与自然',[0,3,4,12,13,14,20,21,22]],
+  ['生活与自然',[0,3,4,12,13,14,20,21,22,26]],
   ['社会与职场',[5,6,7,8,16,17]],
   ['学习与科技',[1,2,9,15,18,23,24]],
   ['雅思写作',[10,11,19,25]]
@@ -37,7 +38,7 @@ function themeGroups(t,arc=false,filter=0,page=activeTheme()===t?Math.floor(unit
     <div class="between guide-nav"><button class="textbtn" onclick="chapters(${arc},${filter})">全部主题</button>
     <button class="textbtn" onclick="openThemeBook(${t})">查看 ${total} 词</button></div>
     <div class="topic-print">${postcard(t)}<div><div class="guide-total">已练 <b>${themeSeen(t)}</b> / ${total} 词</div><div class="guide-counts">${icon('chest',24)} 已通关 ${units.filter(g=>state.levels[g.id]===5).length} / ${units.length} 组</div></div></div>
-    <div class="between"><b class="muted">${lands[t][0]}</b>${activeTheme()===t?btn(state.arcStats["badge"+t]?"守护徽章 · 再战":"挑战主题首领","sideStart(7)","soft"):""}</div><div class="atlas-tabs group-pages">${[0,1,2].map(k=>`<button aria-pressed="${page===k}" onclick="themeGroups(${t},${arc},${filter},${k})">${k*5+1}–${k*5+5} 组</button>`).join('')}</div>
+    <div class="between"><b class="muted">${lands[t][0]}</b>${activeTheme()===t?btn(state.arcStats["badge"+t]?"守护徽章 · 再战":"挑战主题首领","sideStart(7)","soft"):""}</div>${t===26?readingLink():''}<div class="atlas-tabs group-pages">${[0,1,2].map(k=>`<button aria-pressed="${page===k}" onclick="themeGroups(${t},${arc},${filter},${k})">${k*5+1}–${k*5+5} 组</button>`).join('')}</div>
     <div class="trails">${units.slice(5*page,5*page+5).map(g=>{
       const pool=words.filter(w=>w.topic===g.id), n=pool.filter(w=>state.seen[w.id]).length
       const here=g.id===topic(),done=state.levels[g.id]===5, ongoing=!!state.decks[g.id]
@@ -133,7 +134,7 @@ function renderCard(){
     <div class="fc-footer"><button class="textbtn" onclick="skipWord(${w.id})">太简单了，跳过</button>${accentButton()}<button class="textbtn" onclick="openThemeBook(${g.theme},${g.id})">本组词表</button></div>`,2,!front)
 }
 document.addEventListener('keydown',e=>{
-  if(!box.open||!box.querySelector('.recall-sheet')||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
+  if(!box.open||run||!cardSession||!box.querySelector('.recall-sheet')||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
   if(e.code==='Space'&&!cardSession.revealed&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();revealCard()}
   if(cardSession.revealed&&['1','2'].includes(e.key)){e.preventDefault();markCard(e.key==='2')}
 })

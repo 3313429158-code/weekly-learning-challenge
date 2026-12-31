@@ -1,15 +1,16 @@
 'use strict'
 // All legacy word and group IDs stay in place. Snapshot the exact source before the first new write.
 let baseline=null,loadProblem='',inbox=null
-const memoryDefaults=()=>({edition:12,goal:20,journal:{},skills:{},skip:{},gifts:{},room:{},garden:{},arcStats:{},accent:0,ambience:false})
+const memoryDefaults=()=>({edition:13,page13:0,classicDone:false,goal:20,journal:{},skills:{},skip:{},gifts:{},room:{},garden:{},arcStats:{},accent:0,ambience:false})
 function loadProfile(){
   let result={...defaults(),...memoryDefaults()}
   try{
     baseline=localStorage.getItem(key)
     if(baseline){
       let data=JSON.parse(baseline)
-      if(!Array.isArray(data.levels)||data.edition>12)throw Error()
-      Object.assign(result,data)
+      if(!Array.isArray(data.levels)||data.edition>13)throw Error()
+      Object.assign(result,data,{edition:13})
+      if(data.edition===12&&!localStorage.getItem(key+'.pre13'))localStorage.setItem(key+'.pre13',baseline)
       if(!data.edition&&!localStorage.getItem(key+'.pre12'))localStorage.setItem(key+'.pre12',baseline)
     }
   }catch{storage=false;loadProblem='未能读取或备份原存档，已停止写入，请先检查浏览器存储空间。'}
@@ -29,7 +30,7 @@ function persist(){
 function leaveSession(){seq++;run=null;stopVoice();cardSession=null}
 function dateLabel(d=day()){return new Date(d*86400000).toISOString().slice(0,10)}
 function snapshot(){
-  const payload={app:'word-isle-atlas',version:12,date:dateLabel(),progress:state}
+  const payload={app:'word-isle-atlas',version:13,date:dateLabel(),progress:state}
   const url=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}))
   const a=document.createElement('a');a.href=url;a.download='WordIsle-'+dateLabel()+'.json'
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000)
@@ -48,7 +49,9 @@ function validateProfile(data){
   for(let k of Object.keys(t).concat(['fxLevel','dusk']))if(Object.hasOwn(data,k))t[k]=data[k]
   for(let k of ['food','points'])must(num(t[k]))
   for(let k of ['reverse','sound','showIPA','ambience'])must(boolean(t[k]))
-  must([20,40,60,100].includes(t.goal)&&num(t.accent,1)&&num(t.fxLevel??0,100)&&boolean(t.dusk??true)&&t.edition===12)
+  must([20,40,60,100].includes(t.goal)&&num(t.accent,1)&&num(t.fxLevel??0,100)&&boolean(t.dusk??true)&&[12,13].includes(t.edition))
+  t.edition=13
+  must(boolean(t.classicDone)&&num(t.page13,14))
   function checkMap(k,fn,limit=words.length){
     must(obj(t[k]))
     for(let [s,v] of Object.entries(t[k]))must(String(+s)===s&&num(+s,limit-1)&&fn(v,+s))
@@ -73,15 +76,13 @@ function validateProfile(data){
   return t
 }
 function backupScreen(){
+  classicSource=null
   leaveSession();inbox=null
-  let entries=''
-  for(const [suffix,name] of [['.pre12','升级前的存档'],['.undo','最近一次导入前的存档']]){
-    try{if(localStorage.getItem(key+suffix))entries+=btn('查看'+name,"previewLocal('"+suffix+"')",'soft')}catch{}
-  }
+  const entries=localKeys13()
   panel('存档管理','book',`<div class="stack"><p>进度仅保存在当前浏览器。换设备、清理缓存前，请下载备份。存档包含学习记录、金币、房间和农场。</p>
   <div class="paper12">${profileSummary(state)}</div>${loadProblem?'<p class="no">'+loadProblem+'</p>':''}
   ${btn('下载完整存档','snapshot()','green')}
-  <label class="btn soft">选择存档文件<input type="file" accept=".json,application/json" hidden onchange="readBackup(this.files[0])"></label>${entries}${btn('返回今日计划','daily()')}</div>`)
+  <label class="btn soft">选择存档文件<input type="file" accept=".json,application/json" hidden onchange="readBackup(this.files[0])"></label><div class="paper12 bridge13"><b>以前用过早期版？</b><p>160、400、480 词版另有存档。先比对，再决定是否合并。</p>${btn('检查早期版存档','classic13()','wide soft')}</div>${entries}${btn('返回今日计划','daily()')}</div>`)
 }
 function profileSummary(d){return '练过 '+Object.values(d.seen).filter(Boolean).length+' 词 · '+d.levels.reduce((a,b)=>a+b,0)+' 关 · '+d.coins+' 金币'}
 function previewLocal(suffix){
@@ -93,11 +94,12 @@ async function readBackup(file){
   try{
     if(file.size>4000000)throw Error()
     const p=JSON.parse(await file.text());if(turn!==seq||!box.open)return
-    if(p.app!=='word-isle-atlas'||p.version!==12)throw Error()
+    if(p.app!=='word-isle-atlas'||![12,13].includes(p.version))throw Error()
     previewProfile(p.progress)
   }catch{msg('文件无效或版本不兼容，原进度未改变')}
 }
 function previewProfile(d){
+  classicSource=null
   inbox=validateProfile(d)
   panel('确认恢复','book',`<div class="stack"><div class="paper12">当前 · ${profileSummary(state)}</div><div class="paper12">将恢复 · ${profileSummary(inbox)}</div>
   <p>恢复将替换本机进度。当前存档会先保留一份，之后可以在存档管理中回退。</p>${btn('取消，保留当前进度','backupScreen()','green')}${btn('确认替换','applyProfile()')}</div>`)
@@ -118,7 +120,7 @@ function logToday(){
 }
 function touchWord(i,card=false){
   const log=logToday(),d=day()
-  if(!state.seen[i])log.newIds.push(i)
+  if(!state.seen[i]&&!log.newIds.includes(i))log.newIds.push(i)
   else if(!log.newIds.includes(i)&&!log.reviews.includes(i))log.reviews.push(i)
   state.days[d]=true;state.seen[i]=true
   if(card&&!state.due[i])state.due[i]={level:-1,date:d}
@@ -140,7 +142,7 @@ function traceAnswer(w,ok){
   stats[6]=elapsed;stats[7]=d;stats[8]=ok?stats[8]+1:0
   if(!ok)return
   const old=state.due[i]
-  if((!old||old.date<=d)&&(!state.miss[i]||r.review)){
+  if((!old||old.date<=d)&&(!state.miss[i]||r.review&&canRetire13(r,w))){
     const accuracy=stats[a*2+1]/stats[a*2],slow=elapsed>(a===1?8500+900*w.en.length:a===2?14500:11000)
     let stage=Math.min((old?.level??-1)+1,4)
     if((accuracy<.65||slow)&&stage>0)stage--
@@ -178,12 +180,16 @@ function freshPool(){
 function scheduled(){
   return due().sort((a,b)=>(state.miss[b.id]||0)-(state.miss[a.id]||0)||state.due[a.id].date-state.due[b.id].date)
 }
+function drillLink13(){
+  const n=Math.min(5,difficult13().length)
+  return n?`<div class="paper12 review13"><b>错词再挑战 · ${n} 词</b><p>先辨义，再默写。两次都独立答对，才从本轮错词中移出。</p>${btn('开始两轮挑战','revisit13()','wide green')}</div>`:''
+}
 function daily(){
   leaveSession()
   const log=logToday(),num=log.newIds.length,left=Math.min(freshPool().length,Math.max(0,state.goal-num)),pool=scheduled()
   const hist=Array(5).fill(0),diary=Array.from({length:28},(_,i)=>{
-    let d=day()-27+i,l=state.journal[d],v=l?l.newIds.length+l.reviews.length:state.days[d]?1:0
-    return `<i title="${dateLabel(d)} · ${l?v+' 词':v?'有学习记录':'未学习'}" data-v="${v>=40?4:v>=20?3:v>=8?2:v?1:0}"></i>`
+    let d=day()-27+i,l=state.journal[d],count=l?l.newIds.length+l.reviews.length:0,v=count||(state.days[d]?1:0)
+    return `<i title="${dateLabel(d)} · ${count?count+' 词':v?'有学习记录':'未学习'}" data-v="${v>=40?4:v>=20?3:v>=8?2:v?1:0}"></i>`
   }).join('')
   let skill=axes.map(()=>[0,0])
   for(let w of words)if(!state.skip[w.id]){
@@ -198,6 +204,7 @@ function daily(){
     <div class="choose12">${[20,40,60,100].map(g=>`<button aria-pressed="${state.goal===g}" onclick="state.goal=${g};save();daily()">${g} 词</button>`).join('')}</div></div>
     <div class="grid">${btn(left?'学新词 · '+Math.min(left,8):'新词已完成',"practicePlan('new')",'',left?'':'disabled')}${btn('到期复习 · '+pool.length,"practicePlan('due')",'green',pool.length?'':'disabled')}</div>
     <p class="muted">从「${themeName()}」当前组起学。到期词中有 ${forgotten} 个错词。答错当天重练，按正确率和用时调整复习间隔。</p>
+    ${drillLink13()}${readingLink()}
     ${num>=state.goal||state.gifts[day()]?btn(state.gifts[day()]?'重读今日猫咪来信':'拆开猫咪来信 · 领取小鱼','readLetter()','gold'):''}
     <div class="paper12"><div class="between"><b>今日报告</b><span>独立答对 ${log.ok}/${log.total}</span></div>
     <p>复习 ${log.reviews.length} 词 · 平均作答 ${log.total?(log.time/log.total/1000).toFixed(1)+' 秒':'—'}</p>
@@ -224,6 +231,7 @@ function practicePlan(mode){
 }
 function prepareDaily(r){
   if(r.plan==null)return
+  if(r.plan==='read'||r.plan==='two')return build13(r)
   r.types=r.items.map(w=>{
     if(r.plan==='new')return 2
     if(r.plan!=='due')return [2,7,6][r.plan]

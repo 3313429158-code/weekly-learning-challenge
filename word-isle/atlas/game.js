@@ -119,6 +119,10 @@ function records(){
 let t=state.times[topic()+'-0']
 panel('冒险记录','coin',`<div class="grid">${[['可用金币',state.coins],['练过的词',Object.keys(state.seen).length+' / '+words.length],['通关数',state.levels.reduce((a,b)=>a+b,0)+' / '+(themes.length*5)],['学习天数',Object.keys(state.days).length+' 天']].map(([n,v])=>'<div class="tile center"><span class="muted">'+n+'</span><b>'+v+'</b></div>').join('')}</div>${dressRoom()}<div class="stack mt"><p>本组消消乐最快纪录　<b>${t?t+' 秒':'暂无'}</b></p><p class="muted">答对得 2 金币，每关首次通关再得 10 金币。答错会收入错词本，复习答对后移出。学习进度保存在当前浏览器。</p>${btn('查看待复习词 · '+due().length,"openDue()","")}</div>`)
 }
+function canRetire13(r,w){
+ if(r.plan==='two')return r.m===7&&!r.wrong.has(w.id)
+ return true
+}
 function openDue(){book('due')}
 function openThemeBook(t,g=-1){book('all',t,g)}
 function book(t='all',theme=-1,groupId=-1){
@@ -129,7 +133,12 @@ function book(t='all',theme=-1,groupId=-1){
 }
 function setBookTheme(t){bookTheme=t;bookUnit=-1;listWords()}
 function filterWords(pool=words){return pool.filter(w=>(bookTheme===-1||themeFor(w.topic)===bookTheme)&&(bookUnit===-1||w.topic===bookUnit)&&({all:true,miss:!!state.miss[w.id],due:!state.skip[w.id]&&state.due[w.id]?.date<=day(),fav:!!state.fav[w.id],skip:!!state.skip[w.id]})[tab]&&(w.en+' '+w.cn+' '+w.phrase+' '+w.ipa+' '+usIPA[w.id]+' '+phraseCN[w.id]).includes(query.trim().toLowerCase().replaceAll('/','')))}
-function favourite(i){state.fav[i]=!state.fav[i];save();listWords(bookPage)}
+function favourite(i){
+ state.fav[i]=!state.fav[i];save()
+ const button=box.querySelector('[aria-label="收藏 '+words[i].en+'"]')
+ if(button&&tab!=='fav'){button.style.filter=state.fav[i]?'none':'grayscale(1) opacity(.45)';button.setAttribute('aria-pressed',String(state.fav[i]));sfx(state.fav[i]?'heart':'undo')}
+ else listWords(bookPage)
+}
 let bookPage=0
 const bookOrder=topicNames.flatMap((_,i)=>groupsFor(i)).flatMap(g=>words.slice(g.id*8,g.id*8+8))
 function changePage(n){stopVoice();listWords(n);box.scrollTop=0}
@@ -137,14 +146,15 @@ function listWords(page=0){
   stopVoice()
   $('#book-unit').innerHTML=bookTheme===-1?'<option value="-1">所有小组</option>':`<option value="-1">本主题全部 ${topicWords(bookTheme).length} 词</option>${groupsFor(bookTheme).map(g=>`<option value="${g.id}">${g.unit+1}. ${g.name} · 8 词</option>`).join('')}`
   $('#book-unit').disabled=bookTheme===-1;$('#book-unit').value=String(bookUnit)
-  $('#filters').innerHTML=Object.entries({all:'词库',miss:'错词 '+errors().length,due:'待复习 '+due().length,fav:'收藏',skip:'跳过'}).map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="book('${k}')">${l}</button>`).join('')
+  $('#filters').innerHTML=Object.entries({all:'词库',miss:'错词 '+errors().length,due:'待复习 '+due().length,fav:'收藏',skip:'跳过'}).map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';listWords()">${l}</button>`).join('')
   let list=filterWords(bookOrder),label=bookTheme===-1?'全部主题':bookUnit===-1?topicNames[bookTheme]:studyGroups[bookUnit].name
   $('#summary').innerHTML=`<div class="between"><span class="muted">${label} · ${list.length} 词</span>${list.length?btn('随机复习 '+Math.min(list.length,8)+' 词','review()','green'):''}</div>${tab==='due'?'<p class="muted mt">按正确率和答题用时调整复习间隔。错词可立即重练。</p>':''}`
+  if(tab==='miss'&&difficult13().length)$('#summary').innerHTML+=drillLink13()
   const pageSize=40,pages=Math.ceil(list.length/pageSize)
   bookPage=Math.max(0,Math.min(page,pages-1))
   const pager=pages<2?'':`<div class="atlas-tabs pager"><button onclick="changePage(${bookPage-1})" ${bookPage?'':'disabled'}>上一页</button><select aria-label="跳转页码" onchange="changePage(Number(this.value))">${Array.from({length:pages},(_,i)=>`<option value="${i}" ${i===bookPage?'selected':''}>第 ${i+1} / ${pages} 页</option>`).join('')}</select><button onclick="changePage(${bookPage+1})" ${bookPage+1<pages?'':'disabled'}>下一页</button></div>`
   list=list.slice(bookPage*pageSize,bookPage*pageSize+pageSize)
-  const wordArticle=w=>`<article class="listword"><div class="between">${headword(w)}<button aria-label="收藏 ${w.en}" class="miniicon" onclick="favourite(${w.id})" style="filter:${state.fav[w.id]?'none':'grayscale(1) opacity(.45)'}">${icon('star',24)}</button></div>${w.cn} ${state.miss[w.id]?'<span class="no mini">错过 '+state.miss[w.id]+' 次</span>':''}<details><summary>${w.phrase}</summary><p>${w.def}</p><p>${sentence(w)}</p><p class="muted">${w.zh}</p>${knowledge(w)}${deepNote(w)}</details></article>`
+  const wordArticle=w=>`<article class="listword"><div class="between">${headword(w)}<button aria-label="收藏 ${w.en}" aria-pressed="${!!state.fav[w.id]}" class="miniicon" onclick="favourite(${w.id})" style="filter:${state.fav[w.id]?'none':'grayscale(1) opacity(.45)'}">${icon('star',24)}</button></div>${w.cn} ${state.miss[w.id]?'<span class="no mini">错过 '+state.miss[w.id]+' 次</span>':''}<details><summary>${w.phrase}</summary><p>${w.def}</p><p>${sentence(w)}</p><p class="muted">${w.zh}</p>${knowledge(w)}${deepNote(w)}</details></article>`
   const blocks=[...new Set(list.map(w=>studyGroups[w.topic]))].map(g=>{
     let subset=list.filter(w=>w.topic===g.id)
     if(!subset.length)return ''
@@ -162,7 +172,7 @@ if(!correct||assisted){state.miss[i]=(state.miss[i]||0)+1;state.due[i]={level:-1
 else{
 state.coins+=2;state.points++;if(state.points%5===0)state.food++
 
-if(run.review)delete state.miss[i]
+if(run.review&&canRetire13(run,w)){if(run.plan==='two')run.cleared.push(i);delete state.miss[i]}
 }
 save();drawHeader()
 }
@@ -174,7 +184,7 @@ prepareDaily(run);startWatch();if(mode===0||mode===5)board();else question()
 }
 function gamePanel(body,withIPA=true){
 let r=run,g=games[r.mode],total=r.items.length
-panel(r.plan!=null?'今日练习':r.review?'复习挑战':(r.story?'<span class="stage-num">第 '+pad(r.mode+1)+' 关 · </span>':'')+g[1],g[0],`<div class="row"><div class="progressbar"><i id="bar" style="width:${r.n/total*100}%"></i></div><b id="counter">${r.n} / ${total}</b><span class="tag" id="streak">${r.story?(r.mode===0?'主线':'答对 6 题通关'):r.review?'复习':'自由练习'}</span></div>${body}`,r.story?0:r.review?2:1,withIPA)
+panel(r.plan==='two'?'错词再挑战':r.plan==='read'?'读后测验':r.plan!=null?'今日练习':r.review?'复习挑战':(r.story?'<span class="stage-num">第 '+pad(r.mode+1)+' 关 · </span>':'')+g[1],g[0],`<div class="row"><div class="progressbar"><i id="bar" style="width:${r.n/total*100}%"></i></div><b id="counter">${r.n} / ${total}</b><span class="tag" id="streak">${r.story?(r.mode===0?'主线':'答对 6 题通关'):r.plan==='two'?(r.n<r.pool.length?'先辨义':'再默写'):r.review?'复习':'自由练习'}</span></div>${body}`,r.story?0:r.review?2:1,withIPA)
 }
 function later(f,ms){let id=seq;setTimeout(()=>{if(seq===id&&run)f()},ms)}
 function board(){
@@ -241,7 +251,7 @@ function typeChar(i){let r=run;if(r.busy||r.order.includes(i))return;sfx('tick')
 function undo(){let i=run.order.pop();if(i===undefined)return;sfx('undo');$('#key'+i).disabled=false;$('#key'+i).classList.remove('used');$('#entry').value=$('#entry').value.slice(0,-1)}
 function reveal(){run.assist=true;$('#listen').innerHTML=wordFace(run.w)+'答题后将加入错词本'}
 function hint(){let r=run;r.assist=true;let input=$('#entry').value.toLowerCase(),k=0;while(k<input.length&&input[k]===r.w.en[k])k++;$('#hint').innerHTML=(r.m===7?phonetic(r.w)+'　':'')+'正确开头为 '+r.w.en.slice(0,k+1)+'…  使用提示后此词需重练'}
-const alternateSpellings={scrutinise:'scrutinize',synthesise:'synthesize',contextualise:'contextualize',marginalise:'marginalize',scepticism:'skepticism',practise:'practice',summarise:'summarize',centre:'center',licence:'license',labour:'labor',rumour:'rumor',programme:'program',theatre:'theater',defence:'defense',organise:'organize',criticise:'criticize',recognise:'recognize',emphasise:'emphasize',cancelled:'canceled',honour:'honor',neighbour:'neighbor',authorise:'authorize',authorised:'authorized',minimise:'minimize',counselling:'counseling',grey:'gray',aluminium:'aluminum',specialised:'specialized',tyre:'tire',apologise:'apologize',colourful:'colorful',neighbourhood:'neighborhood',instalment:'installment',resume:'résumé',analyse:'analyze',wellbeing:'well-being',offence:'offense',behaviour:'behavior',enrolment:'enrollment',memorise:'memorize',urbanisation:'urbanization',prioritise:'prioritize',mechanisation:'mechanization',fertiliser:'fertilizer',artefact:'artifact',ageing:'aging',marginalised:'marginalized',judgement:'judgment',enquiry:'inquiry',dispatch:'despatch',reoffend:'re-offend'}
+const alternateSpellings={enrol:'enroll',civilisation:'civilization',harbour:'harbor',catalogue:'catalog',customise:'customize',scrutinise:'scrutinize',synthesise:'synthesize',contextualise:'contextualize',marginalise:'marginalize',scepticism:'skepticism',practise:'practice',summarise:'summarize',centre:'center',licence:'license',labour:'labor',rumour:'rumor',programme:'program',theatre:'theater',defence:'defense',organise:'organize',criticise:'criticize',recognise:'recognize',emphasise:'emphasize',cancelled:'canceled',honour:'honor',neighbour:'neighbor',authorise:'authorize',authorised:'authorized',minimise:'minimize',counselling:'counseling',grey:'gray',aluminium:'aluminum',specialised:'specialized',tyre:'tire',apologise:'apologize',colourful:'colorful',neighbourhood:'neighborhood',instalment:'installment',resume:'résumé',analyse:'analyze',wellbeing:'well-being',offence:'offense',behaviour:'behavior',enrolment:'enrollment',memorise:'memorize',urbanisation:'urbanization',prioritise:'prioritize',mechanisation:'mechanization',fertiliser:'fertilizer',artefact:'artifact',ageing:'aging',marginalised:'marginalized',judgement:'judgment',enquiry:'inquiry',dispatch:'despatch',reoffend:'re-offend'}
 const correctWord=(v,en)=>v===en||v===alternateSpellings[en]
 function submitWord(){if(!run||run.busy)return;let v=$('#entry').value.trim().toLowerCase(),w=run.w;if(!v)return msg('请先拼出单词');run.guess=v;answer(correctWord(v,w.en)?w.id:-2)}
 document.addEventListener('keydown',e=>{
@@ -251,7 +261,7 @@ if(e.key==='Enter'){e.preventDefault();submitWord()}
 else if(run.m===1&&e.key==='Backspace'){e.preventDefault();undo()}
 else if(run.m===1&&/^[a-z]$/i.test(e.key)){e.preventDefault();let i=run.letters.findIndex((a,i)=>a===e.key.toLowerCase()&&!run.order.includes(i));if(i>=0)typeChar(i)}
 }else if($('#next')&&e.key==='Enter'&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();next()}
-else if(/^[1-4]$/.test(e.key)&&$('#opt0'))$('#opt'+(Number(e.key)-1)).click()
+else if(/^[1-4]$/.test(e.key)&&$('#opt0'))$('#opt'+(Number(e.key)-1))?.click()
 })
 function answer(id){
 let r=run;if(r.busy)return;r.busy=true;stopVoice()
@@ -280,6 +290,7 @@ function next(){stopVoice();if(run.n===run.items.length)finish();else question()
 function retry(){let a=run.wrong.size?[...run.wrong].map(i=>words[i]):run.pool;start(4,false,shuffle(a))}
 function replay(){let r=run;start(r.mode,r.story,r.review?r.pool:null)}
 function finish(){
+if(['two','read'].includes(run.plan))return complete13(run)
 let r=run,g=games[r.mode],first=r.story&&progress()===r.mode,win=r.mode===0||r.mode===5||r.hits>=Math.ceil(.75*r.items.length),p=topic()
 r.busy=true
 if(first&&win){r.landFrom=progress();state.levels[p]++;state.coins+=10;r.gain+=10}

@@ -110,7 +110,7 @@ document.addEventListener('pointerdown',e=>{
 },{passive:true})
 
 // Keep speech in front of game sounds. A late end event must never stop a newer reading.
-let readingButton, speechTimeout
+let readingButton, speechTimeout, continuous13=null
 function audioMix(){
   if(!fxOut)return
   const v=state.sound?fxLevel()/100*(voice?.text?.length ? .12 : 1):0
@@ -127,14 +127,15 @@ function finishReading(u){
   audioMix()
 }
 function stopVoice(){
+  if(continuous13)continuous13()
   const old=voice
   if(!old)return
   finishReading(old)
   window.speechSynthesis?.cancel()
 }
-function speak(id,control=null,line=false,onFailure=null){
+function speak(id,control=null,line=false,onFailure=null,onRead=null,customRate=null){
   if(control&&readingButton===control&&voice){stopVoice();return}
-  stopVoice()
+  if(!onRead)stopVoice()
   const synth=window.speechSynthesis
   function fallback(){
     if(onFailure)return onFailure()
@@ -144,17 +145,18 @@ function speak(id,control=null,line=false,onFailure=null){
   const w=words[id]
   const target=w.en==='resume'&&w.cn.includes('简历')?'résumé':w.en
   const u=voice=new window.SpeechSynthesisUtterance(line?w.s.replace('_',target):target)
-  u.lang=state.accent?'en-US':'en-GB';u.rate=line ? .9 : .84
+  u.lang=state.accent?'en-US':'en-GB';u.rate=customRate??(line ? .9 : .84)
   const gb=synth.getVoices?.().find(v=>v.lang.toLowerCase().replace('_','-')===u.lang.toLowerCase())
   if(gb)u.voice=gb
   readingButton=control
   control?.classList.add('reading')
   control?.setAttribute('aria-pressed','true')
   audioMix()
-  u.onend=()=>finishReading(u)
+  u.onend=()=>{if(u!==voice)return;finishReading(u);onRead?.()}
   u.onerror=e=>{
     if(u!==voice)return
     finishReading(u)
+    if(onRead&&continuous13)continuous13()
     if(!['canceled','interrupted'].includes(e.error))fallback()
   }
   speechTimeout=setTimeout(()=>{if(voice===u){stopVoice();fallback()}},line?28000:10000)
