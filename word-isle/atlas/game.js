@@ -152,7 +152,8 @@ function listWords(page=0){
   $('#list').innerHTML=list.length?pager+blocks+pager+'<a class="credits" href="NOTICE.txt" target="_blank" rel="noopener">英式音标数据说明</a>':'<p class="center muted mt">'+({miss:'这里暂时没有错词。',due:'今天暂时没有待复习的词。',fav:'点单词旁边的星星就能收藏。',all:'没有找到匹配的词，试试切换到全部主题。'})[tab]+'</p>'
 }
 function review(){start(4,false,shuffle(filterWords()).slice(0,8))}
-function sentence(w){return '<span lang="en-GB">'+w.s.replace('_','<b class="highlight">'+w.en+'</b>')+'</span> '+exampleButton(w)}
+function sentence(w,inline=true){return '<span lang="en-GB">'+w.s.replace('_','<b class="highlight">'+w.en+'</b>')+'</span>'+(inline?' '+exampleButton(w):'')}
+function exampleLine(w,prefix=''){return '<div class="example-line"><b>'+prefix+w.phrase+'</b>'+exampleButton(w)+'</div><p>'+sentence(w,false)+'</p>'}
 function record(w,correct,assisted=false){
 let i=w.id,d=day(),s=state.due[i]
 state.seen[i]=true;state.days[d]=true
@@ -256,7 +257,7 @@ if(full){r.hits++;r.gain+=2}else r.wrong.add(w.id)
 r.n++;record(w,ok,r.assist);sfx(full?'yes':ok||id===-1?'page':'no')
 gamePanel(`<div class="answer mt ${full?'':'wrong'}"><div class="between"><div class="correctmark">${full?'答对了！ +2 金币':ok?'提示后答对，稍后再练':id===-1?'把这个词记下来':'再记一次'}</div>${icon(full?'star':'book',30)}</div>
 ${!ok&&id>=0?'<p>你选了 '+words[id].en+' '+phonetic(words[id])+' · '+words[id].meaning+'</p>':''}${id===-2?'<p id="guess" style="overflow-wrap:anywhere"></p>':''}
-${headword(w)}<b>${w.cn}</b><p>${w.def}</p><p><b>搭配　${w.phrase}</b></p><p>${sentence(w)}</p><p class="muted">${w.zh}</p></div>${btn(r.n===r.items.length?'查看结果':'下一题','next()','wide mt','id="next"')}`)
+${headword(w)}<b>${w.cn}</b><p>${w.def}</p>${exampleLine(w,'搭配　')}<p class="muted">${w.zh}</p></div>${btn(r.n===r.items.length?'查看结果':'下一题','next()','wide mt','id="next"')}`)
 if(full)glitter($('.correctmark'));if(id===-2)spellFeedback(r.guess,w.en)
 $('#next').focus({preventScroll:true})
 }

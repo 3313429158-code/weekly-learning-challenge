@@ -134,7 +134,7 @@ if(i===3&&!r.relax)r.remain=Math.max(0,r.remain-5000)
 let note=ok?['命中！','命中！连击 × '+r.streak,'拼对了！','获得钥匙！'][i]:(k===-1?'时间到了':i===3&&!r.relax?'答错了，扣 5 秒':'再记一次')
 let review=!ok||r.relax||i===0
 if(review){
-let html=`<div class="answer ${ok?'':'wrong'}"><b>${note} ${ok?'+2 金币':''}</b>${headword(w)}<b>${w.cn}</b><p>${sentence(w)}</p><p class="muted">${w.zh}</p></div>`
+let html=`<div class="answer ${ok?'':'wrong'}"><b>${note} ${ok?'+2 金币':''}</b>${headword(w)}<b>${w.cn}</b>${exampleLine(w)}<p class="muted">${w.zh}</p></div>`
 if(ok&&i===0){$('#report').innerHTML='<div class="hitNote">'+(r.n===2||r.n===5||r.n===8?'击败小怪！':'命中！')+' '+w.phrase+'　+2</div>';later(drawTurn,740)}
 else{
 let last=!r.hearts||r.n===r.goal||i===3&&!r.relax&&r.remain===0

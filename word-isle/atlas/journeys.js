@@ -64,7 +64,7 @@ function tourAnswer(ok,el){
     const show=good?'答对了！ +2 金币':ok?'借助提示完成，稍后再练':'再记一次'
     const action=r.n===r.items.length?'查看结果':'下一题'
     const detail=r.i===1&&!ok?'<p class="muted">请按例句原文排序，其他语序也可能成立。</p>':''
-    panel(routes[r.i][1],routes[r.i][0],`<div class="tour-hud-wrap">${tourHUD()}</div><div class="answer ${good?'':'wrong'}"><div class="between"><b>${show}</b><b>${r.streak>1?'连击 × '+r.streak:''}</b></div>${headword(w)}<b>${w.cn}</b><p>${w.phrase}</p><p>${sentence(w)}</p><p class="muted">${w.zh}</p>${detail}</div>${btn(action,'tourTurn()','wide mt','id="tour-next"')}`,1,true)
+    panel(routes[r.i][1],routes[r.i][0],`<div class="tour-hud-wrap">${tourHUD()}</div><div class="answer ${good?'':'wrong'}"><div class="between"><b>${show}</b><b>${r.streak>1?'连击 × '+r.streak:''}</b></div>${headword(w)}<b>${w.cn}</b>${exampleLine(w)}<p class="muted">${w.zh}</p>${detail}</div>${btn(action,'tourTurn()','wide mt','id="tour-next"')}`,1,true)
     $('#tour-next').focus({preventScroll:true})
   },motionOK()?460:80)
 }

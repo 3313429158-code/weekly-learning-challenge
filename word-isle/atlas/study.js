@@ -124,7 +124,7 @@ function renderCard(){
       <button class="save-word" aria-label="收藏本词" aria-pressed="${!!state.fav[w.id]}" onclick="starCard(${w.id},this)">${icon('star',28)}</button>
       <div class="focus-word"><h2 lang="${front?'zh-CN':'en-GB'}">${front?w.cn:w.en}</h2>
       ${front?'':soundButton(w)}</div>
-      ${d.revealed?`<div class="recalled"><h3>${w.cn}</h3><p lang="en-GB">${w.def}</p><div class="context"><b>${w.phrase}</b><p>${sentence(w)}</p><p class="muted">${w.zh}</p></div></div>`:
+      ${d.revealed?`<div class="recalled"><h3>${w.cn}</h3><p lang="en-GB">${w.def}</p><div class="context">${exampleLine(w)}<p class="muted">${w.zh}</p></div></div>`:
       `<button class="flip-card" onclick="revealCard()">${icon('pair',22)} 翻开答案</button>`}
     </article>
     ${d.revealed?`<div class="row self-score">${btn('再记一次','markCard(false)','soft flex')}${btn('记住了','markCard(true)','green flex')}</div>`:''}
