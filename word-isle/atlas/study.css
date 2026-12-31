@@ -124,3 +124,13 @@ dialog:has(.atlas) .modalhead {background:#eee9ff;border-color:#c8bbdf}
 @media(max-width:370px){.map-study{right:3vw;top:3%}.card-launch{padding:6px 7px 10px}.atlas-meta{font-size:12px}.atlas-name{font-size:14px}.atlas-meta>span{gap:2px}.fc-nav>span{font-size:13px}.unit-stamp span{font-size:12px}.topic-print{padding:6px}.atlas-score{display:none}}
 
 @media(max-width:450px){.scene .stage:first-of-type .label{transform:translateX(9px)}}
+
+.postcard.plus::before{aspect-ratio:1;background-image:url('more.png');background-size:300% 200%;background-position:calc(var(--col)*50%) calc(var(--row)*100%)}
+.topic-print .guide-counts{justify-content:flex-start;margin-left:5px;color:#53416a;font-size:14px;gap:7px}
+.group-pages button{flex:1;min-height:39px}
+.pager{justify-content:center;gap:10px}
+.pager select{font:inherit;color:var(--ink);font-size:14px;min-height:36px;padding:4px;border:2px solid #c1ac91;border-radius:9px;background:#fffef8}
+.pager button:disabled{opacity:.45;cursor:default}
+.credits{display:block;text-align:center;color:#685870;font-size:13px;margin:15px}
+.listword,.trail-info,.focus-word,.phrase,.context{overflow-wrap:anywhere}
+@media(max-width:410px){.pager{gap:5px}.pager select,.pager button,.group-pages button{font-size:13px;padding:5px}.trail-info p{overflow-wrap:anywhere}}

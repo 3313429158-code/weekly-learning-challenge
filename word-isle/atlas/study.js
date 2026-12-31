@@ -1,20 +1,21 @@
 'use strict'
 // One illustrated tile per theme, with the same order as the vocabulary.
 function postcard(i){
+  if(i>=20)return `<span class="postcard plus" aria-hidden="true" style="--col:${(i-20)%3};--row:${Math.floor((i-20)/3)}"></span>`
   return `<span class="postcard" aria-hidden="true" style="--col:${i%4};--row:${Math.floor(i/4)}"></span>`
 }
 const collections=[
   ['全部',topicNames.map((_,i)=>i)],
-  ['生活与自然',[0,3,4,12,13,14]],
+  ['生活与自然',[0,3,4,12,13,14,20,21,22]],
   ['社会与职场',[5,6,7,8,16,17]],
-  ['学习与科技',[1,2,9,15,18]],
+  ['学习与科技',[1,2,9,15,18,23,24]],
   ['雅思写作',[10,11,19]]
 ]
 function chapters(arc=false,filter=0){
   stopVoice()
   const total=Object.keys(state.seen).length
   panel('主题词库','map',`<div class="atlas">
-    <div class="atlas-summary"><div><b>${topicNames.length} 个主题 · ${words.length} 词</b><p>每个主题 4 组，每组 8 词、5 关。</p></div>
+    <div class="atlas-summary"><div><b>${topicNames.length} 个主题 · ${words.length} 词</b><p>共 ${studyGroups.length} 组，每组 8 词、5 关。</p></div>
     <div class="atlas-score"><span>练过</span><b>${total} <small>/ ${words.length}</small></b></div></div>
     <div class="atlas-tabs">${collections.map(([name],k)=>`<button aria-pressed="${filter===k}" onclick="chapters(${arc},${k})">${name}</button>`).join('')}</div>
     <div class="atlas-grid">${collections[filter][1].map(i=>{
@@ -26,14 +27,15 @@ function chapters(arc=false,filter=0){
         <span class="theme-meter"><i style="width:${100*n/max}%"></i></span></button>`
     }).join('')}</div></div>`,arc?1:0)
 }
-function themeGroups(t,arc=false,filter=0){
+function themeGroups(t,arc=false,filter=0,page=activeTheme()===t?Math.floor(unit().unit/5):0){
   stopVoice()
   const units=groupsFor(t), total=topicWords(t).length
   panel(topicNames[t],'map',`<div class="topic-guide">
     <div class="between guide-nav"><button class="textbtn" onclick="chapters(${arc},${filter})">全部主题</button>
     <button class="textbtn" onclick="openThemeBook(${t})">查看 ${total} 词</button></div>
-    <div class="topic-print">${postcard(t)}<div><div class="guide-total">已练 <b>${themeSeen(t)}</b> / ${total} 词</div><div class="guide-counts">${units.map(g=>`<div class="unit-stamp ${state.levels[g.id]===5?'earned':''}">${icon(state.levels[g.id]===5?'star':'chest',26)}<span>${state.levels[g.id]}/5 关</span></div>`).join('')}</div></div></div>
-    <div class="trails">${units.map(g=>{
+    <div class="topic-print">${postcard(t)}<div><div class="guide-total">已练 <b>${themeSeen(t)}</b> / ${total} 词</div><div class="guide-counts">${icon('chest',24)} 已通关 ${units.filter(g=>state.levels[g.id]===5).length} / ${units.length} 组</div></div></div>
+    <div class="atlas-tabs group-pages">${[0,1,2].map(k=>`<button aria-pressed="${page===k}" onclick="themeGroups(${t},${arc},${filter},${k})">${k*5+1}–${k*5+5} 组</button>`).join('')}</div>
+    <div class="trails">${units.slice(5*page,5*page+5).map(g=>{
       const pool=words.filter(w=>w.topic===g.id), n=pool.filter(w=>state.seen[w.id]).length
       const here=g.id===topic(),done=state.levels[g.id]===5, ongoing=!!state.decks[g.id]
       return `<div class="trail ${here?'at':''}"><span class="trail-id">${done?icon('star',24):pad(g.unit+1)}</span>

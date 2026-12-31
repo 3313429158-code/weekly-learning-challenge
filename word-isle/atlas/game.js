@@ -106,28 +106,35 @@ panel('冒险记录','coin',`<div class="grid">${[['可用金币',state.coins],[
 }
 function openDue(){book('due')}
 function openThemeBook(t,g=-1){book('all',t,g)}
-function book(t='all',theme=t==='all'?activeTheme():-1,groupId=-1){
+function book(t='all',theme=-1,groupId=-1){
   seq++;stopVoice();run=null;tab=t;query='';bookTheme=theme;bookUnit=groupId
-  panel('单词本','book',`<div class="tabs" id="filters"></div><div class="book-selects space"><label>学习主题<select id="book-theme" onchange="setBookTheme(Number(this.value))" aria-label="选择学习主题"><option value="-1">全部 ${words.length} 词</option>${topicNames.map((name,i)=>`<option value="${i}" ${bookTheme===i?'selected':''}>${name} · ${topicWords(i).length} 词</option>`).join('')}</select></label><label>学习小组<select id="book-unit" onchange="bookUnit=Number(this.value);listWords()" aria-label="选择学习小组"></select></label></div><input id="search" type="search" class="entry" placeholder="搜索当前词库的单词或中文" aria-label="搜索单词" oninput="query=this.value;listWords()"><div id="summary" class="space"></div><section id="list"></section>`,2,true)
+  panel('单词本','book',`<div class="tabs" id="filters"></div><div class="book-selects space"><label>学习主题<select id="book-theme" onchange="setBookTheme(Number(this.value))" aria-label="选择学习主题"><option value="-1">全部 ${words.length} 词</option>${topicNames.map((name,i)=>`<option value="${i}" ${bookTheme===i?'selected':''}>${name} · ${topicWords(i).length} 词</option>`).join('')}</select></label><label>学习小组<select id="book-unit" onchange="bookUnit=Number(this.value);listWords()" aria-label="选择学习小组"></select></label></div><input id="search" type="search" autocomplete="off" class="entry" placeholder="搜索英文、中文、搭配或音标" aria-label="搜索单词" oninput="query=this.value;listWords()"><div id="summary" class="space"></div><section id="list"></section>`,2,true)
   if(bookTheme===-1)$('#book-theme').value='-1'
   listWords()
 }
 function setBookTheme(t){bookTheme=t;bookUnit=-1;listWords()}
-function filterWords(pool=words){return pool.filter(w=>(bookTheme===-1||themeFor(w.topic)===bookTheme)&&(bookUnit===-1||w.topic===bookUnit)&&({all:true,miss:!!state.miss[w.id],due:state.due[w.id]?.date<=day(),fav:!!state.fav[w.id]})[tab]&&(w.en+' '+w.cn).includes(query.trim().toLowerCase()))}
-function favourite(i){state.fav[i]=!state.fav[i];save();listWords()}
-function listWords(){
+function filterWords(pool=words){return pool.filter(w=>(bookTheme===-1||themeFor(w.topic)===bookTheme)&&(bookUnit===-1||w.topic===bookUnit)&&({all:true,miss:!!state.miss[w.id],due:state.due[w.id]?.date<=day(),fav:!!state.fav[w.id]})[tab]&&(w.en+' '+w.cn+' '+w.phrase+' '+w.ipa).includes(query.trim().toLowerCase().replaceAll('/','')))}
+function favourite(i){state.fav[i]=!state.fav[i];save();listWords(bookPage)}
+let bookPage=0
+const bookOrder=topicNames.flatMap((_,i)=>groupsFor(i)).flatMap(g=>words.slice(g.id*8,g.id*8+8))
+function changePage(n){listWords(n);box.scrollTop=0}
+function listWords(page=0){
   $('#book-unit').innerHTML=bookTheme===-1?'<option value="-1">所有小组</option>':`<option value="-1">本主题全部 ${topicWords(bookTheme).length} 词</option>${groupsFor(bookTheme).map(g=>`<option value="${g.id}">${g.unit+1}. ${g.name} · 8 词</option>`).join('')}`
   $('#book-unit').disabled=bookTheme===-1;$('#book-unit').value=String(bookUnit)
   $('#filters').innerHTML=Object.entries({all:'词库',miss:'错词 '+errors().length,due:'待复习 '+due().length,fav:'收藏'}).map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="book('${k}')">${l}</button>`).join('')
-  let list=filterWords(),label=bookTheme===-1?'全部主题':bookUnit===-1?topicNames[bookTheme]:studyGroups[bookUnit].name
+  let list=filterWords(bookOrder),label=bookTheme===-1?'全部主题':bookUnit===-1?topicNames[bookTheme]:studyGroups[bookUnit].name
   $('#summary').innerHTML=`<div class="between"><span class="muted">${label} · ${list.length} 词</span>${list.length?btn('随机复习 '+Math.min(list.length,8)+' 词','review()','green'):''}</div>${tab==='due'?'<p class="muted mt">初次答对后，按 1、3、7、14、30 天的间隔复习。错词可立即重练。</p>':''}`
+  const pageSize=40,pages=Math.ceil(list.length/pageSize)
+  bookPage=Math.max(0,Math.min(page,pages-1))
+  const pager=pages<2?'':`<div class="atlas-tabs pager"><button onclick="changePage(${bookPage-1})" ${bookPage?'':'disabled'}>上一页</button><select aria-label="跳转页码" onchange="changePage(Number(this.value))">${Array.from({length:pages},(_,i)=>`<option value="${i}" ${i===bookPage?'selected':''}>第 ${i+1} / ${pages} 页</option>`).join('')}</select><button onclick="changePage(${bookPage+1})" ${bookPage+1<pages?'':'disabled'}>下一页</button></div>`
+  list=list.slice(bookPage*pageSize,bookPage*pageSize+pageSize)
   const wordArticle=w=>`<article class="listword"><div class="between">${headword(w)}<button aria-label="收藏 ${w.en}" class="miniicon" onclick="favourite(${w.id})" style="filter:${state.fav[w.id]?'none':'grayscale(1) opacity(.45)'}">${icon('star',24)}</button></div>${w.cn} ${state.miss[w.id]?'<span class="no mini">错过 '+state.miss[w.id]+' 次</span>':''}<details><summary>${w.phrase}</summary><p>${w.def}</p><p>${sentence(w)}</p><p class="muted">${w.zh}</p></details></article>`
-  const blocks=(bookTheme===-1?topicNames.flatMap((_,i)=>groupsFor(i)):groupsFor(bookTheme)).map(g=>{
+  const blocks=[...new Set(list.map(w=>studyGroups[w.topic]))].map(g=>{
     let subset=list.filter(w=>w.topic===g.id)
     if(!subset.length)return ''
     return `<section class="word-group"><div class="between group-head"><div><b>${bookTheme===-1?topicNames[g.theme]+' · ':''}${g.name}</b><p class="muted">${subset.length} 词 · 练过 ${subset.filter(w=>state.seen[w.id]).length}/${subset.length}</p></div>${tab==='all'?'<div class="row book-actions">'+btn(state.decks[g.id]?'继续背':'背词卡','openCards('+g.id+')','soft')+btn('去闯关','chooseTopic('+g.id+',false)','gold')+'</div>':''}</div>${subset.map(wordArticle).join('')}</section>`
   }).join('')
-  $('#list').innerHTML=list.length?blocks:'<p class="center muted mt">'+({miss:'这里暂时没有错词。',due:'今天暂时没有待复习的词。',fav:'点单词旁边的星星就能收藏。',all:'没有找到匹配的词，试试切换到全部主题。'})[tab]+'</p>'
+  $('#list').innerHTML=list.length?pager+blocks+pager+'<a class="credits" href="NOTICE.txt" target="_blank" rel="noopener">英式音标数据说明</a>':'<p class="center muted mt">'+({miss:'这里暂时没有错词。',due:'今天暂时没有待复习的词。',fav:'点单词旁边的星星就能收藏。',all:'没有找到匹配的词，试试切换到全部主题。'})[tab]+'</p>'
 }
 function review(){start(4,false,shuffle(filterWords()).slice(0,8))}
 function sentence(w){return w.s.replace('_','<b class="highlight">'+w.en+'</b>')}
@@ -195,7 +202,7 @@ let body='<div class="between space"><span class="tag">'+games[m][1]+'</span><sp
 if(m===1||m===7){
 let letters=shuffle([...w.en]);if(letters.join('')===w.en)letters.reverse()
 r.letters=letters;r.order=[]
-body+=`<div class="center stack"><div><div class="bigword prompt">${w.cn} ${soundButton(w,m===1)}</div><p class="muted">${m===1?'点击字母或用键盘输入，共 '+w.en.length+' 个字母':w.phrase.replace(new RegExp(w.en,'i'),'_____')}</p></div>
+body+=`<div class="center stack"><div><div class="bigword prompt">${w.cn} ${soundButton(w,m===1)}</div><p class="muted">${m===1?'点击字母或用键盘输入，共 '+w.en.length+' 个字母':w.phrase.replace(new RegExp('\\b'+w.en+'(?=s?\\b)','i'),'_____')}</p></div>
 <input id="entry" class="entry typed" ${m===1?'readonly':''} inputmode="text" placeholder="${m===1?'点击下方字母':'输入英文单词'}" aria-label="拼写答案" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
 ${m===1?'<div class="keys">'+letters.map((ch,i)=>`<button class="tile" id="key${i}" onclick="typeChar(${i})">${ch}</button>`).join('')+'</div>':''}
 <div class="between"><button class="textbtn" onclick="hint()">提示</button>${m===1?'<button class="textbtn" onclick="undo()">退一格</button>':''}<button class="textbtn" onclick="answer(-1)">看答案</button></div><p class="muted" id="hint"></p>${btn('确认拼写','submitWord()','wide')}</div>`

@@ -33,7 +33,7 @@ run={special:true,kind:i,relax,pool,items:pool.slice(0,total),n:0,goal:total,hea
 drawTurn()
 }
 function distract(w,k){return shuffle([w,...shuffle(run.pool.filter(a=>a.id!==w.id&&distinctClue(w,a))).slice(0,k-1)])}
-function gap(w){return w.phrase.replace(new RegExp(w.en,'i'),'<span class="blank">_____</span>')}
+function gap(w){return w.phrase.replace(new RegExp('\\b'+w.en+'(?=s?\\b)','i'),'<span class="blank">_____</span>')}
 function hud(r){
 let index=r.kind,heart=Array.from({length:3},(_,i)=>'<span style="opacity:'+(r.hearts>i?1:.2)+'">'+icon('heart',21)+'</span>').join('')
 return `<div class="between hud"><span class="row">${[heart,'连击 × '+r.streak,heart,icon('key',28)+' '+r.n+' / 6'][index]}</span>${index!==3?'<b>'+r.n+' / '+r.goal+'</b>':''}${index&&!r.relax?'<button class="time" aria-label="暂停挑战" onclick="restQuest()"><span id="remaining"></span> Ⅱ</button>':'<b class="tag">'+(r.relax?'不限时':names[state.buddy])+'</b>'}</div>`
