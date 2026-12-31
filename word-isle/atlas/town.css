@@ -95,3 +95,7 @@
  @keyframes sway15{50%{rotate:5deg}}
  @keyframes pop15{from{opacity:.3;translate:0 5px}}
 }
+.play13.listen14{width:auto;min-width:74px;min-height:38px;white-space:nowrap;padding:5px 9px 7px}
+.bubble15 .between b{display:flex;align-items:center;gap:6px}
+.reply15>.between,.paper12:has(.history15)>.between,#answer15>.between{flex-wrap:wrap;gap:6px}
+.reply15>.between p,.paper12:has(.history15)>.between p{flex:1;min-width:140px}

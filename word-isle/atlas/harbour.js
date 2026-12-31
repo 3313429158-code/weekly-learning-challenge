@@ -115,7 +115,7 @@ function starLine15(i,j,el,list){
  el.outerHTML=saveLine15(i,j)
 }
 function listen15(i,j,a){
- return `<button class="play13 listen14" aria-label="${a?'朗读回复':'朗读客户消息'}" onclick="speak15(trade15[${i}][4][${j}][${a}],this)">${icon('sound',18)}${a?'回复':'原声'}</button>`
+ return `<button class="play13 listen14" aria-label="${a?'朗读回复':'朗读客户消息'}" onclick="speak15(trade15[${i}][4][${j}][${a}],this)">${icon('sound',18)}${a?'听回复':'听原句'}</button>`
 }
 function reply15(i,j){
  let row=trade15[i][4][j]
