@@ -34,7 +34,7 @@ function read13(i,reset=true){
     <p class="zh13" ${!bilingual13||cover13?'hidden':''}>${w.zh}</p>
     <div class="note13" id="note13-${w.id}" hidden></div></section>`
   }).join('')
-  panel('环岛手记','book',`<div class="between"><button class="textbtn" onclick="library13()">‹ 目录</button><span class="muted">${pad(i+1)} / 15 · ${diarySummary(i)}</span><button class="textbtn" onclick="read13(${i+1})">${i<14?'下一篇 ›':'回目录 ›'}</button></div>
+  panel('环岛手记','book',`<div class="between read-nav13"><button class="textbtn" onclick="library13()">‹ 目录</button><span class="muted">${pad(i+1)} / 15 · ${diarySummary(i)}</span><button class="textbtn" onclick="read13(${i+1})">${i<14?'下一篇 ›':'回目录 ›'}</button></div>
   <div class="hero13">${diaryPicture(i)}<h2>${diaries[i][0]}</h2></div>
   <div class="tabs13 controls13"><button aria-pressed="false" id="listen13" onclick="play13(this)">▶ 连读</button><button aria-pressed="${slow13}" onclick="slow13=!slow13;read13(${i},false)">${slow13?'慢速':'常速'}</button><button aria-pressed="${bilingual13}" onclick="bilingual13=!bilingual13;cover13=false;read13(${i},false)">译文</button><button aria-pressed="${cover13}" onclick="cover13=!cover13;bilingual13=false;read13(${i},false)">遮词</button></div>
   <div class="muted explain13">${cover13?'先想一想，再点空格看答案。':'点标记的词看用法，点喇叭听单句。'}</div>

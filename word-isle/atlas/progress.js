@@ -82,7 +82,7 @@ function backupScreen(){
   panel('存档管理','book',`<div class="stack"><p>进度仅保存在当前浏览器。换设备、清理缓存前，请下载备份。存档包含学习记录、金币、房间和农场。</p>
   <div class="paper12">${profileSummary(state)}</div>${loadProblem?'<p class="no">'+loadProblem+'</p>':''}
   ${btn('下载完整存档','snapshot()','green')}
-  <label class="btn soft">选择存档文件<input type="file" accept=".json,application/json" hidden onchange="readBackup(this.files[0])"></label><div class="paper12 bridge13"><b>以前用过早期版？</b><p>160、400、480 词版另有存档。先比对，再决定是否合并。</p>${btn('检查早期版存档','classic13()','wide soft')}</div>${entries}${btn('返回今日计划','daily()')}</div>`)
+  <label class="btn soft">选择存档文件<input type="file" accept=".json,application/json" hidden onchange="readBackup(this.files[0])"></label><div class="paper12 bridge13"><b>以前用过早期版？</b><p>160、320、400、480 词版另有存档。先比对，再决定是否合并。</p>${btn('检查早期版存档','classic13()','wide soft')}</div>${entries}${btn('返回今日计划','daily()')}</div>`)
 }
 function profileSummary(d){return '练过 '+Object.values(d.seen).filter(Boolean).length+' 词 · '+d.levels.reduce((a,b)=>a+b,0)+' 关 · '+d.coins+' 金币'}
 function previewLocal(suffix){

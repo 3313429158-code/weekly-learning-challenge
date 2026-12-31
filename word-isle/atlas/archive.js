@@ -5,12 +5,17 @@ let classicSource=null
 function translateClassic(raw,primary){
   const old=JSON.parse(raw)
   const n=old.levels?.length
-  if(![20,50,60].includes(n))throw Error('unknown layout')
+  if(![20,40,50,60].includes(n))throw Error('unknown layout')
   const mixed=n===60&&('routeScore' in old||'sail' in old||'routes' in old)
-  const map=n===50?old400Map:Array.from({length:mixed?160:n*8},(_,i)=>i)
-  const core=n===50||mixed?20:n
+  const map=n===50||n===40?old400Map.slice(0,n*8):Array.from({length:mixed?160:n*8},(_,i)=>i)
+  const core=(n===40||n===50||mixed)?20:n
   for(const k of ['seen','fav','miss','due'])if(!old[k]||Object.keys(old[k]).some(x=>String(+x)!==x||!Number.isInteger(+x)||+x<0||+x>=n*8))throw Error()
-  const src=validateProfile(old),m=validateProfile(JSON.parse(JSON.stringify(primary)))
+  // Do not require retired games to use the current score schema.
+  const transferable={...defaults(),...memoryDefaults()}
+  for(const field of ['levels','seen','fav','due','miss','coins','points','days','food','unlocked','meals']){
+    if(Object.hasOwn(old,field))transferable[field]=old[field]
+  }
+  const src=validateProfile(transferable),m=validateProfile(JSON.parse(JSON.stringify(primary)))
   let changes=0
   for(let [j,id] of map.entries()){
     if(src.seen[j]&&!m.seen[id]){m.seen[id]=true;changes++}
@@ -37,11 +42,13 @@ function brief13(d){
 function classic13(){
   leaveSession();classicSource=null;inbox=null
   const back=btn('返回存档管理','backupScreen()','green')
-  let report
+  let report,groups
   try{
     let raw=localStorage.getItem(classicKey)
     if(!raw)report=`<p>这个浏览器没找到早期版的本地记录。请在当初使用的设备和浏览器里打开本页检查。微信、Safari 和 Chrome 可能各有一份记录。</p>${back}`
     else{
+      const record=JSON.parse(raw)
+      if(Array.isArray(record?.levels))groups=record.levels.length
       let {m,src,changes,core,count,n}=translateClassic(raw,state)
       report=`<b>早期版 · ${n*8} 词</b><div class="paper12">${brief13(src)}</div>
         <div class="recover13"><div><b>当前地图</b>${brief13(state)}</div><div><b>${state.classicDone?'曾经合并':'合并后预计'}</b>${brief13(state.classicDone?state:m)}</div></div>
@@ -49,7 +56,7 @@ function classic13(){
         ${state.classicDone?'<p class="shield13">这份地图存档已合并过早期记录，无需重复操作。</p>':changes?`<p class="shield13">只从当前浏览器读取，旧版原件不动。确认后会先备份当前进度，可在存档管理中撤回。</p>${btn('确认合并到当前地图','merge13()','gold')}`:'<p>没有需要补入的新进度。</p>'}${back}`
       if(changes){inbox=m;classicSource=raw}
     }
-  }catch{report='<p>无法可靠识别这份早期存档。已停止合并，两份原件都保留。</p>'+back}
+  }catch{report='<p>读到了早期记录，但'+(groups==null?'未找到完整的关卡表':![20,40,50,60].includes(groups)?'暂未收录这份 '+groups+' 组词表':'这份 '+groups+' 组记录中有字段未通过检查')+'。已停止合并，两份原件都保留。</p>'+back}
   panel('检查早期版存档','book','<div class="stack">'+report+'</div>',2)
 }
 function merge13(){

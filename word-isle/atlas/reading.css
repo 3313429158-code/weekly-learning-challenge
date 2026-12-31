@@ -49,3 +49,8 @@
  .hero13{height:105px}.hero13 h2{font-size:21px}.foot13{gap:6px}.foot13 .btn{font-size:14px;padding:10px}
  .bridge13 .btn{white-space:normal}
 }
+.read-nav13{gap:6px;line-height:1.4}
+.read-nav13 .textbtn{flex:none;white-space:nowrap;padding:6px 4px}
+.read-nav13 .muted{text-align:center}
+@media(max-width:580px){.read-nav13 .muted{font-size:13px}.read-nav13 .textbtn{font-size:14px}.read-nav13{margin-bottom:7px}}
+@media(max-width:355px){.read-nav13 .muted{max-width:120px}}
