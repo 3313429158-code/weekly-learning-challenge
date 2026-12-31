@@ -204,7 +204,7 @@ function daily(){
     <div class="choose12">${[20,40,60,100].map(g=>`<button aria-pressed="${state.goal===g}" onclick="state.goal=${g};save();daily()">${g} 词</button>`).join('')}</div></div>
     <div class="grid">${btn(left?'学新词 · '+Math.min(left,8):'新词已完成',"practicePlan('new')",'',left?'':'disabled')}${btn('到期复习 · '+pool.length,"practicePlan('due')",'green',pool.length?'':'disabled')}</div>
     <p class="muted">从「${themeName()}」当前组起学。到期词中有 ${forgotten} 个错词。答错当天重练，按正确率和用时调整复习间隔。</p>
-    ${drillLink13()}${readingLink()}
+    ${drillLink13()}${invite14()}${readingLink()}
     ${num>=state.goal||state.gifts[day()]?btn(state.gifts[day()]?'重读今日猫咪来信':'拆开猫咪来信 · 领取小鱼','readLetter()','gold'):''}
     <div class="paper12"><div class="between"><b>今日报告</b><span>独立答对 ${log.ok}/${log.total}</span></div>
     <p>复习 ${log.reviews.length} 词 · 平均作答 ${log.total?(log.time/log.total/1000).toFixed(1)+' 秒':'—'}</p>

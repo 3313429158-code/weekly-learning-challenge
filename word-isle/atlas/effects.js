@@ -34,6 +34,7 @@ function sfx(name){
     src.buffer=b;f.type='bandpass';f.frequency.value=freq;src.connect(f);f.connect(fxOut)
     src.start(a.currentTime+lag/1000)
   }
+  if(name==='stamp'){rustle(.11,860,.19);tone(166,49,139,.21,8,'triangle');tone(1460,1600,199,.063,128)}
   if(name==='tick'){tone(515,320,63,.085);rustle(.037,1280,.09)}
   if(name==='flip'){rustle(.095,1450,.16);tone(265,460,74,.081,24)}
   if(name==='match'){tone(525,1090,104,.13);tone(1370,1360,212,.078,68)}
@@ -133,7 +134,7 @@ function stopVoice(){
   finishReading(old)
   window.speechSynthesis?.cancel()
 }
-function speak(id,control=null,line=false,onFailure=null,onRead=null,customRate=null){
+function speak(id,control=null,line=false,onFailure=null,onRead=null,customRate=null,customLine=null){
   if(control&&readingButton===control&&voice){stopVoice();return}
   if(!onRead)stopVoice()
   const synth=window.speechSynthesis
@@ -144,7 +145,7 @@ function speak(id,control=null,line=false,onFailure=null,onRead=null,customRate=
   if(!synth||!window.SpeechSynthesisUtterance)return fallback()
   const w=words[id]
   const target=w.en==='resume'&&w.cn.includes('简历')?'résumé':w.en
-  const u=voice=new window.SpeechSynthesisUtterance(line?w.s.replace('_',target):target)
+  const u=voice=new window.SpeechSynthesisUtterance(customLine??(line?w.s.replace('_',target):target))
   u.lang=state.accent?'en-US':'en-GB';u.rate=customRate??(line ? .9 : .84)
   const gb=synth.getVoices?.().find(v=>v.lang.toLowerCase().replace('_','-')===u.lang.toLowerCase())
   if(gb)u.voice=gb

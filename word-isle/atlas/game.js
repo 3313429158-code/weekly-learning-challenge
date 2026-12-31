@@ -45,12 +45,12 @@ function toggleIPA(button){
   save()
 }
 const scarves=[['莓果红','#ff6351','#ad4d32',0],['薄荷绿','#64efbb','#25785e',25],['晴空蓝','#68ceff','#305ab4',60],['葡萄紫','#cf96ff','#71479e',120],['星芒金','#ffef53','#ed8118',200]]
-function cat(size,index=state.scarf,id=state.buddy){
+function cat(size,index=state.scarf,id=state.buddy,hat=worn14(id)){
 let [,front,side]=scarves[index]
 let kitty=icon('cat',size)
 if(id===1)kitty=kitty.replaceAll('#392934','#1e1f32').replaceAll('#fffdf0','#70718a').replaceAll('#ffe1ad','#565471').replaceAll('#ffb842','#4b475c').replaceAll('#ec7832','#383349')
 if(id===2)kitty=kitty.replaceAll('#ffb842','#ffe9bf').replaceAll('#ec7832','#ebbc91').replaceAll('#ffe1ad','#fff1d3')
-return kitty.replaceAll('#ff6351',front).replaceAll('#ad4d32',side)
+return hat14(kitty.replaceAll('#ff6351',front).replaceAll('#ad4d32',side),hat)
 }
 function dress(i){
 let price=scarves[i][3]
