@@ -14,7 +14,7 @@ panel('我的小猫','heart',`<div class="petScene">${fed?'<i class="fish-start"
 <div class="row"><span class="muted">亲密度</span><div class="progressbar"><i style="width:${(n%3)*100/3}%"></i></div><b>${n%3} / 3</b></div>
 <p class="center muted space" role="status">${fed?n%3===0?names[b]+' 升到 Lv.'+lvl+' 了！':lines[n%3]:'再答对 '+(5-state.points%5)+' 次获得一条小鱼。喂食 3 次升一级。'}</p>
 <div class="row">${btn('喂一条鱼','feed()','flex',state.food?'':'disabled')}${btn('换围巾','records()','soft flex')}</div>
-<h3 class="shelf">一起出发</h3><div class="cats">${names.map((name,i)=>`<button class="tile ${b===i?'selected':''}" onclick="companion(${i})">${cat(46,state.scarf,i)}<b>${name}</b><span class="muted">Lv.${1+Math.floor(state.meals[i]/3)}${b===i?' · 同行':''}</span></button>`).join('')}</div>`)
+<button class="textbtn mt" onclick="cottage()">回猫咪小屋</button><h3 class="shelf">一起出发</h3><div class="cats">${names.map((name,i)=>`<button class="tile ${b===i?'selected':''}" onclick="companion(${i})">${cat(46,state.scarf,i)}<b>${name}</b><span class="muted">Lv.${1+Math.floor(state.meals[i]/3)}${b===i?' · 同行':''}</span></button>`).join('')}</div>`)
 }
 function companion(id){if(state.buddy===id)return;sfx('heart');state.buddy=id;save();draw();petRoom()}
 function feed(){if(state.food<1)return;state.food--;state.meals[state.buddy]++;save();draw();petRoom(true);feedAnimation(state.meals[state.buddy]%3===0)}
@@ -42,7 +42,7 @@ function drawTurn(){
 let r=run
 if(!r?.special||r.finished)return
 if(r.hearts<=0||r.n>=r.goal||(!r.relax&&r.kind===3&&r.remain<=0))return endQuest()
-r.busy=false;r.paused=false;r.active=false
+startWatch();r.busy=false;r.paused=false;r.active=false
 let i=r.kind,[ic,name]=specials[i],w=r.w=r.items[r.n],body='',timed=i>0&&!r.relax
 r.options=distract(w,4)
 let picks=()=>'<div class="grid">'+r.options.map((v,k)=>`<button class="tile option" onclick="judge(${k})"><small>${k+1}</small>${wordFace(v)}</button>`).join('')+'</div>'
@@ -89,7 +89,7 @@ if(!r?.special||!r.active||r.busy||r.paused||r.finished)return
 r.paused=true;stopVoice();box.classList.add("paused-game")
 let pause=document.createElement('div');pause.className='pause';pause.innerHTML=icon('cat',60)+'<h2>已暂停</h2>'+btn('继续冒险','resumeQuest()','')+btn('回游戏厅','playroom(1)');box.append(pause);pause.querySelector('button').focus()
 }
-function resumeQuest(){let r=run;if(!r?.paused)return;$('.pause').remove();box.classList.remove('paused-game');r.paused=false;r.last=performance.now()}
+function resumeQuest(){let r=run;if(!r?.paused)return;$('.pause').remove();box.classList.remove('paused-game');r.paused=false;r.last=performance.now();startWatch()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)restQuest()})
 function escapeWord(){
 let v=$('#codeword').value.trim().toLowerCase(),word=run.w.en

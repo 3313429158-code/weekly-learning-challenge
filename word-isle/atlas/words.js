@@ -1,4 +1,4 @@
-const topicNames='自然与环境 教育与学习 科技与创新 城市与交通 健康与生活 工作与就业 经济与消费 文化与媒体 社会与政策 科学与研究 图表与趋势 观点与论证 农业与食品 旅游与住宿 人口与家庭 太空与探索 法律与社会 国际贸易 心理与行为 学术表达 山川与动物 日常与家居 运动与休闲 材料与工程 语言与沟通'.split(' ')
+const topicNames='自然与环境 教育与学习 科技与创新 城市与交通 健康与生活 工作与就业 经济与消费 文化与媒体 社会与政策 科学与研究 图表与趋势 观点与论证 农业与食品 旅游与住宿 人口与家庭 太空与探索 法律与社会 国际贸易 心理与行为 学术表达 山川与动物 日常与家居 运动与休闲 材料与工程 语言与沟通 专八雅思进阶'.split(' ')
 const words=`habitat|ˈhæbɪtæt|n. 栖息地|the natural home of a species|natural habitat|The wetland provides a vital _ for migrating birds.|这片湿地为候鸟提供了重要的栖息地。
 conserve|kənˈsɜːv|v. 节约，保护|protect or use carefully|conserve water|Fixing leaking taps can help households _ water.|修好漏水的龙头能帮助家庭节水。
 emissions|ɪˈmɪʃənz|n. 排放物|gases released into the air|carbon emissions|Electric buses can reduce carbon _ from traffic.|电动公交车可以减少交通碳排放。
@@ -663,26 +663,26 @@ toxic|ˈtɒksɪk|adj. 有毒的|poisonous|toxic waste|We spoke about the effects
 waste|weɪst|n. 废物|rubbish|toxic waste|We learned how to cope with toxic _.|我们学会了如何应对有毒的废物。
 acid|ˈæsɪd|adj. 酸性的|low in ph|acid rainwater|The team tested the soil after exposure to _ rainwater.|研究小组检测了接触过酸性雨水的土壤。
 rainwater|ˈreɪnˌwɔːtə|n. 雨水|collected rain|acid rainwater|Some plants are sensitive to acid _.|有些植物对酸性雨水很敏感。
-dense|dens|adj. 茂密的|thick|dense forest|They took us to see a _ forest.|他们带我们去看了茂密的森林。
-forest|ˈfɒrɪst|n. 森林|woodland|dense forest|The road leads to a dense _.|这条路通往茂密的森林。
+dense|dens|adj. 茂密的|thick|dense forest|The tour ended at a _ forest.|这趟参观的终点是茂密的森林。
+forest|ˈfɒrɪst|n. 森林|woodland|dense forest|Turn left when you reach the dense _.|到了茂密的森林就左转。
 rich|rɪtʃ|adj. 肥沃的|fertile|rich soil|The gardener told us about the effects of _ soil.|园丁告诉我们肥沃的土壤会带来哪些影响。
 soil|sɔɪl|n. 土壤|earth|rich soil|Our field notes mention rich _.|我们的野外笔记中提到了肥沃的土壤。
-tree|triː|n. 树|woody plant|tree trunk|Can you find a _ trunk in this picture?|你能在这张图里找到树干吗？
-trunk|trʌŋk|n. 树干|main stem|tree trunk|The first photo shows a tree _.|第一张照片展示了树干。
+tree|triː|n. 树|woody plant|tree trunk|Her sketch features a _ trunk in the centre.|她的速写中央画着树干。
+trunk|trʌŋk|n. 树干|main stem|tree trunk|The artist chose a tree _ for the foreground.|画家选了树干作为前景。
 fallen|ˈfɔːlən|adj. 落下的|dropped|fallen leaves|Our field notes mention _ leaves.|我们的野外笔记中提到了落下的树叶。
 leaves|liːvz|n. 树叶|plant foliage|fallen leaves|The gardener told us about the effects of fallen _.|园丁告诉我们落下的树叶会带来哪些影响。
-shallow|ˈʃæləʊ|adj. 浅的|not deep|shallow lake|I drew a _ lake in my notebook.|我在笔记本上画了浅的湖泊。
-lake|leɪk|n. 湖泊|inland water|shallow lake|She pointed out a shallow _ to the children.|她指着浅的湖泊给孩子们看。
-narrow|ˈnærəʊ|adj. 狭窄的|not wide|narrow stream|Can you find a _ stream in this picture?|你能在这张图里找到狭窄的小溪吗？
-stream|striːm|n. 小溪|small river|narrow stream|We spotted a narrow _ just before sunset.|日落前我们发现了狭窄的小溪。
-river|ˈrɪvə|n. 河流|watercourse|river bank|The first photo shows a _ bank.|第一张照片展示了河岸。
+shallow|ˈʃæləʊ|adj. 浅的|not deep|shallow lake|I chose to sketch a _ lake for my art project.|我决定为美术作业画一幅浅的湖泊的速写。
+lake|leɪk|n. 湖泊|inland water|shallow lake|A child was the first to notice the shallow _.|一个孩子最先注意到了浅的湖泊。
+narrow|ˈnærəʊ|adj. 狭窄的|not wide|narrow stream|Look closely and you’ll see a _ stream behind the trees.|仔细看就能看到树后的狭窄的小溪。
+stream|striːm|n. 小溪|small river|narrow stream|Through the binoculars I could just make out a narrow _.|借助望远镜，我勉强能辨认出狭窄的小溪。
+river|ˈrɪvə|n. 河流|watercourse|river bank|In the corner of the photograph, you can see a _ bank.|照片一角可以看到河岸。
 bank|bæŋk|n. 河岸|land along the side of a river|river bank|We sat on the river _ and watched the boats go by.|我们坐在河岸边，看船从眼前驶过。
-steep|stiːp|adj. 陡峭的|sharply sloping|steep slope|I drew a _ slope in my notebook.|我在笔记本上画了陡峭的斜坡。
-slope|sləʊp|n. 斜坡|incline|steep slope|In the distance we saw a steep _.|我们看见远处有陡峭的斜坡。
+steep|stiːp|adj. 陡峭的|sharply sloping|steep slope|The stamp features a _ slope in pale blue.|邮票上印着淡蓝色的陡峭的斜坡图案。
+slope|sləʊp|n. 斜坡|incline|steep slope|From the ridge, we could see a steep _ below.|从山脊上能看见下方的陡峭的斜坡。
 coral|ˈkɒrəl|n. 珊瑚|reef organism|coral reef|We saw colourful fish near a _ reef.|我们在珊瑚礁附近看到了五颜六色的鱼。
 reef|riːf|n. 礁|underwater ridge|coral reef|The island is surrounded by a coral _.|小岛周围环绕着珊瑚礁。
 rocky|ˈrɒki|adj. 多岩石的|stony|rocky shore|The first photo shows a _ shore.|第一张照片展示了多岩石的岸边。
-shore|ʃɔː|n. 岸边|waterside|rocky shore|In the distance we saw a rocky _.|我们看见远处有多岩石的岸边。
+shore|ʃɔː|n. 岸边|waterside|rocky shore|We spotted a rocky _ as the mist cleared.|薄雾散去时，我们看到了多岩石的岸边。
 marine|məˈriːn|adj. 海洋的|of the sea|marine mammal|The ranger told us about the _ mammal.|护林员给我们讲了海洋哺乳动物的情况。
 mammal|ˈmæməl|n. 哺乳动物|milk feeding animal|marine mammal|The documentary explains how the marine _ affects local communities.|纪录片解释了海洋哺乳动物如何影响当地社区。
 ocean|ˈəʊʃən|n. 海洋|sea|ocean current|Last night we watched a short film about the _ current.|昨晚我们看了一部关于洋流的短片。
@@ -728,27 +728,27 @@ foam|fəʊm|n. 泡沫材料|bubbly material|replace foam containers|Our firm dec
 treat|triːt|v. 处理|process|treat sewage|Local leaders decided to _ sewage.|当地领导人决定处理污水。
 sewage|ˈsjuːɪdʒ|n. 污水|wastewater|treat sewage|The government wanted to treat _.|政府想要处理污水。
 spacious|ˈspeɪʃəs|adj. 宽敞的|roomy|spacious classroom|The map shows a _ classroom by the river.|地图上显示河边有宽敞的教室。
-classroom|ˈklɑːsruːm|n. 教室|teaching room|spacious classroom|The road leads to a spacious _.|这条路通往宽敞的教室。
-quiet|ˈkwaɪət|adj. 安静的|silent|quiet library|My friend lives close to a _ library.|我朋友住在安静的图书馆附近。
+classroom|ˈklɑːsruːm|n. 教室|teaching room|spacious classroom|The old map marks the site of a spacious _.|旧地图标出了宽敞的教室的位置。
+quiet|ˈkwaɪət|adj. 安静的|silent|quiet library|The flat is opposite a _ library.|公寓对面有一处安静的图书馆。
 library|ˈlaɪbrəri|n. 图书馆|book collection building|quiet library|The map shows a quiet _ by the river.|地图上显示河边有安静的图书馆。
-science|ˈsaɪəns|n. 科学|study of nature|science laboratory|My friend lives close to a _ laboratory.|我朋友住在科学实验室附近。
+science|ˈsaɪəns|n. 科学|study of nature|science laboratory|Is there a _ laboratory within walking distance?|附近有能步行到达的科学实验室吗？
 laboratory|ləˈbɒrətəri|n. 实验室|research room|science laboratory|The road leads to a science _.|这条路通往科学实验室。
 student|ˈstjuːdənt|n. 学生|learner|student dormitory|The first stop was a _ dormitory.|第一站是学生宿舍。
-dormitory|ˈdɔːmɪtəri|n. 宿舍|sleeping quarters|student dormitory|We met near a student _.|我们在学生宿舍附近碰面。
-primary|ˈpraɪməri|adj. 初级的|first|primary school|I took a photo of a _ school.|我拍了一张小学的照片。
-school|skuːl|n. 学校|place of education|primary school|My friend lives close to a primary _.|我朋友住在小学附近。
+dormitory|ˈdɔːmɪtəri|n. 宿舍|sleeping quarters|student dormitory|The bus stop is next to a student _.|公交站旁边有学生宿舍。
+primary|ˈpraɪməri|adj. 初级的|first|primary school|A _ school stood across the street from our hotel.|酒店街对面有一处小学。
+school|skuːl|n. 学校|place of education|primary school|You’ll find a primary _ just around the corner.|拐过街角就能看到小学。
 technical|ˈteknɪkəl|adj. 技术的|specialised|technical college|My friend lives close to a _ college.|我朋友住在技术学院附近。
-college|ˈkɒlɪdʒ|n. 学院|educational institution|technical college|They took us to see a technical _.|他们带我们去看了技术学院。
-private|ˈpraɪvɪt|adj. 私立的|not state owned|private university|We walked past a _ university on our way home.|回家时我们经过了私立的大学。
-university|ˌjuːnɪˈvɜːsɪti|n. 大学|degree granting institution|private university|The road leads to a private _.|这条路通往私立的大学。
+college|ˈkɒlɪdʒ|n. 学院|educational institution|technical college|Our route took us past a technical _.|我们一路经过了技术学院。
+private|ˈpraɪvɪt|adj. 私立的|not state owned|private university|On the way to work I pass a _ university.|上班路上我会经过私立的大学。
+university|ˌjuːnɪˈvɜːsɪti|n. 大学|degree granting institution|private university|Turn left when you reach the private _.|到了私立的大学就左转。
 local|ˈləʊkəl|adj. 当地的|nearby|local kindergarten|They took us to see a _ kindergarten.|他们带我们去看了当地的幼儿园。
-kindergarten|ˈkɪndəˌɡɑːtən|n. 幼儿园|preschool|local kindergarten|The road leads to a local _.|这条路通往当地的幼儿园。
+kindergarten|ˈkɪndəˌɡɑːtən|n. 幼儿园|preschool|local kindergarten|The old map marks the site of a local _.|旧地图标出了当地的幼儿园的位置。
 experienced|ɪkˈspɪərɪənst|adj. 有经验的|skilled|experienced teacher|They interviewed an _ teacher for the film.|他们为这部电影采访了一位有经验的教师。
 teacher|ˈtiːtʃə|n. 教师|educator|experienced teacher|I met an experienced _ on the train.|我在火车上认识了一位有经验的教师。
-senior|ˈsiːnɪə|adj. 资深的|high ranking|senior lecturer|We heard the story from a _ lecturer.|我们从一位资深的讲师那里听到了这个故事。
-lecturer|ˈlektʃərə|n. 讲师|university teacher|senior lecturer|They interviewed a senior _ for the film.|他们为这部电影采访了一位资深的讲师。
+senior|ˈsiːnɪə|adj. 资深的|high ranking|senior lecturer|We got a written reply from a _ lecturer.|我们收到了一位资深的讲师的书面回复。
+lecturer|ˈlektʃərə|n. 讲师|university teacher|senior lecturer|A podcast host invited a senior _ to tell her story.|播客主持人邀请一位资深的讲师讲述她的故事。
 class|klɑːs|n. 班级|group of pupils|class tutor|She spent an hour talking to a _ tutor.|她和一位班级导师聊了一个小时。
-tutor|ˈtjuːtə|n. 导师|personal instructor|class tutor|They interviewed a class _ for the film.|他们为这部电影采访了一位班级导师。
+tutor|ˈtjuːtə|n. 导师|personal instructor|class tutor|The first person to speak was a class _ from Leeds.|第一个发言的是来自利兹的一位班级导师。
 visiting|ˈvɪzɪtɪŋ|adj. 来访的|on a visit|visiting professor|I sat next to a _ professor at lunch.|午饭时我坐在一位来访的教授旁边。
 professor|prəˈfesə|n. 教授|senior academic|visiting professor|They interviewed a visiting _ for the film.|他们为这部电影采访了一位来访的教授。
 ask|ɑːsk|v. 提出|put forward|ask a question|The students managed to _ a question.|学生们成功地提出问题。
@@ -756,7 +756,7 @@ question|ˈkwestʃən|n. 问题|query|ask a question|The new student decided to 
 discuss|dɪˈskʌs|v. 讨论|talk about|discuss a topic|The students needed to _ a topic.|学生们需要讨论话题。
 topic|ˈtɒpɪk|n. 话题|subject|discuss a topic|The students made time to discuss a _.|学生们抽出时间讨论话题。
 share|ʃeə|v. 分享|exchange|share an idea|My classmates managed to _ an idea.|我的同学们成功地分享想法。
-idea|aɪˈdɪə|n. 想法|thought|share an idea|I watched her share an _.|我看着她分享想法。
+idea|aɪˈdɪə|n. 想法|thought|share an idea|I watched a volunteer share an _ during the demonstration.|演示时，我看着一名志愿者分享想法。
 deliver|dɪˈlɪvə|v. 发表|give|deliver a presentation|The new student decided to _ a presentation.|新同学决定发表报告。
 presentation|ˌprezənˈteɪʃən|n. 报告|formal talk|deliver a presentation|The class were ready to deliver a _.|全班同学准备好发表报告了。
 revise|rɪˈvaɪz|v. 复习|review|revise a chapter|My classmates found a way to _ a chapter.|我的同学们找到了办法来复习章节。
@@ -764,34 +764,34 @@ chapter|ˈtʃæptə|n. 章节|book section|revise a chapter|My classmates made t
 practise|ˈpræktɪs|v. 练习|train in|practise pronunciation|The new student agreed to _ pronunciation.|新同学同意练习发音。
 pronunciation|prəˌnʌnsɪˈeɪʃən|n. 发音|way of speaking|practise pronunciation|The class planned to practise _.|全班同学计划练习发音。
 solve|sɒlv|v. 解答|work out|solve a puzzle|My classmates decided to _ a puzzle.|我的同学们决定解答谜题。
-puzzle|ˈpʌzəl|n. 谜题|brain teaser|solve a puzzle|I watched her solve a _.|我看着她解答谜题。
-check|tʃek|v. 检查|inspect|check an answer|The teacher showed us how to _ an answer.|老师给我们示范了如何检查答案。
+puzzle|ˈpʌzəl|n. 谜题|brain teaser|solve a puzzle|The audience watched her solve a _ in silence.|观众静静地看着她解答谜题。
+check|tʃek|v. 检查|inspect|check an answer|In pairs, we learnt to _ an answer.|我们两人一组学习如何检查答案。
 answer|ˈɑːnsə|n. 答案|response|check an answer|I watched her check an _.|我看着她检查答案。
 skim|skɪm|v. 略读|read quickly|skim a passage|My classmates wanted to _ a passage.|我的同学们想要略读段落。
 passage|ˈpæsɪdʒ|n. 选段|section of text|skim a passage|The new student took steps to skim a _.|新同学采取措施来略读段落。
 scan|skæn|v. 扫读|look through|scan the text|The students planned to _ the text.|学生们计划扫读文本。
 text|tekst|n. 文本|written material|scan the text|The students hoped to scan the _.|学生们希望扫读文本。
-highlight|ˈhaɪlaɪt|v. 标出|emphasise|highlight a sentence|We practised how to _ a sentence.|我们练习了如何标出句子。
+highlight|ˈhaɪlaɪt|v. 标出|emphasise|highlight a sentence|At the workshop, each student had a chance to _ a sentence.|研习班里，每个学生都有机会标出句子。
 sentence|ˈsentəns|n. 句子|grammatical unit|highlight a sentence|The new student hoped to highlight a _.|新同学希望标出句子。
 summarise|ˈsʌməraɪz|v. 概括|give the main points of|summarise a paragraph|She showed her friends how to _ a paragraph.|她给朋友们示范了怎样概括段落。
 paragraph|ˈpærəɡrɑːf|n. 段落|block of text|summarise a paragraph|The class had to summarise a _.|全班同学不得不概括段落。
 draft|drɑːft|v. 起草|prepare a first version of|draft an essay|The students took steps to _ an essay.|学生们采取措施来起草文章。
 essay|ˈeseɪ|n. 文章|short composition|draft an essay|The students needed to draft an _.|学生们需要起草文章。
-edit|ˈedɪt|v. 编辑|revise|edit a report|I watched her _ a report.|我看着她编辑报告。
+edit|ˈedɪt|v. 编辑|revise|edit a report|I watched a volunteer _ a report during the demonstration.|演示时，我看着一名志愿者编辑报告。
 report|rɪˈpɔːt|n. 报告|written account|edit a report|The students managed to edit a _.|学生们成功地编辑报告。
 correct|kəˈrekt|v. 纠正|put right|correct a mistake|The class planned to _ a mistake.|全班同学计划纠正错误。
 mistake|mɪˈsteɪk|n. 错误|error|correct a mistake|The students managed to correct a _.|学生们成功地纠正错误。
 add|æd|v. 添加|include|add a reference|The class hoped to _ a reference.|全班同学希望添加参考文献。
 reference|ˈrefərəns|n. 参考文献|cited source|add a reference|My classmates managed to add a _.|我的同学们成功地添加参考文献。
-sit|sɪt|v. 参加|take|sit an exam|We practised how to _ an exam.|我们练习了如何参加考试。
-exam|ɪɡˈzæm|n. 考试|test|sit an exam|The teacher showed us how to sit an _.|老师给我们示范了如何参加考试。
+sit|sɪt|v. 参加|take|sit an exam|I have to _ an exam before I can apply for the course.|我得先参加考试才能申请这门课。
+exam|ɪɡˈzæm|n. 考试|test|sit an exam|Our first task was to sit an _ without any help.|第一项任务是独立参加考试。
 improve|ɪmˈpruːv|v. 提高|make better|improve a grade|My classmates managed to _ a grade.|我的同学们成功地提高成绩。
 grade|ɡreɪd|n. 成绩|mark|improve a grade|The class found a way to improve a _.|全班同学找到了办法来提高成绩。
 earn|ɜːn|v. 获得|gain|earn a certificate|The class managed to _ a certificate.|全班同学成功地获得证书。
 certificate|səˈtɪfɪkət|n. 证书|official document|earn a certificate|The new student needed to earn a _.|新同学需要获得证书。
-complete|kəmˈpliːt|v. 完成|finish|complete a course|It took me a while to learn how to _ a course.|我花了一段时间才学会如何完成课程。
+complete|kəmˈpliːt|v. 完成|finish|complete a course|I had to _ a course on my own for the first time.|这是我第一次得独自完成课程。
 course|kɔːs|n. 课程|series of lessons|complete a course|The class found a way to complete a _.|全班同学找到了办法来完成课程。
-apply|əˈplaɪ|v. 申请|make a request|apply for a grant|It took me a while to learn how to _ for a grant.|我花了一段时间才学会如何申请助学金。
+apply|əˈplaɪ|v. 申请|make a request|apply for a grant|The hardest part was learning how to _ for a grant.|最难的是学会如何申请助学金。
 grant|ɡrɑːnt|n. 助学金|financial award|apply for a grant|The class were ready to apply for a _.|全班同学准备好申请助学金了。
 pay|peɪ|v. 支付|give money for|pay a fee|Do I need to _ a fee to join the club?|加入俱乐部需要支付费用吗？
 fee|fiː|n. 费用|charge|pay a fee|Students under eighteen do not need to pay a _.|未满十八岁的学生无须支付费用。
@@ -806,13 +806,13 @@ knowledge|ˈnɒlɪdʒ|n. 知识|understanding|gain knowledge|We practised how to
 strengthen|ˈstreŋθən|v. 增强|reinforce|strengthen a skill|Regular practice can _ a skill you already have.|经常练习可以巩固已经掌握的技能。
 skill|skɪl|n. 技能|ability|strengthen a skill|The new student needed to strengthen a _.|新同学需要增强技能。
 build|bɪld|v. 建立|create|build independence|It took me a while to learn how to _ independence.|我花了一段时间才学会如何培养独立性。
-independence|ˌɪndɪˈpendəns|n. 独立性|self reliance|build independence|The teacher showed us how to build _.|老师给我们示范了如何培养独立性。
-lifelong|ˈlaɪflɒŋ|adj. 终身的|lasting a lifetime|lifelong learning|What can we do to encourage _ learning?|我们可以做些什么来促进终身学习呢？
-learning|ˈlɜːnɪŋ|n. 学习|study|lifelong learning|He believes in the value of lifelong _.|他相信终身学习很有价值。
+independence|ˌɪndɪˈpendəns|n. 独立性|self reliance|build independence|The instructor paused the video to explain how to build _.|老师暂停视频，讲解如何培养独立性。
+lifelong|ˈlaɪflɒŋ|adj. 终身的|lasting a lifetime|lifelong learning|A small grant could help schools promote _ learning.|一笔小额资助就能帮学校推动终身学习。
+learning|ˈlɜːnɪŋ|n. 学习|study|lifelong learning|Our new programme places more emphasis on lifelong _.|我们的新方案更重视终身学习。
 practical|ˈpræktɪkəl|adj. 实践的|hands on|practical experience|Our programme focuses on _ experience.|我们的项目重视实践经验。
-experience|ɪkˈspɪərɪəns|n. 经验|firsthand knowledge|practical experience|We talked about the benefits of practical _.|我们谈到了实践经验的好处。
-individual|ˌɪndɪˈvɪdʒʊəl|adj. 个人的|personal|individual guidance|What can we do to encourage _ guidance?|我们可以做些什么来促进个人的指导呢？
-guidance|ˈɡaɪdəns|n. 指导|advice|individual guidance|He believes in the value of individual _.|他相信个人的指导很有价值。
+experience|ɪkˈspɪərɪəns|n. 经验|firsthand knowledge|practical experience|Few people question the importance of practical _.|很少有人质疑实践经验的重要性。
+individual|ˌɪndɪˈvɪdʒʊəl|adj. 个人的|personal|individual guidance|Parents asked how the course would encourage _ guidance.|家长询问课程将如何促进个人的指导。
+guidance|ˈɡaɪdəns|n. 指导|advice|individual guidance|The first round of funding will support individual _.|第一轮资金将支持个人的指导。
 critical|ˈkrɪtɪkəl|adj. 批判性的|analytical|critical thinking|Our programme focuses on _ thinking.|我们的项目重视批判性思维。
 thinking|ˈθɪŋkɪŋ|n. 思考|mental activity|critical thinking|What can we do to encourage critical _?|我们可以做些什么来促进批判性思维呢？
 wireless|ˈwaɪələs|adj. 无线的|without cables|wireless keyboard|He ordered a _ keyboard online.|他在网上订购了无线的键盘。
@@ -839,19 +839,19 @@ graphics|ˈɡræfɪks|n. 图形|visual images|graphics card|He ordered a _ card 
 card|kɑːd|n. 卡|circuit board|graphics card|I need a graphics _ for my project.|我的项目需要用到显卡。
 power|ˈpaʊə|n. 电力|electricity|power cable|We found a _ cable in the store.|我们在店里找到了电力线缆。
 cable|ˈkeɪbəl|n. 线缆|insulated wire|power cable|He ordered a power _ online.|他在网上订购了电力线缆。
-install|ɪnˈstɔːl|v. 安装|set up|install an application|Can you show me how to _ an application?|你能教我怎么安装应用程序吗？
+install|ɪnˈstɔːl|v. 安装|set up|install an application|My daughter asked me how to _ an application.|女儿问我怎样安装应用程序。
 application|ˌæplɪˈkeɪʃən|n. 应用程序|software program|install an application|You should know how to install an _.|你应该知道如何安装应用程序。
 download|ˈdaʊnləʊd|v. 下载|save from the internet|download a file|You should know how to _ a file.|你应该知道如何下载文件。
-file|faɪl|n. 文件|digital document|download a file|Please remember to download a _.|请记得下载文件。
-upload|ˌʌpˈləʊd|v. 上传|send online|upload a photo|You can learn to _ a photo with practice.|通过练习你能学会上传照片。
-photo|ˈfəʊtəʊ|n. 照片|picture|upload a photo|You may need to upload a _.|你可能需要上传照片。
-delete|dɪˈliːt|v. 删除|erase|delete a folder|How do you _ a folder?|你是怎么删除文件夹的呢？
-folder|ˈfəʊldə|n. 文件夹|directory|delete a folder|You may need to delete a _.|你可能需要删除文件夹。
-open|ˈəʊpən|v. 打开|start|open a browser|When do you need to _ a browser?|什么时候需要打开浏览器呢？
+file|faɪl|n. 文件|digital document|download a file|Before you download a _, check the instructions.|下载文件之前先查看说明。
+upload|ˌʌpˈləʊd|v. 上传|send online|upload a photo|This short tutorial explains how to _ a photo step by step.|这段简短的教程分步讲解了如何上传照片。
+photo|ˈfəʊtəʊ|n. 照片|picture|upload a photo|Please ask for help if you need to upload a _.|需要上传照片时请找人帮忙。
+delete|dɪˈliːt|v. 删除|erase|delete a folder|What is the easiest way to _ a folder?|怎样删除文件夹最简单？
+folder|ˈfəʊldə|n. 文件夹|directory|delete a folder|We set aside a little time to delete a _.|我们留了点时间来删除文件夹。
+open|ˈəʊpən|v. 打开|start|open a browser|Is this the right time to _ a browser?|现在适合打开浏览器吗？
 browser|ˈbraʊzə|n. 浏览器|web program|open a browser|Do you know how to open a _?|你知道怎样打开浏览器吗？
-click|klɪk|v. 点击|press|click a link|You can learn to _ a link with practice.|通过练习你能学会点击链接。
-link|lɪŋk|n. 链接|web connection|click a link|How do you click a _?|你是怎么点击链接的呢？
-refresh|rɪˈfreʃ|v. 刷新|reload|refresh the page|When do you need to _ the page?|什么时候需要刷新页面呢？
+click|klɪk|v. 点击|press|click a link|Never _ a link just because an email looks official.|别因为邮件看起来正规就点击链接。
+link|lɪŋk|n. 链接|web connection|click a link|The second video shows how to click a _.|第二段视频展示了怎样点击链接。
+refresh|rɪˈfreʃ|v. 刷新|reload|refresh the page|It helps to know when to _ the page.|知道何时该刷新页面很有用。
 page|peɪdʒ|n. 页面|web document|refresh the page|It only takes a moment to refresh the _.|只要一会儿就能刷新页面。
 enter|ˈentə|v. 输入|type in|enter a password|The guide shows you how to _ a password.|这份指南会教你如何输入密码。
 password|ˈpɑːswəːd|n. 密码|secret code|enter a password|You should know how to enter a _.|你应该知道如何输入密码。
@@ -859,30 +859,30 @@ send|send|v. 发送|transmit|send an attachment|When do you need to _ an attachm
 attachment|əˈtætʃmənt|n. 附件|enclosed file|send an attachment|You should know how to send an _.|你应该知道如何发送附件。
 reply|rɪˈplaɪ|v. 回复|respond|reply to a message|You may need to _ to a message.|你可能需要回复消息。
 message|ˈmesɪdʒ|n. 消息|communication|reply to a message|How do you reply to a _?|你是怎么回复消息的呢？
-block|blɒk|v. 屏蔽|prevent|block spam|You may need to _ spam.|你可能需要屏蔽垃圾邮件。
+block|blɒk|v. 屏蔽|prevent|block spam|Please ask for help if you need to _ spam.|需要屏蔽垃圾邮件时请找人帮忙。
 spam|spæm|n. 垃圾邮件|unwanted mail|block spam|It only takes a moment to block _.|只要一会儿就能屏蔽垃圾邮件。
-forward|ˈfɔːwəd|v. 转发|pass on|forward an email|Can you show me how to _ an email?|你能教我怎么转发电子邮件吗？
-email|ˈiːmeɪl|n. 电子邮件|electronic letter|forward an email|Please remember to forward an _.|请记得转发电子邮件。
+forward|ˈfɔːwəd|v. 转发|pass on|forward an email|I was never taught how to _ an email.|从来没人教过我怎样转发电子邮件。
+email|ˈiːmeɪl|n. 电子邮件|electronic letter|forward an email|Ask the trainer to show you how to forward an _.|请培训老师演示如何转发电子邮件。
 join|dʒɔɪn|v. 加入|take part in|join a meeting|She showed her friends how to _ a meeting.|她给朋友们示范了怎样加入会议。
 meeting|ˈmiːtɪŋ|n. 会议|gathering|join a meeting|Our team managed to join a _.|我们团队成功地加入会议。
 mute|mjuːt|v. 关闭声音|silence|mute the microphone|The assistant wanted to _ the microphone.|助理想要将麦克风静音。
 microphone|ˈmaɪkrəfəʊn|n. 麦克风|sound input device|mute the microphone|The manager needed to mute the _.|经理需要将麦克风静音。
 adjust|əˈdʒʌst|v. 调整|modify|adjust the volume|The assistant took steps to _ the volume.|助理采取措施来调整音量。
-volume|ˈvɒljuːm|n. 音量|loudness|adjust the volume|It took me a while to learn how to adjust the _.|我花了一段时间才学会如何调整音量。
+volume|ˈvɒljuːm|n. 音量|loudness|adjust the volume|I had to adjust the _ on my own for the first time.|这是我第一次得独自调整音量。
 record|rɪˈkɔːd|v. 录制|capture|record a video|The assistant agreed to _ a video.|助理同意录制视频。
 video|ˈvɪdɪəʊ|n. 视频|moving image recording|record a video|Our team wanted to record a _.|我们团队想要录制视频。
-write|raɪt|v. 编写|compose|write code|She taught me how to _ code.|她教我怎样编写代码。
+write|raɪt|v. 编写|compose|write code|The first chapter explains how to _ code.|第一章讲了怎样编写代码。
 code|kəʊd|n. 代码|program instructions|write code|The assistant had to write _.|助理不得不编写代码。
-fix|fɪks|v. 修复|resolve|fix a bug|It took me a while to learn how to _ a bug.|我花了一段时间才学会如何修复程序错误。
+fix|fɪks|v. 修复|resolve|fix a bug|The hardest part was learning how to _ a bug.|最难的是学会如何修复程序错误。
 bug|bʌɡ|n. 程序错误|software fault|fix a bug|Our team needed to fix a _.|我们团队需要修复程序错误。
-test|test|v. 测试|try out|test a feature|She taught me how to _ a feature.|她教我怎样测试功能。
+test|test|v. 测试|try out|test a feature|Can you think of a better way to _ a feature?|你能想到更好的办法来测试功能吗？
 feature|ˈfiːtʃə|n. 功能|function|test a feature|The assistant needed to test a _.|助理需要测试功能。
 release|rɪˈliːs|v. 发布|publish|release an update|The assistant made time to _ an update.|助理抽出时间发布更新。
 update|ˈʌpdeɪt|n. 更新|new version|release an update|The new employee had to release an _.|新员工不得不发布更新。
 create|krɪˈeɪt|v. 创建|make|create a backup|The manager planned to _ a backup.|经理计划创建备份。
 backup|ˈbækʌp|n. 备份|spare copy|create a backup|It took me a while to learn how to create a _.|我花了一段时间才学会如何创建备份。
 compress|kəmˈpres|v. 压缩|reduce in size|compress an image|The assistant wanted to _ an image.|助理想要压缩图像。
-image|ˈɪmɪdʒ|n. 图像|picture|compress an image|We practised how to compress an _.|我们练习了如何压缩图像。
+image|ˈɪmɪdʒ|n. 图像|picture|compress an image|At the workshop, each student had a chance to compress an _.|研习班里，每个学生都有机会压缩图像。
 save|seɪv|v. 保存|store|save a document|The manager agreed to _ a document.|经理同意保存文档。
 document|ˈdɒkjʊmənt|n. 文档|written record|save a document|She taught me how to save a _.|她教我怎样保存文档。
 copy|ˈkɒpi|v. 复制|duplicate|copy a directory|She showed her friends how to _ a directory.|她给朋友们示范了怎样复制目录。
@@ -903,20 +903,20 @@ greater|ˈɡreɪtə|adj. 更大的|larger|greater efficiency|Few people doubt th
 efficiency|ɪˈfɪʃnsi|n. 效率|productive use of resources|greater efficiency|He believes in the value of greater _.|他相信更高的效率很有价值。
 technological|ˌteknəˈlɒdʒɪkəl|adj. 科技的|related to technology|technological change|The engineers discussed the _ change at lunch.|工程师们在午餐时讨论了科技的变化。
 change|tʃeɪndʒ|n. 变化|transformation|technological change|We had little time to prepare for the technological _.|我们几乎没有时间为科技的变化做准备。
-bus|bʌs|n. 公共汽车|road passenger vehicle|bus station|I took a photo of a _ station.|我拍了一张公交车站的照片。
-station|ˈsteɪʃən|n. 车站|transport hub|bus station|They took us to see a bus _.|他们带我们去看了公交车站。
+bus|bʌs|n. 公共汽车|road passenger vehicle|bus station|A _ station appeared on the map as we zoomed in.|我们放大地图时，图上出现了公交车站。
+station|ˈsteɪʃən|n. 车站|transport hub|bus station|The tour ended at a bus _.|这趟参观的终点是公交车站。
 underground|ˈʌndəɡraʊnd|n. 地下铁路|subway|underground entrance|The road leads to an _ entrance.|这条路通往地铁入口。
 entrance|ˈentrəns|n. 入口|way in|underground entrance|We walked past an underground _ on our way home.|回家时我们经过了地铁入口。
 tram|træm|n. 有轨电车|streetcar|tram stop|The road leads to a _ stop.|这条路通往有轨电车站点。
-stop|stɒp|n. 站点|boarding place|tram stop|My friend lives close to a tram _.|我朋友住在有轨电车站点附近。
-taxi|ˈtæksi|n. 出租车|cab|taxi rank|My friend lives close to a _ rank.|我朋友住在出租车候车站附近。
-rank|ræŋk|n. 候车站|designated queue area|taxi rank|We walked past a taxi _ on our way home.|回家时我们经过了出租车候车站。
-busy|ˈbɪzi|adj. 繁忙的|crowded|busy street|The first photo shows a _ street.|第一张照片展示了繁忙的街道。
-street|striːt|n. 街道|urban road|busy street|My camera caught a busy _ in the morning light.|我的相机拍下了晨光中的繁忙的街道。
-wide|waɪd|adj. 宽阔的|broad|wide avenue|My camera caught a _ avenue in the morning light.|我的相机拍下了晨光中的宽阔的大街。
-avenue|ˈævɪnjuː|n. 大街|tree lined road|wide avenue|The guide showed me a picture of a wide _.|导游给我看了一张宽阔的大街的照片。
-winding|ˈwaɪndɪŋ|adj. 蜿蜒的|twisting|winding road|The guide showed me a picture of a _ road.|导游给我看了一张蜿蜒的道路的照片。
-road|rəʊd|n. 道路|route|winding road|We spotted a winding _ just before sunset.|日落前我们发现了蜿蜒的道路。
+stop|stɒp|n. 站点|boarding place|tram stop|The flat is opposite a tram _.|公寓对面有一处有轨电车站点。
+taxi|ˈtæksi|n. 出租车|cab|taxi rank|Is there a _ rank within walking distance?|附近有能步行到达的出租车候车站吗？
+rank|ræŋk|n. 候车站|designated queue area|taxi rank|Our bus stopped outside a taxi _.|我们的公交车停在了出租车候车站外面。
+busy|ˈbɪzi|adj. 繁忙的|crowded|busy street|The artist chose a _ street for the foreground.|画家选了繁忙的街道作为前景。
+street|striːt|n. 街道|urban road|busy street|She won a prize for her photograph of a busy _.|她拍摄的繁忙的街道让她获得了摄影奖。
+wide|waɪd|adj. 宽阔的|broad|wide avenue|The mural shows a _ avenue at dawn.|壁画描绘了黎明时的宽阔的大街。
+avenue|ˈævɪnjuː|n. 大街|tree lined road|wide avenue|One of the postcards featured a wide _.|其中一张明信片上印着宽阔的大街。
+winding|ˈwaɪndɪŋ|adj. 蜿蜒的|twisting|winding road|We caught a glimpse of a _ road on the way back.|回程中我们瞥见了蜿蜒的道路。
+road|rəʊd|n. 道路|route|winding road|We stopped by the path to look at a winding _.|我们停在路边看蜿蜒的道路。
 concrete|ˈkɒŋkriːt|adj. 混凝土制的|made from cement and aggregate|concrete bridge|The guide showed me a picture of a _ bridge.|导游给我看了一张混凝土制的桥的照片。
 bridge|brɪdʒ|n. 桥|crossing structure|concrete bridge|We spotted a concrete _ just before sunset.|日落前我们发现了混凝土制的桥。
 traffic|ˈtræfɪk|n. 交通|road users|traffic signal|The kit includes a _ signal.|套装里有交通信号指示灯。
@@ -928,21 +928,21 @@ meter|ˈmiːtə|n. 计费器|measuring device|parking meter|The kit includes a p
 safety|ˈseɪfti|n. 安全|protection|safety barrier|He ordered a _ barrier online.|他在网上订购了安全屏障。
 barrier|ˈbærɪə|n. 屏障|obstacle|safety barrier|The first thing I noticed was a safety _.|我最先注意到的是安全屏障。
 start|stɑːt|v. 启动|activate|start the engine|You can learn to _ the engine with practice.|通过练习你能学会启动发动机。
-engine|ˈendʒɪn|n. 发动机|motor|start the engine|When do you need to start the _?|什么时候需要启动发动机呢？
+engine|ˈendʒɪn|n. 发动机|motor|start the engine|Is this the right time to start the _?|现在适合启动发动机吗？
 press|pres|v. 踩下|push|press the pedal|The guide shows you how to _ the pedal.|这份指南会教你如何踩下踏板。
 pedal|ˈpedəl|n. 踏板|foot lever|press the pedal|It only takes a moment to press the _.|只要一会儿就能踩下踏板。
 turn|tɜːn|v. 转动|rotate|turn the wheel|Please remember to _ the wheel.|请记得转动方向盘。
 wheel|wiːl|n. 方向盘|steering control|turn the wheel|Can you show me how to turn the _?|你能教我怎么转动方向盘吗？
 fasten|ˈfɑːsən|v. 系紧|secure|fasten the belt|Do you know how to _ the belt?|你知道怎样系紧安全带吗？
 belt|belt|n. 安全带|strap|fasten the belt|You should know how to fasten the _.|你应该知道如何系紧安全带。
-wear|weə|v. 戴上|put on|wear a helmet|How do you _ a helmet?|你是怎么戴上头盔的呢？
-helmet|ˈhelmɪt|n. 头盔|protective headgear|wear a helmet|You can learn to wear a _ with practice.|通过练习你能学会戴上头盔。
-obey|əʊˈbeɪ|v. 遵守|follow|obey the law|Please remember to _ the law.|请记得遵守法律。
-law|lɔː|n. 法律|binding rule|obey the law|Can you show me how to obey the _?|你能教我怎么遵守法律吗？
+wear|weə|v. 戴上|put on|wear a helmet|What is the easiest way to _ a helmet?|怎样戴上头盔最简单？
+helmet|ˈhelmɪt|n. 头盔|protective headgear|wear a helmet|This short tutorial explains how to wear a _ step by step.|这段简短的教程分步讲解了如何戴上头盔。
+obey|əʊˈbeɪ|v. 遵守|follow|obey the law|Drivers must _ the law even on empty roads.|即使路上没有车，驾驶员也得遵守法律。
+law|lɔː|n. 法律|binding rule|obey the law|My daughter asked me how to obey the _.|女儿问我怎样遵守法律。
 avoid|əˈvɔɪd|v. 避免|prevent|avoid an accident|Slowing down helped us _ an accident.|减速让我们得以避免事故。
 accident|ˈæksɪdənt|n. 事故|mishap|avoid an accident|Always check your mirrors to avoid an _.|要经常查看后视镜，以便避免事故。
 cross|krɒs|v. 穿过|go across|cross the highway|The guide shows you how to _ the highway.|这份指南会教你如何穿过公路。
-highway|ˈhaɪweɪ|n. 公路|main road|cross the highway|You can learn to cross the _ with practice.|通过练习你能学会穿过公路。
+highway|ˈhaɪweɪ|n. 公路|main road|cross the highway|We used the footbridge to cross the _.|我们走人行天桥穿过了公路。
 catch|kætʃ|v. 赶上|take|catch a train|The visitors took steps to _ a train.|游客们采取措施来赶上火车。
 train|treɪn|n. 火车|rail vehicle|catch a train|The family planned to catch a _.|那家人计划赶上火车。
 buy|baɪ|v. 购买|purchase|buy a ticket|We managed to _ a ticket.|我们成功地购买车票。
@@ -951,9 +951,9 @@ reserve|rɪˈzɜːv|v. 预订|book|reserve a seat|We hoped to _ a seat.|我们�
 seat|siːt|n. 座位|place to sit|reserve a seat|The visitors agreed to reserve a _.|游客们同意预订座位。
 find|faɪnd|v. 找到|locate|find the exit|The couple found a way to _ the exit.|那对夫妇找到了办法来找到出口。
 exit|ˈeksɪt|n. 出口|way out|find the exit|The family wanted to find the _.|那家人想要找到出口。
-historic|hɪˈstɒrɪk|adj. 有历史意义的|important in history|historic building|The road leads to a _ building.|这条路通往历史建筑。
-building|ˈbɪldɪŋ|n. 建筑物|structure|historic building|They took us to see a historic _.|他们带我们去看了历史建筑。
-modern|ˈmɒdən|adj. 现代的|contemporary|modern tower|My friend lives close to a _ tower.|我朋友住在现代的塔附近。
+historic|hɪˈstɒrɪk|adj. 有历史意义的|important in history|historic building|Turn left when you reach the _ building.|到了历史建筑就左转。
+building|ˈbɪldɪŋ|n. 建筑物|structure|historic building|Our route took us past a historic _.|我们一路经过了历史建筑。
+modern|ˈmɒdən|adj. 现代的|contemporary|modern tower|You’ll find a _ tower just around the corner.|拐过街角就能看到现代的塔。
 tower|ˈtaʊə|n. 塔|tall structure|modern tower|They took us to see a modern _.|他们带我们去看了现代的塔。
 public|ˈpʌblɪk|adj. 公共的|open to everyone|public square|The first stop was a _ square.|第一站是公共的广场。
 square|skweə|n. 广场|open plaza|public square|I took a photo of a public _.|我拍了一张公共的广场的照片。
@@ -963,10 +963,10 @@ nearby|ˌnɪəˈbaɪ|adj. 附近的|close|nearby neighbourhood|We moved to a _ n
 neighbourhood|ˈneɪbəhʊd|n. 街区|residential area|nearby neighbourhood|People from a nearby _ came to the fair.|附近街区的居民也来赶集了。
 community|kəˈmjuːnɪti|n. 社区|local people|community centre|The map shows a _ centre by the river.|地图上显示河边有社区中心。
 centre|ˈsentə|n. 中心|meeting place|community centre|My friend lives close to a community _.|我朋友住在社区中心附近。
-corner|ˈkɔːnə|n. 街角|street bend|corner shop|The road leads to a _ shop.|这条路通往街角商店。
-shop|ʃɒp|n. 商店|store|corner shop|They took us to see a corner _.|他们带我们去看了街角商店。
+corner|ˈkɔːnə|n. 街角|street bend|corner shop|The old map marks the site of a _ shop.|旧地图标出了街角商店的位置。
+shop|ʃɒp|n. 商店|store|corner shop|The tour ended at a corner _.|这趟参观的终点是街角商店。
 city|ˈsɪti|n. 城市|large town|city hall|We walked past a _ hall on our way home.|回家时我们经过了市政厅。
-hall|hɔːl|n. 大厅|large room|city hall|My friend lives close to a city _.|我朋友住在市政厅附近。
+hall|hɔːl|n. 大厅|large room|city hall|The flat is opposite a city _.|公寓对面有一处市政厅。
 rent|rent|v. 租用|lease|rent a flat|My sister managed to _ a flat.|我妹妹成功地租用公寓。
 flat|flæt|n. 公寓|apartment|rent a flat|My parents planned to rent a _.|我的父母计划租用公寓。
 sign|saɪn|v. 签署|put a signature on|sign a lease|My family needed to _ a lease.|我的家人需要签署租约。
@@ -1015,29 +1015,29 @@ count|kaʊnt|v. 数|calculate|count the pulse|The specialist wanted to _ the pul
 pulse|pʌls|n. 脉搏|heartbeat|count the pulse|The medical team planned to count the _.|医疗团队计划数脉搏。
 assess|əˈses|v. 评估|evaluate|assess the risk|The medical team planned to _ the risk.|医疗团队计划评估风险。
 risk|rɪsk|n. 风险|danger|assess the risk|The medical team agreed to assess the _.|医疗团队同意评估风险。
-regional|ˈriːdʒənəl|adj. 区域的|local|regional hospital|My friend lives close to a _ hospital.|我朋友住在地区医院附近。
+regional|ˈriːdʒənəl|adj. 区域的|local|regional hospital|Is there a _ hospital within walking distance?|附近有能步行到达的地区医院吗？
 hospital|ˈhɒspɪtəl|n. 医院|medical institution|regional hospital|The first stop was a regional _.|第一站是地区医院。
-health|helθ|n. 健康|physical wellbeing|health clinic|I took a photo of a _ clinic.|我拍了一张健康诊所的照片。
-clinic|ˈklɪnɪk|n. 诊所|treatment centre|health clinic|They took us to see a health _.|他们带我们去看了健康诊所。
+health|helθ|n. 健康|physical wellbeing|health clinic|A _ clinic stood across the street from our hotel.|酒店街对面有一处健康诊所。
+clinic|ˈklɪnɪk|n. 诊所|treatment centre|health clinic|Our route took us past a health _.|我们一路经过了健康诊所。
 emergency|ɪˈmɜːdʒənsi|n. 紧急情况|urgent situation|emergency ward|They took us to see an _ ward.|他们带我们去看了急诊病房。
 ward|wɔːd|n. 病房|hospital unit|emergency ward|The first stop was an emergency _.|第一站是急诊病房。
-surgery|ˈsɜːdʒəri|n. 外科手术|operation|surgery department|My friend lives close to a _ department.|我朋友住在外科手术科室附近。
-department|dɪˈpɑːtmənt|n. 科室|division|surgery department|They took us to see a surgery _.|他们带我们去看了外科手术科室。
-qualified|ˈkwɒlɪfaɪd|adj. 有资格的|certified|qualified nurse|We heard the story from a _ nurse.|我们从一位有资格的护士那里听到了这个故事。
+surgery|ˈsɜːdʒəri|n. 外科手术|operation|surgery department|The hospital opened a new _ department in March.|这家医院三月新设了外科。
+department|dɪˈpɑːtmənt|n. 科室|division|surgery department|Ask at the desk for directions to the surgery _.|可以去服务台问问外科怎么走。
+qualified|ˈkwɒlɪfaɪd|adj. 有资格的|certified|qualified nurse|The first caller on the show was a _ nurse.|节目里第一位来电者是有资格的护士。
 nurse|nɜːs|n. 护士|patient carer|qualified nurse|She spent an hour talking to a qualified _.|她和一位有资格的护士聊了一个小时。
-skilled|skɪld|adj. 熟练的|expert|skilled surgeon|The story begins with a _ surgeon.|故事从一位熟练的外科医生讲起。
+skilled|skɪld|adj. 熟练的|expert|skilled surgeon|The novel follows a _ surgeon through a difficult year.|小说讲述一位熟练的外科医生如何度过艰难的一年。
 surgeon|ˈsɜːdʒən|n. 外科医生|operating doctor|skilled surgeon|She spent an hour talking to a skilled _.|她和一位熟练的外科医生聊了一个小时。
-trained|treɪnd|adj. 受过培训的|instructed|trained therapist|They interviewed a _ therapist for the film.|他们为这部电影采访了一位受过培训的治疗师。
-therapist|ˈθerəpɪst|n. 治疗师|treatment specialist|trained therapist|The story begins with a trained _.|故事从一位受过培训的治疗师讲起。
+trained|treɪnd|adj. 受过培训的|instructed|trained therapist|A podcast host invited a _ therapist to tell her story.|播客主持人邀请一位受过培训的治疗师讲述她的故事。
+therapist|ˈθerəpɪst|n. 治疗师|treatment specialist|trained therapist|In the final scene, we meet a trained _.|在最后一幕中，我们见到了一位受过培训的治疗师。
 family|ˈfæmɪli|n. 家庭|household|family doctor|I called our _ doctor this morning.|我今早给我们的家庭医生打了电话。
 doctor|ˈdɒktə|n. 医生|physician|family doctor|She asked her family _ for advice.|她向自己的家庭医生征求了建议。
 book|bʊk|v. 预订|arrange|book an appointment|Please call the clinic to _ an appointment.|请致电诊所预约就诊。
 appointment|əˈpɔɪntmənt|n. 预约|scheduled visit|book an appointment|You can now book an _ online.|现在可以在网上预约就诊了。
-describe|dɪˈskraɪb|v. 描述|give details of|describe the problem|Can you show me how to _ the problem?|你能教我怎么描述问题吗？
+describe|dɪˈskraɪb|v. 描述|give details of|describe the problem|I was never taught how to _ the problem.|从来没人教过我怎样描述问题。
 problem|ˈprɒbləm|n. 问题|difficulty|describe the problem|Do you know how to describe the _?|你知道怎样描述问题吗？
-consult|ˈkɒnsʌlt|v. 咨询|seek advice from|consult a specialist|Please remember to _ a specialist.|请记得咨询专科医生。
-specialist|ˈspeʃəlɪst|n. 专科医生|medical expert|consult a specialist|When do you need to consult a _?|什么时候需要咨询专科医生呢？
-follow|ˈfɒləʊ|v. 遵循|act on|follow advice|How do you _ advice?|你是怎么遵循建议的呢？
+consult|ˈkɒnsʌlt|v. 咨询|seek advice from|consult a specialist|Ask the trainer to show you how to _ a specialist.|请培训老师演示如何咨询专科医生。
+specialist|ˈspeʃəlɪst|n. 专科医生|medical expert|consult a specialist|It helps to know when to consult a _.|知道何时该咨询专科医生很有用。
+follow|ˈfɒləʊ|v. 遵循|act on|follow advice|The second video shows how to _ advice.|第二段视频展示了怎样遵循建议。
 advice|ədˈvaɪs|n. 建议|guidance|follow advice|When do you need to follow _?|什么时候需要遵循建议呢？
 prescribe|prɪˈskraɪb|v. 开具|order|prescribe medicine|The specialist wanted to _ medicine.|专科医生想要开具药物。
 medicine|ˈmedɪsɪn|n. 药物|medication|prescribe medicine|The specialist found a way to prescribe _.|专科医生找到了办法来开具药物。
@@ -1054,15 +1054,15 @@ teeth|tiːθ|n. 牙齿|structures used to chew|brush your teeth|Do you brush you
 cover|ˈkʌvə|v. 遮住|shield|cover your mouth|Please _ your mouth when you cough.|咳嗽时请遮住嘴。
 mouth|maʊθ|n. 嘴|oral opening|cover your mouth|Use a tissue to cover your _ when you sneeze.|打喷嚏时用纸巾遮住嘴。
 clean|kliːn|v. 清洁|remove dirt from|clean a wound|The guide shows you how to _ a wound.|这份指南会教你如何清洁伤口。
-wound|wuːnd|n. 伤口|cut or injury|clean a wound|You may need to clean a _.|你可能需要清洁伤口。
-regular|ˈreɡjʊlə|adj. 规律的|consistent|regular exercise|He believes in the value of _ exercise.|他相信规律锻炼很有价值。
+wound|wuːnd|n. 伤口|cut or injury|clean a wound|We set aside a little time to clean a _.|我们留了点时间来清洁伤口。
+regular|ˈreɡjʊlə|adj. 规律的|consistent|regular exercise|Our new programme places more emphasis on _ exercise.|我们的新方案更重视规律锻炼。
 exercise|ˈeksəsaɪz|n. 锻炼|physical activity|regular exercise|Our programme focuses on regular _.|我们的项目重视规律锻炼。
-adequate|ˈædɪkwət|adj. 足够的|sufficient|adequate sleep|We talked about the benefits of _ sleep.|我们谈到了足够的睡眠的好处。
+adequate|ˈædɪkwət|adj. 足够的|sufficient|adequate sleep|The survey asked how much people valued _ sleep.|调查询问人们有多重视足够的睡眠。
 sleep|sliːp|n. 睡眠|nightly rest|adequate sleep|She stressed the importance of adequate _.|她强调了足够的睡眠的重要性。
 healthy|ˈhelθi|adj. 健康的|good for health|healthy diet|Few people doubt the value of a _ diet.|很少有人怀疑健康饮食的价值。
 diet|ˈdaɪət|n. 饮食|usual food|healthy diet|What can we do to encourage a healthy _?|我们可以做些什么来促进健康饮食呢？
 daily|ˈdeɪli|adj. 每天的|everyday|daily activity|We talked about the benefits of _ activity.|我们谈到了每天的活动的好处。
-activity|ækˈtɪvɪti|n. 活动|action|daily activity|He believes in the value of daily _.|他相信每天的活动很有价值。
+activity|ækˈtɪvɪti|n. 活动|action|daily activity|The first round of funding will support daily _.|第一轮资金将支持每天的活动。
 mental|ˈmentəl|adj. 精神的|psychological|mental stress|Nobody was prepared for _ stress.|谁也没有为精神的压力做好准备。
 stress|stres|n. 压力|strain|mental stress|We spoke about the effects of mental _.|我们讨论了精神的压力的影响。
 physical|ˈfɪzɪkəl|adj. 身体的|bodily|physical exhaustion|Nobody was prepared for _ exhaustion.|谁也没有为体力透支做好准备。
@@ -1072,10 +1072,10 @@ eyesight|ˈaɪsaɪt|n. 视力|vision|poor eyesight|The team was concerned about 
 low|ləʊ|adj. 低的|below normal|low immunity|The report mentions _ immunity.|报告中提到了免疫力低下。
 immunity|ɪˈmjuːnɪti|n. 免疫力|resistance to disease|low immunity|Nobody was prepared for low _.|谁也没有为免疫力低下做好准备。
 emotional|ɪˈməʊʃənəl|adj. 情感的|related to feelings|emotional support|He believes in the value of _ support.|他相信情感支持很有价值。
-support|səˈpɔːt|n. 支持|assistance|emotional support|What can we do to encourage emotional _?|我们可以做些什么来促进情感支持呢？
+support|səˈpɔːt|n. 支持|assistance|emotional support|A small grant could help schools promote emotional _.|一笔小额资助就能帮学校推动情感支持。
 medical|ˈmedɪkəl|adj. 医疗的|clinical|medical care|Few people doubt the value of _ care.|很少有人怀疑医疗护理的价值。
-care|keə|n. 照护|attention|medical care|We talked about the benefits of medical _.|我们谈到了医疗护理的好处。
-gentle|ˈdʒentəl|adj. 轻柔的|mild|gentle movement|We talked about the benefits of _ movement.|我们谈到了轻柔的运动的好处。
+care|keə|n. 照护|attention|medical care|Few people question the importance of medical _.|很少有人质疑医疗护理的重要性。
+gentle|ˈdʒentəl|adj. 轻柔的|mild|gentle movement|The survey asked how much people valued _ movement.|调查询问人们有多重视轻柔的运动。
 movement|ˈmuːvmənt|n. 运动|motion|gentle movement|She stressed the importance of gentle _.|她强调了轻柔的运动的重要性。
 proper|ˈprɒpə|adj. 适当的|appropriate|proper rest|Few people doubt the value of _ rest.|很少有人怀疑适当休息的价值。
 rest|rest|n. 休息|relaxation|proper rest|We talked about the benefits of proper _.|我们谈到了适当休息的好处。
@@ -1103,10 +1103,10 @@ accept|əkˈsept|v. 接受|take on|accept responsibility|The manager took steps 
 responsibility|rɪˌspɒnsɪˈbɪlɪti|n. 责任|duty|accept responsibility|Our team hoped to accept _.|我们团队希望承担责任。
 handle|ˈhændəl|v. 处理|deal with|handle a complaint|The assistant decided to _ a complaint.|助理决定处理投诉。
 complaint|kəmˈpleɪnt|n. 投诉|grievance|handle a complaint|The new employee was ready to handle a _.|新员工准备好处理投诉了。
-helpful|ˈhelpfʊl|adj. 乐于助人的|supportive|helpful colleague|They interviewed a _ colleague for the film.|他们为这部电影采访了一位乐于助人的同事。
+helpful|ˈhelpfʊl|adj. 乐于助人的|supportive|helpful colleague|The first person to speak was a _ colleague from Leeds.|第一个发言的是来自利兹的一位乐于助人的同事。
 colleague|ˈkɒliːɡ|n. 同事|coworker|helpful colleague|The story begins with a helpful _.|故事从一位乐于助人的同事讲起。
 strict|strɪkt|adj. 严格的|demanding|strict manager|I met a _ manager on the train.|我在火车上认识了一位严格的经理。
-manager|ˈmænɪdʒə|n. 经理|team leader|strict manager|The story begins with a strict _.|故事从一位严格的经理讲起。
+manager|ˈmænɪdʒə|n. 经理|team leader|strict manager|The novel follows a strict _ through a difficult year.|小说讲述一位严格的经理如何度过艰难的一年。
 new|njuː|adj. 新来的|recent|new assistant|They interviewed a _ assistant for the film.|他们为这部电影采访了一位新来的助理。
 assistant|əˈsɪstənt|n. 助理|helper|new assistant|We heard the story from a new _.|我们从一位新来的助理那里听到了这个故事。
 junior|ˈdʒuːnɪə|adj. 初级的|lower ranking|junior employee|I sat next to a _ employee at lunch.|午饭时我坐在一位初级的雇员旁边。
@@ -1136,12 +1136,12 @@ information|ˌɪnfəˈmeɪʃən|n. 信息|facts|exchange information|Our team ho
 resolve|rɪˈzɒlv|v. 解决|settle|resolve a conflict|Our team decided to _ a conflict.|我们团队决定解决冲突。
 conflict|ˈkɒnflɪkt|n. 冲突|disagreement|resolve a conflict|The assistant had to resolve a _.|助理不得不解决冲突。
 professional|prəˈfeʃənəl|adj. 专业的|expert|professional service|Our programme focuses on _ service.|我们的项目重视专业的服务。
-service|ˈsɜːvɪs|n. 服务|assistance|professional service|He believes in the value of professional _.|他相信专业的服务很有价值。
-effective|ɪˈfektɪv|adj. 有效的|successful|effective teamwork|He believes in the value of _ teamwork.|他相信有效的团队合作很有价值。
-teamwork|ˈtiːmwəːk|n. 团队合作|cooperation|effective teamwork|What can we do to encourage effective _?|我们可以做些什么来促进有效的团队合作呢？
+service|ˈsɜːvɪs|n. 服务|assistance|professional service|Our new programme places more emphasis on professional _.|我们的新方案更重视专业的服务。
+effective|ɪˈfektɪv|adj. 有效的|successful|effective teamwork|The first round of funding will support _ teamwork.|第一轮资金将支持有效的团队合作。
+teamwork|ˈtiːmwəːk|n. 团队合作|cooperation|effective teamwork|Parents asked how the course would encourage effective _.|家长询问课程将如何促进有效的团队合作。
 positive|ˈpɒzɪtɪv|adj. 积极的|favourable|positive mindset|She stressed the importance of a _ mindset.|她强调了积极的思维模式的重要性。
 mindset|ˈmaɪndset|n. 思维模式|way of thinking|positive mindset|He believes in the value of a positive _.|他相信积极的思维模式很有价值。
-strong|strɒŋ|adj. 强大的|powerful|strong leadership|We talked about the benefits of _ leadership.|我们谈到了强大的领导力的好处。
+strong|strɒŋ|adj. 强大的|powerful|strong leadership|Few people question the importance of _ leadership.|很少有人质疑强大的领导力的重要性。
 leadership|ˈliːdəʃɪp|n. 领导力|ability to guide|strong leadership|She stressed the importance of strong _.|她强调了强大的领导力的重要性。
 pursue|pəˈsjuː|v. 追求|follow|pursue a career|She found a way to _ a career.|她找到了办法来追求职业。
 career|kəˈrɪə|n. 职业|profession|pursue a career|She decided to pursue a _.|她决定追求职业。
@@ -1169,12 +1169,12 @@ labour|ˈleɪbə|n. 劳动|work|labour union|The new staff wanted to know more a
 union|ˈjuːnɪən|n. 工会|workers association|labour union|We asked the manager about the labour _.|我们向经理询问了工会的情况。
 withdraw|wɪðˈdrɔː|v. 提取|take out|withdraw cash|You can _ cash from this machine.|你可以在这台机器上提取现金。
 cash|kæʃ|n. 现金|notes and coins|withdraw cash|I stopped at the bank to withdraw _.|我在银行停下来提取现金。
-borrow|ˈbɒrəʊ|v. 借入|take on loan|borrow money|When do you need to _ money?|什么时候需要借入钱呢？
+borrow|ˈbɒrəʊ|v. 借入|take on loan|borrow money|Is this the right time to _ money?|现在适合借入钱吗？
 money|ˈmʌni|n. 钱|funds|borrow money|Please remember to borrow _.|请记得借入钱。
-repay|rɪˈpeɪ|v. 偿还|pay back|repay a mortgage|You can learn to _ a mortgage with practice.|通过练习你能学会偿还房贷。
+repay|rɪˈpeɪ|v. 偿还|pay back|repay a mortgage|It took my parents twenty years to _ a mortgage.|我父母用了二十年还清房贷。
 mortgage|ˈmɔːɡɪdʒ|n. 房贷|property loan|repay a mortgage|Can you show me how to repay a _?|你能教我怎么偿还房贷吗？
 verify|ˈverɪfaɪ|v. 核实|confirm|verify the balance|You may need to _ the balance.|你可能需要核实余额。
-balance|ˈbæləns|n. 余额|remaining amount|verify the balance|Please remember to verify the _.|请记得核实余额。
+balance|ˈbæləns|n. 余额|remaining amount|verify the balance|Please verify the _ before placing another order.|再次下单前请核实余额。
 compare|kəmˈpeə|v. 比较|weigh up|compare prices|My sister made time to _ prices.|我妹妹抽出时间比较价格。
 prices|ˈpraɪsɪz|n. 价格|costs|compare prices|My sister managed to compare _.|我妹妹成功地比较价格。
 cut|kʌt|v. 削减|reduce|cut spending|My parents agreed to _ spending.|我的父母同意削减开销。
@@ -1207,12 +1207,12 @@ sponsor|ˈspɒnsə|v. 赞助|fund|sponsor an event|The company took steps to _ a
 event|ɪˈvent|n. 活动|organised occasion|sponsor an event|The company hoped to sponsor an _.|公司希望赞助活动。
 conduct|kənˈdʌkt|v. 开展|carry out|conduct research|The company found a way to _ research.|公司找到了办法来开展研究。
 research|rɪˈsɜːtʃ|n. 研究|investigation|conduct research|The team was ready to conduct _.|团队准备好开展研究了。
-choose|tʃuːz|v. 选择|select|choose a product|You may need to _ a product.|你可能需要选择商品。
-product|ˈprɒdʌkt|n. 商品|item for sale|choose a product|When do you need to choose a _?|什么时候需要选择商品呢？
-read|riːd|v. 读取|interpret|read a barcode|You can learn to _ a barcode with practice.|通过练习你能学会读取条形码。
+choose|tʃuːz|v. 选择|select|choose a product|Please ask for help if you need to _ a product.|需要选择商品时请找人帮忙。
+product|ˈprɒdʌkt|n. 商品|item for sale|choose a product|It helps to know when to choose a _.|知道何时该选择商品很有用。
+read|riːd|v. 读取|interpret|read a barcode|Can your phone _ a barcode in poor light?|光线不好的时候，你的手机能识别条形码吗？
 barcode|ˈbɑːkəʊd|n. 条形码|striped product code|read a barcode|How do you read a _?|你是怎么读取条形码的呢？
 keep|kiːp|v. 保留|retain|keep the receipt|You can learn to _ the receipt with practice.|通过练习你能学会保留收据。
-receipt|rɪˈsiːt|n. 收据|proof of payment|keep the receipt|You may need to keep the _.|你可能需要保留收据。
+receipt|rɪˈsiːt|n. 收据|proof of payment|keep the receipt|We set aside a little time to keep the _.|我们留了点时间来保留收据。
 return|rɪˈtɜːn|v. 退回|send back|return an item|It only takes a moment to _ an item.|只要一会儿就能退回物品。
 item|ˈaɪtɪm|n. 物品|article|return an item|When do you need to return an _?|什么时候需要退回物品呢？
 special|ˈspeʃəl|adj. 特别的|unusual|special sale|We talked about the _ sale over lunch.|午饭时我们谈到了特别的促销。
@@ -1255,40 +1255,40 @@ consumer|kənˈsjuːmə|n. 消费者|buyer|consumer choice|We talked about the _
 choice|tʃɔɪs|n. 选择|selection|consumer choice|The team wanted to know more about the consumer _.|团队希望多了解一下消费者选择。
 personal|ˈpɜːsənəl|adj. 个人的|individual|personal income|Our survey included a question about _ income.|我们的调查里有一道关于个人收入的问题。
 income|ˈɪŋkʌm|n. 收入|earnings|personal income|We talked about personal _ over lunch.|午饭时我们谈到了个人收入。
-classic|ˈklæsɪk|adj. 经典的|timeless|classic novel|The audience loved the _ novel.|观众很喜欢经典的小说。
-novel|ˈnɒvəl|n. 小说|long fiction|classic novel|My friends and I talked about the classic _ all evening.|我和朋友们聊了一晚上的经典的小说。
+classic|ˈklæsɪk|adj. 经典的|timeless|classic novel|The festival opened with a tribute to the _ novel.|艺术节开场时向经典的小说致敬。
+novel|ˈnɒvəl|n. 小说|long fiction|classic novel|I wrote a short review of the classic _.|我为经典的小说写了一篇短评。
 short|ʃɔːt|adj. 短的|brief|short story|I read a _ story before bed.|我睡前读了一篇短篇故事。
 story|ˈstɔːri|n. 故事|tale|short story|Our class turned a short _ into a play.|我们班把一篇短篇故事改编成了戏剧。
-romantic|rəʊˈmæntɪk|adj. 浪漫的|dealing with love|romantic poem|The audience loved the _ poem.|观众很喜欢浪漫的诗歌。
-poem|ˈpəʊɪm|n. 诗歌|verse|romantic poem|My friends and I talked about the romantic _ all evening.|我和朋友们聊了一晚上的浪漫的诗歌。
+romantic|rəʊˈmæntɪk|adj. 浪漫的|dealing with love|romantic poem|The _ poem inspired a lively debate among the judges.|浪漫的诗歌在评委之间引起了一番热烈讨论。
+poem|ˈpəʊɪm|n. 诗歌|verse|romantic poem|A group of students recorded a podcast about the romantic _.|一群学生录制了一期关于浪漫的诗歌的播客。
 historical|hɪˈstɒrɪkəl|adj. 历史的|about the past|historical drama|The audience loved the _ drama.|观众很喜欢历史剧。
-drama|ˈdrɑːmə|n. 戏剧|play|historical drama|I still remember the historical _ from last year.|我依然记得去年的历史剧。
-main|meɪn|adj. 主要的|principal|main character|We wrote a short review of the _ character.|我们给主角写了一篇短评。
+drama|ˈdrɑːmə|n. 戏剧|play|historical drama|Critics disagreed about the historical _.|评论家对历史剧看法不一。
+main|meɪn|adj. 主要的|principal|main character|The _ character never reveals her real name.|主角始终没有透露真名。
 character|ˈkærɪktə|n. 角色|fictional person|main character|My friends and I talked about the main _ all evening.|我和朋友们聊了一晚上的主角。
-unexpected|ˌʌnɪkˈspektɪd|adj. 出人意料的|surprising|unexpected ending|My friends and I talked about the _ ending all evening.|我和朋友们聊了一晚上的出人意料的结局。
-ending|ˈendɪŋ|n. 结局|conclusion|unexpected ending|The audience loved the unexpected _.|观众很喜欢出人意料的结局。
-complicated|ˈkɒmplɪkeɪtɪd|adj. 复杂的|intricate|complicated plot|The audience loved the _ plot.|观众很喜欢复杂的情节。
-plot|plɒt|n. 情节|storyline|complicated plot|I still remember the complicated _ from last year.|我依然记得去年的复杂的情节。
+unexpected|ˌʌnɪkˈspektɪd|adj. 出人意料的|surprising|unexpected ending|An _ ending made me reread the first chapter.|意外的结局让我重读了第一章。
+ending|ˈendɪŋ|n. 结局|conclusion|unexpected ending|Please don’t give away the unexpected _.|请别剧透那个出人意料的结局。
+complicated|ˈkɒmplɪkeɪtɪd|adj. 复杂的|intricate|complicated plot|The _ plot inspired a lively debate among the judges.|复杂的情节在评委之间引起了一番热烈讨论。
+plot|plɒt|n. 情节|storyline|complicated plot|Fans waited outside to discuss the complicated _.|粉丝们在外面等着讨论复杂的情节。
 memorable|ˈmemərəbəl|adj. 难忘的|unforgettable|memorable scene|I still remember the _ scene from last year.|我依然记得去年的难忘的场景。
-scene|siːn|n. 场景|part of a play|memorable scene|We wrote a short review of the memorable _.|我们给难忘的场景写了一篇短评。
-colourful|ˈkʌləfʊl|adj. 色彩丰富的|vivid|colourful mural|She pointed out a _ mural to the children.|她指着色彩丰富的壁画给孩子们看。
-mural|ˈmjʊərəl|n. 壁画|wall painting|colourful mural|We spotted a colourful _ just before sunset.|日落前我们发现了色彩丰富的壁画。
+scene|siːn|n. 场景|part of a play|memorable scene|In one memorable _, a violinist plays to an empty hall.|有一幕令人难忘，小提琴手对着空荡荡的大厅演奏。
+colourful|ˈkʌləfʊl|adj. 色彩丰富的|vivid|colourful mural|The children wanted a closer look at the _ mural.|孩子们想凑近看看色彩丰富的壁画。
+mural|ˈmjʊərəl|n. 壁画|wall painting|colourful mural|Through the binoculars I could just make out a colourful _.|借助望远镜，我勉强能辨认出色彩丰富的壁画。
 original|əˈrɪdʒənəl|adj. 原创的|newly created|original painting|I drew an _ painting in my notebook.|我在笔记本上画了原创的绘画。
 painting|ˈpeɪntɪŋ|n. 绘画|painted picture|original painting|We spotted an original _ just before sunset.|日落前我们发现了原创的绘画。
 bronze|brɒnz|adj. 青铜制的|of a copper alloy|bronze statue|My camera caught a _ statue in the morning light.|我的相机拍下了晨光中的青铜制的雕像。
-statue|ˈstætʃuː|n. 雕像|sculpted figure|bronze statue|The first photo shows a bronze _.|第一张照片展示了青铜制的雕像。
-delicate|ˈdelɪkət|adj. 精致的|fine|delicate sculpture|The guide showed me a picture of a _ sculpture.|导游给我看了一张精致的雕塑的照片。
-sculpture|ˈskʌlptʃə|n. 雕塑|three dimensional artwork|delicate sculpture|My camera caught a delicate _ in the morning light.|我的相机拍下了晨光中的精致的雕塑。
+statue|ˈstætʃuː|n. 雕像|sculpted figure|bronze statue|In the corner of the photograph, you can see a bronze _.|照片一角可以看到青铜制的雕像。
+delicate|ˈdelɪkət|adj. 精致的|fine|delicate sculpture|One of the postcards featured a _ sculpture.|其中一张明信片上印着精致的雕塑。
+sculpture|ˈskʌlptʃə|n. 雕塑|three dimensional artwork|delicate sculpture|She won a prize for her photograph of a delicate _.|她拍摄的精致的雕塑让她获得了摄影奖。
 capture|ˈkæptʃə|v. 捕捉|record|capture a moment|My friends had to _ a moment.|我的朋友们不得不捕捉瞬间。
 moment|ˈməʊmənt|n. 瞬间|instant|capture a moment|The students planned to capture a _.|学生们计划捕捉瞬间。
 photograph|ˈfəʊtəɡrɑːf|v. 拍摄|take a picture of|photograph a landscape|The students took steps to _ a landscape.|学生们采取措施来拍摄风景。
-landscape|ˈlændskeɪp|n. 风景|scenery|photograph a landscape|It took me a while to learn how to photograph a _.|我花了一段时间才学会如何拍摄风景。
+landscape|ˈlændskeɪp|n. 风景|scenery|photograph a landscape|I had to photograph a _ on my own for the first time.|这是我第一次得独自拍摄风景。
 focus|ˈfəʊkəs|v. 使对焦|adjust an image until it is sharp|focus a lens|It is easier to _ a lens in bright light.|光线充足时，镜头更容易对焦。
 lens|lenz|n. 镜头，透镜|a curved optical element|focus a lens|Can you show me how to focus a _ by hand?|你能教我怎么手动给镜头对焦吗？
-select|sɪˈlekt|v. 挑选|choose|select a portrait|She taught me how to _ a portrait.|她教我怎样挑选肖像。
-portrait|ˈpɔːtreɪt|n. 肖像|picture of a person|select a portrait|We practised how to select a _.|我们练习了如何挑选肖像。
-investigate|ɪnˈvestɪɡeɪt|v. 调查|look into|investigate a scandal|She taught me how to _ a scandal.|她教我怎样调查丑闻。
-scandal|ˈskændəl|n. 丑闻|public disgrace|investigate a scandal|I watched her investigate a _.|我看着她调查丑闻。
+select|sɪˈlekt|v. 挑选|choose|select a portrait|The first chapter explains how to _ a portrait.|第一章讲了怎样挑选肖像。
+portrait|ˈpɔːtreɪt|n. 肖像|picture of a person|select a portrait|The gallery asked us to select a _ for the cover.|画廊请我们为封面选一幅肖像画。
+investigate|ɪnˈvestɪɡeɪt|v. 调查|look into|investigate a scandal|Can you think of a better way to _ a scandal?|你能想到更好的办法来调查丑闻吗？
+scandal|ˈskændəl|n. 丑闻|public disgrace|investigate a scandal|The audience watched her investigate a _ in silence.|观众静静地看着她调查丑闻。
 confirm|kənˈfɜːm|v. 证实|verify|confirm a rumour|The editor decided to _ a rumour.|编辑决定证实传闻。
 rumour|ˈruːmə|n. 传闻|unverified story|confirm a rumour|She taught me how to confirm a _.|她教我怎样证实传闻。
 quote|kwəʊt|v. 引用|repeat the words of|quote a spokesperson|The editor made time to _ a spokesperson.|编辑抽出时间引用发言人的话。
@@ -1296,53 +1296,53 @@ spokesperson|ˈspəʊkˌspɜːsən|n. 发言人|official speaker|quote a spokesp
 print|prɪnt|v. 印刷|produce on paper|print an article|The reporters needed to _ an article.|记者们需要印刷文章。
 article|ˈɑːtɪkəl|n. 文章|published piece|print an article|The editor decided to print an _.|编辑决定印刷文章。
 magazine|mæɡəˈziːn|n. 杂志|periodical|magazine editor|The audience loved the _ editor.|观众很喜欢杂志编辑。
-editor|ˈedɪtə|n. 编辑|publication reviewer|magazine editor|I still remember the magazine _ from last year.|我依然记得去年的杂志编辑。
-newspaper|ˈnjuːzpeɪpə|n. 报纸|daily publication|newspaper column|The audience loved the _ column.|观众很喜欢报纸专栏。
-column|ˈkɒləm|n. 专栏|regular feature|newspaper column|We wrote a short review of the newspaper _.|我们给报纸专栏写了一篇短评。
-sports|spɔːts|n. 体育运动|athletic games|sports section|I still remember the _ section from last year.|我依然记得去年的体育运动版块。
-section|ˈsekʃən|n. 版块|division|sports section|My friends and I talked about the sports _ all evening.|我和朋友们聊了一晚上的体育运动版块。
-media|ˈmiːdɪə|n. 媒体|communication channels|media conference|The audience loved the _ conference.|观众很喜欢媒体发布会。
+editor|ˈedɪtə|n. 编辑|publication reviewer|magazine editor|Critics disagreed about the magazine _.|评论家对杂志编辑看法不一。
+newspaper|ˈnjuːzpeɪpə|n. 报纸|daily publication|newspaper column|Her _ column appears every Sunday.|她的报纸专栏每周日刊登。
+column|ˈkɒləm|n. 专栏|regular feature|newspaper column|He writes a newspaper _ about life on the island.|他在报纸专栏里写岛上的生活。
+sports|spɔːts|n. 体育运动|athletic games|sports section|Fans waited outside to discuss the _ section.|粉丝们在外面等着讨论体育运动版块。
+section|ˈsekʃən|n. 版块|division|sports section|A group of students recorded a podcast about the sports _.|一群学生录制了一期关于体育运动版块的播客。
+media|ˈmiːdɪə|n. 媒体|communication channels|media conference|Reporters raised the issue at a _ conference.|记者在新闻发布会上提出了这个问题。
 conference|ˈkɒnfərəns|n. 发布会|formal meeting|media conference|I still remember the media _ from last year.|我依然记得去年的媒体发布会。
 live|laɪv|adj. 现场的|in real time|live performance|The audience loved the _ performance.|观众很喜欢现场的演出。
-performance|pəˈfɔːməns|n. 演出|show|live performance|I still remember the live _ from last year.|我依然记得去年的现场的演出。
+performance|pəˈfɔːməns|n. 演出|show|live performance|Critics disagreed about the live _.|评论家对现场的演出看法不一。
 popular|ˈpɒpjʊlə|adj. 受欢迎的|well liked|popular series|My friends and I talked about the _ series all evening.|我和朋友们聊了一晚上的受欢迎的系列节目。
-series|ˈsɪəriːz|n. 系列节目|set of episodes|popular series|We wrote a short review of the popular _.|我们给受欢迎的系列节目写了一篇短评。
-weekly|ˈwiːkli|adj. 每周的|every week|weekly programme|I still remember the _ programme from last year.|我依然记得去年的每周的节目。
-programme|ˈprəʊɡræm|n. 节目|scheduled show|weekly programme|The audience loved the weekly _.|观众很喜欢每周的节目。
-national|ˈnæʃənəl|adj. 全国的|countrywide|national channel|The audience loved the _ channel.|观众很喜欢全国的频道。
-channel|ˈtʃænəl|n. 频道|broadcast station|national channel|We wrote a short review of the national _.|我们给全国的频道写了一篇短评。
-rehearse|rɪˈhɜːs|v. 排练|practise|rehearse a play|The teacher showed us how to _ a play.|老师给我们示范了如何排练舞台剧。
+series|ˈsɪəriːz|n. 系列节目|set of episodes|popular series|The popular _ returns with six new episodes.|这部热门剧集将带着六集新内容回归。
+weekly|ˈwiːkli|adj. 每周的|every week|weekly programme|Fans waited outside to discuss the _ programme.|粉丝们在外面等着讨论每周的节目。
+programme|ˈprəʊɡræm|n. 节目|scheduled show|weekly programme|Listeners send questions to our weekly _.|听众给我们每周一期的节目发来问题。
+national|ˈnæʃənəl|adj. 全国的|countrywide|national channel|A _ channel bought the rights to the final.|一家全国性电视频道买下了决赛转播权。
+channel|ˈtʃænəl|n. 频道|broadcast station|national channel|The concert went out live on a national _.|音乐会通过全国性频道现场直播。
+rehearse|rɪˈhɜːs|v. 排练|practise|rehearse a play|In pairs, we learnt to _ a play.|我们两人一组学习如何排练舞台剧。
 play|pleɪ|n. 舞台剧|theatre piece|rehearse a play|We practised how to rehearse a _.|我们练习了如何排练舞台剧。
 learn|lɜːn|v. 学习|master|learn a role|The actors needed to _ a role.|演员们需要熟悉角色。
 role|rəʊl|n. 角色|part|learn a role|The actors wanted to learn a _.|演员们想要熟悉角色。
 perform|pəˈfɔːm|v. 表演|present|perform a dance|The performers managed to _ a dance.|表演者们成功地表演舞蹈。
 dance|dɑːns|n. 舞蹈|rhythmic movement|perform a dance|The performers had to perform a _.|表演者们不得不表演舞蹈。
 entertain|ˌentəˈteɪn|v. 款待|amuse|entertain a crowd|The actors had to _ a crowd.|演员们不得不逗乐观众。
-crowd|kraʊd|n. 人群|gathering|entertain a crowd|We practised how to entertain a _.|我们练习了如何逗乐观众。
-religious|rɪˈlɪdʒəs|adj. 宗教的|spiritual|religious festival|My friends and I talked about the _ festival all evening.|我和朋友们聊了一晚上的宗教的节日。
+crowd|kraʊd|n. 人群|gathering|entertain a crowd|At the workshop, each student had a chance to entertain a _.|研习班里，每个学生都有机会逗乐观众。
+religious|rɪˈlɪdʒəs|adj. 宗教的|spiritual|religious festival|I wrote a short review of the _ festival.|我为宗教的节日写了一篇短评。
 festival|ˈfestɪvəl|n. 节日|celebration|religious festival|I still remember the religious _ from last year.|我依然记得去年的宗教的节日。
-traditional|trəˈdɪʃənəl|adj. 传统的|customary|traditional costume|I still remember the _ costume from last year.|我依然记得去年的传统的服装。
-costume|ˈkɒstjuːm|n. 服装|special outfit|traditional costume|We wrote a short review of the traditional _.|我们给传统的服装写了一篇短评。
+traditional|trəˈdɪʃənəl|adj. 传统的|customary|traditional costume|Critics disagreed about the _ costume.|评论家对传统的服装看法不一。
+costume|ˈkɒstjuːm|n. 服装|special outfit|traditional costume|She wore a traditional _ for the opening dance.|她穿着传统服装跳开场舞。
 formal|ˈfɔːməl|adj. 正式的|ceremonial|formal ceremony|The audience loved the _ ceremony.|观众很喜欢正式的典礼。
-ceremony|ˈserɪməni|n. 典礼|ritual event|formal ceremony|My friends and I talked about the formal _ all evening.|我和朋友们聊了一晚上的正式的典礼。
-cultural|ˈkʌltʃərəl|adj. 文化的|related to customs|cultural symbol|I still remember the _ symbol from last year.|我依然记得去年的文化的象征。
-symbol|ˈsɪmbəl|n. 象征|sign|cultural symbol|The audience loved the cultural _.|观众很喜欢文化的象征。
+ceremony|ˈserɪməni|n. 典礼|ritual event|formal ceremony|A group of students recorded a podcast about the formal _.|一群学生录制了一期关于正式的典礼的播客。
+cultural|ˈkʌltʃərəl|adj. 文化的|related to customs|cultural symbol|Fans waited outside to discuss the _ symbol.|粉丝们在外面等着讨论文化的象征。
+symbol|ˈsɪmbəl|n. 象征|sign|cultural symbol|The crane is an important cultural _ in Japan.|鹤在日本是重要的文化象征。
 classical|ˈklæsɪkəl|adj. 古典的|traditional art|classical music|The audience loved _ music.|观众很喜欢古典的音乐。
 music|ˈmjuːzɪk|n. 音乐|organised sound|classical music|My friends and I talked about classical _ all evening.|我和朋友们聊了一晚上的古典的音乐。
 familiar|fəˈmɪlɪə|adj. 熟悉的|well known|familiar melody|My friends and I talked about the _ melody all evening.|我和朋友们聊了一晚上的熟悉的旋律。
-melody|ˈmelədi|n. 旋律|tune|familiar melody|We wrote a short review of the familiar _.|我们给熟悉的旋律写了一篇短评。
-steady|ˈstedi|adj. 平稳的|regular|steady rhythm|My friends and I talked about the _ rhythm all evening.|我和朋友们聊了一晚上的平稳的节奏。
-rhythm|ˈrɪðəm|n. 节奏|beat|steady rhythm|We wrote a short review of the steady _.|我们给平稳的节奏写了一篇短评。
+melody|ˈmelədi|n. 旋律|tune|familiar melody|I recognised the familiar _ within seconds.|几秒钟我就认出了那段熟悉的旋律。
+steady|ˈstedi|adj. 平稳的|regular|steady rhythm|The drummer kept a _ rhythm throughout the song.|鼓手整首歌都保持着稳定的节奏。
+rhythm|ˈrɪðəm|n. 节奏|beat|steady rhythm|Rowers need a steady _ to stay in sync.|划船者需要稳定的节奏才能保持同步。
 musical|ˈmjuːzɪkəl|adj. 音乐的|related to music|musical instrument|I still remember the _ instrument from last year.|我依然记得去年的乐器。
-instrument|ˈɪnstrʊmənt|n. 乐器|sound producing tool|musical instrument|My friends and I talked about the musical _ all evening.|我和朋友们聊了一晚上的乐器。
+instrument|ˈɪnstrʊmənt|n. 乐器|sound producing tool|musical instrument|A group of students recorded a podcast about the musical _.|一群学生录制了一期关于乐器的播客。
 contemporary|kənˈtempərəri|adj. 当代的|present day|contemporary gallery|My friend lives close to a _ gallery.|我朋友住在当代的画廊附近。
-gallery|ˈɡæləri|n. 画廊|art display space|contemporary gallery|They took us to see a contemporary _.|他们带我们去看了当代的画廊。
+gallery|ˈɡæləri|n. 画廊|art display space|contemporary gallery|The tour ended at a contemporary _.|这趟参观的终点是当代的画廊。
 ancient|ˈeɪnʃənt|adj. 古老的|very old|ancient theatre|I took a photo of an _ theatre.|我拍了一张古老的剧院的照片。
 theatre|ˈθɪətə|n. 剧院|performance venue|ancient theatre|The road leads to an ancient _.|这条路通往古老的剧院。
 independent|ˌɪndɪˈpendənt|adj. 独立的|self governing|independent cinema|I took a photo of an _ cinema.|我拍了一张独立的电影院的照片。
 cinema|ˈsɪnɪmə|n. 电影院|film theatre|independent cinema|The first stop was an independent _.|第一站是独立的电影院。
-famous|ˈfeɪməs|adj. 著名的|well known|famous museum|We met near a _ museum.|我们在著名的博物馆附近碰面。
-museum|mjuːˈziːəm|n. 博物馆|exhibit collection building|famous museum|My friend lives close to a famous _.|我朋友住在著名的博物馆附近。
+famous|ˈfeɪməs|adj. 著名的|well known|famous museum|We used a _ museum as our meeting point.|我们约在著名的博物馆碰面。
+museum|mjuːˈziːəm|n. 博物馆|exhibit collection building|famous museum|The flat is opposite a famous _.|公寓对面有一处著名的博物馆。
 government|ˈɡʌvnmənt|n. 政府|governing body|government agency|Several residents raised questions about the _ agency.|几位居民提出了有关政府机构的问题。
 agency|ˈeɪdʒənsi|n. 办事机构|organisation|government agency|The mayor spoke about the government _ on local radio.|市长在当地电台谈到了政府机构。
 council|ˈkaʊnsəl|n. 议会|governing committee|council member|Our class held a debate about the _ member.|我们班围绕议会成员展开了辩论。
@@ -1374,7 +1374,7 @@ inclusion|ɪnˈkluːʒən|n. 包容|acceptance|social inclusion|She stressed the
 fair|feə|adj. 公平的|just|fair reward|She stressed the importance of a _ reward.|她强调了公平的回报的重要性。
 reward|rɪˈwɔːd|n. 回报|prize|fair reward|Our programme focuses on a fair _.|我们的项目重视公平的回报。
 mutual|ˈmjuːtʃʊəl|adj. 相互的|reciprocal|mutual respect|He believes in the value of _ respect.|他相信相互的尊重很有价值。
-respect|rɪˈspekt|n. 尊重|regard|mutual respect|What can we do to encourage mutual _?|我们可以做些什么来促进相互的尊重呢？
+respect|rɪˈspekt|n. 尊重|regard|mutual respect|A small grant could help schools promote mutual _.|一笔小额资助就能帮学校推动相互的尊重。
 racial|ˈreɪʃəl|adj. 种族的|related to race|racial prejudice|We spoke about the effects of _ prejudice.|我们讨论了种族的偏见的影响。
 prejudice|ˈpredʒʊdɪs|n. 偏见|unfair opinion|racial prejudice|We learned how to cope with racial _.|我们学会了如何应对种族的偏见。
 widespread|ˈwaɪdspred|adj. 普遍的|extensive|widespread corruption|We learned how to cope with _ corruption.|我们学会了如何应对普遍的腐败。
@@ -1410,10 +1410,10 @@ orphans|ˈɔːfənz|n. 孤儿|children without parents|visit orphans|Our volunte
 shared|ʃeəd|adj. 共同的|held in common|shared identity|The team developed a _ identity over time.|随着时间推移，团队形成了共同的身份认同。
 identity|aɪˈdentɪti|n. 身份认同|sense of who you are|shared identity|Local traditions give us a shared _.|当地传统让我们有了共同的身份认同。
 collective|kəˈlektɪv|adj. 集体的|joint|collective action|She stressed the importance of _ action.|她强调了集体的行动的重要性。
-action|ˈækʃən|n. 行动|deed|collective action|He believes in the value of collective _.|他相信集体的行动很有价值。
+action|ˈækʃən|n. 行动|deed|collective action|Our new programme places more emphasis on collective _.|我们的新方案更重视集体的行动。
 close|kləʊs|adj. 密切的|intimate|close ties|Our programme focuses on _ ties.|我们的项目重视密切的联系。
-ties|taɪz|n. 联系|bonds|close ties|We talked about the benefits of close _.|我们谈到了密切的联系的好处。
-lasting|ˈlɑːstɪŋ|adj. 持久的|enduring|lasting peace|What can we do to encourage _ peace?|我们可以做些什么来促进持久的和平呢？
+ties|taɪz|n. 联系|bonds|close ties|The survey asked how much people valued close _.|调查询问人们有多重视密切的联系。
+lasting|ˈlɑːstɪŋ|adj. 持久的|enduring|lasting peace|Parents asked how the course would encourage _ peace.|家长询问课程将如何促进持久的和平。
 peace|piːs|n. 和平|absence of war|lasting peace|We talked about the benefits of lasting _.|我们谈到了持久的和平的好处。
 foreign|ˈfɒrɪn|adj. 外国的|overseas|foreign affairs|The mayor spoke about _ affairs on local radio.|市长在当地电台谈到了外交事务。
 affairs|əˈfeəz|n. 事务|matters|foreign affairs|Our class held a debate about foreign _.|我们班围绕外交事务展开了辩论。
@@ -1466,7 +1466,7 @@ belief|bɪˈliːf|n. 信念|conviction|doubt a belief|A single discovery can mak
 controlled|kənˈtrəʊld|adj. 受控的|regulated|controlled environment|Our notes include a description of the _ environment.|我们的笔记里有对受控的环境的描述。
 environment|ɪnˈvaɪrənmənt|n. 环境|surroundings|controlled environment|We discussed the controlled _ in the lab.|我们在实验室里讨论了受控的环境。
 ideal|aɪˈdɪəl|adj. 理想的|perfect|ideal condition|The team recorded details of the _ condition.|研究小组记录了理想的条件的细节。
-condition|kənˈdɪʃən|n. 条件|requirement|ideal condition|The lecturer used a diagram to explain the ideal _.|讲师用示意图讲解了理想的条件。
+condition|kənˈdɪʃən|n. 条件|requirement|ideal condition|A constant temperature is an ideal _ for this test.|恒温是这项测试的理想条件。
 identical|aɪˈdentɪkəl|adj. 完全相同的|exactly the same|identical twin|Our notes include a description of the _ twin.|我们的笔记里有对同卵双胞胎之一的描述。
 twin|twɪn|n. 双胞胎之一|one of a pair|identical twin|The team recorded details of the identical _.|研究小组记录了同卵双胞胎之一的细节。
 random|ˈrændəm|adj. 随机的|chosen by chance|random selection|The team recorded details of the _ selection.|研究小组记录了随机的选择的细节。
@@ -1488,9 +1488,9 @@ wave|weɪv|n. 波|oscillation|sound wave|Our notes include a description of the 
 absolute|ˈæbsəluːt|adj. 绝对的|complete|absolute zero|Our teacher explained the meaning of _ zero.|老师解释了绝对零度的含义。
 zero|ˈzɪərəʊ|n. 零|nought|absolute zero|The temperature was close to absolute _.|温度接近绝对零度。
 small|smɔːl|adj. 小的|limited|small group|We discussed the _ group in the lab.|我们在实验室里讨论了小的组。
-group|ɡruːp|n. 组|collection of people|small group|The lecturer used a diagram to explain the small _.|讲师用示意图讲解了小的组。
+group|ɡruːp|n. 组|collection of people|small group|We tested the survey on a small _ before publishing it.|发布问卷前，我们先找一小群人试填。
 eligible|ˈelɪdʒɪbəl|adj. 符合条件的|qualified|eligible participant|We discussed the _ participant in the lab.|我们在实验室里讨论了符合条件的参与者。
-participant|pɑːˈtɪsɪpənt|n. 参与者|person taking part|eligible participant|The lecturer used a diagram to explain the eligible _.|讲师用示意图讲解了符合条件的参与者。
+participant|pɑːˈtɪsɪpənt|n. 参与者|person taking part|eligible participant|Each eligible _ received a numbered envelope.|每位符合条件的参与者都收到一个编号信封。
 broad|brɔːd|adj. 广泛的|wide|broad range|The team recorded details of the _ range.|研究小组记录了广泛的范围的细节。
 range|reɪndʒ|n. 范围|span|broad range|We discussed the broad _ in the lab.|我们在实验室里讨论了广泛的范围。
 specific|spɪˈsɪfɪk|adj. 特定的|particular|specific category|Our notes include a description of the _ category.|我们的笔记里有对特定的类别的描述。
@@ -1506,50 +1506,50 @@ shortcomings|ˈʃɔːtkʌmɪŋz|n. 不足|weak points|acknowledge shortcomings|T
 initial|ɪˈnɪʃəl|adj. 初步的|first|initial finding|Our notes include a description of the _ finding.|我们的笔记里有对初步的发现的描述。
 finding|ˈfaɪndɪŋ|n. 发现|discovery|initial finding|The team recorded details of the initial _.|研究小组记录了初步的发现的细节。
 surprising|səˈpraɪzɪŋ|adj. 意外的|unexpected|surprising result|We discussed the _ result in the lab.|我们在实验室里讨论了意外的结果。
-result|rɪˈzʌlt|n. 结果|outcome|surprising result|The lecturer used a diagram to explain the surprising _.|讲师用示意图讲解了意外的结果。
+result|rɪˈzʌlt|n. 结果|outcome|surprising result|We repeated the test to confirm the surprising _.|我们重复试验以确认这个意外结果。
 significant|sɪɡˈnɪfɪkənt|adj. 显著的|notable|significant difference|We found no _ difference between the samples.|我们发现样本之间没有显著的差异。
 difference|ˈdɪfərəns|n. 差异|distinction|significant difference|The two groups showed a significant _ in speed.|两组的速度存在显著的差异。
 direct|dɪˈrekt|adj. 直接的|immediate|direct connection|The study revealed a _ connection between sleep and memory.|研究揭示了睡眠和记忆之间的直接的联系。
 connection|kəˈnekʃən|n. 联系|link|direct connection|We found a direct _ between the two events.|我们发现这两件事之间有直接的联系。
 leading|ˈliːdɪŋ|adj. 领先的|prominent|leading researcher|She spent an hour talking to a _ researcher.|她和一位领先的研究员聊了一个小时。
 researcher|rɪˈsɜːtʃə|n. 研究员|investigator|leading researcher|I sat next to a leading _ at lunch.|午饭时我坐在一位领先的研究员旁边。
-respected|rɪˈspektɪd|adj. 受尊敬的|admired|respected scientist|We heard the story from a _ scientist.|我们从一位受尊敬的科学家那里听到了这个故事。
-scientist|ˈsaɪəntɪst|n. 科学家|scientific expert|respected scientist|The story begins with a respected _.|故事从一位受尊敬的科学家讲起。
-distinguished|dɪˈstɪŋɡwɪʃt|adj. 杰出的|eminent|distinguished scholar|We heard the story from a _ scholar.|我们从一位杰出的学者那里听到了这个故事。
-scholar|ˈskɒlə|n. 学者|academic|distinguished scholar|They interviewed a distinguished _ for the film.|他们为这部电影采访了一位杰出的学者。
+respected|rɪˈspektɪd|adj. 受尊敬的|admired|respected scientist|We got a written reply from a _ scientist.|我们收到了一位受尊敬的科学家的书面回复。
+scientist|ˈsaɪəntɪst|n. 科学家|scientific expert|respected scientist|In the final scene, we meet a respected _.|在最后一幕中，我们见到了一位受尊敬的科学家。
+distinguished|dɪˈstɪŋɡwɪʃt|adj. 杰出的|eminent|distinguished scholar|The first caller on the show was a _ scholar.|节目里第一位来电者是杰出的学者。
+scholar|ˈskɒlə|n. 学者|academic|distinguished scholar|A podcast host invited a distinguished _ to tell her story.|播客主持人邀请一位杰出的学者讲述她的故事。
 anonymous|əˈnɒnɪməs|adj. 匿名的|unnamed|anonymous reviewer|I sat next to an _ reviewer at lunch.|午饭时我坐在一位匿名的评审人旁边。
 reviewer|rɪˈvjuːə|n. 评审人|person who evaluates|anonymous reviewer|The story begins with an anonymous _.|故事从一位匿名的评审人讲起。
 sharp|ʃɑːp|adj. 急剧的|steep|sharp rise|The chart shows a _ rise in rent.|图表显示房租有急剧上升。
 rise|raɪz|n. 上升|increase|sharp rise|The city saw a sharp _ in visitor numbers.|这座城市的游客人数出现了急剧上升。
-slow|sləʊ|adj. 缓慢的|gradual|slow fall|The students compared their notes on the _ fall.|学生们对照了各自关于缓慢的下降的笔记。
-fall|fɔːl|n. 下降|decrease|slow fall|The analyst drew our attention to the slow _.|分析师提醒我们留意缓慢的下降。
-modest|ˈmɒdɪst|adj. 适度的|small|modest improvement|The caption explains the _ improvement.|图注解释了适度改善。
-improvement|ɪmˈpruːvmənt|n. 改善|progress|modest improvement|The students compared their notes on the modest _.|学生们对照了各自关于适度改善的笔记。
-massive|ˈmæsɪv|adj. 巨大的|huge|massive drop|The caption explains the _ drop.|图注解释了巨大的下跌。
-drop|drɒp|n. 下跌|fall|massive drop|The analyst drew our attention to the massive _.|分析师提醒我们留意巨大的下跌。
-wild|waɪld|adj. 剧烈的|uncontrolled|wild fluctuation|Can you point out the _ fluctuation on this slide?|你能在这张幻灯片上指出剧烈的波动吗？
-fluctuation|ˌflʌktʃʊˈeɪʃən|n. 波动|variation|wild fluctuation|Look at the wild _ on the left.|看看左边的剧烈的波动。
-downward|ˈdaʊnwəd|adj. 向下的|falling|downward trend|Can you point out the _ trend on this slide?|你能在这张幻灯片上指出向下的趋势吗？
-trend|trend|n. 趋势|direction|downward trend|Look at the downward _ on the left.|看看左边的向下的趋势。
+slow|sləʊ|adj. 缓慢的|gradual|slow fall|We used a red arrow to mark the _ fall.|我们用红箭头标出了缓慢的下降。
+fall|fɔːl|n. 下降|decrease|slow fall|I highlighted the slow _ in blue for the presentation.|我用蓝色在演示文稿里标出了缓慢的下降。
+modest|ˈmɒdɪst|adj. 适度的|small|modest improvement|How would you explain the _ improvement to a reader?|你会怎么向读者解释适度改善？
+improvement|ɪmˈpruːvmənt|n. 改善|progress|modest improvement|The notes below the graph explain the modest _.|图下的说明解释了适度改善。
+massive|ˈmæsɪv|adj. 巨大的|huge|massive drop|The report leaves out the _ drop entirely.|报告完全没提巨大的下跌。
+drop|drɒp|n. 下跌|fall|massive drop|Check the massive _ before drawing conclusions.|得出结论前先核对巨大的下跌。
+wild|waɪld|adj. 剧烈的|uncontrolled|wild fluctuation|Did you spot the _ fluctuation in the final chart?|你发现最后一张图里的剧烈的波动了吗？
+fluctuation|ˌflʌktʃʊˈeɪʃən|n. 波动|variation|wild fluctuation|I circled the wild _ to make it easier to find.|我把剧烈的波动圈起来，方便查找。
+downward|ˈdaʊnwəd|adj. 向下的|falling|downward trend|We added a label for the _ trend.|我们给向下的趋势加了标注。
+trend|trend|n. 趋势|direction|downward trend|The presenter skipped over the downward _.|演讲者略过了向下的趋势。
 upward|ˈʌpwəd|adj. 向上的|rising|upward curve|Look at the _ curve on the left.|看看左边的向上的曲线。
 curve|kɜːv|n. 曲线|bending line|upward curve|The students compared their notes on the upward _.|学生们对照了各自关于向上的曲线的笔记。
 brief|briːf|adj. 短暂的|short|brief dip|I marked the _ dip in red.|我用红色标出了短暂的小幅下降。
 dip|dɪp|n. 小幅下降|slight fall|brief dip|The caption explains the brief _.|图注解释了短暂的小幅下降。
-bar|bɑː|n. 条形|rectangular strip|bar chart|The caption explains the _ chart.|图注解释了条形图表。
-chart|tʃɑːt|n. 图表|visual display|bar chart|Look at the bar _ on the left.|看看左边的条形图表。
+bar|bɑː|n. 条形|rectangular strip|bar chart|How would you explain the _ chart to a reader?|你会怎么向读者解释条形图表？
+chart|tʃɑːt|n. 图表|visual display|bar chart|I circled the bar _ to make it easier to find.|我把条形图表圈起来，方便查找。
 pie|paɪ|n. 馅饼，饼状图形|a filled pastry or a circle divided into slices|pie chart|Draw a _ chart to show how the budget is divided.|画一张饼图，展示预算的分配情况。
 graph|ɡrɑːf|n. 图|graphical display|bar graph|The bar _ compares rainfall in six cities.|这张条形图对比了六座城市的降雨量。
-line|laɪn|n. 线条|continuous mark|line diagram|The students compared their notes on the _ diagram.|学生们对照了各自关于折线图的笔记。
+line|laɪn|n. 线条|continuous mark|line diagram|We used a red arrow to mark the _ diagram.|我们用红箭头标出了折线图。
 diagram|ˈdaɪəɡræm|n. 图解|illustration|line diagram|The analyst drew our attention to the line _.|分析师提醒我们留意折线图。
-statistical|stəˈtɪstɪkəl|adj. 统计的|related to numerical data|statistical table|The analyst drew our attention to the _ table.|分析师提醒我们留意数据表。
+statistical|stəˈtɪstɪkəl|adj. 统计的|related to numerical data|statistical table|I highlighted the _ table in blue for the presentation.|我用蓝色在演示文稿里标出了数据表。
 table|ˈteɪbəl|n. 表格|organised rows|statistical table|Can you point out the statistical _ on this slide?|你能在这张幻灯片上指出数据表吗？
-upper|ˈʌpə|adj. 上方的|higher|upper boundary|The students compared their notes on the _ boundary.|学生们对照了各自关于上方的界限的笔记。
-boundary|ˈbaʊndəri|n. 界限|border|upper boundary|The caption explains the upper _.|图注解释了上方的界限。
+upper|ˈʌpə|adj. 上方的|higher|upper boundary|The notes below the graph explain the _ boundary.|图下的说明解释了上方的界限。
+boundary|ˈbaʊndəri|n. 界限|border|upper boundary|The report leaves out the upper _ entirely.|报告完全没提上方的界限。
 lower|ˈləʊə|adj. 较低的|below|lower threshold|I marked the _ threshold in red.|我用红色标出了较低的阈值。
 threshold|ˈθreʃhəʊld|n. 阈值|critical point|lower threshold|The students compared their notes on the lower _.|学生们对照了各自关于较低的阈值的笔记。
-middle|ˈmɪdəl|adj. 中间的|central|middle point|The analyst drew our attention to the _ point.|分析师提醒我们留意中间的点。
+middle|ˈmɪdəl|adj. 中间的|central|middle point|Check the _ point before drawing conclusions.|得出结论前先核对中间的点。
 point|pɔɪnt|n. 点|position|middle point|I marked the middle _ in red.|我用红色标出了中间的点。
-standard|ˈstændəd|adj. 标准的|usual|standard deviation|Look at the _ deviation on the left.|看看左边的标准差。
+standard|ˈstændəd|adj. 标准的|usual|standard deviation|The presenter skipped over the _ deviation.|演讲者略过了标准差。
 deviation|ˌdiːvɪˈeɪʃən|n. 偏差|departure from average|standard deviation|The analyst drew our attention to the standard _.|分析师提醒我们留意标准差。
 draw|drɔː|v. 绘制|sketch|draw a diagram of a cycle|The scientists took steps to _ a diagram of a cycle.|科学家们采取措施来绘制循环图。
 cycle|ˈsaɪkəl|n. 周期|repeating sequence|draw a diagram of a cycle|Our group managed to draw a diagram of a _.|我们小组成功地绘制循环图。
@@ -1560,53 +1560,53 @@ total|ˈtəʊtəl|n. 总数|sum|estimate the total|The researchers needed to est
 round|raʊnd|v. 四舍五入|adjust to the nearest chosen unit|round a figure|The team planned to _ a figure.|团队计划四舍五入数字。
 figure|ˈfɪɡə|n. 数字|number|round a figure|The team needed to round a _.|团队需要四舍五入数字。
 monthly|ˈmʌnθli|adj. 每月的|every month|monthly rate|The caption explains the _ rate.|图注解释了每月的比率。
-rate|reɪt|n. 比率|frequency|monthly rate|Can you point out the monthly _ on this slide?|你能在这张幻灯片上指出每月的比率吗？
+rate|reɪt|n. 比率|frequency|monthly rate|Did you spot the monthly _ in the final chart?|你发现最后一张图里的每月的比率了吗？
 quarterly|ˈkwɔːtəli|adj. 每季度的|every three months|quarterly summary|Look at the _ summary on the left.|看看左边的每季度的摘要。
-summary|ˈsʌməri|n. 摘要|brief account|quarterly summary|The analyst drew our attention to the quarterly _.|分析师提醒我们留意每季度的摘要。
-yearly|ˈjɪəli|adj. 每年的|annual|yearly output|Look at the _ output on the left.|看看左边的每年的产量。
-output|ˈaʊtpʊt|n. 产量|amount produced|yearly output|The analyst drew our attention to the yearly _.|分析师提醒我们留意每年的产量。
+summary|ˈsʌməri|n. 摘要|brief account|quarterly summary|I highlighted the quarterly _ in blue for the presentation.|我用蓝色在演示文稿里标出了每季度的摘要。
+yearly|ˈjɪəli|adj. 每年的|annual|yearly output|I circled the _ output to make it easier to find.|我把每年的产量圈起来，方便查找。
+output|ˈaʊtpʊt|n. 产量|amount produced|yearly output|Check the yearly _ before drawing conclusions.|得出结论前先核对每年的产量。
 maximum|ˈmæksɪməm|adj. 最高的|highest|maximum level|The analyst drew our attention to the _ level.|分析师提醒我们留意最高的水平。
-level|ˈlevəl|n. 水平|degree|maximum level|The caption explains the maximum _.|图注解释了最高的水平。
+level|ˈlevəl|n. 水平|degree|maximum level|How would you explain the maximum _ to a reader?|你会怎么向读者解释最高的水平？
 vast|vɑːst|adj. 巨大的|huge|vast majority|The _ majority of students came by bus.|绝大多数学生乘公交车来。
 majority|məˈdʒɒrɪti|n. 大多数|larger part|vast majority|The vast _ of voters supported the plan.|绝大多数选民支持这项计划。
 tiny|ˈtaɪni|adj. 极小的|very small|tiny minority|A _ minority of students chose French.|只有极少数学生选了法语。
 minority|maɪˈnɒrɪti|n. 少数|smaller part|tiny minority|Only a tiny _ of shoppers used cash.|只有极少数购物者使用现金。
-large|lɑːdʒ|adj. 大的|big|large amount|Can you point out the _ amount on this slide?|你能在这张幻灯片上指出大量数额吗？
-amount|əˈmaʊnt|n. 数量|quantity|large amount|The students compared their notes on the large _.|学生们对照了各自关于大量数额的笔记。
-exact|ɪɡˈzækt|adj. 确切的|precise|exact number|The caption explains the _ number.|图注解释了确切的数目。
+large|lɑːdʒ|adj. 大的|big|large amount|We added a label for the _ amount.|我们给大量数额加了标注。
+amount|əˈmaʊnt|n. 数量|quantity|large amount|We used a red arrow to mark the large _.|我们用红箭头标出了大量数额。
+exact|ɪɡˈzækt|adj. 确切的|precise|exact number|The report leaves out the _ number entirely.|报告完全没提确切的数目。
 number|ˈnʌmbə|n. 数目|count|exact number|Can you point out the exact _ on this slide?|你能在这张幻灯片上指出确切的数目吗？
-decimal|ˈdesɪməl|adj. 十进制的|base ten|decimal place|The analyst drew our attention to the _ place.|分析师提醒我们留意小数位。
+decimal|ˈdesɪməl|adj. 十进制的|base ten|decimal place|I highlighted the _ place in blue for the presentation.|我用蓝色在演示文稿里标出了小数位。
 place|pleɪs|n. 位|digit position|decimal place|I marked the decimal _ in red.|我用红色标出了小数位。
-negative|ˈneɡətɪv|adj. 负的|below zero|negative value|Can you point out the _ value on this slide?|你能在这张幻灯片上指出负的数值吗？
+negative|ˈneɡətɪv|adj. 负的|below zero|negative value|Did you spot the _ value in the final chart?|你发现最后一张图里的负的数值了吗？
 value|ˈvæljuː|n. 数值|numerical amount|negative value|I marked the negative _ in red.|我用红色标出了负的数值。
-single|ˈsɪŋɡəl|adj. 单个的|one|single digit|The analyst drew our attention to the _ digit.|分析师提醒我们留意单个的数字。
+single|ˈsɪŋɡəl|adj. 单个的|one|single digit|Check the _ digit before drawing conclusions.|得出结论前先核对单个的数字。
 digit|ˈdɪdʒɪt|n. 数字|numeral|single digit|The caption explains the single _.|图注解释了单个的数字。
-whole|həʊl|adj. 完整的|entire|whole unit|The students compared their notes on the _ unit.|学生们对照了各自关于完整的单位的笔记。
-unit|ˈjuːnɪt|n. 单位|single measure|whole unit|Can you point out the whole _ on this slide?|你能在这张幻灯片上指出完整的单位吗？
-straight|streɪt|adj. 直的|not curved|straight edge|Look at the _ edge on the left.|看看左边的直边。
+whole|həʊl|adj. 完整的|entire|whole unit|The notes below the graph explain the _ unit.|图下的说明解释了完整的单位。
+unit|ˈjuːnɪt|n. 单位|single measure|whole unit|We added a label for the whole _.|我们给完整的单位加了标注。
+straight|streɪt|adj. 直的|not curved|straight edge|The presenter skipped over the _ edge.|演讲者略过了直边。
 edge|edʒ|n. 边|border|straight edge|The students compared their notes on the straight _.|学生们对照了各自关于直边的笔记。
-right|raɪt|adj. 直角的|ninety degree|right angle|The caption explains the _ angle.|图注解释了直角。
+right|raɪt|adj. 直角的|ninety degree|right angle|How would you explain the _ angle to a reader?|你会怎么向读者解释直角？
 angle|ˈæŋɡəl|n. 角|corner measure|right angle|Can you point out the right _ on this slide?|你能在这张幻灯片上指出直角吗？
 circular|ˈsɜːkjʊlə|adj. 圆形的|round|circular shape|Look at the _ shape on the left.|看看左边的圆形的形状。
 shape|ʃeɪp|n. 形状|form|circular shape|The analyst drew our attention to the circular _.|分析师提醒我们留意圆形的形状。
-vertical|ˈvɜːtɪkəl|adj. 垂直的|upright|vertical distance|The analyst drew our attention to the _ distance.|分析师提醒我们留意垂直的距离。
-distance|ˈdɪstəns|n. 距离|separation|vertical distance|The caption explains the vertical _.|图注解释了垂直的距离。
-surface|ˈsɜːfɪs|n. 表面|outer layer|surface area|Can you point out the _ area on this slide?|你能在这张幻灯片上指出表面面积吗？
-area|ˈeərɪə|n. 面积|extent|surface area|The students compared their notes on the surface _.|学生们对照了各自关于表面面积的笔记。
+vertical|ˈvɜːtɪkəl|adj. 垂直的|upright|vertical distance|I highlighted the _ distance in blue for the presentation.|我用蓝色在演示文稿里标出了垂直的距离。
+distance|ˈdɪstəns|n. 距离|separation|vertical distance|The report leaves out the vertical _ entirely.|报告完全没提垂直的距离。
+surface|ˈsɜːfɪs|n. 表面|outer layer|surface area|Did you spot the _ area in the final chart?|你发现最后一张图里的表面面积了吗？
+area|ˈeərɪə|n. 面积|extent|surface area|We used a red arrow to mark the surface _.|我们用红箭头标出了表面面积。
 floor|flɔː|n. 地板|ground surface|floor space|I marked the _ space in red.|我用红色标出了地板空间。
 space|speɪs|n. 空间|room|floor space|The caption explains the floor _.|图注解释了地板空间。
-roof|ruːf|n. 屋顶|upper cover|roof height|Look at the _ height on the left.|看看左边的屋顶高度。
+roof|ruːf|n. 屋顶|upper cover|roof height|I circled the _ height to make it easier to find.|我把屋顶高度圈起来，方便查找。
 height|haɪt|n. 高度|vertical extent|roof height|I marked the roof _ in red.|我用红色标出了屋顶高度。
-room|ruːm|n. 房间|indoor space|room width|The students compared their notes on the _ width.|学生们对照了各自关于房间宽度的笔记。
-width|wɪdθ|n. 宽度|breadth|room width|Can you point out the room _ on this slide?|你能在这张幻灯片上指出房间宽度吗？
+room|ruːm|n. 房间|indoor space|room width|The notes below the graph explain the _ width.|图下的说明解释了房间宽度。
+width|wɪdθ|n. 宽度|breadth|room width|We added a label for the room _.|我们给房间宽度加了标注。
 long|lɒŋ|adj. 长期的|extended|long period|I marked the _ period in red.|我用红色标出了很长一段时间。
 period|ˈpɪərɪəd|n. 时期|span of time|long period|The students compared their notes on the long _.|学生们对照了各自关于很长一段时间的笔记。
-rough|rʌf|adj. 粗略的|approximate|rough approximation|The caption explains the _ approximation.|图注解释了粗略的近似值。
-approximation|əˌprɒksɪˈmeɪʃən|n. 近似值|rough calculation|rough approximation|The analyst drew our attention to the rough _.|分析师提醒我们留意粗略的近似值。
+rough|rʌf|adj. 粗略的|approximate|rough approximation|How would you explain the _ approximation to a reader?|你会怎么向读者解释粗略的近似值？
+approximation|əˌprɒksɪˈmeɪʃən|n. 近似值|rough calculation|rough approximation|Check the rough _ before drawing conclusions.|得出结论前先核对粗略的近似值。
 likely|ˈlaɪkli|adj. 可能的|probable|likely scenario|Can you point out the _ scenario on this slide?|你能在这张幻灯片上指出可能的情景吗？
 scenario|sɪˈnɑːrɪəʊ|n. 情景|possible situation|likely scenario|The analyst drew our attention to the likely _.|分析师提醒我们留意可能的情景。
 future|ˈfjuːtʃə|adj. 未来的|coming|future pattern|I marked the _ pattern in red.|我用红色标出了未来的模式。
-pattern|ˈpætən|n. 模式|recurring form|future pattern|The caption explains the future _.|图注解释了未来的模式。
+pattern|ˈpætən|n. 模式|recurring form|future pattern|The report leaves out the future _ entirely.|报告完全没提未来的模式。
 express|ɪkˈspres|v. 表达|state|express an opinion|The class took steps to _ an opinion.|全班同学采取措施来表达观点。
 opinion|əˈpɪnjən|n. 观点|view|express an opinion|The new student wanted to express an _.|新同学想要表达观点。
 defend|dɪˈfend|v. 捍卫|support|defend a viewpoint|The students hoped to _ a viewpoint.|学生们希望捍卫看法。
@@ -1623,15 +1623,15 @@ confront|kənˈfrʌnt|v. 正视|face|confront a dilemma|The class managed to _ a
 dilemma|dɪˈlemə|n. 困境|difficult choice|confront a dilemma|The class agreed to confront a _.|全班同学同意正视困境。
 criticise|ˈkrɪtɪsaɪz|v. 批评|find fault with|criticise the logic|The class needed to _ the logic.|全班同学需要批评逻辑。
 logic|ˈlɒdʒɪk|n. 逻辑|line of reasoning|criticise the logic|The students wanted to criticise the _.|学生们想要批评逻辑。
-logical|ˈlɒdʒɪkəl|adj. 合理的|well reasoned|logical argument|She used an example to explain the _ argument.|她举例说明了合理的论点。
+logical|ˈlɒdʒɪkəl|adj. 合理的|well reasoned|logical argument|The author uses a case study to illustrate the _ argument.|作者用一个案例来说明合理的论点。
 argument|ˈɑːɡjʊmənt|n. 论点|reasoned case|logical argument|Few readers noticed the logical _ at first.|最初很少有读者注意到合理的论点。
 conclusive|kənˈkluːsɪv|adj. 确凿的|decisive|conclusive proof|We spent ten minutes discussing the _ proof.|我们花了十分钟讨论确凿的证明。
-proof|pruːf|n. 证明|evidence|conclusive proof|She used an example to explain the conclusive _.|她举例说明了确凿的证明。
+proof|pruːf|n. 证明|evidence|conclusive proof|Our essay needs a clearer explanation of the conclusive _.|我们的文章还需要把确凿的证明解释得更清楚。
 clear|klɪə|adj. 清楚的|plain|clear example|We spent ten minutes discussing the _ example.|我们花了十分钟讨论清楚的例子。
 example|ɪɡˈzɑːmpəl|n. 例子|instance|clear example|The speaker drew attention to the clear _.|发言人提醒大家关注清楚的例子。
 relevant|ˈrelɪvənt|adj. 相关的|related|relevant fact|She used an example to explain the _ fact.|她举例说明了相关的事实。
 fact|fækt|n. 事实|verified detail|relevant fact|Few readers noticed the relevant _ at first.|最初很少有读者注意到相关的事实。
-obvious|ˈɒbvɪəs|adj. 明显的|clear|obvious advantage|She used an example to explain the _ advantage.|她举例说明了明显的优势。
+obvious|ˈɒbvɪəs|adj. 明显的|clear|obvious advantage|The author uses a case study to illustrate the _ advantage.|作者用一个案例来说明明显的优势。
 advantage|ədˈvɑːntɪdʒ|n. 优势|benefit|obvious advantage|We spent ten minutes discussing the obvious _.|我们花了十分钟讨论明显的优势。
 serious|ˈsɪərɪəs|adj. 严重的|grave|serious disadvantage|The speaker drew attention to the _ disadvantage.|发言人提醒大家关注严重的劣势。
 disadvantage|ˌdɪsədˈvɑːntɪdʒ|n. 劣势|drawback|serious disadvantage|We spent ten minutes discussing the serious _.|我们花了十分钟讨论严重的劣势。
@@ -1665,7 +1665,7 @@ illustrate|ˈɪləstreɪt|v. 说明|show|illustrate a concept|The students made 
 concept|ˈkɒnsept|n. 概念|idea|illustrate a concept|The students were ready to illustrate a _.|学生们准备好说明概念了。
 neutral|ˈnjuːtrəl|adj. 中立的|impartial|neutral stance|Few readers noticed the _ stance at first.|最初很少有读者注意到中立的立场。
 stance|stɑːns|n. 立场|position|neutral stance|We spent ten minutes discussing the neutral _.|我们花了十分钟讨论中立的立场。
-opposite|ˈɒpəzɪt|adj. 相反的|contrary|opposite view|She used an example to explain the _ view.|她举例说明了相反的观点。
+opposite|ˈɒpəzɪt|adj. 相反的|contrary|opposite view|Our essay needs a clearer explanation of the _ view.|我们的文章还需要把相反的观点解释得更清楚。
 view|vjuː|n. 观点|opinion|opposite view|Few readers noticed the opposite _ at first.|最初很少有读者注意到相反的观点。
 common|ˈkɒmən|adj. 常见的|widespread|common misconception|We spent ten minutes discussing the _ misconception.|我们花了十分钟讨论常见的误解。
 misconception|ˌmɪskənˈsepʃən|n. 误解|false belief|common misconception|She used an example to explain the common _.|她举例说明了常见的误解。
@@ -1680,12 +1680,12 @@ repercussions|ˌriːpəˈkʌʃənz|n. 不良后果|negative aftereffects|anticip
 reconcile|ˈrekənsaɪl|v. 调和|bring together|reconcile conflicting perspectives|My classmates wanted to _ conflicting perspectives.|我的同学们想要调和相互冲突的观点。
 perspectives|pəˈspektɪvz|n. 视角|ways of seeing things|reconcile conflicting perspectives|The students decided to reconcile conflicting _.|学生们决定调和相互冲突的观点。
 underlying|ˌʌndəˈlaɪɪŋ|adj. 潜在的|fundamental|underlying cause|The speaker drew attention to the _ cause.|发言人提醒大家关注潜在的原因。
-cause|kɔːz|n. 原因|reason|underlying cause|She used an example to explain the underlying _.|她举例说明了潜在的原因。
+cause|kɔːz|n. 原因|reason|underlying cause|The author uses a case study to illustrate the underlying _.|作者用一个案例来说明潜在的原因。
 immediate|ɪˈmiːdɪət|adj. 直接的|instant|immediate effect|We spent ten minutes discussing the _ effect.|我们花了十分钟讨论直接的影响。
-effect|ɪˈfekt|n. 作用|impact|immediate effect|She used an example to explain the immediate _.|她举例说明了直接的影响。
+effect|ɪˈfekt|n. 作用|impact|immediate effect|Our essay needs a clearer explanation of the immediate _.|我们的文章还需要把直接的影响解释得更清楚。
 indirect|ˌɪndɪˈrekt|adj. 间接的|not direct|indirect impact|We spent ten minutes discussing the _ impact.|我们花了十分钟讨论间接的影响。
 impact|ˈɪmpækt|n. 影响|effect|indirect impact|She used an example to explain the indirect _.|她举例说明了间接的影响。
-probable|ˈprɒbəbəl|adj. 很可能的|likely|probable explanation|She used an example to explain the _ explanation.|她举例说明了很可能的解释。
+probable|ˈprɒbəbəl|adj. 很可能的|likely|probable explanation|The author uses a case study to illustrate the _ explanation.|作者用一个案例来说明很可能的解释。
 explanation|ˌekspləˈneɪʃən|n. 解释|account of why|probable explanation|The speaker drew attention to the probable _.|发言人提醒大家关注很可能的解释。
 reach|riːtʃ|v. 得出|arrive at|reach a conclusion|We need more evidence to _ a conclusion.|我们需要更多证据才能得出结论。
 conclusion|kənˈkluːʒən|n. 结论|inference|reach a conclusion|How did you reach a _ so quickly?|你怎么这么快就得出结论了？
@@ -1720,13 +1720,13 @@ skin|skɪn|n. 外皮|outer layer|onion skin|My sister took a photo of the onion 
 carrot|ˈkærət|n. 胡萝卜|orange root|carrot juice|Please put the _ juice on the counter.|请把胡萝卜汁放在台面上。
 juice|dʒuːs|n. 果蔬汁|plant liquid|carrot juice|I found the carrot _ on a shelf near the window.|我在窗边的架子上找到了胡萝卜汁。
 dairy|ˈdeəri|n. 乳制品|milk products|dairy farm|We met near a _ farm.|我们在奶牛场附近碰面。
-farm|fɑːm|n. 农场|agricultural property|dairy farm|I took a photo of a dairy _.|我拍了一张奶牛场的照片。
+farm|fɑːm|n. 农场|agricultural property|dairy farm|A dairy _ appeared on the map as we zoomed in.|我们放大地图时，图上出现了奶牛场。
 cattle|ˈkætəl|n. 牛|bovine animals|cattle shed|The road leads to a _ shed.|这条路通往牛棚。
-shed|ʃed|n. 棚屋|simple building|cattle shed|My friend lives close to a cattle _.|我朋友住在牛棚附近。
-sheep|ʃiːp|n. 绵羊|woolly animal|sheep pen|We met near a _ pen.|我们在羊圈附近碰面。
+shed|ʃed|n. 棚屋|simple building|cattle shed|Is there a cattle _ within walking distance?|附近有能步行到达的牛棚吗？
+sheep|ʃiːp|n. 绵羊|woolly animal|sheep pen|The bus stop is next to a _ pen.|公交站旁边有羊圈。
 pen|pen|n. 围栏|enclosure|sheep pen|I took a photo of a sheep _.|我拍了一张羊圈的照片。
-chicken|ˈtʃɪkɪn|n. 鸡|domestic bird|chicken coop|They took us to see a _ coop.|他们带我们去看了鸡舍。
-coop|kuːp|n. 鸡舍|poultry house|chicken coop|We walked past a chicken _ on our way home.|回家时我们经过了鸡舍。
+chicken|ˈtʃɪkɪn|n. 鸡|domestic bird|chicken coop|Our route took us past a _ coop.|我们一路经过了鸡舍。
+coop|kuːp|n. 鸡舍|poultry house|chicken coop|On the way to work I pass a chicken _.|上班路上我会经过鸡舍。
 sow|səʊ|v. 播种|plant|sow rye|Our neighbours had to _ rye.|我们的邻居不得不播种黑麦。
 rye|raɪ|n. 黑麦|cereal grass|sow rye|The farmers made time to sow _.|农民们抽出时间播种黑麦。
 dig|dɪɡ|v. 挖|excavate|dig a ditch|Our neighbours made time to _ a ditch.|我们的邻居抽出时间挖沟渠。
@@ -1735,7 +1735,7 @@ trim|trɪm|v. 修剪|cut back|trim a branch|Our neighbours were ready to _ a bra
 branch|brɑːntʃ|n. 树枝|limb of a tree|trim a branch|Our neighbours planned to trim a _.|我们的邻居计划修剪树枝。
 drain|dreɪn|v. 排干|remove water from|drain a pond|Our neighbours found a way to _ a pond.|我们的邻居找到了办法来排干池塘。
 pond|pɒnd|n. 池塘|small lake|drain a pond|The farmers managed to drain a _.|农民们成功地排干池塘。
-boil|bɔɪl|v. 煮沸|heat to bubbling|boil milk|She taught me how to _ milk.|她教我怎样煮沸牛奶。
+boil|bɔɪl|v. 煮沸|heat to bubbling|boil milk|The first chapter explains how to _ milk.|第一章讲了怎样煮沸牛奶。
 milk|mɪlk|n. 牛奶|dairy drink|boil milk|We made time to boil _.|我们抽出时间煮沸牛奶。
 bake|beɪk|v. 烘烤|cook in an oven|bake bread|My family hoped to _ bread.|我的家人希望烘烤面包。
 bread|bred|n. 面包|baked loaf|bake bread|We had to bake _.|我们不得不烘烤面包。
@@ -1744,11 +1744,11 @@ egg|eɡ|n. 鸡蛋|oval food from a hen|fry an egg|My family wanted to fry an _.|
 roast|rəʊst|v. 烤|cook with dry heat|roast beef|My parents wanted to _ beef.|我的父母想要烤牛肉。
 beef|biːf|n. 牛肉|meat from cattle|roast beef|My parents decided to roast _.|我的父母决定烤牛肉。
 slice|slaɪs|v. 切片|cut thinly|slice a cucumber|The guide shows you how to _ a cucumber.|这份指南会教你如何把黄瓜切片。
-cucumber|ˈkjuːkʌmbə|n. 黄瓜|long green vegetable|slice a cucumber|When do you need to slice a _?|什么时候需要把黄瓜切片呢？
-chop|tʃɒp|v. 切碎|cut into pieces|chop garlic|Can you show me how to _ garlic?|你能教我怎么切碎大蒜吗？
-garlic|ˈɡɑːlɪk|n. 大蒜|pungent bulb|chop garlic|You can learn to chop _ with practice.|通过练习你能学会切碎大蒜。
+cucumber|ˈkjuːkʌmbə|n. 黄瓜|long green vegetable|slice a cucumber|Is this the right time to slice a _?|现在适合把黄瓜切片吗？
+chop|tʃɒp|v. 切碎|cut into pieces|chop garlic|My daughter asked me how to _ garlic.|女儿问我怎样切碎大蒜。
+garlic|ˈɡɑːlɪk|n. 大蒜|pungent bulb|chop garlic|This short tutorial explains how to chop _ step by step.|这段简短的教程分步讲解了如何切碎大蒜。
 mix|mɪks|v. 混合|combine|mix the ingredients|It only takes a moment to _ the ingredients.|只要一会儿就能混合配料。
-ingredients|ɪnˈɡriːdiənts|n. 配料|recipe components|mix the ingredients|How do you mix the _?|你是怎么混合配料的呢？
+ingredients|ɪnˈɡriːdiənts|n. 配料|recipe components|mix the ingredients|What is the easiest way to mix the _?|怎样混合配料最简单？
 stir|stɜː|v. 搅拌|move in circles|stir the sauce|Do you know how to _ the sauce?|你知道怎样搅拌酱汁吗？
 sauce|sɔːs|n. 酱汁|liquid seasoning|stir the sauce|It only takes a moment to stir the _.|只要一会儿就能搅拌酱汁。
 fresh|freʃ|adj. 新鲜的|recently picked|fresh mint|She added _ mint to the tea.|她在茶里加入了新鲜的薄荷。
@@ -1775,14 +1775,14 @@ dark|dɑːk|adj. 深色的|deep in colour|dark chocolate|There was some _ chocol
 chocolate|ˈtʃɒkələt|n. 巧克力|cocoa sweet|dark chocolate|I prefer the taste of dark _.|我更喜欢黑巧克力的味道。
 sweet|swiːt|adj. 甜的|sugary|sweet cream|We ran out of _ cream yesterday.|我们昨天用完了甜的奶油。
 cream|kriːm|n. 奶油|rich milk product|sweet cream|She asked for some sweet _.|她要了一些甜的奶油。
-prevent|prɪˈvent|v. 预防|stop|prevent food poisoning|It took me a while to learn how to _ food poisoning.|我花了一段时间才学会如何预防食物中毒。
+prevent|prɪˈvent|v. 预防|stop|prevent food poisoning|The hardest part was learning how to _ food poisoning.|最难的是学会如何预防食物中毒。
 poisoning|ˈpɔɪzənɪŋ|n. 食物中毒|illness from contamination|prevent food poisoning|We managed to prevent food _.|我们成功地预防食物中毒。
-notice|ˈnəʊtɪs|v. 留意|observe|notice the expiry date|The teacher showed us how to _ the expiry date.|老师给我们示范了如何核对保质期。
+notice|ˈnəʊtɪs|v. 留意|observe|notice the expiry date|Our first task was to _ the expiry date without any help.|第一项任务是独立核对保质期。
 expiry|ɪkˈspaɪəri|n. 到期|end of validity|notice the expiry date|She showed her friends how to notice the _ date.|她给朋友们示范了怎样核对保质期。
-store|stɔː|v. 存放|keep|store grain|The teacher showed us how to _ grain.|老师给我们示范了如何存放谷物。
+store|stɔː|v. 存放|keep|store grain|The instructor paused the video to explain how to _ grain.|老师暂停视频，讲解如何存放谷物。
 grain|ɡreɪn|n. 谷物|cereal|store grain|She showed her friends how to store _.|她给朋友们示范了怎样存放谷物。
 separate|ˈsepəreɪt|v. 分开|keep apart|separate raw produce|We were ready to _ raw produce.|我们准备好分开存放生鲜农产品了。
-produce|ˈprɒdjuːs|n. 农产品|farm goods|separate raw produce|We practised how to separate raw _.|我们练习了如何分开存放生鲜农产品。
+produce|ˈprɒdjuːs|n. 农产品|farm goods|separate raw produce|Use different trays to separate raw _ from cooked food.|用不同的托盘把生鲜果蔬和熟食分开。
 postpone|pəˈspəʊn|v. 推迟|delay|postpone a trip|The family stopped to _ a trip.|那家人停下来推迟短途旅行。
 trip|trɪp|n. 短途旅行|journey|postpone a trip|The family had to postpone a _.|那家人不得不推迟短途旅行。
 pack|pæk|v. 收拾|put things into|pack a suitcase|The family decided to _ a suitcase.|那家人决定收拾行李箱。
@@ -1815,19 +1815,19 @@ undergo|ˌʌndəˈɡəʊ|v. 接受|go through|undergo inspection|We needed to _ 
 inspection|ɪnˈspekʃən|n. 检查|examination|undergo inspection|We had enough time to undergo _.|我们有足够的时间接受检查。
 retrieve|rɪˈtriːv|v. 取回|recover|retrieve a bag|The visitors decided to _ a bag.|游客们决定取回包。
 bag|bæɡ|n. 包|carry case|retrieve a bag|The visitors needed to retrieve a _.|游客们需要取回包。
-hotel|ˌhəʊˈtel|n. 酒店|paid lodging|hotel lobby|We met near a _ lobby.|我们在酒店大堂附近碰面。
-lobby|ˈlɒbi|n. 大堂|entrance hall|hotel lobby|My friend lives close to a hotel _.|我朋友住在酒店大堂附近。
+hotel|ˌhəʊˈtel|n. 酒店|paid lodging|hotel lobby|Our guide is waiting in the _ lobby.|导游在酒店大堂等我们。
+lobby|ˈlɒbi|n. 大堂|entrance hall|hotel lobby|A glass roof lets sunlight into the hotel _.|阳光透过玻璃屋顶照进酒店大堂。
 guest|ɡest|n. 客人|visitor|guest lounge|The map shows a _ lounge by the river.|地图上显示河边有客人休息室。
 lounge|laʊndʒ|n. 休息室|sitting room|guest lounge|They took us to see a guest _.|他们带我们去看了客人休息室。
-swimming|ˈswɪmɪŋ|n. 游泳|moving through water|swimming pool|The road leads to a _ pool.|这条路通往游泳水池。
+swimming|ˈswɪmɪŋ|n. 游泳|moving through water|swimming pool|Turn left when you reach the _ pool.|到了游泳水池就左转。
 pool|puːl|n. 水池|artificial basin|swimming pool|The map shows a swimming _ by the river.|地图上显示河边有游泳水池。
 fitness|ˈfɪtnɪs|n. 健身|physical condition|fitness studio|The first stop was a _ studio.|第一站是健身工作室。
-studio|ˈstjuːdɪəʊ|n. 工作室|exercise room|fitness studio|I took a photo of a fitness _.|我拍了一张健身工作室的照片。
+studio|ˈstjuːdɪəʊ|n. 工作室|exercise room|fitness studio|A fitness _ stood across the street from our hotel.|酒店街对面有一处健身工作室。
 inexpensive|ˌɪnɪkˈspensɪv|adj. 便宜的|affordable|inexpensive hostel|We walked past an _ hostel on our way home.|回家时我们经过了便宜的青年旅舍。
 hostel|ˈhɒstəl|n. 青年旅舍|shared lodging|inexpensive hostel|We met near an inexpensive _.|我们在便宜的青年旅舍附近碰面。
-luxury|ˈlʌkʃəri|adj. 豪华的|upmarket|luxury resort|We walked past a _ resort on our way home.|回家时我们经过了豪华的度假村。
+luxury|ˈlʌkʃəri|adj. 豪华的|upmarket|luxury resort|Our bus stopped outside a _ resort.|我们的公交车停在了豪华的度假村外面。
 resort|rɪˈzɔːt|n. 度假村|holiday complex|luxury resort|We met near a luxury _.|我们在豪华的度假村附近碰面。
-coastal|ˈkəʊstəl|adj. 沿海的|by the sea|coastal cottage|I took a photo of a _ cottage.|我拍了一张沿海的小屋的照片。
+coastal|ˈkəʊstəl|adj. 沿海的|by the sea|coastal cottage|A _ cottage appeared on the map as we zoomed in.|我们放大地图时，图上出现了沿海的小屋。
 cottage|ˈkɒtɪdʒ|n. 小屋|small house|coastal cottage|The first stop was a coastal _.|第一站是沿海的小屋。
 mountain|ˈmaʊntɪn|adj. 山地的|highland|mountain lodge|The first stop was a _ lodge.|第一站是山地的旅舍。
 lodge|lɒdʒ|n. 旅舍|inn|mountain lodge|I took a photo of a mountain _.|我拍了一张山地的旅舍的照片。
@@ -1849,20 +1849,20 @@ hire|ˈhaɪə|v. 雇用，聘请|pay for a person’s services|hire a guide|We d
 guide|ɡaɪd|n. 向导|tour leader|hire a guide|You can hire a _ at the visitor centre.|你可以在游客中心聘请向导。
 sandy|ˈsændi|adj. 多沙的|covered with sand|sandy beach|My friend lives close to a _ beach.|我朋友住在多沙的海滩附近。
 beach|biːtʃ|n. 海滩|seaside strip|sandy beach|The map shows a sandy _ by the river.|地图上显示河边有多沙的海滩。
-peaceful|ˈpiːsfʊl|adj. 宁静的|tranquil|peaceful island|My friend lives close to a _ island.|我朋友住在宁静的岛屿附近。
-island|ˈaɪlənd|n. 岛屿|land surrounded by water|peaceful island|The road leads to a peaceful _.|这条路通往宁静的岛屿。
+peaceful|ˈpiːsfʊl|adj. 宁静的|tranquil|peaceful island|The flat is opposite a _ island.|公寓对面有一处宁静的岛屿。
+island|ˈaɪlənd|n. 岛屿|land surrounded by water|peaceful island|The old map marks the site of a peaceful _.|旧地图标出了宁静的岛屿的位置。
 picturesque|ˌpɪktʃəˈresk|adj. 风景如画的|scenic|picturesque village|The map shows a _ village by the river.|地图上显示河边有风景如画的村庄。
 village|ˈvɪlɪdʒ|n. 村庄|small settlement|picturesque village|We walked past a picturesque _ on our way home.|回家时我们经过了风景如画的村庄。
-sheltered|ˈʃeltəd|adj. 避风的|protected|sheltered bay|They took us to see a _ bay.|他们带我们去看了避风的海湾。
+sheltered|ˈʃeltəd|adj. 避风的|protected|sheltered bay|The tour ended at a _ bay.|这趟参观的终点是避风的海湾。
 bay|beɪ|n. 海湾|inlet|sheltered bay|The road leads to a sheltered _.|这条路通往避风的海湾。
 tour|tʊə|n. 旅游|organised trip|tour operator|The story begins with a _ operator.|故事从一位旅游经营者讲起。
 operator|ˈɒpəreɪtə|n. 经营者|service provider|tour operator|I met a tour _ on the train.|我在火车上认识了一位旅游经营者。
 travel|ˈtrævəl|n. 旅行|journey|travel agent|I met a _ agent on the train.|我在火车上认识了一位旅行代理人。
 agent|ˈeɪdʒənt|n. 代理人|representative|travel agent|We heard the story from a travel _.|我们从一位旅行代理人那里听到了这个故事。
-reception|rɪˈsepʃən|n. 接待|welcoming|reception counter|The road leads to a _ counter.|这条路通往接待柜台。
-counter|ˈkaʊntə|n. 柜台|service desk|reception counter|We walked past a reception _ on our way home.|回家时我们经过了接待柜台。
-friendly|ˈfrendli|adj. 友好的|kind|friendly host|They interviewed a _ host for the film.|他们为这部电影采访了一位友好的主人。
-host|həʊst|n. 主人|person receiving guests|friendly host|We heard the story from a friendly _.|我们从一位友好的主人那里听到了这个故事。
+reception|rɪˈsepʃən|n. 接待|welcoming|reception counter|Leave your key at the _ counter.|把钥匙放在前台就行。
+counter|ˈkaʊntə|n. 柜台|service desk|reception counter|On the way to work I pass a reception _.|上班路上我会经过接待柜台。
+friendly|ˈfrendli|adj. 友好的|kind|friendly host|The first person to speak was a _ host from Leeds.|第一个发言的是来自利兹的一位友好的主人。
+host|həʊst|n. 主人|person receiving guests|friendly host|We got a written reply from a friendly _.|我们收到了一位友好的主人的书面回复。
 missed|mɪst|adj. 错过的|not caught|missed ferry|Our plans changed because of a _ ferry.|因为错过的渡船，我们的计划改变了。
 ferry|ˈferi|n. 渡船|passenger boat|missed ferry|I heard about a missed _ on the way home.|回家路上我听说了错过的渡船的事。
 cancelled|ˈkænsəld|adj. 取消的|called off|cancelled voyage|We lost a day because of a _ voyage.|因为取消的航程，我们耽搁了一天。
@@ -1877,7 +1877,7 @@ older|ˈəʊldə|adj. 年长的|more senior|older sister|My _ sister taught me t
 sister|ˈsɪstə|n. 姐妹|female sibling|older sister|I share a room with my older _.|我和姐姐住在一个房间里。
 lone|ləʊn|adj. 单独的|single|lone parent|As a _ parent, he needed flexible hours.|作为单亲家长，他需要灵活的工作时间。
 parent|ˈpeərənt|n. 父母一方|mother or father|lone parent|She grew up with a lone _.|她由单亲家长抚养长大。
-distant|ˈdɪstənt|adj. 远房的|not closely related|distant relative|We heard the story from a _ relative.|我们从一位远房的亲属那里听到了这个故事。
+distant|ˈdɪstənt|adj. 远房的|not closely related|distant relative|The first caller on the show was a _ relative.|节目里第一位来电者是远房的亲属。
 relative|ˈrelətɪv|n. 亲属|family member|distant relative|I met a distant _ on the train.|我在火车上认识了一位远房的亲属。
 birth|bɜːθ|n. 出生|being born|birth date|He wrote about the _ date in his diary.|他在日记里写到了出生日期。
 date|deɪt|n. 日期|calendar day|birth date|The family talked about the birth _ over dinner.|一家人在晚饭时谈起了出生日期。
@@ -1939,10 +1939,10 @@ former|ˈfɔːmə|adj. 以前的|previous|former resident|I met a _ resident on 
 resident|ˈrezɪdənt|n. 居民|inhabitant|former resident|They interviewed a former _ for the film.|他们为这部电影采访了一位以前的居民。
 recent|ˈriːsənt|adj. 最近的|new|recent arrival|I sat next to a _ arrival at lunch.|午饭时我坐在一位最近的新来者旁边。
 arrival|əˈraɪvəl|n. 新来者|newcomer|recent arrival|We heard the story from a recent _.|我们从一位最近的新来者那里听到了这个故事。
-migrant|ˈmaɪɡrənt|adj. 移居的|moving for work|migrant worker|The story begins with a _ worker.|故事从一位移居的工人讲起。
-worker|ˈwɜːkə|n. 工人|employee|migrant worker|They interviewed a migrant _ for the film.|他们为这部电影采访了一位移居的工人。
+migrant|ˈmaɪɡrənt|adj. 移居的|moving for work|migrant worker|The novel follows a _ worker through a difficult year.|小说讲述一位移居的工人如何度过艰难的一年。
+worker|ˈwɜːkə|n. 工人|employee|migrant worker|A podcast host invited a migrant _ to tell her story.|播客主持人邀请一位移居的工人讲述她的故事。
 young|jʌŋ|adj. 年轻的|not old|young adult|She spent an hour talking to a _ adult.|她和一位年轻的成年人聊了一个小时。
-adult|ˈædʌlt|n. 成年人|grown up|young adult|We heard the story from a young _.|我们从一位年轻的成年人那里听到了这个故事。
+adult|ˈædʌlt|n. 成年人|grown up|young adult|We got a written reply from a young _.|我们收到了一位年轻的成年人的书面回复。
 honour|ˈɒnə|v. 尊敬|show respect to|honour elders|My parents hoped to _ elders.|我的父母希望尊敬长辈。
 elders|ˈeldəz|n. 长辈|older relatives|honour elders|My family planned to honour _.|我的家人计划尊敬长辈。
 maintain|meɪnˈteɪn|v. 维持|keep|maintain harmony|My sister was ready to _ harmony.|我妹妹准备好维持和睦了。
@@ -1954,27 +1954,27 @@ souvenirs|ˌsuːvəˈnɪəz|n. 纪念品|keepsakes|swap souvenirs|My sister mana
 active|ˈæktɪv|adj. 活跃的|energetic|active lifestyle|We talked about the benefits of an _ lifestyle.|我们谈到了活跃的生活方式的好处。
 lifestyle|ˈlaɪfstaɪl|n. 生活方式|way of life|active lifestyle|Few people doubt the value of an active _.|很少有人怀疑活跃的生活方式的价值。
 additional|əˈdɪʃənəl|adj. 额外的|extra|additional assistance|Few people doubt the value of _ assistance.|很少有人怀疑额外的帮助的价值。
-assistance|əˈsɪstəns|n. 帮助|help|additional assistance|He believes in the value of additional _.|他相信额外的帮助很有价值。
-basic|ˈbeɪsɪk|adj. 基本的|essential|basic necessities|We talked about the benefits of _ necessities.|我们谈到了基本的必需品的好处。
+assistance|əˈsɪstəns|n. 帮助|help|additional assistance|The first round of funding will support additional _.|第一轮资金将支持额外的帮助。
+basic|ˈbeɪsɪk|adj. 基本的|essential|basic necessities|Few people question the importance of _ necessities.|很少有人质疑基本的必需品的重要性。
 necessities|nəˈsesətiz|n. 必需品|essentials|basic necessities|He believes in the value of basic _.|他相信基本的必需品很有价值。
-good|ɡʊd|adj. 愉快的|pleasant|good company|We talked about the benefits of _ company.|我们谈到了愉快的陪伴的好处。
+good|ɡʊd|adj. 愉快的|pleasant|good company|The survey asked how much people valued _ company.|调查询问人们有多重视愉快的陪伴。
 company|ˈkʌmpəni|n. 陪伴|companionship|good company|What can we do to encourage good _?|我们可以做些什么来促进愉快的陪伴呢？
 sun|sʌn|n. 太阳|the star at the centre of our solar system|rising sun|The rising _ lit up the mountain peaks.|初升的太阳照亮了山巅。
 wind|wɪnd|n. 风|moving air or a stream of particles|solar wind|The probe measures the speed of the solar _.|探测器测量太阳风的速度。
-moon|muːn|n. 月亮|natural satellite|moon phase|I found a diagram showing the _ phase.|我找到了一张展示月相的示意图。
-phase|feɪz|n. 阶段|stage|moon phase|A short animation explains the moon _.|一段短动画讲解了月相。
-red|red|adj. 红色的|crimson|red giant|Our teacher drew the _ giant on the board.|老师在黑板上画出了红巨星。
-giant|ˈdʒaɪənt|n. 巨星|huge star|red giant|I found a diagram showing the red _.|我找到了一张展示红巨星的示意图。
+moon|muːn|n. 月亮|natural satellite|moon phase|The textbook shows the _ phase in detail.|课本详细展示了月相。
+phase|feɪz|n. 阶段|stage|moon phase|The children built a model to explain the moon _.|孩子们制作模型来讲解月相。
+red|red|adj. 红色的|crimson|red giant|A star like the Sun eventually becomes a _ giant.|像太阳这样的恒星最终会变成红巨星。
+giant|ˈdʒaɪənt|n. 巨星|huge star|red giant|The film uses animation to recreate the red _.|影片用动画再现了红巨星。
 icy|ˈaɪsi|adj. 冰冷的|frozen|icy planet core|The students asked the pilot about the _ planet core.|学生们向飞行员询问了冰冷的行星内核。
-core|kɔː|n. 核心|centre|icy planet core|A short animation explains the icy planet _.|一段短动画讲解了冰冷的行星内核。
+core|kɔː|n. 核心|centre|icy planet core|I found an interactive diagram of the icy planet _.|我找到了一幅展示冰冷的行星内核的交互图。
 spiral|ˈspaɪrəl|adj. 螺旋形的|coiled|spiral nebula|A short animation explains the _ nebula.|一段短动画讲解了螺旋形的星云。
-nebula|ˈnebjʊlə|n. 星云|gas cloud|spiral nebula|Our teacher drew the spiral _ on the board.|老师在黑板上画出了螺旋形的星云。
+nebula|ˈnebjʊlə|n. 星云|gas cloud|spiral nebula|The old catalogue described the galaxy as a spiral _.|旧星表把这个星系记作螺旋星云。
 supermassive|ˌsuːpəˈmæsɪv|adj. 超大质量的|extremely massive|supermassive black hole|I found a diagram showing the _ black hole.|我找到了一张展示巨大的黑洞的示意图。
 hole|həʊl|n. 洞|opening|supermassive black hole|Our teacher drew the supermassive black _ on the board.|老师在黑板上画出了巨大的黑洞。
-binary|ˈbaɪnəri|adj. 双星的|made of two|binary star|I found a diagram showing the _ star.|我找到了一张展示双星的示意图。
-star|stɑː|n. 恒星|luminous sun|binary star|Our teacher drew the binary _ on the board.|老师在黑板上画出了双星。
-expanding|ekˈspændɪŋ|adj. 膨胀的|growing|expanding universe|A short animation explains the _ universe.|一段短动画讲解了膨胀的宇宙。
-universe|ˈjuːnɪvəːs|n. 宇宙|cosmos|expanding universe|Our teacher drew the expanding _ on the board.|老师在黑板上画出了膨胀的宇宙。
+binary|ˈbaɪnəri|adj. 双星的|made of two|binary star|The textbook shows the _ star in detail.|课本详细展示了双星。
+star|stɑː|n. 恒星|luminous sun|binary star|In a binary _ system, two stars orbit a common centre of mass.|在双星系统中，两颗恒星绕共同质心运行。
+expanding|ekˈspændɪŋ|adj. 膨胀的|growing|expanding universe|The children built a model to explain the _ universe.|孩子们制作模型来讲解膨胀的宇宙。
+universe|ˈjuːnɪvəːs|n. 宇宙|cosmos|expanding universe|The lecture explored the history of the expanding _.|讲座探讨了膨胀中的宇宙的历史。
 rocket|ˈrɒkɪt|n. 火箭|space launcher|rocket booster|We found a _ booster in the store.|我们在店里找到了火箭助推器。
 booster|ˈbuːstə|n. 助推器|thrust device|rocket booster|We use a rocket _ at work.|我们工作时会用到火箭助推器。
 manned|mænd|adj. 载人的|crewed|manned capsule|We found a _ capsule in the store.|我们在店里找到了载人的太空舱。
@@ -1999,14 +1999,14 @@ map|mæp|v. 绘制地图|chart|map a crater|The crew wanted to _ a crater.|机�
 crater|ˈkreɪtə|n. 环形山|bowl shaped depression|map a crater|The astronauts made time to map a _.|宇航员抽出时间绘制环形山地图。
 compute|kəmˈpjuːt|v. 计算|work out|compute the mass|The crew decided to _ the mass.|机组人员决定计算质量。
 mass|mæs|n. 质量|amount of matter|compute the mass|The astronauts wanted to compute the _.|宇航员想要计算质量。
-ultraviolet|ˌʌltrəˈvaɪələt|adj. 紫外的|beyond violet|ultraviolet radiation exposure|A short animation explains the _ radiation exposure.|一段短动画讲解了紫外线暴露。
+ultraviolet|ˌʌltrəˈvaɪələt|adj. 紫外的|beyond violet|ultraviolet radiation exposure|I found an interactive diagram of the _ radiation exposure.|我找到了一幅展示紫外线暴露的交互图。
 exposure|ɪkˈspəʊʒə|n. 暴露|contact|ultraviolet radiation exposure|The students asked the pilot about the ultraviolet radiation _.|学生们向飞行员询问了紫外线暴露。
 infrared|ˌɪnfrəˈred|adj. 红外的|beyond red|infrared ray|The students asked the pilot about the _ ray.|学生们向飞行员询问了红外的射线。
 ray|reɪ|n. 射线|beam|infrared ray|A short animation explains the infrared _.|一段短动画讲解了红外的射线。
-shorter|ˈʃɔːtə|adj. 较短的|less long|shorter wavelength|A short animation explains the _ wavelength.|一段短动画讲解了较短的波长。
+shorter|ˈʃɔːtə|adj. 较短的|less long|shorter wavelength|The children built a model to explain the _ wavelength.|孩子们制作模型来讲解较短的波长。
 wavelength|ˈweɪvleŋθ|n. 波长|length of a wave|shorter wavelength|Our teacher drew the shorter _ on the board.|老师在黑板上画出了较短的波长。
-radio|ˈreɪdɪəʊ|n. 无线电|electromagnetic broadcasting|radio frequency|Our teacher drew the _ frequency on the board.|老师在黑板上画出了无线电频率。
-frequency|ˈfriːkwənsi|n. 频率|repetition rate|radio frequency|I found a diagram showing the radio _.|我找到了一张展示无线电频率的示意图。
+radio|ˈreɪdɪəʊ|n. 无线电|electromagnetic broadcasting|radio frequency|Both teams agreed to use the same _ frequency.|两队约定使用同一无线电频率。
+frequency|ˈfriːkwənsi|n. 频率|repetition rate|radio frequency|The film uses animation to recreate the radio _.|影片用动画再现了无线电频率。
 intense|ɪnˈtens|adj. 强烈的|extreme|intense heat|Nobody was prepared for _ heat.|谁也没有为强烈的热量做好准备。
 heat|hiːt|n. 热量|warmth|intense heat|Several people complained about intense _.|有几个人抱怨强烈的热量。
 interstellar|ˌɪntəˈstelə|adj. 星际的|between stars|interstellar dust|The report mentions _ dust.|报告中提到了星际的尘埃。
@@ -2023,33 +2023,33 @@ assemble|əˈsembəl|v. 组装|put together|assemble a space suit|The astronauts
 suit|suːt|n. 航天服|protective clothing|assemble a space suit|The astronauts needed to assemble a space _.|宇航员需要组装航天服。
 bring|brɪŋ|v. 带回|carry|bring back a specimen|The astronauts wanted to _ back a specimen.|宇航员想要带回样品。
 specimen|ˈspesɪmɪn|n. 样品|sample|bring back a specimen|The crew made time to bring back a _.|机组人员抽出时间带回样品。
-northern|ˈnɔːðən|adj. 北方的|towards the north|northern horizon|Our teacher drew the _ horizon on the board.|老师在黑板上画出了北方的地平线。
+northern|ˈnɔːðən|adj. 北方的|towards the north|northern horizon|A green glow appeared on the _ horizon.|北方的地平线上出现了一抹绿光。
 horizon|həˈraɪzən|n. 地平线|line where sky meets land|northern horizon|I found a diagram showing the northern _.|我找到了一张展示北方的地平线的示意图。
 handheld|ˈhændheld|adj. 手持的|held in one hand|handheld compass|Our teacher drew the _ compass on the board.|老师在黑板上画出了手持的指南针。
-compass|ˈkʌmpəs|n. 指南针|direction finder|handheld compass|A short animation explains the handheld _.|一段短动画讲解了手持的指南针。
+compass|ˈkʌmpəs|n. 指南针|direction finder|handheld compass|I found an interactive diagram of the handheld _.|我找到了一幅展示手持的指南针的交互图。
 geographic|ˌdʒɪəˈɡræfɪk|adj. 地理的|related to place|geographic location|A short animation explains the _ location.|一段短动画讲解了地理的位置。
-location|ləʊˈkeɪʃən|n. 位置|place|geographic location|I found a diagram showing the geographic _.|我找到了一张展示地理的位置的示意图。
-latitude|ˈlætɪtjuːd|n. 纬度|distance north or south|latitude and longitude|Our teacher drew the _ and longitude on the board.|老师在黑板上画出了经纬度。
+location|ləʊˈkeɪʃən|n. 位置|place|geographic location|The textbook shows the geographic _ in detail.|课本详细展示了地理的位置。
+latitude|ˈlætɪtjuːd|n. 纬度|distance north or south|latitude and longitude|Enter the _ and longitude to locate the island.|输入经纬度来定位这座岛。
 longitude|ˈlɒŋɡɪtjuːd|n. 经度|east west coordinate|latitude and longitude|The students asked the pilot about the latitude and _.|学生们向飞行员询问了经纬度。
-horizontal|ˌhɒrɪˈzɒntəl|adj. 水平的|level|horizontal plane|Our teacher drew the _ plane on the board.|老师在黑板上画出了水平的平面。
+horizontal|ˌhɒrɪˈzɒntəl|adj. 水平的|level|horizontal plane|The blade rotates in a _ plane.|桨叶在水平面内旋转。
 plane|pleɪn|n. 平面|flat surface|horizontal plane|The students asked the pilot about the horizontal _.|学生们向飞行员询问了水平的平面。
-reverse|rɪˈvɜːs|adj. 反向的|backward|reverse direction|I found a diagram showing the _ direction.|我找到了一张展示相反的方向的示意图。
+reverse|rɪˈvɜːs|adj. 反向的|backward|reverse direction|The film uses animation to recreate the _ direction.|影片用动画再现了相反的方向。
 direction|dɪˈrekʃən|n. 方向|course|reverse direction|The students asked the pilot about the reverse _.|学生们向飞行员询问了相反的方向。
-diagonal|daɪˈæɡənəl|adj. 对角的|slanting|diagonal path|A short animation explains the _ path.|一段短动画讲解了对角的路径。
+diagonal|daɪˈæɡənəl|adj. 对角的|slanting|diagonal path|The children built a model to explain the _ path.|孩子们制作模型来讲解对角的路径。
 path|pɑːθ|n. 路径|track|diagonal path|Our teacher drew the diagonal _ on the board.|老师在黑板上画出了对角的路径。
-clockwise|ˈklɒkwaɪz|adj. 顺时针的|following clock hands|clockwise motion|Our teacher drew the _ motion on the board.|老师在黑板上画出了顺时针的运动。
+clockwise|ˈklɒkwaɪz|adj. 顺时针的|following clock hands|clockwise motion|Turn the handle in a _ motion.|顺时针转动手柄。
 motion|ˈməʊʃən|n. 运动|movement|clockwise motion|I found a diagram showing the clockwise _.|我找到了一张展示顺时针的运动的示意图。
-safe|seɪf|adj. 安全的|free from danger|safe ascent|Our teacher drew the _ ascent on the board.|老师在黑板上画出了安全的上升。
-ascent|əˈsent|n. 上升|upward movement|safe ascent|A short animation explains the safe _.|一段短动画讲解了安全的上升。
+safe|seɪf|adj. 安全的|free from danger|safe ascent|The guide chose a longer route for a _ ascent.|向导为确保安全登顶，选了一条更长的路线。
+ascent|əˈsent|n. 上升|upward movement|safe ascent|I found an interactive diagram of the safe _.|我找到了一幅展示安全的上升的交互图。
 descent|dɪˈsent|n. 下降|downward movement|descent into the valley|Our teacher drew the _ into the valley on the board.|老师在黑板上画出了向山谷的下降。
-valley|ˈvæli|n. 山谷|lowland between hills|descent into the valley|I found a diagram showing the descent into the _.|我找到了一张展示向山谷的下降的示意图。
-smooth|smuːð|adj. 平稳的|uneventful|smooth journey|Our teacher drew the _ journey on the board.|老师在黑板上画出了平稳的旅程。
-journey|ˈdʒɜːni|n. 旅程|trip|smooth journey|I found a diagram showing the smooth _.|我找到了一张展示平稳的旅程的示意图。
+valley|ˈvæli|n. 山谷|lowland between hills|descent into the valley|The textbook shows the descent into the _ in detail.|课本详细展示了向山谷的下降。
+smooth|smuːð|adj. 平稳的|uneventful|smooth journey|Calm seas made for a _ journey.|海面平静，航程很顺利。
+journey|ˈdʒɜːni|n. 旅程|trip|smooth journey|The film uses animation to recreate the smooth _.|影片用动画再现了平稳的旅程。
 unmanned|ʌnˈmænd|adj. 无人的|uncrewed|unmanned landing attempt|Engineers prepared for the first _ landing attempt.|工程师们为首次无人着陆尝试做准备。
 attempt|əˈtempt|n. 尝试|effort|unmanned landing attempt|The probe sent back images during the unmanned landing _.|探测器在无人着陆尝试期间传回了图像。
 impartial|ɪmˈpɑːʃəl|adj. 公正的|unbiased|impartial judge|They interviewed an _ judge for the film.|他们为这部电影采访了一位公正的法官。
 judge|dʒʌdʒ|n. 法官|court official|impartial judge|The story begins with an impartial _.|故事从一位公正的法官讲起。
-competent|ˈkɒmpɪtənt|adj. 称职的|capable|competent lawyer|They interviewed a _ lawyer for the film.|他们为这部电影采访了一位称职的律师。
+competent|ˈkɒmpɪtənt|adj. 称职的|capable|competent lawyer|The first person to speak was a _ lawyer from Leeds.|第一个发言的是来自利兹的一位称职的律师。
 lawyer|ˈlɔɪə|n. 律师|legal professional|competent lawyer|I sat next to a competent _ at lunch.|午饭时我坐在一位称职的律师旁边。
 chief|tʃiːf|adj. 首席的|head|chief prosecutor|They interviewed a _ prosecutor for the film.|他们为这部电影采访了一位首席的检察官。
 prosecutor|ˈprɒsɪkjuːtə|n. 检察官|official accuser|chief prosecutor|I met a chief _ on the train.|我在火车上认识了一位首席的检察官。
@@ -2140,7 +2140,7 @@ buyer|ˈbaɪə|n. 买家|purchaser|respond to a buyer|The company was ready to r
 required|rɪˈkwaɪəd|adj. 所需的|needed|required quantity|Could you confirm the _ quantity by email?|能请您通过邮件确认所需的数量吗？
 quantity|ˈkwɒntɪti|n. 数量|amount|required quantity|Please check the required _ before we ship the order.|请在发货前核对所需的数量。
 mandatory|ˈmændətəri|adj. 强制的|compulsory|mandatory requirement|Could you confirm the _ requirement by email?|能请您通过邮件确认强制的要求吗？
-requirement|rɪˈkwaɪəmənt|n. 要求|condition|mandatory requirement|The buyer asked about the mandatory _ yesterday.|买家昨天问到了强制的要求。
+requirement|rɪˈkwaɪəmənt|n. 要求|condition|mandatory requirement|Please send us the details of the mandatory _ by email.|请通过邮件告知强制的要求的详细情况。
 latest|ˈleɪtɪst|adj. 最新的|most recent|latest model|I called the agent about the _ model.|我打电话向代理人询问了最新的型号的情况。
 model|ˈmɒdəl|n. 型号|version|latest model|Our supplier sent us more information about the latest _.|供应商发来了更多关于最新的型号的资料。
 specify|ˈspesɪfaɪ|v. 明确说明|state precisely|specify the thickness|The company hoped to _ the thickness.|公司希望明确说明厚度。
@@ -2150,15 +2150,15 @@ length|leŋθ|n. 长度|distance from end to end|gauge the length|The company ho
 ensure|ɪnˈʃʊə|v. 确保|guarantee|ensure compatibility|The company wanted to _ compatibility.|公司想要确保兼容性。
 compatibility|kəmˌpætɪˈbɪlɪti|n. 兼容性|ability to work together|ensure compatibility|The team agreed to ensure _.|团队同意确保兼容性。
 overall|ˌəʊvərˈɔːl|adj. 总体的|total|overall dimension|Our supplier sent us more information about the _ dimension.|供应商发来了更多关于总体的尺寸的资料。
-dimension|daɪˈmenʃən|n. 尺寸|measurement|overall dimension|The buyer asked about the overall _ yesterday.|买家昨天问到了总体的尺寸。
+dimension|daɪˈmenʃən|n. 尺寸|measurement|overall dimension|Does the quotation mention the overall _?|报价单里提到了总体的尺寸吗？
 cutting|ˈkʌtɪŋ|n. 切割|separating|cutting nozzle|Please confirm the size of the _ nozzle.|请确认切割喷嘴的尺寸。
 nozzle|ˈnɒzəl|n. 喷嘴|outlet tip|cutting nozzle|The technician replaced the worn cutting _.|技术员更换了磨损的切割喷嘴。
 focusing|ˈfəʊkəsɪŋ|n. 聚焦|concentrating|focusing mirror|Our supplier sent us more information about the _ mirror.|供应商发来了更多关于聚焦反射镜的资料。
 mirror|ˈmɪrə|n. 反射镜|reflecting surface|focusing mirror|The buyer asked about the focusing _ yesterday.|买家昨天问到了聚焦反射镜。
 ink|ɪŋk|n. 墨水|printing liquid|ink cartridge|Please check the _ cartridge before we ship the order.|请在发货前核对墨盒。
-cartridge|ˈkɑːtrɪdʒ|n. 墨盒|ink container|ink cartridge|The buyer asked about the ink _ yesterday.|买家昨天问到了墨盒。
+cartridge|ˈkɑːtrɪdʒ|n. 墨盒|ink container|ink cartridge|Please send us the details of the ink _ by email.|请通过邮件告知墨盒的详细情况。
 spare|speə|adj. 备用的|extra|spare part|Please check the _ part before we ship the order.|请在发货前核对备用的零件。
-part|pɑːt|n. 零件|component|spare part|The buyer asked about the spare _ yesterday.|买家昨天问到了备用的零件。
+part|pɑːt|n. 零件|component|spare part|Does the quotation mention the spare _?|报价单里提到了备用的零件吗？
 wire|ˈwaɪə|n. 电汇|electronic transfer|wire transfer slip|I called the agent about the _ transfer slip.|我打电话向代理人询问了电汇凭条的情况。
 slip|slɪp|n. 凭条|small note|wire transfer slip|The buyer asked about the wire transfer _ yesterday.|买家昨天问到了电汇凭条。
 debit|ˈdebɪt|n. 借记|account deduction|debit card holder|I called the agent about the _ card holder.|我打电话向代理人询问了借记卡持有人的情况。
@@ -2166,7 +2166,7 @@ holder|ˈhəʊldə|n. 持有人|owner|debit card holder|Please check the debit c
 advance|ədˈvɑːns|adj. 预付的|paid early|advance payment|The supplier requires an _ payment of thirty per cent.|供应商要求支付百分之三十的预付款。
 payment|ˈpeɪmənt|n. 付款|money paid|advance payment|We received your advance _ on Friday.|我们周五收到了您的预付款。
 outstanding|aʊtˈstændɪŋ|adj. 未付的|unpaid|outstanding instalment|I called the agent about the _ instalment.|我打电话向代理人询问了未付的分期付款的情况。
-instalment|ɪnˈstɔːlmənt|n. 分期付款|partial payment|outstanding instalment|The buyer asked about the outstanding _ yesterday.|买家昨天问到了未付的分期付款。
+instalment|ɪnˈstɔːlmənt|n. 分期付款|partial payment|outstanding instalment|Please send us the details of the outstanding _ by email.|请通过邮件告知未付的分期付款的详细情况。
 wooden|ˈwʊdən|adj. 木制的|made of wood|wooden crate|The diagram shows a _ crate.|示意图展示了木制的板条箱。
 crate|kreɪt|n. 板条箱|packing box|wooden crate|They sent a photo of a wooden _.|他们发来了一张木制的板条箱的照片。
 sealed|siːld|adj. 密封的|closed tightly|sealed package|The diagram shows a _ package.|示意图展示了密封的包裹。
@@ -2176,7 +2176,7 @@ layer|ˈleɪə|n. 层|sheet|protective layer|They sent a photo of a protective _
 cardboard|ˈkɑːdbɔːd|adj. 纸板制的|made of thick paper|cardboard box|We noticed a _ box on the packing table.|我们注意到包装台上有纸箱。
 box|bɒks|n. 箱子|container|cardboard box|They sent a photo of a cardboard _.|他们发来了一张纸箱的照片。
 rail|reɪl|n. 铁路|railway|rail cargo|Our supplier sent us more information about the _ cargo.|供应商发来了更多关于铁路货物的资料。
-cargo|ˈkɑːɡəʊ|n. 货物|freight|rail cargo|The buyer asked about the rail _ yesterday.|买家昨天问到了铁路货物。
+cargo|ˈkɑːɡəʊ|n. 货物|freight|rail cargo|Does the quotation mention the rail _?|报价单里提到了铁路货物吗？
 shipping|ˈʃɪpɪŋ|n. 海运|transport by ship|shipping zone|Could you confirm the _ zone by email?|能请您通过邮件确认海运区域吗？
 zone|zəʊn|n. 区域|area|shipping zone|Please check the shipping _ before we ship the order.|请在发货前核对海运区域。
 registered|ˈredʒɪstəd|adj. 挂号的|officially recorded|registered parcel|The buyer asked about the _ parcel yesterday.|买家昨天问到了挂号的包裹。
@@ -2198,9 +2198,9 @@ instruction|ɪnˈstrʌkʃən|n. 指示|direction|packing instruction|Could you c
 clearance|ˈklɪərəns|n. 清关|customs approval|clearance status|Our supplier sent us more information about the _ status.|供应商发来了更多关于清关状态的资料。
 status|ˈsteɪtəs|n. 状态|condition|clearance status|Please check the clearance _ before we ship the order.|请在发货前核对清关状态。
 entry|ˈentri|n. 入境|admission|entry permit|Could you confirm the _ permit by email?|能请您通过邮件确认入境许可证吗？
-permit|ˈpɜːmɪt|n. 许可证|official authorisation|entry permit|The buyer asked about the entry _ yesterday.|买家昨天问到了入境许可证。
+permit|ˈpɜːmɪt|n. 许可证|official authorisation|entry permit|Please send us the details of the entry _ by email.|请通过邮件告知入境许可证的详细情况。
 faulty|ˈfɔːlti|adj. 有故障的|defective|faulty component|Could you confirm the _ component by email?|能请您通过邮件确认有故障的部件吗？
-component|kəmˈpəʊnənt|n. 部件|part|faulty component|The buyer asked about the faulty _ yesterday.|买家昨天问到了有故障的部件。
+component|kəmˈpəʊnənt|n. 部件|part|faulty component|Does the quotation mention the faulty _?|报价单里提到了有故障的部件吗？
 minor|ˈmaɪnə|adj. 轻微的|slight|minor damage|I called the agent about the _ damage.|我打电话向代理人询问了轻微的损坏的情况。
 damage|ˈdæmɪdʒ|n. 损坏|harm|minor damage|The buyer asked about the minor _ yesterday.|买家昨天问到了轻微的损坏。
 process|ˈprəʊses|v. 处理|handle|process a return request for a refund of postage|The team made time to _ a return request for a refund of postage.|团队抽出时间处理退邮费申请。
@@ -2239,14 +2239,14 @@ needless|ˈniːdlɪs|adj. 不必要的|unnecessary|needless worry|Several people
 worry|ˈwʌri|n. 担忧|anxiety|needless worry|We spoke about the effects of needless _.|我们讨论了不必要的担忧的影响。
 irrational|ɪˈræʃənəl|adj. 不理性的|unreasonable|irrational fear|Nobody was prepared for _ fear.|谁也没有为不理性的恐惧做好准备。
 fear|fɪə|n. 恐惧|fright|irrational fear|The report mentions irrational _.|报告中提到了不理性的恐惧。
-patient|ˈpeɪʃənt|adj. 耐心的|able to wait|patient mentor|The story begins with a _ mentor.|故事从一位耐心的导师讲起。
-mentor|ˈmentɔː|n. 导师|experienced adviser|patient mentor|We heard the story from a patient _.|我们从一位耐心的导师那里听到了这个故事。
+patient|ˈpeɪʃənt|adj. 耐心的|able to wait|patient mentor|In the final scene, we meet a _ mentor.|在最后一幕中，我们见到了一位耐心的导师。
+mentor|ˈmentɔː|n. 导师|experienced adviser|patient mentor|The first caller on the show was a patient _.|节目里第一位来电者是耐心的导师。
 curious|ˈkjʊərɪəs|adj. 好奇的|eager to know|curious pupil|I met a _ pupil on the train.|我在火车上认识了一位好奇的小学生。
 pupil|ˈpjuːpəl|n. 小学生|school learner|curious pupil|The story begins with a curious _.|故事从一位好奇的小学生讲起。
-generous|ˈdʒenərəs|adj. 慷慨的|willing to give|generous donor|The story begins with a _ donor.|故事从一位慷慨的捐赠者讲起。
+generous|ˈdʒenərəs|adj. 慷慨的|willing to give|generous donor|The novel follows a _ donor through a difficult year.|小说讲述一位慷慨的捐赠者如何度过艰难的一年。
 donor|ˈdəʊnə|n. 捐赠者|giver|generous donor|She spent an hour talking to a generous _.|她和一位慷慨的捐赠者聊了一个小时。
-shy|ʃaɪ|adj. 害羞的|timid|shy teenager|They interviewed a _ teenager for the film.|他们为这部电影采访了一位害羞的青少年。
-teenager|ˈtiːˌneɪdʒə|n. 青少年|adolescent|shy teenager|The story begins with a shy _.|故事从一位害羞的青少年讲起。
+shy|ʃaɪ|adj. 害羞的|timid|shy teenager|A podcast host invited a _ teenager to tell her story.|播客主持人邀请一位害羞的青少年讲述她的故事。
+teenager|ˈtiːˌneɪdʒə|n. 青少年|adolescent|shy teenager|In the final scene, we meet a shy _.|在最后一幕中，我们见到了一位害羞的青少年。
 win|wɪn|v. 赢得|gain|win trust|My family had to _ trust.|我的家人不得不赢得信任。
 trust|trʌst|n. 信任|faith|win trust|It takes time to win _ in a new team.|在新团队里赢得信任需要时间。
 display|dɪˈspleɪ|v. 展现|show|display kindness|Even a small gesture can _ kindness.|即使是一个小小的举动，也能传递善意。
@@ -2257,8 +2257,8 @@ nurture|ˈnɜːtʃə|v. 培养|develop|nurture a friendship|My family wanted to 
 friendship|ˈfrendʃɪp|n. 友谊|friendly bond|nurture a friendship|My family decided to nurture a _.|我的家人决定培养友谊。
 name|neɪm|v. 说出|identify|name your emotions|It may help to _ your emotions before you write about them.|动笔描述自己的情绪前，不妨先说说那是一种怎样的感受。
 emotions|ɪˈməʊʃənz|n. 情绪|feelings|name your emotions|You can learn how to name your _.|你可以学习怎样说出情绪。
-pause|pɔːz|v. 暂停|stop briefly|pause for a breath|When do you need to _ for a breath?|什么时候需要停下来喘口气呢？
-breath|breθ|n. 呼吸|single inhalation|pause for a breath|Can you show me how to pause for a _?|你能教我怎么停下来喘口气吗？
+pause|pɔːz|v. 暂停|stop briefly|pause for a breath|It helps to know when to _ for a breath.|知道何时该停下来喘口气很有用。
+breath|breθ|n. 呼吸|single inhalation|pause for a breath|I was never taught how to pause for a _.|从来没人教过我怎样停下来喘口气。
 resist|rɪˈzɪst|v. 抵制|fight|resist temptation|You should know how to _ temptation.|你应该知道如何抵制诱惑。
 temptation|tempˈteɪʃən|n. 诱惑|attraction to something|resist temptation|You can learn how to resist _.|你可以学习怎样抵制诱惑。
 ease|iːz|v. 缓解|relieve|ease anxiety with meditation|The guide shows you how to _ anxiety with meditation.|这份指南会教你如何通过冥想缓解焦虑。
@@ -2286,7 +2286,7 @@ rejection|rɪˈdʒekʃən|n. 拒绝|refusal|face rejection|Even experienced writ
 defer|dɪˈfɜː|v. 推迟|put off|defer gratification|Saving up for a bike taught me to _ gratification.|攒钱买自行车让我学会了延迟满足。
 gratification|ˌɡrætɪfɪˈkeɪʃən|n. 满足|pleasure|defer gratification|It can be hard to defer _ when you are hungry.|肚子饿的时候，延迟满足可不容易。
 conquer|ˈkɒŋkə|v. 克服|defeat|conquer a phobia|You can learn how to _ a phobia.|你可以学习怎样克服恐惧症。
-phobia|ˈfəʊbɪə|n. 恐惧症|extreme fear|conquer a phobia|How do you conquer a _?|你是怎么克服恐惧症的呢？
+phobia|ˈfəʊbɪə|n. 恐惧症|extreme fear|conquer a phobia|The second video shows how to conquer a _.|第二段视频展示了怎样克服恐惧症。
 react|rɪˈækt|v. 反应|respond|react calmly|I saw her _ calmly.|我看到她冷静地回应。
 calmly|ˈkɑːmli|adv. 冷静地|peacefully|react calmly|For the first time I saw her react _.|我第一次看到她冷静地回应。
 smile|smaɪl|v. 微笑|grin|smile politely|She began to _ politely.|她开始礼貌地微笑。
@@ -2307,7 +2307,7 @@ relieve|rɪˈliːv|v. 缓解|ease|relieve distress|My family hoped to _ distress
 distress|dɪˈstres|n. 痛苦|suffering|relieve distress|My sister needed to relieve _.|我妹妹需要缓解痛苦。
 rebuild|riːˈbɪld|v. 重建|restore|rebuild morale|My parents agreed to _ morale.|我的父母同意重建士气。
 morale|məˈrɑːl|n. 士气|group spirit|rebuild morale|My sister hoped to rebuild _.|我妹妹希望重建士气。
-confidential|ˌkɒnfɪˈdenʃəl|adj. 保密的|private|confidential counselling|What can we do to encourage _ counselling?|我们可以做些什么来促进保密的心理咨询呢？
+confidential|ˌkɒnfɪˈdenʃəl|adj. 保密的|private|confidential counselling|A small grant could help schools promote _ counselling.|一笔小额资助就能帮学校推动保密的心理咨询。
 counselling|ˈkaʊnsɪlɪŋ|n. 心理咨询|professional guidance|confidential counselling|Few people doubt the value of confidential _.|很少有人怀疑保密的心理咨询的价值。
 inspire|ɪnˈspaɪə|v. 激发|encourage|inspire optimism|My family made time to _ optimism.|我的家人抽出时间激发乐观。
 optimism|ˈɒptɪmɪzəm|n. 乐观|hopefulness|inspire optimism|We found a way to inspire _.|我们找到了办法来激发乐观。
@@ -2361,32 +2361,32 @@ reason|ˈriːzən|v. 推理|think logically|reason accurately|The scientists wan
 accurately|ˈækjʊrətli|adv. 准确地|precisely|reason accurately|The team managed to reason _.|团队成功地准确推理。
 causal|ˈkɔːzəl|adj. 因果的|relating to cause|causal chain|The reviewer questioned the _ chain.|评审人对因果的链条提出了疑问。
 chain|tʃeɪn|n. 链条|linked series|causal chain|The author explains the causal _ in a footnote.|作者在脚注里说明了因果的链条。
-theoretical|θɪəˈretɪkəl|adj. 理论的|conceptual|theoretical basis|I added a note about the _ basis.|我补充了一条关于理论的基础的注释。
+theoretical|θɪəˈretɪkəl|adj. 理论的|conceptual|theoretical basis|Two reviewers questioned the _ basis.|两位审稿人对理论的基础提出了质疑。
 basis|ˈbeɪsɪs|n. 基础|foundation|theoretical basis|The author explains the theoretical _ in a footnote.|作者在脚注里说明了理论的基础。
 crucial|ˈkruːʃəl|adj. 关键的|vital|crucial factor|The author explains the _ factor in a footnote.|作者在脚注里说明了关键的因素。
-factor|ˈfæktə|n. 因素|element|crucial factor|I added a note about the crucial _.|我补充了一条关于关键的因素的注释。
+factor|ˈfæktə|n. 因素|element|crucial factor|I revised the section on the crucial _.|我修改了关于关键的因素的那一节。
 recurring|rɪˈkɜːrɪŋ|adj. 反复出现的|repeated|recurring theme|The author explains the _ theme in a footnote.|作者在脚注里说明了反复出现的主题。
 theme|θiːm|n. 主题|topic|recurring theme|My supervisor asked about the recurring _.|导师问到了反复出现的主题。
 introductory|ˌɪntrəˈdʌktəri|adj. 介绍性的|opening|introductory paragraph of a thesis|I added a note about the _ paragraph of a thesis.|我补充了一条关于论文的引言段的注释。
 thesis|ˈθiːsɪs|n. 论文|research dissertation|introductory paragraph of a thesis|The author explains the introductory paragraph of a _ in a footnote.|作者在脚注里说明了论文的引言段。
 final|ˈfaɪnəl|adj. 最终的|last|final version|The reviewer questioned the _ version.|评审人对最终的版本提出了疑问。
 version|ˈvɜːʃən|n. 版本|edition|final version|The author explains the final _ in a footnote.|作者在脚注里说明了最终的版本。
-supporting|səˈpɔːtɪŋ|adj. 辅助的|additional|supporting detail|I added a note about the _ detail.|我补充了一条关于辅助的细节的注释。
+supporting|səˈpɔːtɪŋ|adj. 辅助的|additional|supporting detail|Two reviewers questioned the _ detail.|两位审稿人对辅助的细节提出了质疑。
 detail|ˈdiːteɪl|n. 细节|specific point|supporting detail|My supervisor asked about the supporting _.|导师问到了辅助的细节。
-key|kiː|adj. 关键的|important|key term|I added a note about the _ term.|我补充了一条关于关键的术语的注释。
+key|kiː|adj. 关键的|important|key term|I revised the section on the _ term.|我修改了关于关键的术语的那一节。
 term|tɜːm|n. 术语|specialised word|key term|My supervisor asked about the key _.|导师问到了关键的术语。
 comprehensive|ˌkɒmprɪˈhensɪv|adj. 全面的|thorough|comprehensive overview|The author explains the _ overview in a footnote.|作者在脚注里说明了全面的概述。
 overview|ˈəʊvəvjuː|n. 概述|summary|comprehensive overview|I added a note about the comprehensive _.|我补充了一条关于全面的概述的注释。
 detailed|ˈdiːteɪld|adj. 详尽的|specific|detailed analysis|My supervisor asked about the _ analysis.|导师问到了详尽的分析。
 analysis|əˈnælɪsɪs|n. 分析|examination|detailed analysis|The reviewer questioned the detailed _.|评审人对详尽的分析提出了疑问。
-systematic|ˌsɪstɪˈmætɪk|adj. 系统的|methodical|systematic inquiry|I added a note about the _ inquiry.|我补充了一条关于系统的调查的注释。
+systematic|ˌsɪstɪˈmætɪk|adj. 系统的|methodical|systematic inquiry|Two reviewers questioned the _ inquiry.|两位审稿人对系统的调查提出了质疑。
 inquiry|ɪnˈkwaɪəri|n. 调查|investigation|systematic inquiry|My supervisor asked about the systematic _.|导师问到了系统的调查。
-objective|əbˈdʒektɪv|adj. 客观的|unbiased|objective evaluation|I added a note about the _ evaluation.|我补充了一条关于客观的评价的注释。
+objective|əbˈdʒektɪv|adj. 客观的|unbiased|objective evaluation|I revised the section on the _ evaluation.|我修改了关于客观的评价的那一节。
 evaluation|ɪˌvæljʊˈeɪʃən|n. 评价|assessment|objective evaluation|My supervisor asked about the objective _.|导师问到了客观的评价。
 operational|ˌɒpəˈreɪʃənəl|adj. 操作性的|based on procedure|operational definition|My supervisor asked about the _ definition.|导师问到了操作性的定义。
 definition|ˌdefɪˈnɪʃən|n. 定义|meaning|operational definition|I added a note about the operational _.|我补充了一条关于操作性的定义的注释。
 literal|ˈlɪtərəl|adj. 字面的|word for word|literal interpretation|My supervisor asked about the _ interpretation.|导师问到了字面的解读。
-interpretation|ɪnˌtɜːprɪˈteɪʃən|n. 解读|explanation|literal interpretation|I added a note about the literal _.|我补充了一条关于字面的解读的注释。
+interpretation|ɪnˌtɜːprɪˈteɪʃən|n. 解读|explanation|literal interpretation|Two reviewers questioned the literal _.|两位审稿人对字面的解读提出了质疑。
 limited|ˈlɪmɪtɪd|adj. 有限的|restricted|limited scope|The reviewer questioned the _ scope.|评审人对有限的范围提出了疑问。
 scope|skəʊp|n. 范围|extent|limited scope|The author explains the limited _ in a footnote.|作者在脚注里说明了有限的范围。
 general|ˈdʒenərəl|adj. 一般的|overall|general rule|The author explains the _ rule in a footnote.|作者在脚注里说明了一般的规则。
@@ -2399,94 +2399,94 @@ discrepancy|dɪˈskrepnsi|n. 差异|mismatch|investigate an apparent discrepancy
 dataset|ˈdeɪtəset|n. 数据集|collection of data|investigate an apparent discrepancy in a dataset|The researchers were ready to investigate an apparent discrepancy in a _.|研究人员准备好调查数据集中的明显差异了。
 subsequent|ˈsʌbsɪkwənt|adj. 后续的|later|replicate a result in a subsequent investigation|The team found a way to replicate a result in a _ investigation.|团队找到了办法来在独立调查中重复验证结果。
 investigation|ɪnˌvestɪˈɡeɪʃən|n. 调查|inquiry|replicate a result in a subsequent investigation|The researchers took steps to replicate a result in a subsequent _.|研究人员采取措施来在独立调查中重复验证结果。
-rugged|ˈrʌɡɪd|adj. 崎岖的|rough|rugged ridge|My camera caught a _ ridge in the morning light.|我的相机拍下了晨光中的崎岖的山脊。
-ridge|rɪdʒ|n. 山脊|narrow crest|rugged ridge|We spotted a rugged _ just before sunset.|日落前我们发现了崎岖的山脊。
+rugged|ˈrʌɡɪd|adj. 崎岖的|rough|rugged ridge|The path follows a _ ridge above the lake.|小径沿着湖上方崎岖的山脊延伸。
+ridge|rɪdʒ|n. 山脊|narrow crest|rugged ridge|We stopped by the path to look at a rugged _.|我们停在路边看崎岖的山脊。
 snowy|ˈsnəʊi|adj. 积雪的|snow covered|snowy summit|In the distance we saw a _ summit.|我们看见远处有积雪的山顶。
-summit|ˈsʌmɪt|n. 山顶|peak|snowy summit|We stopped to photograph a snowy _.|我们停下来拍摄积雪的山顶。
-spectacular|spekˈtækjʊlə|adj. 壮观的|impressive|spectacular canyon|The first photo shows a _ canyon.|第一张照片展示了壮观的峡谷。
-canyon|ˈkænjən|n. 峡谷|gorge|spectacular canyon|We stopped to photograph a spectacular _.|我们停下来拍摄壮观的峡谷。
+summit|ˈsʌmɪt|n. 山顶|peak|snowy summit|We could see the snowy _ above the clouds.|我们能看见云层上方积雪的山顶。
+spectacular|spekˈtækjʊlə|adj. 壮观的|impressive|spectacular canyon|The artist chose a _ canyon for the foreground.|画家选了壮观的峡谷作为前景。
+canyon|ˈkænjən|n. 峡谷|gorge|spectacular canyon|The trail guide contains a sketch of a spectacular _.|步道指南里有一幅壮观的峡谷的素描。
 barren|ˈbærən|adj. 荒芜的|infertile|barren hillside|My camera caught a _ hillside in the morning light.|我的相机拍下了晨光中的荒芜的山坡。
-hillside|ˈhɪlsaɪd|n. 山坡|side of a hill|barren hillside|The first photo shows a barren _.|第一张照片展示了荒芜的山坡。
-limestone|ˈlaɪmstəʊn|adj. 石灰岩的|made of calcium carbonate rock|limestone cave|My camera caught a _ cave in the morning light.|我的相机拍下了晨光中的石灰岩的洞穴。
+hillside|ˈhɪlsaɪd|n. 山坡|side of a hill|barren hillside|In the corner of the photograph, you can see a barren _.|照片一角可以看到荒芜的山坡。
+limestone|ˈlaɪmstəʊn|adj. 石灰岩的|made of calcium carbonate rock|limestone cave|She won a prize for her photograph of a _ cave.|她拍摄的石灰岩的洞穴让她获得了摄影奖。
 cave|keɪv|n. 洞穴|cavern|limestone cave|We stopped to photograph a limestone _.|我们停下来拍摄石灰岩的洞穴。
 granite|ˈɡrænɪt|adj. 花岗岩的|of hard speckled rock|granite cliff|I drew a _ cliff in my notebook.|我在笔记本上画了花岗岩的悬崖。
-cliff|klɪf|n. 悬崖|steep rock face|granite cliff|In the distance we saw a granite _.|我们看见远处有花岗岩的悬崖。
-volcanic|vɒlˈkænɪk|adj. 火山的|related to volcanoes|volcanic eruption|The guide showed me a picture of a _ eruption.|导游给我看了一张火山的喷发的照片。
-eruption|ɪˈrʌpʃən|n. 喷发|explosive outburst|volcanic eruption|We stopped to photograph a volcanic _.|我们停下来拍摄火山的喷发。
-huge|hjuːdʒ|adj. 巨大的|enormous|huge boulder|Can you find a _ boulder in this picture?|你能在这张图里找到巨石吗？
+cliff|klɪf|n. 悬崖|steep rock face|granite cliff|The sea has carved a cave into the granite _.|海浪在花岗岩峭壁上侵蚀出了一个洞穴。
+volcanic|vɒlˈkænɪk|adj. 火山的|related to volcanoes|volcanic eruption|We caught a glimpse of a _ eruption on the way back.|回程中我们瞥见了火山的喷发。
+eruption|ɪˈrʌpʃən|n. 喷发|explosive outburst|volcanic eruption|Flights were cancelled after a volcanic _.|火山喷发后，航班被取消。
+huge|hjuːdʒ|adj. 巨大的|enormous|huge boulder|Her sketch features a _ boulder in the centre.|她的速写中央画着巨石。
 boulder|ˈbəʊldə|n. 巨石|large rock|huge boulder|The guide showed me a picture of a huge _.|导游给我看了一张巨石的照片。
-melting|ˈmeltɪŋ|adj. 融化的|turning to water|melting glacier|We stopped to photograph a _ glacier.|我们停下来拍摄融化的冰川。
-glacier|ˈɡlæsɪə|n. 冰川|slow moving ice|melting glacier|My camera caught a melting _ in the morning light.|我的相机拍下了晨光中的融化的冰川。
+melting|ˈmeltɪŋ|adj. 融化的|turning to water|melting glacier|The trail guide contains a sketch of a _ glacier.|步道指南里有一幅融化的冰川的素描。
+glacier|ˈɡlæsɪə|n. 冰川|slow moving ice|melting glacier|A melting _ feeds the lake each summer.|每年夏天，融化的冰川为湖泊补水。
 floating|ˈfləʊtɪŋ|adj. 漂浮的|drifting|floating iceberg|My camera caught a _ iceberg in the morning light.|我的相机拍下了晨光中的漂浮的冰山。
-iceberg|ˈaɪsbəːɡ|n. 冰山|mass of floating ice|floating iceberg|She pointed out a floating _ to the children.|她指着漂浮的冰山给孩子们看。
+iceberg|ˈaɪsbəːɡ|n. 冰山|mass of floating ice|floating iceberg|A child was the first to notice the floating _.|一个孩子最先注意到了漂浮的冰山。
 polar|ˈpəʊlə|adj. 极地的|near the poles|polar bear|We spotted a _ bear just before sunset.|日落前我们发现了北极熊。
-bear|beə|n. 熊|large furry mammal|polar bear|Can you find a polar _ in this picture?|你能在这张图里找到北极熊吗？
+bear|beə|n. 熊|large furry mammal|polar bear|A polar _ stepped onto the floating ice.|一只北极熊踏上了浮冰。
 shrinking|ˈʃrɪŋkɪŋ|adj. 缩小的|getting smaller|shrinking ice sheet|The first photo shows a _ ice sheet.|第一张照片展示了正在缩小的冰盖。
-ice|aɪs|n. 冰|frozen water|shrinking ice sheet|I drew a shrinking _ sheet in my notebook.|我在笔记本上画了正在缩小的冰盖。
+ice|aɪs|n. 冰|frozen water|shrinking ice sheet|I chose to sketch a shrinking _ sheet for my art project.|我决定为美术作业画一幅正在缩小的冰盖的速写。
 dry|draɪ|adj. 干燥的|lacking water|dry desert|We stopped to photograph a _ desert.|我们停下来拍摄干燥的沙漠。
-desert|ˈdezət|n. 沙漠|arid region|dry desert|My camera caught a dry _ in the morning light.|我的相机拍下了晨光中的干燥的沙漠。
+desert|ˈdezət|n. 沙漠|arid region|dry desert|She won a prize for her photograph of a dry _.|她拍摄的干燥的沙漠让她获得了摄影奖。
 golden|ˈɡəʊldən|adj. 金色的|yellowish|golden dune|I once saw a _ dune on a school trip.|我曾在一次学校旅行中见过金色的沙丘。
-dune|djuːn|n. 沙丘|sand hill|golden dune|The first photo shows a golden _.|第一张照片展示了金色的沙丘。
+dune|djuːn|n. 沙丘|sand hill|golden dune|The artist chose a golden _ for the foreground.|画家选了金色的沙丘作为前景。
 grassy|ˈɡrɑːsi|adj. 长满草的|covered in grass|grassy plain|Can you find a _ plain in this picture?|你能在这张图里找到长满草的平原吗？
-plain|pleɪn|n. 平原|flat land|grassy plain|I drew a grassy _ in my notebook.|我在笔记本上画了长满草的平原。
+plain|pleɪn|n. 平原|flat land|grassy plain|The stamp features a grassy _ in pale blue.|邮票上印着淡蓝色的长满草的平原图案。
 green|ɡriːn|adj. 绿色的|emerald|green meadow|I drew a _ meadow in my notebook.|我在笔记本上画了绿色的草地。
 meadow|ˈmedəʊ|n. 草地|grassland|green meadow|I once saw a green _ on a school trip.|我曾在一次学校旅行中见过绿色的草地。
-muddy|ˈmʌdi|adj. 泥泞的|covered in mud|muddy swamp|We spotted a _ swamp just before sunset.|日落前我们发现了泥泞的沼泽。
-swamp|swɒmp|n. 沼泽|wet forest|muddy swamp|She pointed out a muddy _ to the children.|她指着泥泞的沼泽给孩子们看。
-freshwater|ˈfreʃwɔːtə|adj. 淡水的|not salty|freshwater marsh|The guide showed me a picture of a _ marsh.|导游给我看了一张淡水的湿地的照片。
-marsh|mɑːʃ|n. 湿地|wetland|freshwater marsh|My camera caught a freshwater _ in the morning light.|我的相机拍下了晨光中的淡水的湿地。
+muddy|ˈmʌdi|adj. 泥泞的|covered in mud|muddy swamp|Through the binoculars I could just make out a _ swamp.|借助望远镜，我勉强能辨认出泥泞的沼泽。
+swamp|swɒmp|n. 沼泽|wet forest|muddy swamp|The children wanted a closer look at the muddy _.|孩子们想凑近看看泥泞的沼泽。
+freshwater|ˈfreʃwɔːtə|adj. 淡水的|not salty|freshwater marsh|One of the postcards featured a _ marsh.|其中一张明信片上印着淡水的湿地。
+marsh|mɑːʃ|n. 湿地|wetland|freshwater marsh|Herons nest in the freshwater _ nearby.|苍鹭在附近的淡水沼泽筑巢。
 triangular|traɪˈæŋɡjʊlə|adj. 三角形的|three sided|triangular delta|She pointed out a _ delta to the children.|她指着呈三角形的河口三角洲给孩子们看。
-delta|ˈdeltə|n. 三角洲|river mouth deposit|triangular delta|Can you find a triangular _ in this picture?|你能在这张图里找到呈三角形的河口三角洲吗？
-roaring|ˈrɔːrɪŋ|adj. 轰鸣的|very loud|roaring waterfall|She pointed out a _ waterfall to the children.|她指着轰鸣的瀑布给孩子们看。
+delta|ˈdeltə|n. 三角洲|river mouth deposit|triangular delta|Her sketch features a triangular _ in the centre.|她的速写中央画着呈三角形的河口三角洲。
+roaring|ˈrɔːrɪŋ|adj. 轰鸣的|very loud|roaring waterfall|A child was the first to notice the _ waterfall.|一个孩子最先注意到了轰鸣的瀑布。
 waterfall|ˈwɔːtəfɔːl|n. 瀑布|cascade|roaring waterfall|My camera caught a roaring _ in the morning light.|我的相机拍下了晨光中的轰鸣的瀑布。
-pine|paɪn|adj. 松树|evergreen tree|pine cone|The guide showed me a picture of a _ cone.|导游给我看了一张松果的照片。
-cone|kəʊn|n. 松果|seed case|pine cone|She pointed out a pine _ to the children.|她指着松果给孩子们看。
-hollow|ˈhɒləʊ|adj. 中空的|empty inside|hollow log|We stopped to photograph a _ log.|我们停下来拍摄中空的原木。
-log|lɒɡ|n. 原木|cut tree trunk|hollow log|Can you find a hollow _ in this picture?|你能在这张图里找到中空的原木吗？
+pine|paɪn|adj. 松树|evergreen tree|pine cone|We caught a glimpse of a _ cone on the way back.|回程中我们瞥见了松果。
+cone|kəʊn|n. 松果|seed case|pine cone|The children wanted a closer look at the pine _.|孩子们想凑近看看松果。
+hollow|ˈhɒləʊ|adj. 中空的|empty inside|hollow log|The fox hid inside a _ log.|狐狸躲进一截空心原木里。
+log|lɒɡ|n. 原木|cut tree trunk|hollow log|A hollow _ made a perfect home for beetles.|一截空心原木成了甲虫理想的家。
 mossy|ˈmɒsi|adj. 长满苔藓的|covered in moss|mossy brick|She pointed out a _ brick to the children.|她指着长满苔藓的砖给孩子们看。
 brick|brɪk|n. 砖|building block|mossy brick|Can you find a mossy _ in this picture?|你能在这张图里找到长满苔藓的砖吗？
-shady|ˈʃeɪdi|adj. 背阴的|sheltered from light|shady trail|We spotted a _ trail just before sunset.|日落前我们发现了背阴的小径。
-trail|treɪl|n. 小径|track|shady trail|She pointed out a shady _ to the children.|她指着背阴的小径给孩子们看。
+shady|ˈʃeɪdi|adj. 背阴的|sheltered from light|shady trail|We stopped by the path to look at a _ trail.|我们停在路边看背阴的小径。
+trail|treɪl|n. 小径|track|shady trail|A child was the first to notice the shady _.|一个孩子最先注意到了背阴的小径。
 male|meɪl|adj. 雄性的|of the sex that produces sperm|male lion|We spotted a _ lion just before sunset.|日落前我们发现了雄性的狮子。
 lion|ˈlaɪən|n. 狮子|large wild cat|male lion|The guide showed me a picture of a male _.|导游给我看了一张雄性的狮子的照片。
-striped|straɪpt|adj. 有条纹的|banded|striped zebra|The guide showed me a picture of a _ zebra.|导游给我看了一张有条纹的斑马的照片。
+striped|straɪpt|adj. 有条纹的|banded|striped zebra|One of the postcards featured a _ zebra.|其中一张明信片上印着有条纹的斑马。
 zebra|ˈzebrə|n. 斑马|striped horse relative|striped zebra|I once saw a striped _ on a school trip.|我曾在一次学校旅行中见过有条纹的斑马。
-tall|tɔːl|adj. 高大的|high|tall giraffe|The first photo shows a _ giraffe.|第一张照片展示了高大的长颈鹿。
-giraffe|dʒɪˈrɑːf|n. 长颈鹿|long necked animal|tall giraffe|In the distance we saw a tall _.|我们看见远处有高大的长颈鹿。
-grey|ɡreɪ|adj. 灰色的|ash coloured|grey elephant|We spotted a _ elephant just before sunset.|日落前我们发现了灰色的大象。
+tall|tɔːl|adj. 高大的|high|tall giraffe|In the corner of the photograph, you can see a _ giraffe.|照片一角可以看到高大的长颈鹿。
+giraffe|dʒɪˈrɑːf|n. 长颈鹿|long necked animal|tall giraffe|We spotted a tall _ as the mist cleared.|薄雾散去时，我们看到了高大的长颈鹿。
+grey|ɡreɪ|adj. 灰色的|ash coloured|grey elephant|Through the binoculars I could just make out a _ elephant.|借助望远镜，我勉强能辨认出灰色的大象。
 elephant|ˈelɪfənt|n. 大象|large animal with a trunk|grey elephant|In the distance we saw a grey _.|我们看见远处有灰色的大象。
-timid|ˈtɪmɪd|adj. 胆小的|shy|timid deer|I drew a _ deer in my notebook.|我在笔记本上画了胆小的鹿。
-deer|dɪə|n. 鹿|antlered animal|timid deer|We stopped to photograph a timid _.|我们停下来拍摄胆小的鹿。
-bushy|ˈbʊʃi|adj. 蓬松的|thick|bushy tail|I drew a _ tail in my notebook.|我在笔记本上画了蓬松的尾巴。
-tail|teɪl|n. 尾巴|rear appendage|bushy tail|In the distance we saw a bushy _.|我们看见远处有蓬松的尾巴。
-clever|ˈklevə|adj. 聪明的|smart|clever fox|Can you find a _ fox in this picture?|你能在这张图里找到聪明的狐狸吗？
+timid|ˈtɪmɪd|adj. 胆小的|shy|timid deer|I chose to sketch a _ deer for my art project.|我决定为美术作业画一幅胆小的鹿的速写。
+deer|dɪə|n. 鹿|antlered animal|timid deer|The trail guide contains a sketch of a timid _.|步道指南里有一幅胆小的鹿的素描。
+bushy|ˈbʊʃi|adj. 蓬松的|thick|bushy tail|The stamp features a _ tail in pale blue.|邮票上印着淡蓝色的蓬松的尾巴图案。
+tail|teɪl|n. 尾巴|rear appendage|bushy tail|Only a bushy _ was visible above the wall.|墙头上只能看见一条蓬松的尾巴。
+clever|ˈklevə|adj. 聪明的|smart|clever fox|Her sketch features a _ fox in the centre.|她的速写中央画着聪明的狐狸。
 fox|fɒks|n. 狐狸|small wild canine|clever fox|I once saw a clever _ on a school trip.|我曾在一次学校旅行中见过聪明的狐狸。
-brownish|ˈbraʊnɪʃ|adj. 褐色的|slightly brown|brownish squirrel|The guide showed me a picture of a _ squirrel.|导游给我看了一张褐色的松鼠的照片。
-squirrel|ˈskwɪrəl|n. 松鼠|tree dwelling rodent|brownish squirrel|In the distance we saw a brownish _.|我们看见远处有褐色的松鼠。
+brownish|ˈbraʊnɪʃ|adj. 褐色的|slightly brown|brownish squirrel|We caught a glimpse of a _ squirrel on the way back.|回程中我们瞥见了褐色的松鼠。
+squirrel|ˈskwɪrəl|n. 松鼠|tree dwelling rodent|brownish squirrel|We spotted a brownish _ as the mist cleared.|薄雾散去时，我们看到了褐色的松鼠。
 soaring|ˈsɔːrɪŋ|adj. 高飞的|flying high|soaring eagle|The first photo shows a _ eagle.|第一张照片展示了高飞的鹰。
 eagle|ˈiːɡəl|n. 鹰|large bird of prey|soaring eagle|I drew a soaring _ in my notebook.|我在笔记本上画了高飞的鹰。
 silent|ˈsaɪlənt|adj. 无声的|quiet|silent owl|The guide showed me a picture of a _ owl.|导游给我看了一张无声的猫头鹰的照片。
-owl|aʊl|n. 猫头鹰|nocturnal bird|silent owl|Can you find a silent _ in this picture?|你能在这张图里找到无声的猫头鹰吗？
-white|waɪt|adj. 白色的|snow coloured|white dove|She pointed out a _ dove to the children.|她指着白色的鸽子给孩子们看。
+owl|aʊl|n. 猫头鹰|nocturnal bird|silent owl|A silent _ glided past the window.|一只猫头鹰无声地滑过窗前。
+white|waɪt|adj. 白色的|snow coloured|white dove|The children wanted a closer look at the _ dove.|孩子们想凑近看看白色的鸽子。
 dove|dʌv|n. 鸽子|pigeon relative|white dove|We stopped to photograph a white _.|我们停下来拍摄白色的鸽子。
-graceful|ˈɡreɪsfʊl|adj. 优雅的|elegant|graceful swan|The guide showed me a picture of a _ swan.|导游给我看了一张优雅的天鹅的照片。
-swan|swɒn|n. 天鹅|long necked waterbird|graceful swan|We stopped to photograph a graceful _.|我们停下来拍摄优雅的天鹅。
+graceful|ˈɡreɪsfʊl|adj. 优雅的|elegant|graceful swan|One of the postcards featured a _ swan.|其中一张明信片上印着优雅的天鹅。
+swan|swɒn|n. 天鹅|long necked waterbird|graceful swan|A graceful _ crossed the lake with her young.|一只优雅的天鹅带着幼崽游过湖面。
 playful|ˈpleɪfʊl|adj. 爱嬉戏的|fun loving|playful dolphin|In the distance we saw a _ dolphin.|我们看见远处有爱嬉戏的海豚。
 dolphin|ˈdɒlfɪn|n. 海豚|intelligent marine mammal|playful dolphin|I once saw a playful _ on a school trip.|我曾在一次学校旅行中见过爱嬉戏的海豚。
 blue|bluː|adj. 蓝色的|azure|blue whale|Can you find a _ whale in this picture?|你能在这张图里找到蓝色的鲸吗？
-whale|weɪl|n. 鲸|large marine mammal|blue whale|In the distance we saw a blue _.|我们看见远处有蓝色的鲸。
-hungry|ˈhʌŋɡri|adj. 饥饿的|needing food|hungry shark|Can you find a _ shark in this picture?|你能在这张图里找到饥饿的鲨鱼吗？
-shark|ʃɑːk|n. 鲨鱼|predatory fish|hungry shark|I drew a hungry _ in my notebook.|我在笔记本上画了饥饿的鲨鱼。
-sea|siː|adj. 海洋的|marine|sea turtle|My camera caught a _ turtle in the morning light.|我的相机拍下了晨光中的海龟。
-turtle|ˈtɜːtəl|n. 海龟|shelled reptile|sea turtle|I drew a sea _ in my notebook.|我在笔记本上画了海龟。
+whale|weɪl|n. 鲸|large marine mammal|blue whale|We saw a blue _ surface beside the boat.|我们看到一头蓝鲸在船边浮出水面。
+hungry|ˈhʌŋɡri|adj. 饥饿的|needing food|hungry shark|Her sketch features a _ shark in the centre.|她的速写中央画着饥饿的鲨鱼。
+shark|ʃɑːk|n. 鲨鱼|predatory fish|hungry shark|I chose to sketch a hungry _ for my art project.|我决定为美术作业画一幅饥饿的鲨鱼的速写。
+sea|siː|adj. 海洋的|marine|sea turtle|She won a prize for her photograph of a _ turtle.|她拍摄的海龟让她获得了摄影奖。
+turtle|ˈtɜːtəl|n. 海龟|shelled reptile|sea turtle|The stamp features a sea _ in pale blue.|邮票上印着淡蓝色的海龟图案。
 yellow|ˈjeləʊ|adj. 黄色的|lemon coloured|yellow butterfly|She pointed out a _ butterfly to the children.|她指着黄色的蝴蝶给孩子们看。
 butterfly|ˈbʌtəflaɪ|n. 蝴蝶|colourful winged insect|yellow butterfly|I drew a yellow _ in my notebook.|我在笔记本上画了黄色的蝴蝶。
-queen|kwiːn|n. 蜂王|female ruler|queen bee|The first photo shows a _ bee.|第一张照片展示了蜂王。
-bee|biː|n. 蜜蜂|honey making insect|queen bee|She pointed out a queen _ to the children.|她指着蜂王给孩子们看。
-venomous|ˈvenəməs|adj. 有毒的|toxic|venomous spider|The guide showed me a picture of a _ spider.|导游给我看了一张有毒的蜘蛛的照片。
-spider|ˈspaɪdə|n. 蜘蛛|eight legged animal|venomous spider|We stopped to photograph a venomous _.|我们停下来拍摄有毒的蜘蛛。
-shiny|ˈʃaɪni|adj. 闪亮的|glossy|shiny beetle|The first photo shows a _ beetle.|第一张照片展示了闪亮的甲虫。
-beetle|ˈbiːtəl|n. 甲虫|hard winged insect|shiny beetle|Can you find a shiny _ in this picture?|你能在这张图里找到闪亮的甲虫吗？
+queen|kwiːn|n. 蜂王|female ruler|queen bee|The artist chose a _ bee for the foreground.|画家选了蜂王作为前景。
+bee|biː|n. 蜜蜂|honey making insect|queen bee|A child was the first to notice the queen _.|一个孩子最先注意到了蜂王。
+venomous|ˈvenəməs|adj. 有毒的|toxic|venomous spider|We caught a glimpse of a _ spider on the way back.|回程中我们瞥见了有毒的蜘蛛。
+spider|ˈspaɪdə|n. 蜘蛛|eight legged animal|venomous spider|The trail guide contains a sketch of a venomous _.|步道指南里有一幅有毒的蜘蛛的素描。
+shiny|ˈʃaɪni|adj. 闪亮的|glossy|shiny beetle|In the corner of the photograph, you can see a _ beetle.|照片一角可以看到闪亮的甲虫。
+beetle|ˈbiːtəl|n. 甲虫|hard winged insect|shiny beetle|A shiny _ crawled beneath a leaf.|一只闪亮的甲虫爬到了叶子下面。
 herd|hɜːd|n. 兽群|group of animals|follow a herd of buffalo|The researchers managed to follow a _ of buffalo.|研究人员成功地跟随一群水牛。
 buffalo|ˈbʌfələʊ|n. 水牛|wild cattle|follow a herd of buffalo|The wildlife photographer was lucky enough to follow a herd of _.|野生动物摄影师有幸跟随一群水牛。
 flock|flɒk|n. 鸟群|group of birds|watch a flock of geese|The wildlife photographer had a chance to watch a _ of geese.|野生动物摄影师有机会观察一群鹅。
@@ -2495,14 +2495,14 @@ pair|peə|n. 一对|two|observe a pair of wolves|The wildlife photographer manag
 wolves|wʊlvz|n. 狼|wild canines|observe a pair of wolves|The wildlife photographer set out to observe a pair of _.|野生动物摄影师动身去观察一对狼。
 tuna|ˈtjuːnə|n. 金枪鱼|large sea fish|spot a school of tuna near the coast|The researchers set out to spot a school of _ near the coast.|研究人员动身去在海岸附近发现一群金枪鱼。
 coast|kəʊst|n. 海岸|seaside|spot a school of tuna near the coast|The researchers had a chance to spot a school of tuna near the _.|研究人员有机会在海岸附近发现一群金枪鱼。
-flower|ˈflaʊə|n. 花朵|bloom|flower bud|We spotted a _ bud just before sunset.|日落前我们发现了花蕾。
+flower|ˈflaʊə|n. 花朵|bloom|flower bud|We stopped by the path to look at a _ bud.|我们停在路边看花蕾。
 bud|bʌd|n. 花蕾|unopened flower|flower bud|The first photo shows a flower _.|第一张照片展示了花蕾。
-bamboo|ˌbæmˈbuː|n. 竹子|woody grass|bamboo shoot|I drew a _ shoot in my notebook.|我在笔记本上画了竹笋。
-shoot|ʃuːt|n. 嫩芽|new growth|bamboo shoot|The first photo shows a bamboo _.|第一张照片展示了竹笋。
+bamboo|ˌbæmˈbuː|n. 竹子|woody grass|bamboo shoot|I chose to sketch a _ shoot for my art project.|我决定为美术作业画一幅竹笋的速写。
+shoot|ʃuːt|n. 嫩芽|new growth|bamboo shoot|The artist chose a bamboo _ for the foreground.|画家选了竹笋作为前景。
 oak|əʊk|n. 橡树|large hardwood tree|oak leaf|We spotted an _ leaf just before sunset.|日落前我们发现了橡树树叶。
 leaf|liːf|n. 树叶|flat plant organ|oak leaf|I drew an oak _ in my notebook.|我在笔记本上画了橡树树叶。
 rose|rəʊz|n. 玫瑰|thorny flower|rose petal|We spotted a _ petal just before sunset.|日落前我们发现了玫瑰花瓣。
-petal|ˈpetəl|n. 花瓣|part of a flower|rose petal|In the distance we saw a rose _.|我们看见远处有玫瑰花瓣。
+petal|ˈpetəl|n. 花瓣|part of a flower|rose petal|We spotted a rose _ as the mist cleared.|薄雾散去时，我们看到了玫瑰花瓣。
 purple|ˈpɜːpəl|adj. 紫色的|violet|purple heather|I noticed _ heather in the garden.|我在花园里注意到了紫色的石楠。
 heather|ˈheðə|n. 石楠|low shrub|purple heather|In spring we often see purple _ here.|春天我们经常在这里看到紫色的石楠。
 pink|pɪŋk|adj. 粉色的|pale red|pink blossom|The picture shows _ blossom.|照片里可以看到粉色的花朵。
@@ -2515,22 +2515,22 @@ faint|feɪnt|adj. 微弱的|barely visible|faint rainbow|In the distance we saw 
 rainbow|ˈreɪnbəʊ|n. 彩虹|coloured arc|faint rainbow|Can you find a faint _ in this picture?|你能在这张图里找到微弱的彩虹吗？
 glorious|ˈɡlɔːrɪəs|adj. 壮丽的|magnificent|glorious sunset|I once saw a _ sunset on a school trip.|我曾在一次学校旅行中见过壮丽的日落。
 sunset|ˈsʌnset|n. 日落|end of daylight|glorious sunset|We stopped to photograph a glorious _.|我们停下来拍摄壮丽的日落。
-brilliant|ˈbrɪljənt|adj. 灿烂的|dazzling|brilliant sunrise|We spotted a _ sunrise just before sunset.|日落前我们发现了灿烂的日出。
-sunrise|ˈsʌnraɪz|n. 日出|dawn|brilliant sunrise|We stopped to photograph a brilliant _.|我们停下来拍摄灿烂的日出。
+brilliant|ˈbrɪljənt|adj. 灿烂的|dazzling|brilliant sunrise|Through the binoculars I could just make out a _ sunrise.|借助望远镜，我勉强能辨认出灿烂的日出。
+sunrise|ˈsʌnraɪz|n. 日出|dawn|brilliant sunrise|Our early start rewarded us with a brilliant _.|早早出发让我们看到了绚烂的日出。
 fluffy|ˈflʌfi|adj. 蓬松的|soft and light|fluffy cloud|The guide showed me a picture of a _ cloud.|导游给我看了一张蓬松的云的照片。
-cloud|klaʊd|n. 云|mass of water droplets|fluffy cloud|I drew a fluffy _ in my notebook.|我在笔记本上画了蓬松的云。
-detached|dɪˈtætʃt|adj. 独立式的|not joined|detached house|The road leads to a _ house.|这条路通往独立式的房子。
-house|haʊs|n. 房子|home|detached house|They took us to see a detached _.|他们带我们去看了独立式的房子。
-rented|ˈrentɪd|adj. 租来的|leased|rented apartment|We met near a _ apartment.|我们在租来的公寓附近碰面。
-apartment|əˈpɑːtmənt|n. 公寓|flat|rented apartment|My friend lives close to a rented _.|我朋友住在租来的公寓附近。
+cloud|klaʊd|n. 云|mass of water droplets|fluffy cloud|The stamp features a fluffy _ in pale blue.|邮票上印着淡蓝色的蓬松的云图案。
+detached|dɪˈtætʃt|adj. 独立式的|not joined|detached house|The old map marks the site of a _ house.|旧地图标出了独立式的房子的位置。
+house|haʊs|n. 房子|home|detached house|Our route took us past a detached _.|我们一路经过了独立式的房子。
+rented|ˈrentɪd|adj. 租来的|leased|rented apartment|The bus stop is next to a _ apartment.|公交站旁边有租来的公寓。
+apartment|əˈpɑːtmənt|n. 公寓|flat|rented apartment|Is there a rented _ within walking distance?|附近有能步行到达的租来的公寓吗？
 cosy|ˈkəʊzi|adj. 舒适的|snug|cosy bungalow|The first stop was a _ bungalow.|第一站是舒适的平房。
 bungalow|ˈbʌŋɡələʊ|n. 平房|single storey house|cosy bungalow|They took us to see a cosy _.|他们带我们去看了舒适的平房。
-charming|ˈtʃɑːmɪŋ|adj. 迷人的|attractive|charming villa|They took us to see a _ villa.|他们带我们去看了迷人的别墅。
-villa|ˈvɪlə|n. 别墅|large country home|charming villa|We met near a charming _.|我们在迷人的别墅附近碰面。
-sunny|ˈsʌni|adj. 阳光充足的|bright|sunny balcony|I took a photo of a _ balcony.|我拍了一张阳光充足的阳台的照片。
-balcony|ˈbælkəni|n. 阳台|outdoor platform|sunny balcony|We walked past a sunny _ on our way home.|回家时我们经过了阳光充足的阳台。
-communal|ˈkɒmjʊnəl|adj. 公用的|shared|communal kitchen|They took us to see a _ kitchen.|他们带我们去看了公用的厨房。
-kitchen|ˈkɪtʃɪn|n. 厨房|cooking room|communal kitchen|My friend lives close to a communal _.|我朋友住在公用的厨房附近。
+charming|ˈtʃɑːmɪŋ|adj. 迷人的|attractive|charming villa|The tour ended at a _ villa.|这趟参观的终点是迷人的别墅。
+villa|ˈvɪlə|n. 别墅|large country home|charming villa|We used a charming _ as our meeting point.|我们约在迷人的别墅碰面。
+sunny|ˈsʌni|adj. 阳光充足的|bright|sunny balcony|A _ balcony stood across the street from our hotel.|酒店街对面有一处阳光充足的阳台。
+balcony|ˈbælkəni|n. 阳台|outdoor platform|sunny balcony|Our bus stopped outside a sunny _.|我们的公交车停在了阳光充足的阳台外面。
+communal|ˈkɒmjʊnəl|adj. 公用的|shared|communal kitchen|Our route took us past a _ kitchen.|我们一路经过了公用的厨房。
+kitchen|ˈkɪtʃɪn|n. 厨房|cooking room|communal kitchen|Everyone who uses the communal _ must clean up afterwards.|每个人用完公用厨房后都得收拾干净。
 upstairs|ʌpˈsteəz|adj. 楼上的|on a higher floor|upstairs bedroom|The first stop was an _ bedroom.|第一站是楼上的卧室。
 bedroom|ˈbedruːm|n. 卧室|sleeping room|upstairs bedroom|The road leads to an upstairs _.|这条路通往楼上的卧室。
 damp|dæmp|adj. 潮湿的|slightly wet|dark damp basement|We walked past a dark _ basement on our way home.|回家时我们经过了潮湿的地下室。
@@ -2539,57 +2539,57 @@ comfortable|ˈkʌmfətəbəl|adj. 舒适的|cosy|comfortable sofa|We picked out 
 sofa|ˈsəʊfə|n. 沙发|couch|comfortable sofa|My aunt gave me a comfortable _.|姨妈送给我舒适的沙发。
 oval|ˈəʊvəl|adj. 椭圆形的|egg shaped|oval stool|We picked out an _ stool together.|我们一起挑了椭圆形的凳子。
 stool|stuːl|n. 凳子|seat without a back|oval stool|My aunt gave me an oval _.|姨妈送给我椭圆形的凳子。
-folding|ˈfəʊldɪŋ|adj. 折叠式的|collapsible|folding chair|I found a _ chair at the market.|我在市场上找到了折叠式的椅子。
-chair|tʃeə|n. 椅子|seat with a back|folding chair|I was looking for a folding _ yesterday.|我昨天在找折叠式的椅子。
+folding|ˈfəʊldɪŋ|adj. 折叠式的|collapsible|folding chair|We found a _ chair in the attic.|我们在阁楼发现了折叠式的椅子。
+chair|tʃeə|n. 椅子|seat with a back|folding chair|The moving van had no room for a folding _.|搬家车里已经放不下折叠式的椅子了。
 fitted|ˈfɪtɪd|adj. 嵌入式的|built in|fitted wardrobe|She put a _ wardrobe on her shopping list.|她把嵌入式的衣柜写进了购物清单。
-wardrobe|ˈwɔːdrəʊb|n. 衣柜|clothes cupboard|fitted wardrobe|I was looking for a fitted _ yesterday.|我昨天在找嵌入式的衣柜。
+wardrobe|ˈwɔːdrəʊb|n. 衣柜|clothes cupboard|fitted wardrobe|We found a second-hand fitted _ online.|我们在网上找到了二手的嵌入式的衣柜。
 cordless|ˈkɔːdləs|adj. 无线的|without a cord|cordless kettle|My aunt gave me a _ kettle.|姨妈送给我无线电热水壶。
-kettle|ˈketəl|n. 水壶|water boiler|cordless kettle|I found a cordless _ at the market.|我在市场上找到了无线电热水壶。
+kettle|ˈketəl|n. 水壶|water boiler|cordless kettle|Our cordless _ switches off automatically.|我们的无线电热水壶会自动断电。
 microwave|ˈmaɪkrəʊweɪv|adj. 微波的|using microwaves|microwave oven|I was looking for a _ oven yesterday.|我昨天在找微波炉。
 oven|ˈʌvən|n. 烤箱|heated cooking chamber|microwave oven|I found a microwave _ at the market.|我在市场上找到了微波炉。
 compact|kəmˈpækt|adj. 小巧的|space saving|compact dishwasher|We picked out a _ dishwasher together.|我们一起挑了小巧的洗碗机。
-dishwasher|ˈdɪʃˌwɒʃə|n. 洗碗机|machine for cleaning dishes|compact dishwasher|I was looking for a compact _ yesterday.|我昨天在找小巧的洗碗机。
+dishwasher|ˈdɪʃˌwɒʃə|n. 洗碗机|machine for cleaning dishes|compact dishwasher|The moving van had no room for a compact _.|搬家车里已经放不下小巧的洗碗机了。
 vacuum|ˈvækjuːm|n. 真空|absence of air|vacuum cleaner|We picked out a _ cleaner together.|我们一起挑了吸尘器。
-cleaner|ˈkliːnə|n. 清洁器|cleaning device|vacuum cleaner|I was looking for a vacuum _ yesterday.|我昨天在找吸尘器。
+cleaner|ˈkliːnə|n. 清洁器|cleaning device|vacuum cleaner|We found a second-hand vacuum _ online.|我们在网上找到了二手的吸尘器。
 warm|wɔːm|adj. 温暖的|not cold|warm blanket|We picked out a _ blanket together.|我们一起挑了温暖的毯子。
 blanket|ˈblæŋkɪt|n. 毯子|bed cover|warm blanket|I was looking for a warm _ yesterday.|我昨天在找温暖的毯子。
 feather|ˈfeðə|adj. 羽毛的|filled with feathers|feather pillow|She put a _ pillow on her shopping list.|她把羽毛的枕头写进了购物清单。
-pillow|ˈpɪləʊ|n. 枕头|head cushion|feather pillow|I was looking for a feather _ yesterday.|我昨天在找羽毛的枕头。
-cotton|ˈkɒtən|adj. 棉质的|made from soft plant fibres|cotton sheet|I bought a _ sheet for my sister.|我给妹妹买了棉质的床单。
+pillow|ˈpɪləʊ|n. 枕头|head cushion|feather pillow|The moving van had no room for a feather _.|搬家车里已经放不下羽毛的枕头了。
+cotton|ˈkɒtən|adj. 棉质的|made from soft plant fibres|cotton sheet|We ordered a _ sheet for the guest room.|我们为客房订购了棉质的床单。
 sheet|ʃiːt|n. 床单|thin bed covering|cotton sheet|My aunt gave me a cotton _.|姨妈送给我棉质的床单。
 spring|sprɪŋ|n. 弹簧|coil|spring mattress|My aunt gave me a _ mattress.|姨妈送给我弹簧床垫。
-mattress|ˈmætrɪs|n. 床垫|padded sleeping surface|spring mattress|I found a spring _ at the market.|我在市场上找到了弹簧床垫。
+mattress|ˈmætrɪs|n. 床垫|padded sleeping surface|spring mattress|The old spring _ squeaks when I turn over.|我一翻身，旧弹簧床垫就吱吱响。
 frying|ˈfraɪɪŋ|n. 煎烤|cooking in oil|frying pan|We picked out a _ pan together.|我们一起挑了煎锅。
-pan|pæn|n. 平底锅|cooking vessel|frying pan|I bought a frying _ for my sister.|我给妹妹买了煎锅。
+pan|pæn|n. 平底锅|cooking vessel|frying pan|The shop window displayed a frying _.|商店橱窗里陈列着煎锅。
 chopping|ˈtʃɒpɪŋ|n. 切碎|cutting|chopping knife|I bought a _ knife for my sister.|我给妹妹买了切菜刀。
 knife|naɪf|n. 刀具|blade|chopping knife|We picked out a chopping _ together.|我们一起挑了切菜刀。
 pot|pɒt|n. 锅|cooking container|pot lid|She put a _ lid on her shopping list.|她把锅盖写进了购物清单。
 lid|lɪd|n. 盖子|cover|pot lid|My aunt gave me a pot _.|姨妈送给我锅盖。
-dessert|dɪˈzɜːt|n. 甜点|sweet course|dessert spoon|I bought a _ spoon for my sister.|我给妹妹买了甜点勺。
-spoon|spuːn|n. 勺子|eating utensil|dessert spoon|I found a dessert _ at the market.|我在市场上找到了甜点勺。
-bath|bɑːθ|n. 洗澡|washing the body|bath towel|I bought a _ towel for my sister.|我给妹妹买了浴巾。
-towel|ˈtaʊəl|n. 毛巾|absorbent cloth|bath towel|I was looking for a bath _ yesterday.|我昨天在找浴巾。
+dessert|dɪˈzɜːt|n. 甜点|sweet course|dessert spoon|Use a _ spoon to scoop out the fruit.|用甜点勺挖出果肉。
+spoon|spuːn|n. 勺子|eating utensil|dessert spoon|There was a dessert _ above each plate.|每个盘子上方都摆着一把甜点勺。
+bath|bɑːθ|n. 洗澡|washing the body|bath towel|The shop window displayed a _ towel.|商店橱窗里陈列着浴巾。
+towel|ˈtaʊəl|n. 毛巾|absorbent cloth|bath towel|We found a second-hand bath _ online.|我们在网上找到了二手的浴巾。
 shower|ˈʃaʊə|n. 淋浴|spray of water|shower curtain|I found a _ curtain at the market.|我在市场上找到了淋浴帘子。
 curtain|ˈkɜːtən|n. 帘子|hanging screen|shower curtain|I bought a shower _ for my sister.|我给妹妹买了淋浴帘子。
 soap|səʊp|n. 肥皂|washing bar|soap dispenser|We picked out a _ dispenser together.|我们一起挑了给皂器。
 dispenser|dɪˈspensə|n. 分配器|device releasing portions|soap dispenser|My aunt gave me a soap _.|姨妈送给我给皂器。
-toothpaste|ˈtuːθpeɪst|n. 牙膏|dental paste|toothpaste tube|I found a _ tube at the market.|我在市场上找到了牙膏管。
-tube|tjuːb|n. 软管|hollow cylinder|toothpaste tube|I bought a toothpaste _ for my sister.|我给妹妹买了牙膏管。
-woollen|ˈwʊlən|adj. 羊毛制的|made of wool|woollen sweater|I bought a _ sweater for my sister.|我给妹妹买了羊毛衫。
+toothpaste|ˈtuːθpeɪst|n. 牙膏|dental paste|toothpaste tube|I squeezed the last drop out of the _ tube.|我把牙膏管里的最后一点牙膏挤了出来。
+tube|tjuːb|n. 软管|hollow cylinder|toothpaste tube|The cap came off the toothpaste _ in my bag.|包里牙膏管的盖子掉了。
+woollen|ˈwʊlən|adj. 羊毛制的|made of wool|woollen sweater|The shop window displayed a _ sweater.|商店橱窗里陈列着羊毛衫。
 sweater|ˈswetə|n. 毛衣|knitted top|woollen sweater|We picked out a woollen _ together.|我们一起挑了羊毛衫。
 checked|tʃekt|adj. 格子的|patterned with squares|checked shirt|I bought a _ shirt for my sister.|我给妹妹买了格子的衬衫。
 shirt|ʃɜːt|n. 衬衫|buttoned top|checked shirt|We picked out a checked _ together.|我们一起挑了格子的衬衫。
-silk|sɪlk|adj. 丝绸的|made from silkworm fibres|silk scarf|I found a _ scarf at the market.|我在市场上找到了丝绸的围巾。
+silk|sɪlk|adj. 丝绸的|made from silkworm fibres|silk scarf|She tied a _ scarf around her hair.|她用丝巾扎起了头发。
 scarf|skɑːf|n. 围巾|neck wrap|silk scarf|My aunt gave me a silk _.|姨妈送给我丝绸的围巾。
 leather|ˈleðə|adj. 皮革的|made from hide|leather jacket|My aunt gave me a _ jacket.|姨妈送给我皮革的夹克。
 jacket|ˈdʒækɪt|n. 夹克|short coat|leather jacket|I found a leather _ at the market.|我在市场上找到了皮革的夹克。
 fashionable|ˈfæʃənəbəl|adj. 时髦的|stylish|fashionable handbag|She put a _ handbag on her shopping list.|她把时髦的手提包写进了购物清单。
-handbag|ˈhændbæɡ|n. 手提包|purse|fashionable handbag|I found a fashionable _ at the market.|我在市场上找到了时髦的手提包。
-waterproof|ˈwɔːtəpruːf|adj. 防水的|resistant to water|waterproof backpack|I bought a _ backpack for my sister.|我给妹妹买了防水的背包。
+handbag|ˈhændbæɡ|n. 手提包|purse|fashionable handbag|A fashionable _ hung from her shoulder.|她肩上挎着一个时髦的手提包。
+waterproof|ˈwɔːtəpruːf|adj. 防水的|resistant to water|waterproof backpack|I packed the camera in a _ backpack.|我把相机装进了防水背包。
 backpack|ˈbækpæk|n. 背包|rucksack|waterproof backpack|I was looking for a waterproof _ yesterday.|我昨天在找防水的背包。
-transparent|trænˈspærənt|adj. 透明的|see through|transparent umbrella|I was looking for a _ umbrella yesterday.|我昨天在找透明的雨伞。
-umbrella|ʌmˈbrelə|n. 雨伞|rain shield|transparent umbrella|I bought a transparent _ for my sister.|我给妹妹买了透明的雨伞。
-slim|slɪm|adj. 薄的|thin|slim purse|I found a _ purse at the market.|我在市场上找到了轻薄的钱包。
+transparent|trænˈspærənt|adj. 透明的|see through|transparent umbrella|The moving van had no room for a _ umbrella.|搬家车里已经放不下透明的雨伞了。
+umbrella|ʌmˈbrelə|n. 雨伞|rain shield|transparent umbrella|The shop window displayed a transparent _.|商店橱窗里陈列着透明的雨伞。
+slim|slɪm|adj. 薄的|thin|slim purse|A _ purse fits easily into this pocket.|这个口袋轻松就能放下一个薄钱包。
 purse|pɜːs|n. 零钱包|coin holder|slim purse|She put a slim _ on her shopping list.|她把轻薄的钱包写进了购物清单。
 loose|luːs|adj. 松动的|not tight|loose button|I noticed a _ button in the photo.|我注意到照片里有松动的纽扣。
 button|ˈbʌtən|n. 纽扣|small fastener|loose button|She pointed to a loose _ in the picture.|她指着照片里的松动的纽扣。
@@ -2608,9 +2608,9 @@ shelf|ʃelf|n. 架子|flat storage surface|tidy a shelf|My parents managed to ti
 put|pʊt|v. 放置|place|put away toys|My sister hoped to _ away toys.|我妹妹希望收好玩具。
 toys|tɔɪz|n. 玩具|playthings|put away toys|My family needed to put away _.|我的家人需要收好玩具。
 crowded|ˈkraʊdɪd|adj. 拥挤的|packed|crowded supermarket|My friend lives close to a _ supermarket.|我朋友住在拥挤的超市附近。
-supermarket|ˈsuːpəˌmɑːkɪt|n. 超市|large grocery store|crowded supermarket|The road leads to a crowded _.|这条路通往拥挤的超市。
-bakery|ˈbeɪkəri|n. 面包店|bread shop|nearby bakery by the fountain|We walked past a nearby _ by the fountain on our way home.|回家时我们经过了喷泉旁的面包店。
-fountain|ˈfaʊntɪn|n. 喷泉|water feature|nearby bakery by the fountain|I took a photo of a nearby bakery by the _.|我拍了一张喷泉旁的面包店的照片。
+supermarket|ˈsuːpəˌmɑːkɪt|n. 超市|large grocery store|crowded supermarket|Turn left when you reach the crowded _.|到了拥挤的超市就左转。
+bakery|ˈbeɪkəri|n. 面包店|bread shop|nearby bakery by the fountain|On the way to work I pass a nearby _ by the fountain.|上班路上我会经过喷泉旁的面包店。
+fountain|ˈfaʊntɪn|n. 喷泉|water feature|nearby bakery by the fountain|A nearby bakery by the _ appeared on the map as we zoomed in.|我们放大地图时，图上出现了喷泉旁的面包店。
 convenient|kənˈviːnɪənt|adj. 便利的|handy|convenient pharmacy|The first stop was a _ pharmacy.|第一站是便利的药店。
 pharmacy|ˈfɑːməsi|n. 药店|chemist shop|convenient pharmacy|We met near a convenient _.|我们在便利的药店附近碰面。
 elegant|ˈelɪɡənt|adj. 典雅的|stylish|elegant restaurant|The road leads to an _ restaurant.|这条路通往典雅的餐厅。
@@ -2631,30 +2631,30 @@ enjoy|ɪnˈdʒɔɪ|v. 享用|take pleasure in|enjoy dinner|Switch off your phone
 dinner|ˈdɪnə|n. 晚餐|evening meal|enjoy dinner|We sat outside to enjoy _ together.|我们坐在外面一起享用晚餐。
 invite|ɪnˈvaɪt|v. 邀请|ask over|invite classmates|She wanted to _ classmates over for lunch.|她想邀请同班同学到家里吃午饭。
 classmates|ˈklɑːsmeɪts|n. 同班同学|fellow students in your class|invite classmates|May I invite _ to my party?|我可以邀请同班同学来参加聚会吗？
-loosen|ˈluːsən|v. 拧松|make less tight|loosen a screw|Please remember to _ a screw.|请记得拧松螺丝。
-screw|skruː|n. 螺丝|threaded fastener|loosen a screw|You can learn to loosen a _ with practice.|通过练习你能学会拧松螺丝。
+loosen|ˈluːsən|v. 拧松|make less tight|loosen a screw|Ask the trainer to show you how to _ a screw.|请培训老师演示如何拧松螺丝。
+screw|skruː|n. 螺丝|threaded fastener|loosen a screw|I had to show the new students how to loosen a _.|我得向新生演示如何拧松螺丝。
 unscrew|ʌnˈskruː|v. 拧下|remove by turning|unscrew a bulb|Please remember to _ a bulb.|请记得拧下灯泡。
 bulb|bʌlb|n. 灯泡|light source|unscrew a bulb|It only takes a moment to unscrew a _.|只要一会儿就能拧下灯泡。
 unlock|ʌnˈlɒk|v. 打开|open with a key|unlock a door|You may need to _ a door.|你可能需要打开门。
 door|dɔː|n. 门|movable entrance|unlock a door|When do you need to unlock a _?|什么时候需要打开门呢？
 mend|mend|v. 修补|repair|mend a sock|The guide shows you how to _ a sock.|这份指南会教你如何修补袜子。
-sock|sɒk|n. 袜子|foot covering|mend a sock|You may need to mend a _.|你可能需要修补袜子。
-football|ˈfʊtbɔːl|n. 足球|soccer|football stadium|My brother showed me a photo of the _ stadium.|哥哥给我看了一张足球场的照片。
-stadium|ˈsteɪdɪəm|n. 体育场|sports arena|football stadium|We chatted about the football _ after practice.|训练结束后我们聊起了足球场。
-tennis|ˈtenɪs|n. 网球|racket sport|tennis court|The coach told us a funny story about the _ court.|教练给我们讲了一件关于网球场的趣事。
-court|kɔːt|n. 球场|playing area|tennis court|Do you remember the tennis _ from last summer?|你还记得去年夏天的网球场吗？
-basketball|ˈbɑːskɪtbɔːl|n. 篮球|hoop game|basketball hoop|We chatted about the _ hoop after practice.|训练结束后我们聊起了篮球框。
-hoop|huːp|n. 篮圈|ring|basketball hoop|The coach told us a funny story about the basketball _.|教练给我们讲了一件关于篮球框的趣事。
+sock|sɒk|n. 袜子|foot covering|mend a sock|Please ask for help if you need to mend a _.|需要修补袜子时请找人帮忙。
+football|ˈfʊtbɔːl|n. 足球|soccer|football stadium|I saved a newspaper clipping about the _ stadium.|我保存了一份有关足球场的剪报。
+stadium|ˈsteɪdɪəm|n. 体育场|sports arena|football stadium|The children had plenty of questions about the football _.|孩子们有许多关于足球场的问题。
+tennis|ˈtenɪs|n. 网球|racket sport|tennis court|The _ court made it into our team’s end-of-year video.|球队的年终视频里出现了网球场。
+court|kɔːt|n. 球场|playing area|tennis court|I wrote about the tennis _ for our school magazine.|我为校刊写了篇关于网球场的文章。
+basketball|ˈbɑːskɪtbɔːl|n. 篮球|hoop game|basketball hoop|A short video about the _ hoop went viral.|一段有关篮球框的短视频在网上走红。
+hoop|huːp|n. 篮圈|ring|basketball hoop|Our team newsletter has a page about the basketball _.|队报用了一页介绍篮球框。
 cricket|ˈkrɪkɪt|n. 板球|bat and ball sport|cricket bat|The coach told us a funny story about the _ bat.|教练给我们讲了一件关于板球棒的趣事。
-bat|bæt|n. 球棒|hitting stick|cricket bat|Do you remember the cricket _ from last summer?|你还记得去年夏天的板球棒吗？
+bat|bæt|n. 球棒|hitting stick|cricket bat|Do you still have the video of the cricket _?|你还留着拍到板球棒的那段视频吗？
 running|ˈrʌnɪŋ|n. 跑步|moving on foot fast|running shoe|We chatted about the _ shoe after practice.|训练结束后我们聊起了跑鞋。
-shoe|ʃuː|n. 鞋|footwear|running shoe|My brother showed me a photo of the running _.|哥哥给我看了一张跑鞋的照片。
+shoe|ʃuː|n. 鞋|footwear|running shoe|The local radio station ran a story about the running _.|当地电台报道了跑鞋。
 marathon|ˈmærəθən|n. 马拉松|long distance run|marathon runner|My brother showed me a photo of the _ runner.|哥哥给我看了一张马拉松跑者的照片。
-runner|ˈrʌnə|n. 跑者|person who runs|marathon runner|The coach told us a funny story about the marathon _.|教练给我们讲了一件关于马拉松跑者的趣事。
-sprint|sprɪnt|n. 短跑|short fast run|sprint race|The coach told us a funny story about the _ race.|教练给我们讲了一件关于短跑比赛的趣事。
+runner|ˈrʌnə|n. 跑者|person who runs|marathon runner|The marathon _ made it into our team’s end-of-year video.|球队的年终视频里出现了马拉松跑者。
+sprint|sprɪnt|n. 短跑|short fast run|sprint race|Our team newsletter has a page about the _ race.|队报用了一页介绍短跑比赛。
 race|reɪs|n. 赛跑|speed contest|sprint race|Do you remember the sprint _ from last summer?|你还记得去年夏天的短跑比赛吗？
-jogging|ˈdʒɒɡɪŋ|n. 慢跑|slow running|jogging partner|We chatted about the _ partner after practice.|训练结束后我们聊起了慢跑伙伴。
-partner|ˈpɑːtnə|n. 伙伴|companion|jogging partner|Do you remember the jogging _ from last summer?|你还记得去年夏天的慢跑伙伴吗？
+jogging|ˈdʒɒɡɪŋ|n. 慢跑|slow running|jogging partner|The children had plenty of questions about the _ partner.|孩子们有许多关于慢跑伙伴的问题。
+partner|ˈpɑːtnə|n. 伙伴|companion|jogging partner|I wrote about the jogging _ for our school magazine.|我为校刊写了篇关于慢跑伙伴的文章。
 hiking|ˈhaɪkɪŋ|n. 徒步|long walk|hiking boot|I need a _ boot for my project.|我的项目需要用到徒步靴子。
 boot|buːt|n. 靴子|ankle covering shoe|hiking boot|The first thing I noticed was a hiking _.|我最先注意到的是徒步靴子。
 climbing|ˈklaɪmɪŋ|n. 攀登|going up|climbing rope|How much does a _ rope cost?|买一个攀登绳索要多少钱？
@@ -2667,108 +2667,108 @@ indoor|ˌɪnˈdɔː|adj. 室内的|inside|indoor rink|The first stop was an _ ri
 rink|rɪŋk|n. 溜冰场|skating area|indoor rink|The road leads to an indoor _.|这条路通往室内的溜冰场。
 outdoor|ˌaʊtˈdɔː|adj. 户外的|open air|outdoor gym|The map shows an _ gym by the river.|地图上显示河边有户外的健身房。
 gym|dʒɪm|n. 健身房|exercise facility|outdoor gym|We met near an outdoor _.|我们在户外的健身房附近碰面。
-golf|ɡɒlf|n. 高尔夫球|club and ball game|golf course near a clubhouse|We walked past a _ course near a clubhouse on our way home.|回家时我们经过了会所附近的高尔夫球场。
+golf|ɡɒlf|n. 高尔夫球|club and ball game|golf course near a clubhouse|Our bus stopped outside a _ course near a clubhouse.|我们的公交车停在了会所附近的高尔夫球场外面。
 clubhouse|ˈklʌbhaʊs|n. 会所|club building|golf course near a clubhouse|They took us to see a golf course near a _.|他们带我们去看了会所附近的高尔夫球场。
-bowling|ˈbəʊlɪŋ|n. 保龄球|pin game|bowling alley|We met near a _ alley.|我们在保龄球球道附近碰面。
+bowling|ˈbəʊlɪŋ|n. 保龄球|pin game|bowling alley|The bus stop is next to a _ alley.|公交站旁边有保龄球球道。
 alley|ˈæli|n. 球道|lane|bowling alley|The map shows a bowling _ by the river.|地图上显示河边有保龄球球道。
 talented|ˈtæləntɪd|adj. 有天赋的|gifted|talented athlete|She spent an hour talking to a _ athlete.|她和一位有天赋的运动员聊了一个小时。
-athlete|ˈæθliːt|n. 运动员|sports person|talented athlete|They interviewed a talented _ for the film.|他们为这部电影采访了一位有天赋的运动员。
+athlete|ˈæθliːt|n. 运动员|sports person|talented athlete|The first person to speak was a talented _ from Leeds.|第一个发言的是来自利兹的一位有天赋的运动员。
 veteran|ˈvetərən|adj. 资深的|seasoned|veteran captain|They interviewed a _ captain for the film.|他们为这部电影采访了一位资深的队长。
 captain|ˈkæptɪn|n. 队长|team leader|veteran captain|I sat next to a veteran _ at lunch.|午饭时我坐在一位资深的队长旁边。
 amateur|ˈæmətə|adj. 业余的|nonprofessional|amateur boxer|I met an _ boxer on the train.|我在火车上认识了一位业余的拳击手。
 boxer|ˈbɒksə|n. 拳击手|fist fighter|amateur boxer|The story begins with an amateur _.|故事从一位业余的拳击手讲起。
 retired|rɪˈtaɪəd|adj. 已退休的|no longer working|retired referee|She spent an hour talking to a _ referee.|她和一位已退休的裁判聊了一个小时。
 referee|ˌrefəˈriː|n. 裁判|game official|retired referee|I met a retired _ on the train.|我在火车上认识了一位已退休的裁判。
-opening|ˈəʊpənɪŋ|adj. 开场的|first|opening whistle|My brother showed me a photo of the _ whistle.|哥哥给我看了一张开场的哨声的照片。
-whistle|ˈwɪsəl|n. 哨声|shrill signal|opening whistle|Do you remember the opening _ from last summer?|你还记得去年夏天的开场的哨声吗？
-decisive|dɪˈsaɪsɪv|adj. 决定性的|crucial|decisive semifinal|My brother showed me a photo of the _ semifinal.|哥哥给我看了一张决定性的半决赛的照片。
+opening|ˈəʊpənɪŋ|adj. 开场的|first|opening whistle|The home team attacked from the _ whistle.|开场哨一响，主队就发起了进攻。
+whistle|ˈwɪsəl|n. 哨声|shrill signal|opening whistle|Do you still have the video of the opening _?|你还留着拍到开场的哨声的那段视频吗？
+decisive|dɪˈsaɪsɪv|adj. 决定性的|crucial|decisive semifinal|The local radio station ran a story about the _ semifinal.|当地电台报道了决定性的半决赛。
 semifinal|ˌsemɪˈfaɪnəl|n. 半决赛|penultimate round|decisive semifinal|The coach told us a funny story about the decisive _.|教练给我们讲了一件关于决定性的半决赛的趣事。
 shootout|ˈʃuːtaʊt|n. 点球大战|tiebreaker|penalty kick shootout in the championship|My brother showed me a photo of the penalty kick _ in the championship.|哥哥给我看了一张锦标赛中的点球大战的照片。
-championship|ˈtʃæmpɪənʃɪp|n. 锦标赛|title contest|penalty kick shootout in the championship|We chatted about the penalty kick shootout in the _ after practice.|训练结束后我们聊起了锦标赛中的点球大战。
+championship|ˈtʃæmpɪənʃɪp|n. 锦标赛|title contest|penalty kick shootout in the championship|A short video about the penalty kick shootout in the _ went viral.|一段有关锦标赛中的点球大战的短视频在网上走红。
 closing|ˈkləʊzɪŋ|adj. 闭幕的|final|closing parade|We chatted about the _ parade after practice.|训练结束后我们聊起了闭幕的游行。
-parade|pəˈreɪd|n. 游行|procession|closing parade|My brother showed me a photo of the closing _.|哥哥给我看了一张闭幕的游行的照片。
+parade|pəˈreɪd|n. 游行|procession|closing parade|I saved a newspaper clipping about the closing _.|我保存了一份有关闭幕的游行的剪报。
 gold|ɡəʊld|n. 黄金|precious metal|receive a gold medal|Her parents came to see her receive a _ medal.|她的父母赶来看她获得金牌。
 medal|ˈmedəl|n. 奖牌|metal award|receive a gold medal|She was the first swimmer on our team to receive a gold _.|她是我们队里首位获得金牌的游泳选手。
 trophy|ˈtrəʊfi|n. 奖杯|prize cup|hold the trophy above her head|I watched the captain hold the _ above her head.|我看着女队长把奖杯举过头顶。
 head|hed|n. 头|top body part|hold the trophy above her head|The crowd cheered as they saw her hold the trophy above her _.|观众看到她把奖杯举过头顶时欢呼起来。
-baton|ˈbætɒn|n. 接力棒|short stick|carry the baton in a relay|She taught me how to carry the _ in a relay.|她教我怎样在接力赛中传棒。
+baton|ˈbætɒn|n. 接力棒|short stick|carry the baton in a relay|Can you think of a better way to carry the _ in a relay?|你能想到更好的办法来在接力赛中传棒吗？
 relay|ˈriːleɪ|n. 接力赛|race in stages|carry the baton in a relay|The teacher showed us how to carry the baton in a _.|老师给我们示范了如何在接力赛中传棒。
 regain|rɪˈɡeɪn|v. 夺回|win back|regain a title|We practised how to _ a title.|我们练习了如何夺回冠军。
-title|ˈtaɪtəl|n. 冠军|championship|regain a title|The teacher showed us how to regain a _.|老师给我们示范了如何夺回冠军。
+title|ˈtaɪtəl|n. 冠军|championship|regain a title|In pairs, we learnt to regain a _.|我们两人一组学习如何夺回冠军。
 kick|kɪk|v. 踢|strike with the foot|kick a ball|I watched her _ a ball.|我看着她踢球。
 ball|bɔːl|n. 球|round plaything|kick a ball|It took me a while to learn how to kick a _.|我花了一段时间才学会如何踢球。
-throw|θrəʊ|v. 投掷|toss|throw a disc|We practised how to _ a disc.|我们练习了如何投掷飞盘。
-disc|dɪsk|n. 飞盘|flat round object|throw a disc|I watched her throw a _.|我看着她投掷飞盘。
-hit|hɪt|v. 击打|strike|hit a shot|It took me a while to learn how to _ a shot.|我花了一段时间才学会如何击球。
-shot|ʃɒt|n. 击球|attempt to score|hit a shot|We practised how to hit a _.|我们练习了如何击球。
-score|skɔː|v. 得分|gain points|score with a header|It took me a while to learn how to _ with a header.|我花了一段时间才学会如何头球得分。
-header|ˈhedə|n. 头球|shot with the head|score with a header|The teacher showed us how to score with a _.|老师给我们示范了如何头球得分。
-stretch|stretʃ|v. 伸展|extend|stretch both legs|The teacher showed us how to _ both legs.|老师给我们示范了如何伸展双腿。
+throw|θrəʊ|v. 投掷|toss|throw a disc|At the workshop, each student had a chance to _ a disc.|研习班里，每个学生都有机会投掷飞盘。
+disc|dɪsk|n. 飞盘|flat round object|throw a disc|I watched a volunteer throw a _ during the demonstration.|演示时，我看着一名志愿者投掷飞盘。
+hit|hɪt|v. 击打|strike|hit a shot|I had to _ a shot on my own for the first time.|这是我第一次得独自击球。
+shot|ʃɒt|n. 击球|attempt to score|hit a shot|It takes practice to hit a _ from that distance.|要从那个距离击球需要练习。
+score|skɔː|v. 得分|gain points|score with a header|The hardest part was learning how to _ with a header.|最难的是学会如何头球得分。
+header|ˈhedə|n. 头球|shot with the head|score with a header|Our first task was to score with a _ without any help.|第一项任务是独立头球得分。
+stretch|stretʃ|v. 伸展|extend|stretch both legs|The instructor paused the video to explain how to _ both legs.|老师暂停视频，讲解如何伸展双腿。
 legs|leɡz|n. 腿|lower limbs|stretch both legs|It took me a while to learn how to stretch both _.|我花了一段时间才学会如何伸展双腿。
 bend|bend|v. 弯曲|flex|bend one elbow|We practised how to _ one elbow.|我们练习了如何弯曲一侧手肘。
-elbow|ˈelbəʊ|n. 肘部|middle arm joint|bend one elbow|It took me a while to learn how to bend one _.|我花了一段时间才学会如何弯曲一侧手肘。
+elbow|ˈelbəʊ|n. 肘部|middle arm joint|bend one elbow|I had to bend one _ on my own for the first time.|这是我第一次得独自弯曲一侧手肘。
 swing|swɪŋ|v. 摆动|move back and forth|swing a racket|The teacher showed us how to _ a racket.|老师给我们示范了如何挥动球拍。
-racket|ˈrækɪt|n. 球拍|stringed sports equipment|swing a racket|It took me a while to learn how to swing a _.|我花了一段时间才学会如何挥动球拍。
+racket|ˈrækɪt|n. 球拍|stringed sports equipment|swing a racket|The hardest part was learning how to swing a _.|最难的是学会如何挥动球拍。
 relax|rɪˈlæks|v. 放松|loosen|relax the neck|She taught me how to _ the neck.|她教我怎样放松颈部。
-neck|nek|n. 颈部|link between head and body|relax the neck|The teacher showed us how to relax the _.|老师给我们示范了如何放松颈部。
-sailing|ˈseɪlɪŋ|n. 帆船运动|travel by sail|sailing club|The coach told us a funny story about the _ club.|教练给我们讲了一件关于帆船运动俱乐部的趣事。
-club|klʌb|n. 俱乐部|association|sailing club|My brother showed me a photo of the sailing _.|哥哥给我看了一张帆船运动俱乐部的照片。
-diving|ˈdaɪvɪŋ|n. 跳水|jumping into water|diving technique|The coach told us a funny story about the _ technique.|教练给我们讲了一件关于跳水技巧的趣事。
-technique|tekˈniːk|n. 技巧|method|diving technique|We chatted about the diving _ after practice.|训练结束后我们聊起了跳水技巧。
-surfing|ˈsɜːfɪŋ|n. 冲浪|riding waves|surfing lesson|We chatted about the _ lesson after practice.|训练结束后我们聊起了冲浪课程。
+neck|nek|n. 颈部|link between head and body|relax the neck|In pairs, we learnt to relax the _.|我们两人一组学习如何放松颈部。
+sailing|ˈseɪlɪŋ|n. 帆船运动|travel by sail|sailing club|The _ club made it into our team’s end-of-year video.|球队的年终视频里出现了帆船运动俱乐部。
+club|klʌb|n. 俱乐部|association|sailing club|The local radio station ran a story about the sailing _.|当地电台报道了帆船运动俱乐部。
+diving|ˈdaɪvɪŋ|n. 跳水|jumping into water|diving technique|Our team newsletter has a page about the _ technique.|队报用了一页介绍跳水技巧。
+technique|tekˈniːk|n. 技巧|method|diving technique|The children had plenty of questions about the diving _.|孩子们有许多关于跳水技巧的问题。
+surfing|ˈsɜːfɪŋ|n. 冲浪|riding waves|surfing lesson|A short video about the _ lesson went viral.|一段有关冲浪课程的短视频在网上走红。
 lesson|ˈlesən|n. 课程|instruction session|surfing lesson|The coach told us a funny story about the surfing _.|教练给我们讲了一件关于冲浪课程的趣事。
 rowing|ˈrəʊɪŋ|n. 划船|pulling oars|rowing boat|Do you remember the _ boat from last summer?|你还记得去年夏天的划艇吗？
 boat|bəʊt|n. 小船|small vessel|rowing boat|We chatted about the rowing _ after practice.|训练结束后我们聊起了划艇。
 ski|skiː|n. 滑雪|slide on snow|ski instructor|My brother showed me a photo of the _ instructor.|哥哥给我看了一张滑雪教练的照片。
-instructor|ɪnˈstrʌktə|n. 教练|teacher|ski instructor|Do you remember the ski _ from last summer?|你还记得去年夏天的滑雪教练吗？
-snow|snəʊ|n. 雪|frozen precipitation|snow shovel|Do you remember the _ shovel from last summer?|你还记得去年夏天的雪铲吗？
-shovel|ˈʃʌvəl|n. 铲子|digging tool|snow shovel|The coach told us a funny story about the snow _.|教练给我们讲了一件关于雪铲的趣事。
-skating|ˈskeɪtɪŋ|n. 滑冰|gliding on ice|skating champion|We chatted about the _ champion after practice.|训练结束后我们聊起了滑冰冠军。
-champion|ˈtʃæmpɪən|n. 冠军|winner|skating champion|My brother showed me a photo of the skating _.|哥哥给我看了一张滑冰冠军的照片。
-hockey|ˈhɒki|n. 曲棍球|stick sport|hockey stick|The coach told us a funny story about the _ stick.|教练给我们讲了一件关于曲棍球棒的趣事。
+instructor|ɪnˈstrʌktə|n. 教练|teacher|ski instructor|I wrote about the ski _ for our school magazine.|我为校刊写了篇关于滑雪教练的文章。
+snow|snəʊ|n. 雪|frozen precipitation|snow shovel|Do you still have the video of the _ shovel?|你还留着拍到雪铲的那段视频吗？
+shovel|ˈʃʌvəl|n. 铲子|digging tool|snow shovel|We used a snow _ to clear the entrance.|我们用雪铲清理了入口处的积雪。
+skating|ˈskeɪtɪŋ|n. 滑冰|gliding on ice|skating champion|The children had plenty of questions about the _ champion.|孩子们有许多关于滑冰冠军的问题。
+champion|ˈtʃæmpɪən|n. 冠军|winner|skating champion|I saved a newspaper clipping about the skating _.|我保存了一份有关滑冰冠军的剪报。
+hockey|ˈhɒki|n. 曲棍球|stick sport|hockey stick|Our team newsletter has a page about the _ stick.|队报用了一页介绍曲棍球棒。
 stick|stɪk|n. 球棍|long handle|hockey stick|Do you remember the hockey _ from last summer?|你还记得去年夏天的曲棍球棒吗？
-stickers|ˈstɪkəz|n. 贴纸|adhesive labels|trade stickers with teammates|The teacher showed us how to trade _ with teammates.|老师给我们示范了如何和队友交换贴纸。
-teammates|ˈtiːmmeɪts|n. 队友|fellow players on your side|trade stickers with teammates|We practised how to trade stickers with _.|我们练习了如何和队友交换贴纸。
-paint|peɪnt|v. 绘制|apply colour to|paint a picture|The teacher showed us how to _ a picture.|老师给我们示范了如何绘制图画。
-picture|ˈpɪktʃə|n. 图画|image|paint a picture|We practised how to paint a _.|我们练习了如何绘制图画。
-tune|tjuːn|v. 调音|adjust pitch of|tune the piano|I watched her _ the piano.|我看着她给钢琴调音。
+stickers|ˈstɪkəz|n. 贴纸|adhesive labels|trade stickers with teammates|Our first task was to trade _ with teammates without any help.|第一项任务是独立和队友交换贴纸。
+teammates|ˈtiːmmeɪts|n. 队友|fellow players on your side|trade stickers with teammates|At the workshop, each student had a chance to trade stickers with _.|研习班里，每个学生都有机会和队友交换贴纸。
+paint|peɪnt|v. 绘制|apply colour to|paint a picture|The instructor paused the video to explain how to _ a picture.|老师暂停视频，讲解如何绘制图画。
+picture|ˈpɪktʃə|n. 图画|image|paint a picture|My partner and I took turns trying to paint a _.|我和搭档轮流尝试绘制图画。
+tune|tjuːn|v. 调音|adjust pitch of|tune the piano|The audience watched her _ the piano in silence.|观众静静地看着她给钢琴调音。
 piano|pɪˈænəʊ|n. 钢琴|keyboard instrument|tune the piano|The teacher showed us how to tune the _.|老师给我们示范了如何给钢琴调音。
-guitar|ɡɪˈtɑː|n. 吉他|string instrument|play the guitar in a band|She taught me how to play the _ in a band.|她教我怎样在乐队里弹吉他。
+guitar|ɡɪˈtɑː|n. 吉他|string instrument|play the guitar in a band|The first chapter explains how to play the _ in a band.|第一章讲了怎样在乐队里弹吉他。
 band|bænd|n. 乐队|music group|play the guitar in a band|I watched her play the guitar in a _.|我看着她在乐队里弹吉他。
-chess|tʃes|n. 国际象棋|strategy board game|chess tournament|We chatted about the _ tournament after practice.|训练结束后我们聊起了国际象棋锦标赛。
+chess|tʃes|n. 国际象棋|strategy board game|chess tournament|A short video about the _ tournament went viral.|一段有关国际象棋锦标赛的短视频在网上走红。
 tournament|ˈtʊənəmənt|n. 锦标赛|series of games|chess tournament|The coach told us a funny story about the chess _.|教练给我们讲了一件关于国际象棋锦标赛的趣事。
-multiplayer|ˌmʌltɪˈpleɪə|adj. 多人的|for many players|multiplayer game|My brother showed me a photo of the _ game.|哥哥给我看了一张多人的游戏的照片。
+multiplayer|ˌmʌltɪˈpleɪə|adj. 多人的|for many players|multiplayer game|The local radio station ran a story about the _ game.|当地电台报道了多人的游戏。
 game|ɡeɪm|n. 游戏|recreational activity|multiplayer game|We chatted about the multiplayer _ after practice.|训练结束后我们聊起了多人的游戏。
 picnic|ˈpɪknɪk|n. 野餐|outdoor meal|picnic basket|My brother showed me a photo of the _ basket.|哥哥给我看了一张野餐篮子的照片。
-basket|ˈbɑːskɪt|n. 篮子|woven container|picnic basket|The coach told us a funny story about the picnic _.|教练给我们讲了一件关于野餐篮子的趣事。
-cartoon|kɑːˈtuːn|n. 动画片|animated film|cartoon hero|Do you remember the _ hero from last summer?|你还记得去年夏天的动画片英雄吗？
-hero|ˈhɪərəʊ|n. 英雄|brave main figure|cartoon hero|We chatted about the cartoon _ after practice.|训练结束后我们聊起了动画片英雄。
+basket|ˈbɑːskɪt|n. 篮子|woven container|picnic basket|A loaf of bread stuck out of the picnic _.|一条面包从野餐篮里露了出来。
+cartoon|kɑːˈtuːn|n. 动画片|animated film|cartoon hero|I wrote about the _ hero for our school magazine.|我为校刊写了篇关于动画片英雄的文章。
+hero|ˈhɪərəʊ|n. 英雄|brave main figure|cartoon hero|The children had plenty of questions about the cartoon _.|孩子们有许多关于动画片英雄的问题。
 excellent|ˈeksələnt|adj. 出色的|outstanding|excellent stamina|Our programme focuses on _ stamina.|我们的项目重视出色的耐力。
 stamina|ˈstæmɪnə|n. 耐力|endurance|excellent stamina|Few people doubt the value of excellent _.|很少有人怀疑出色的耐力的价值。
 muscular|ˈmʌskjʊlə|adj. 肌肉的|related to muscles|muscular strength|The coach tested our _ strength before training began.|开始训练前，教练测试了我们的肌肉力量。
 strength|streŋθ|n. 力量|power|muscular strength|The two athletes have similar levels of muscular _.|这两名运动员的肌肉力量相近。
 quick|kwɪk|adj. 快速的|fast|quick reflexes|Our programme focuses on _ reflexes.|我们的项目重视快速的反应能力。
-reflexes|ˈriːfleksɪz|n. 反应能力|automatic responses|quick reflexes|He believes in the value of quick _.|他相信快速的反应能力很有价值。
+reflexes|ˈriːfleksɪz|n. 反应能力|automatic responses|quick reflexes|Our new programme places more emphasis on quick _.|我们的新方案更重视快速的反应能力。
 psychological|ˌsaɪkəˈlɒdʒɪkəl|adj. 心理的|related to the mind|psychological toughness|She stressed the importance of _ toughness.|她强调了心理的韧性的重要性。
 toughness|ˈtʌfnəs|n. 韧性|resilience|psychological toughness|We talked about the benefits of psychological _.|我们谈到了心理的韧性的好处。
-remarkable|rɪˈmɑːkəbəl|adj. 非凡的|extraordinary|remarkable victory|Do you remember the _ victory from last summer?|你还记得去年夏天的非凡的胜利吗？
-victory|ˈvɪktəri|n. 胜利|win|remarkable victory|The coach told us a funny story about the remarkable _.|教练给我们讲了一件关于非凡的胜利的趣事。
+remarkable|rɪˈmɑːkəbəl|adj. 非凡的|extraordinary|remarkable victory|Do you still have the video of the _ victory?|你还留着拍到非凡的胜利的那段视频吗？
+victory|ˈvɪktəri|n. 胜利|win|remarkable victory|Our team newsletter has a page about the remarkable _.|队报用了一页介绍非凡的胜利。
 humiliating|hjʊˈmɪlɪeɪtɪŋ|adj. 耻辱的|embarrassing|humiliating defeat|Do you remember the _ defeat from last summer?|你还记得去年夏天的耻辱的失败吗？
-defeat|dɪˈfiːt|n. 失败|loss|humiliating defeat|My brother showed me a photo of the humiliating _.|哥哥给我看了一张耻辱的失败的照片。
+defeat|dɪˈfiːt|n. 失败|loss|humiliating defeat|I saved a newspaper clipping about the humiliating _.|我保存了一份有关耻辱的失败的剪报。
 impressive|ɪmˈpresɪv|adj. 令人赞叹的|remarkable|impressive comeback|The coach told us a funny story about the _ comeback.|教练给我们讲了一件关于令人赞叹的逆转的趣事。
-comeback|ˈkʌmbæk|n. 逆转|return to success|impressive comeback|My brother showed me a photo of the impressive _.|哥哥给我看了一张令人赞叹的逆转的照片。
-exciting|ɪkˈsaɪtɪŋ|adj. 精彩的|thrilling|exciting finish|We chatted about the _ finish after practice.|训练结束后我们聊起了精彩的结尾。
+comeback|ˈkʌmbæk|n. 逆转|return to success|impressive comeback|The local radio station ran a story about the impressive _.|当地电台报道了令人赞叹的逆转。
+exciting|ɪkˈsaɪtɪŋ|adj. 精彩的|thrilling|exciting finish|A short video about the _ finish went viral.|一段有关精彩的结尾的短视频在网上走红。
 finish|ˈfɪnɪʃ|n. 结尾|ending|exciting finish|My brother showed me a photo of the exciting _.|哥哥给我看了一张精彩的结尾的照片。
 timber|ˈtɪmbə|n. 木材|lumber|timber frame|We examined the _ frame in the workshop.|我们在车间检查了木材框架。
-frame|freɪm|n. 框架|supporting structure|timber frame|Our instructor asked us to check the timber _.|指导老师让我们检查木材框架。
-marble|ˈmɑːbəl|n. 大理石|polished rock|marble tile|Our instructor asked us to check the _ tile.|指导老师让我们检查大理石瓷砖。
+frame|freɪm|n. 框架|supporting structure|timber frame|The inspection report includes a photo of the timber _.|检验报告附有木材框架的照片。
+marble|ˈmɑːbəl|n. 大理石|polished rock|marble tile|We noted the condition of the _ tile before starting work.|开工前我们记录了大理石瓷砖的状况。
 tile|taɪl|n. 瓷砖|flat slab|marble tile|The engineer explained the marble _ with a sketch.|工程师用草图说明了大理石瓷砖。
 sandstone|ˈsændstəʊn|n. 砂岩|sedimentary rock|sandstone slab|Our instructor asked us to check the _ slab.|指导老师让我们检查砂岩厚板。
 slab|slæb|n. 厚板|thick piece|sandstone slab|We examined the sandstone _ in the workshop.|我们在车间检查了砂岩厚板。
-plywood|ˈplaɪwʊd|n. 胶合板|layered wood|plywood panel|Our instructor asked us to check the _ panel.|指导老师让我们检查胶合板面板。
+plywood|ˈplaɪwʊd|n. 胶合板|layered wood|plywood panel|The inspection report includes a photo of the _ panel.|检验报告附有胶合板面板的照片。
 panel|ˈpænəl|n. 面板|flat section|plywood panel|The technician pointed out the plywood _.|技术员指出了胶合板面板。
 steel|stiːl|n. 钢|iron alloy|steel plate|The engineer explained the _ plate with a sketch.|工程师用草图说明了钢板。
-plate|pleɪt|n. 板材，薄板|flat sheet of metal|steel plate|Our instructor asked us to check the steel _.|指导老师让我们检查钢板。
+plate|pleɪt|n. 板材，薄板|flat sheet of metal|steel plate|We noted the condition of the steel _ before starting work.|开工前我们记录了钢板的状况。
 copper|ˈkɒpə|n. 铜|reddish metal|copper pipe|We examined the _ pipe in the workshop.|我们在车间检查了铜管。
 pipe|paɪp|n. 管子|hollow tube|copper pipe|The engineer explained the copper _ with a sketch.|工程师用草图说明了铜管。
 aluminium|ˌæljʊˈmɪnɪəm|n. 铝|lightweight metal|aluminium foil|The engineer explained _ foil with a sketch.|工程师用草图说明了铝箔。
@@ -2807,9 +2807,9 @@ diamond|ˈdaɪəmənd|n. 金刚石|hard crystal|diamond drill bit|The diagram sh
 bit|bɪt|n. 钻头|cutting tip|diamond drill bit|Do we have a diamond drill _ in the workshop?|车间里有金刚石钻头吗？
 cooling|ˈkuːlɪŋ|n. 冷却|reducing heat|cooling fan|Do we have a _ fan in the workshop?|车间里有冷却风扇吗？
 fan|fæn|n. 风扇|air mover|cooling fan|The mechanic brought a cooling _.|机械师带来了冷却风扇。
-focal|ˈfəʊkəl|adj. 焦点的|related to focus|focal adjustment|Our instructor asked us to check the _ adjustment.|指导老师让我们检查焦点的调节。
+focal|ˈfəʊkəl|adj. 焦点的|related to focus|focal adjustment|The inspection report includes a photo of the _ adjustment.|检验报告附有焦点的调节的照片。
 adjustment|əˈdʒʌstmənt|n. 调节|modification|focal adjustment|The technician pointed out the focal _.|技术员指出了焦点的调节。
-reflective|rɪˈflektɪv|adj. 反光的|sending back light|reflective coating|Our instructor asked us to check the _ coating.|指导老师让我们检查反光涂层。
+reflective|rɪˈflektɪv|adj. 反光的|sending back light|reflective coating|We noted the condition of the _ coating before starting work.|开工前我们记录了反光涂层的状况。
 coating|ˈkəʊtɪŋ|n. 涂层|outer film|reflective coating|We examined the reflective _ in the workshop.|我们在车间检查了反光涂层。
 tempered|ˈtempəd|adj. 钢化的|hardened|tempered glass|The engineer explained _ glass with a sketch.|工程师用草图说明了钢化的玻璃。
 glass|ɡlɑːs|n. 玻璃|transparent material|tempered glass|The screen is protected by a layer of tempered _.|屏幕表面有一层钢化玻璃保护。
@@ -2821,23 +2821,23 @@ diagnose|ˌdaɪəɡˈnəʊz|v. 诊断|identify|diagnose a defect|She showed her 
 defect|ˈdiːfekt|n. 缺陷|fault|diagnose a defect|We practised how to diagnose a _.|我们练习了如何诊断缺陷。
 suppress|səˈpres|v. 抑制|reduce|suppress vibration|The technicians made time to _ vibration.|技术人员抽出时间抑制振动。
 vibration|vaɪˈbreɪʃən|n. 振动|shaking|suppress vibration|It took me a while to learn how to suppress _.|我花了一段时间才学会如何抑制振动。
-eliminate|ɪˈlɪmɪneɪt|v. 消除|remove|eliminate interference|She taught me how to _ interference.|她教我怎样消除干扰。
+eliminate|ɪˈlɪmɪneɪt|v. 消除|remove|eliminate interference|Can you think of a better way to _ interference?|你能想到更好的办法来消除干扰吗？
 interference|ˌɪntəˈfɪərəns|n. 干扰|disruption|eliminate interference|The technicians managed to eliminate _.|技术人员成功地消除干扰。
-polish|ˈpɒlɪʃ|v. 抛光|make smooth|polish a blade|The teacher showed us how to _ a blade.|老师给我们示范了如何抛光刀片。
-blade|bleɪd|n. 刀片|cutting edge|polish a blade|It took me a while to learn how to polish a _.|我花了一段时间才学会如何抛光刀片。
+polish|ˈpɒlɪʃ|v. 抛光|make smooth|polish a blade|In pairs, we learnt to _ a blade.|我们两人一组学习如何抛光刀片。
+blade|bleɪd|n. 刀片|cutting edge|polish a blade|I had to polish a _ on my own for the first time.|这是我第一次得独自抛光刀片。
 bore|bɔː|v. 镗削，钻孔|cut or enlarge a cylindrical hole|bore a cylinder|The mechanic used a special tool to _ a cylinder.|机械师用专用工具镗削气缸。
 cylinder|ˈsɪlɪndə|n. 气缸|round chamber|bore a cylinder|How long does it take to bore a _ to this diameter?|把气缸镗到这个直径需要多久？
-engrave|ɪnˈɡreɪv|v. 雕刻|carve|engrave a logo|I watched her _ a logo.|我看着她雕刻标志。
+engrave|ɪnˈɡreɪv|v. 雕刻|carve|engrave a logo|I watched a volunteer _ a logo during the demonstration.|演示时，我看着一名志愿者雕刻标志。
 logo|ˈləʊɡəʊ|n. 标志|brand symbol|engrave a logo|The technicians took steps to engrave a _.|技术人员采取措施来雕刻标志。
 weld|weld|v. 焊接|join|weld a seam|The technicians had to _ a seam.|技术人员不得不焊接接缝。
 seam|siːm|n. 接缝|joint|weld a seam|The mechanic was ready to weld a _.|机械师准备好焊接接缝了。
 lay|leɪ|v. 铺设|put in place|lay a foundation|The engineer wanted to _ a foundation.|工程师想要铺设地基。
 foundation|faʊnˈdeɪʃən|n. 地基|supporting base|lay a foundation|The mechanic had to lay a _.|机械师不得不铺设地基。
-erect|ɪˈrekt|v. 竖起|build|erect a pillar|The teacher showed us how to _ a pillar.|老师给我们示范了如何竖起柱子。
+erect|ɪˈrekt|v. 竖起|build|erect a pillar|Our first task was to _ a pillar without any help.|第一项任务是独立竖起柱子。
 pillar|ˈpɪlə|n. 柱子|column|erect a pillar|The engineer decided to erect a _.|工程师决定竖起柱子。
 reinforce|ˌriːɪnˈfɔːs|v. 加固|strengthen|reinforce an arch|The engineer made time to _ an arch.|工程师抽出时间加固拱门。
 arch|ɑːtʃ|n. 拱门|curved structure|reinforce an arch|She taught me how to reinforce an _.|她教我怎样加固拱门。
-pour|pɔː|v. 浇注|let flow|pour cement|It took me a while to learn how to _ cement.|我花了一段时间才学会如何浇注水泥。
+pour|pɔː|v. 浇注|let flow|pour cement|The hardest part was learning how to _ cement.|最难的是学会如何浇注水泥。
 cement|sɪˈment|n. 水泥|building binder|pour cement|The technicians took steps to pour _.|技术人员采取措施来浇注水泥。
 cylindrical|sɪˈlɪndrɪkəl|adj. 圆柱形的|tube shaped|cylindrical shaft|The engineer explained the _ shaft with a sketch.|工程师用草图说明了圆柱形的轴。
 shaft|ʃɑːft|n. 轴|rotating rod|cylindrical shaft|We examined the cylindrical _ in the workshop.|我们在车间检查了圆柱形的轴。
@@ -2846,7 +2846,7 @@ slot|slɒt|n. 狭槽|narrow opening|rectangular slot|We examined the rectangular
 spherical|ˈsferɪkəl|adj. 球形的|ball shaped|spherical tank|We examined the _ tank in the workshop.|我们在车间检查了球形的储罐。
 tank|tæŋk|n. 储罐|large container|spherical tank|The technician pointed out the spherical _.|技术员指出了球形的储罐。
 elastic|ɪˈlæstɪk|adj. 有弹性的|stretchy|elastic hose|The technician pointed out the _ hose.|技术员指出了有弹性的软管。
-hose|həʊz|n. 软管|flexible tube|elastic hose|Our instructor asked us to check the elastic _.|指导老师让我们检查有弹性的软管。
+hose|həʊz|n. 软管|flexible tube|elastic hose|The inspection report includes a photo of the elastic _.|检验报告附有有弹性的软管的照片。
 timing|ˈtaɪmɪŋ|n. 定时|synchronisation|timing pulley|She showed us a _ pulley at the trade fair.|她在展会上向我们展示了同步带轮。
 pulley|ˈpʊli|n. 带轮|grooved wheel|timing pulley|We need a timing _ for the new machine.|新机器需要用到同步带轮。
 coupling|ˈkʌplɪŋ|n. 联轴器|connecting device|drive coupling with a hub|The diagram shows a drive _ with a hub.|图纸上画着带轮毂的传动联轴器。
@@ -2866,7 +2866,7 @@ assembly|əˈsembli|n. 总成，组合件|set of fitted parts|air compressor ass
 premature|ˈpremətʃə|adj. 过早的|early|premature failure|The engineer explained _ failure with a sketch.|工程师用草图说明了过早的失效。
 failure|ˈfeɪljə|n. 失效|breakdown|premature failure|The technician pointed out premature _.|技术员指出了过早的失效。
 uneven|ʌˈniːvən|adj. 不均匀的|irregular|uneven wear on a tyre|The technician pointed out the _ wear on a tyre.|技术员指出了轮胎的不均匀磨损。
-tyre|ˈtaɪə|n. 轮胎|rubber wheel cover|uneven wear on a tyre|Our instructor asked us to check the uneven wear on a _.|指导老师让我们检查轮胎的不均匀磨损。
+tyre|ˈtaɪə|n. 轮胎|rubber wheel cover|uneven wear on a tyre|Poor alignment can cause uneven wear on a _.|定位不良可能导致轮胎磨损不均。
 progressive|prəˈɡresɪv|adj. 逐步的|gradual|progressive deterioration|Our instructor asked us to check _ deterioration.|指导老师让我们检查逐步的恶化。
 deterioration|dɪˌtɪərɪəˈreɪʃən|n. 恶化|decline|progressive deterioration|The technician pointed out progressive _.|技术员指出了逐步的恶化。
 concealed|kənˈsiːld|adj. 隐蔽的|hidden|concealed leak|The technician pointed out the _ leak.|技术员指出了隐蔽的泄漏。
@@ -2878,7 +2878,7 @@ machine|məˈʃiːn|n. 机器|mechanical device|dismantle a machine|The mechanic
 fit|fɪt|v. 安装|install|fit a filter|The technicians wanted to _ a filter.|技术人员想要安装过滤器。
 filter|ˈfɪltə|n. 过滤器|purifying device|fit a filter|The technicians found a way to fit a _.|技术人员找到了办法来安装过滤器。
 disconnect|ˌdɪskəˈnekt|v. 断开|unplug|disconnect a plug|The technicians managed to _ a plug.|技术人员成功地拔掉插头。
-plug|plʌɡ|n. 插头|electrical connector|disconnect a plug|I watched her disconnect a _.|我看着她拔掉插头。
+plug|plʌɡ|n. 插头|electrical connector|disconnect a plug|The audience watched her disconnect a _ in silence.|观众静静地看着她拔掉插头。
 greet|ɡriːt|v. 问候|welcome|greet a stranger|For the first time I saw her _ a stranger.|我第一次看到她问候陌生人。
 stranger|ˈstreɪndʒə|n. 陌生人|unknown person|greet a stranger|She began to greet a _.|她开始问候陌生人。
 accompany|əˈkʌmpəni|v. 陪伴|go with|accompany a friend|He watched his sister _ a friend.|他看着妹妹陪伴朋友。
@@ -2891,10 +2891,10 @@ dial|ˈdaɪəl|v. 拨打|call|dial an extension|Do you know how to _ an extensio
 extension|ɪkˈstenʃən|n. 分机|internal line|dial an extension|Can you show me how to dial an _?|你能教我怎么拨打分机吗？
 client|ˈklaɪənt|n. 客户|customer|answer a call from a client on a mobile|Do you know how to answer a call from a _ on a mobile?|你知道怎样用手机接听客户来电吗？
 mobile|ˈməʊbaɪl|n. 手机|cellphone|answer a call from a client on a mobile|How do you answer a call from a client on a _?|你是怎么用手机接听客户来电的呢？
-erase|ɪˈreɪz|v. 清除|delete|erase a voicemail|Please remember to _ a voicemail.|请记得清除语音留言。
+erase|ɪˈreɪz|v. 清除|delete|erase a voicemail|Can I _ a voicemail after saving a copy?|留好副本后，我能删除语音留言吗？
 voicemail|ˈvɔɪsmeɪl|n. 语音留言|recorded message|erase a voicemail|You can learn to erase a _ with practice.|通过练习你能学会清除语音留言。
 pick|pɪk|v. 拿起|take|pick up the receiver|You should know how to _ up the receiver.|你应该知道如何拿起听筒。
-receiver|rɪˈsiːvə|n. 听筒|handset|pick up the receiver|How do you pick up the _?|你是怎么拿起听筒的呢？
+receiver|rɪˈsiːvə|n. 听筒|handset|pick up the receiver|What is the easiest way to pick up the _?|怎样拿起听筒最简单？
 listen|ˈlɪsən|v. 听|pay attention|listen attentively|She began to _ attentively.|她开始专心倾听。
 attentively|əˈtentɪvli|adv. 专注地|carefully|listen attentively|I saw her listen _.|我看到她专心倾听。
 speak|spiːk|v. 说话|talk|speak clearly|I saw her _ clearly.|我看到她清楚地表达。
@@ -2911,103 +2911,226 @@ nod|nɒd|v. 点头|move the head down|nod gently|She began to _ gently.|她开�
 gently|ˈdʒentli|adv. 轻轻地|softly|nod gently|He watched his sister nod _.|他看着妹妹轻轻地点头。
 disagree|ˌdɪsəˈɡriː|v. 不同意|differ|disagree respectfully|I noticed her _ respectfully.|我注意到她礼貌地表示异议。
 respectfully|rɪˈspektfʊli|adv. 尊重地|politely|disagree respectfully|For the first time I saw her disagree _.|我第一次看到她礼貌地表示异议。
-native|ˈneɪtɪv|adj. 母语的|first|native accent|We spent a few minutes discussing the _ accent.|我们花了几分钟讨论母语的口音。
-accent|ˈæksənt|n. 口音|way of pronouncing|native accent|I asked my tutor about the native _ after class.|课后我向导师请教了有关母语的口音的问题。
+native|ˈneɪtɪv|adj. 母语的|first|native accent|The final slide illustrates the _ accent with an example.|最后一页幻灯片举例说明了母语的口音。
+accent|ˈæksənt|n. 口音|way of pronouncing|native accent|Listen to the teacher’s explanation of the native _.|听听老师怎样讲解母语的口音。
 rising|ˈraɪzɪŋ|adj. 上升的|going up|rising intonation|We spent a few minutes discussing _ intonation.|我们花了几分钟讨论上升的语调。
 intonation|ˌɪntəˈneɪʃən|n. 语调|voice melody|rising intonation|Did you notice rising _ in that example?|你注意到那个例子里的上升的语调了吗？
-stressed|strest|adj. 重读的|emphasised|stressed syllable|We spent a few minutes discussing the _ syllable.|我们花了几分钟讨论重读的音节。
-syllable|ˈsɪləbəl|n. 音节|sound unit|stressed syllable|I asked my tutor about the stressed _ after class.|课后我向导师请教了有关重读的音节的问题。
+stressed|strest|adj. 重读的|emphasised|stressed syllable|The class asked for another example of the _ syllable.|全班同学请老师再举一个关于重读的音节的例子。
+syllable|ˈsɪləbəl|n. 音节|sound unit|stressed syllable|The handout includes a note on the stressed _.|讲义上有一条关于重读的音节的说明。
 uppercase|ˈʌpəˌkeɪs|adj. 大写的|capital|uppercase letter|I asked my tutor about the _ letter after class.|课后我向导师请教了有关大写的字母的问题。
 letter|ˈletə|n. 字母|alphabet character|uppercase letter|We spent a few minutes discussing the uppercase _.|我们花了几分钟讨论大写的字母。
 unfamiliar|ˌʌnfəˈmɪlɪə|adj. 陌生的|unknown|unfamiliar vocabulary|We spent a few minutes discussing _ vocabulary.|我们花了几分钟讨论陌生的词汇。
 vocabulary|vəʊˈkæbjʊləri|n. 词汇|word stock|unfamiliar vocabulary|Our teacher gave us an example to explain unfamiliar _.|老师举例解释了陌生的词汇。
-fixed|fɪkst|adj. 固定的|unchanging|fixed phrase|Did you notice the _ phrase in that example?|你注意到那个例子里的固定的短语了吗？
-phrase|freɪz|n. 短语|word group|fixed phrase|I asked my tutor about the fixed _ after class.|课后我向导师请教了有关固定的短语的问题。
-idiomatic|ˌɪdɪəˈmætɪk|adj. 地道的|natural to native speakers|idiomatic expression|I asked my tutor about the _ expression after class.|课后我向导师请教了有关地道的表达的问题。
+fixed|fɪkst|adj. 固定的|unchanging|fixed phrase|The editor underlined the _ phrase in red.|编辑在固定的短语下面画了红线。
+phrase|freɪz|n. 短语|word group|fixed phrase|Listen to the teacher’s explanation of the fixed _.|听听老师怎样讲解固定的短语。
+idiomatic|ˌɪdɪəˈmætɪk|adj. 地道的|natural to native speakers|idiomatic expression|The handout includes a note on the _ expression.|讲义上有一条关于地道的表达的说明。
 expression|ɪkˈspreʃən|n. 表达|way of saying something|idiomatic expression|Our teacher gave us an example to explain the idiomatic _.|老师举例解释了地道的表达。
 scientific|ˌsaɪənˈtɪfɪk|adj. 科学的|related to science|scientific terminology|Our teacher gave us an example to explain _ terminology.|老师举例解释了科学的术语集。
 terminology|ˌtɜːmɪˈnɒlədʒi|n. 术语集|special words|scientific terminology|I asked my tutor about scientific _ after class.|课后我向导师请教了有关科学的术语集的问题。
 plural|ˈplʊərəl|adj. 复数的|more than one|plural noun|Our teacher gave us an example to explain the _ noun.|老师举例解释了复数的名词。
-noun|naʊn|n. 名词|naming word|plural noun|Did you notice the plural _ in that example?|你注意到那个例子里的复数的名词了吗？
-irregular|ɪˈreɡjʊlə|adj. 不规则的|not following a pattern|irregular verb|We spent a few minutes discussing the _ verb.|我们花了几分钟讨论不规则的动词。
+noun|naʊn|n. 名词|naming word|plural noun|How would you translate the plural _ into Chinese?|你会怎样把复数的名词译成中文？
+irregular|ɪˈreɡjʊlə|adj. 不规则的|not following a pattern|irregular verb|The final slide illustrates the _ verb with an example.|最后一页幻灯片举例说明了不规则的动词。
 verb|vɜːb|n. 动词|action word|irregular verb|Did you notice the irregular _ in that example?|你注意到那个例子里的不规则的动词了吗？
 descriptive|dɪˈskrɪptɪv|adj. 描述性的|giving details|descriptive adjective|Our teacher gave us an example to explain the _ adjective.|老师举例解释了描述性的形容词。
 adjective|ˈædʒɪktɪv|n. 形容词|noun modifier|descriptive adjective|I asked my tutor about the descriptive _ after class.|课后我向导师请教了有关描述性的形容词的问题。
-possessive|pəˈzesɪv|adj. 表示所属的|showing ownership|possessive pronoun|I asked my tutor about the _ pronoun after class.|课后我向导师请教了有关表示所属的代词的问题。
-pronoun|ˈprəʊnaʊn|n. 代词|noun substitute|possessive pronoun|Did you notice the possessive _ in that example?|你注意到那个例子里的表示所属的代词了吗？
-past|pɑːst|adj. 过去的|earlier|past tense|We spent a few minutes discussing the _ tense.|我们花了几分钟讨论过去时。
-tense|tens|n. 时态|verb time form|past tense|I asked my tutor about the past _ after class.|课后我向导师请教了有关过去时的问题。
+possessive|pəˈzesɪv|adj. 表示所属的|showing ownership|possessive pronoun|Listen to the teacher’s explanation of the _ pronoun.|听听老师怎样讲解表示所属的代词。
+pronoun|ˈprəʊnaʊn|n. 代词|noun substitute|possessive pronoun|The editor underlined the possessive _ in red.|编辑在表示所属的代词下面画了红线。
+past|pɑːst|adj. 过去的|earlier|past tense|The class asked for another example of the _ tense.|全班同学请老师再举一个关于过去时的例子。
+tense|tens|n. 时态|verb time form|past tense|The handout includes a note on the past _.|讲义上有一条关于过去时的说明。
 passive|ˈpæsɪv|adj. 被动的|receiving an action|passive construction|I asked my tutor about the _ construction after class.|课后我向导师请教了有关被动的结构的问题。
 construction|kənˈstrʌkʃən|n. 结构|grammatical structure|passive construction|Our teacher gave us an example to explain the passive _.|老师举例解释了被动的结构。
-conditional|kənˈdɪʃənəl|adj. 有条件的|depending on something|conditional statement with a conjunction|Did you notice the _ statement with a conjunction in that example?|你注意到那个例子里的带连词的条件句了吗？
+conditional|kənˈdɪʃənəl|adj. 有条件的|depending on something|conditional statement with a conjunction|How would you translate the _ statement with a conjunction into Chinese?|你会怎样把带连词的条件句译成中文？
 conjunction|kənˈdʒʌŋkʃən|n. 连词|linking word|conditional statement with a conjunction|Our teacher gave us an example to explain the conditional statement with a _.|老师举例解释了带连词的条件句。
 reported|rɪˈpɔːtɪd|adj. 转述的|retold|reported speech|We spent a few minutes discussing _ speech.|我们花了几分钟讨论间接引语。
 speech|spiːtʃ|n. 引语|spoken words|reported speech|I asked my tutor about reported _ after class.|课后我向导师请教了有关间接引语的问题。
 translate|trɑːnzˈleɪt|v. 翻译|render in another language|translate a manual|The manager wanted to _ a manual.|经理想要翻译手册。
 manual|ˈmænjʊəl|n. 手册|handbook|translate a manual|Could you translate a _ from English into Chinese?|你能把一份英文说明书翻译成中文吗？
 proofread|ˈpruːfriːd|v. 校对|check for errors|proofread a transcript|The new employee had to _ a transcript.|新员工不得不校对文字稿。
-transcript|ˈtrɑːnskrɪpt|n. 文字稿|written copy of speech|proofread a transcript|She taught me how to proofread a _.|她教我怎样校对文字稿。
+transcript|ˈtrɑːnskrɪpt|n. 文字稿|written copy of speech|proofread a transcript|The first chapter explains how to proofread a _.|第一章讲了怎样校对文字稿。
 translation|trænzˈleɪʃən|n. 译文|translated text|compare a translation with the original poem in a textbook|The manager planned to compare a _ with the original poem in a textbook.|经理计划对照译文和教科书中的原诗。
 textbook|ˈtekstbʊk|n. 教科书|course book|compare a translation with the original poem in a textbook|It took me a while to learn how to compare a translation with the original poem in a _.|我花了一段时间才学会如何对照译文和教科书中的原诗。
 compile|kəmˈpaɪl|v. 编写|put together|compile a glossary|The manager decided to _ a glossary.|经理决定编写术语表。
 glossary|ˈɡlɒsəri|n. 术语表|list of terms|compile a glossary|The new employee planned to compile a _.|新员工计划编写术语表。
 bilingual|baɪˈlɪŋɡwəl|adj. 双语的|using two languages|bilingual speaker|We spent a few minutes discussing the _ speaker.|我们花了几分钟讨论双语的说话者。
-speaker|ˈspiːkə|n. 说话者|person talking|bilingual speaker|I asked my tutor about the bilingual _ after class.|课后我向导师请教了有关双语的说话者的问题。
+speaker|ˈspiːkə|n. 说话者|person talking|bilingual speaker|Listen to the teacher’s explanation of the bilingual _.|听听老师怎样讲解双语的说话者。
 distinctive|dɪˈstɪŋktɪv|adj. 独特的|unique|distinctive dialect|Our teacher gave us an example to explain the _ dialect.|老师举例解释了独特的方言。
-dialect|ˈdaɪəlekt|n. 方言|local language variety|distinctive dialect|We spent a few minutes discussing the distinctive _.|我们花了几分钟讨论独特的方言。
-fluent|ˈfluːənt|adj. 流利的|smooth|fluent conversation|I asked my tutor about the _ conversation after class.|课后我向导师请教了有关流利的谈话的问题。
+dialect|ˈdaɪəlekt|n. 方言|local language variety|distinctive dialect|The final slide illustrates the distinctive _ with an example.|最后一页幻灯片举例说明了独特的方言。
+fluent|ˈfluːənt|adj. 流利的|smooth|fluent conversation|The handout includes a note on the _ conversation.|讲义上有一条关于流利的谈话的说明。
 conversation|ˌkɒnvəˈseɪʃən|n. 谈话|dialogue|fluent conversation|Our teacher gave us an example to explain the fluent _.|老师举例解释了流利的谈话。
 written|ˈrɪtən|adj. 书面的|in writing|written communication|Did you notice _ communication in that example?|你注意到那个例子里的书面的交流了吗？
 communication|kəˌmjuːnɪˈkeɪʃən|n. 交流|information exchange|written communication|Our teacher gave us an example to explain written _.|老师举例解释了书面的交流。
-envelope|ˈenvələʊp|n. 信封|paper cover|address an envelope in pencil|When do you need to address an _ in pencil?|什么时候需要用铅笔在信封上写地址呢？
-pencil|ˈpensəl|n. 铅笔|graphite writing tool|address an envelope in pencil|You may need to address an envelope in _.|你可能需要用铅笔在信封上写地址。
+envelope|ˈenvələʊp|n. 信封|paper cover|address an envelope in pencil|Is this the right time to address an _ in pencil?|现在适合用铅笔在信封上写地址吗？
+pencil|ˈpensəl|n. 铅笔|graphite writing tool|address an envelope in pencil|We set aside a little time to address an envelope in _.|我们留了点时间来用铅笔在信封上写地址。
 post|pəʊst|v. 邮寄|mail|post a postcard|It only takes a moment to _ a postcard.|只要一会儿就能邮寄明信片。
 postcard|ˈpəʊstkɑːd|n. 明信片|picture card|post a postcard|The guide shows you how to post a _.|这份指南会教你如何邮寄明信片。
 stamp|stæmp|n. 邮票|postage label|put a stamp on a letter to a cousin|You may need to put a _ on a letter to a cousin.|你可能需要给寄往表亲的信贴邮票。
-cousin|ˈkʌzən|n. 堂表亲|child of an aunt or uncle|put a stamp on a letter to a cousin|Can you show me how to put a stamp on a letter to a _?|你能教我怎么给寄往表亲的信贴邮票吗？
+cousin|ˈkʌzən|n. 堂表亲|child of an aunt or uncle|put a stamp on a letter to a cousin|My daughter asked me how to put a stamp on a letter to a _.|女儿问我怎样给寄往表亲的信贴邮票。
 include|ɪnˈkluːd|v. 包含|contain|include a postcode|You should know how to _ a postcode.|你应该知道如何包含邮政编码。
-postcode|ˈpəʊstkəʊd|n. 邮政编码|postal code|include a postcode|Can you show me how to include a _?|你能教我怎么包含邮政编码吗？
+postcode|ˈpəʊstkəʊd|n. 邮政编码|postal code|include a postcode|I was never taught how to include a _.|从来没人教过我怎样包含邮政编码。
 rewrite|ˌriːˈraɪt|v. 重写|write again|rewrite a script|The students were ready to _ a script.|学生们准备好重写讲稿了。
 script|skrɪpt|n. 讲稿|prepared text|rewrite a script|The new student agreed to rewrite a _.|新同学同意重写讲稿。
 talk|tɔːk|n. 演讲|presentation|give a talk on slang|The students had to give a _ on slang.|学生们不得不做一场关于俚语的演讲。
 slang|slæŋ|n. 俚语|informal vocabulary|give a talk on slang|The class were ready to give a talk on _.|全班同学准备好做一场关于俚语的演讲了。
-engage|ɪnˈɡeɪdʒ|v. 吸引|involve|engage the crowd with a joke|The teacher showed us how to _ the crowd with a joke.|老师给我们示范了如何用笑话吸引观众。
+engage|ɪnˈɡeɪdʒ|v. 吸引|involve|engage the crowd with a joke|The instructor paused the video to explain how to _ the crowd with a joke.|老师暂停视频，讲解如何用笑话吸引观众。
 joke|dʒəʊk|n. 笑话|funny story|engage the crowd with a joke|The class made time to engage the crowd with a _.|全班同学抽出时间用笑话吸引观众。
 pronounce|prəˈnaʊns|v. 发音|say|pronounce a keyword|The teacher showed us how to _ a keyword.|老师给我们示范了如何读出关键词。
 keyword|ˈkiːwəːd|n. 关键词|important word|pronounce a keyword|The class hoped to pronounce a _.|全班同学希望读出关键词。
-contradict|ˌkɒntrəˈdɪkt|v. 反驳|oppose|contradict an assertion|She taught me how to _ an assertion.|她教我怎样反驳断言。
+contradict|ˌkɒntrəˈdɪkt|v. 反驳|oppose|contradict an assertion|Can you think of a better way to _ an assertion?|你能想到更好的办法来反驳断言吗？
 assertion|əˈsɜːʃən|n. 断言|claim|contradict an assertion|The new student hoped to contradict an _.|新同学希望反驳断言。
 further|ˈfɜːðə|adj. 进一步的|additional|ask a speaker for further clarification|The class found a way to ask a speaker for _ clarification.|全班同学找到了办法来请发言者进一步澄清。
 clarification|ˌklærɪfɪˈkeɪʃən|n. 澄清|further explanation|ask a speaker for further clarification|She showed her friends how to ask a speaker for further _.|她给朋友们示范了怎样请发言者进一步澄清。
 constructive|kənˈstrʌktɪv|adj. 建设性的|helpful|welcome constructive criticism|The new student decided to welcome _ criticism.|新同学决定欢迎建设性的批评。
 criticism|ˈkrɪtɪsɪzəm|n. 批评|negative feedback|welcome constructive criticism|She taught me how to welcome constructive _.|她教我怎样欢迎建设性的批评。
-admit|ədˈmɪt|v. 承认|accept|admit an error|The teacher showed us how to _ an error.|老师给我们示范了如何承认错误。
+admit|ədˈmɪt|v. 承认|accept|admit an error|In pairs, we learnt to _ an error.|我们两人一组学习如何承认错误。
 error|ˈerə|n. 错误|mistake|admit an error|My classmates decided to admit an _.|我的同学们决定承认错误。
 facial|ˈfeɪʃəl|adj. 面部的|related to the face|facial expression of surprise|Did you notice the _ expression of surprise in that example?|你注意到那个例子里的惊讶的表情了吗？
-surprise|səˈpraɪz|n. 惊讶|astonishment|facial expression of surprise|We spent a few minutes discussing the facial expression of _.|我们花了几分钟讨论惊讶的表情。
-eye|aɪ|n. 眼睛|organ of sight|eye movement during a blink|Did you notice the _ movement during a blink in that example?|你注意到那个例子里的眨眼时的眼球运动了吗？
+surprise|səˈpraɪz|n. 惊讶|astonishment|facial expression of surprise|The class asked for another example of the facial expression of _.|全班同学请老师再举一个关于惊讶的表情的例子。
+eye|aɪ|n. 眼睛|organ of sight|eye movement during a blink|The editor underlined the _ movement during a blink in red.|编辑在眨眼时的眼球运动下面画了红线。
 blink|blɪŋk|n. 眨眼|brief eye closure|eye movement during a blink|We spent a few minutes discussing the eye movement during a _.|我们花了几分钟讨论眨眼时的眼球运动。
 hand|hænd|n. 手|grasping body part|hand gesture|I asked my tutor about the _ gesture after class.|课后我向导师请教了有关手势的问题。
-gesture|ˈdʒestʃə|n. 手势|movement|hand gesture|Did you notice the hand _ in that example?|你注意到那个例子里的手势了吗？
+gesture|ˈdʒestʃə|n. 手势|movement|hand gesture|How would you translate the hand _ into Chinese?|你会怎样把手势译成中文？
 body|ˈbɒdi|n. 身体|physical form|body language in a handshake|Did you notice the _ language in a handshake in that example?|你注意到那个例子里的握手时的肢体语言了吗？
-handshake|ˈhændʃeɪk|n. 握手|greeting by hand|body language in a handshake|I asked my tutor about the body language in a _ after class.|课后我向导师请教了有关握手时的肢体语言的问题。
-polite|pəˈlaɪt|adj. 有礼貌的|courteous|polite tone|Did you notice the _ tone in that example?|你注意到那个例子里的有礼貌的语气了吗？
-tone|təʊn|n. 语气|manner of speaking|polite tone|We spent a few minutes discussing the polite _.|我们花了几分钟讨论有礼貌的语气。
-casual|ˈkæʒʊəl|adj. 随意的|informal|casual remark|We spent a few minutes discussing the _ remark.|我们花了几分钟讨论随意的评论。
+handshake|ˈhændʃeɪk|n. 握手|greeting by hand|body language in a handshake|Listen to the teacher’s explanation of the body language in a _.|听听老师怎样讲解握手时的肢体语言。
+polite|pəˈlaɪt|adj. 有礼貌的|courteous|polite tone|The editor underlined the _ tone in red.|编辑在有礼貌的语气下面画了红线。
+tone|təʊn|n. 语气|manner of speaking|polite tone|The final slide illustrates the polite _ with an example.|最后一页幻灯片举例说明了有礼貌的语气。
+casual|ˈkæʒʊəl|adj. 随意的|informal|casual remark|The class asked for another example of the _ remark.|全班同学请老师再举一个关于随意的评论的例子。
 remark|rɪˈmɑːk|n. 评论|comment|casual remark|Our teacher gave us an example to explain the casual _.|老师举例解释了随意的评论。
-humorous|ˈhjuːmərəs|adj. 幽默的|funny|humorous anecdote|Did you notice the _ anecdote in that example?|你注意到那个例子里的幽默的趣闻了吗？
-anecdote|ˈænɪkdəʊt|n. 趣闻|short story|humorous anecdote|I asked my tutor about the humorous _ after class.|课后我向导师请教了有关幽默的趣闻的问题。
+humorous|ˈhjuːmərəs|adj. 幽默的|funny|humorous anecdote|How would you translate the _ anecdote into Chinese?|你会怎样把幽默的趣闻译成中文？
+anecdote|ˈænɪkdəʊt|n. 趣闻|short story|humorous anecdote|The handout includes a note on the humorous _.|讲义上有一条关于幽默的趣闻的说明。
 vague|veɪɡ|adj. 含糊的|unclear|vague description|The witness gave only a _ description of the car.|目击者对那辆车的描述很模糊。
-description|dɪˈskrɪpʃən|n. 描述|account|detailed description|Please send a detailed _ of the fault with a photo.|请发来故障的详细描述，并附上照片。`.split('\n').map((line,id)=>{let [en,ipa,cn,def,phrase,s,zh]=line.split('|');return {id,en,ipa,cn,def,phrase,s,zh,meaning:cn.split(' ')[1],topic:Math.floor(id/8)}})
+description|dɪˈskrɪpʃən|n. 描述|account|detailed description|Please send a detailed _ of the fault with a photo.|请发来故障的详细描述，并附上照片。
+extrapolate|ɪkˈstræpəleɪt|v. 外推|estimate beyond known data|extrapolate from|Can we _ from a trial involving just six people?|只做了六个人的试验，我们能据此推断吗？
+deduce|dɪˈdjuːs|v. 推断|reach a conclusion by reasoning|deduce the cause|Mechanics could _ the cause of the failure from a single scratch.|机械师凭一道划痕就能推断出故障原因。
+presuppose|ˌpriːsəˈpəʊz|v. 以…为前提|assume in advance|presuppose access to|Online assignments _ access to a reliable connection.|网上作业的前提是能稳定上网。
+substantiate|səbˈstænʃɪeɪt|v. 证实|support with evidence|substantiate a claim|One photograph cannot _ a claim about a long-term trend.|一张照片无法证实有关长期趋势的说法。
+posit|ˈpɒzɪt|v. 提出假说|put forward as an assumption|posit a link|The authors _ a link between sleep and creativity.|作者假定睡眠和创造力之间存在联系。
+invalidate|ɪnˈvælɪdeɪt|v. 使无效|make no longer valid|invalidate the results|A faulty sensor could _ the results of the entire trial.|一个故障传感器就可能使整个试验的结果失效。
+postulate|ˈpɒstjʊleɪt|v. 假定|suggest as a basis for reasoning|postulate the existence of|Some models _ the existence of a hidden planet.|有些模型假定存在一颗隐藏的行星。
+conjecture|kənˈdʒektʃə|n. 猜测|an idea based on incomplete evidence|pure conjecture|Without a diary, any account of her motives is pure _.|没有日记可查，对她动机的任何描述都纯属猜测。
+defensible|dɪˈfensɪbəl|adj. 有理可据的|able to be justified|a defensible position|Is a total ban still a _ position given the new evidence?|有了新证据，全面禁止的主张还站得住脚吗？
+untenable|ʌnˈtenəbəl|adj. 站不住脚的|impossible to defend|an untenable assumption|Equal access to the internet proved to be an _ assumption.|事实证明，人人都能平等上网的假设站不住脚。
+persuasive|pəˈsweɪsɪv|adj. 有说服力的|good at convincing others|a persuasive argument|Lower repair costs make a _ argument for buying locally.|维修费更低是支持本地采购的有力理由。
+inconclusive|ˌɪnkənˈkluːsɪv|adj. 无定论的|not settling a question|inconclusive evidence|Faced with _ evidence, the jury asked to see the video.|证据不足以得出结论，陪审团要求观看录像。
+ambiguous|æmˈbɪɡjʊəs|adj. 有歧义的|open to several interpretations|ambiguous wording|The _ wording left buyers unsure who would pay for returns.|措辞含糊，买家不清楚退货运费由谁承担。
+unequivocal|ˌʌnɪˈkwɪvəkəl|adj. 明确无误的|leaving no doubt|an unequivocal answer|We need an _ answer before we book the hall.|订礼堂前我们需要一个明确答复。
+arbitrary|ˈɑːbɪtrəri|adj. 任意的|without a clear reason|an arbitrary limit|Why set an _ limit of ten entries per school?|为何随意规定每所学校最多提交十份作品？
+compelling|kəmˈpelɪŋ|adj. 令人信服的|very convincing|compelling evidence|The footprints provide _ evidence that bears have returned.|脚印为熊已回归提供了有力证据。
+scrutinise|ˈskruːtɪnaɪz|v. 仔细审查|examine very closely|scrutinise the figures|Investors will _ the figures before agreeing to a merger.|投资者会在同意合并前仔细核查数据。
+elucidate|ɪˈljuːsɪdeɪt|v. 阐明|make clearer|elucidate the mechanism|New images help _ the mechanism behind cell division.|新图像有助于阐明细胞分裂的机制。
+delineate|dɪˈlɪnɪeɪt|v. 界定|mark out precisely|delineate the boundaries|Stone markers _ the boundaries of the old estate.|石碑标明了旧庄园的边界。
+articulate|ɑːˈtɪkjʊleɪt|v. 清晰表达|express clearly in words|articulate their concerns|Small meetings let quieter residents _ their concerns.|小型会议让寡言的居民也能说清自己的顾虑。
+juxtapose|ˌdʒʌkstəˈpəʊz|v. 并置|place side by side for comparison|juxtapose images|The panels _ images of the same street a century apart.|展板并列展示同一街道相隔百年的影像。
+differentiate|ˌdɪfəˈrenʃɪeɪt|v. 区分|tell apart|differentiate between|Can the scanner _ between glass and clear plastic?|扫描仪能区分玻璃和透明塑料吗？
+synthesise|ˈsɪnθɪsaɪz|v. 综合|combine into a coherent whole|synthesise findings|The review aims to _ findings from twelve separate studies.|这篇综述旨在综合十二项独立研究的结果。
+contextualise|kənˈtekstjʊəlaɪz|v. 置于背景中理解|put in its original setting|contextualise the findings|To _ the findings, we added a timeline of policy changes.|为结合背景解读研究结果，我们加入了政策变化时间线。
+exacerbate|ɪɡˈzæsəbeɪt|v. 加剧|make a problem worse|exacerbate inequality|Flat fees can _ inequality by taking a larger share of low incomes.|统一收费占低收入者收入的比例更高，可能加剧不平等。
+alleviate|əˈliːvɪeɪt|v. 缓解|make suffering less severe|alleviate pressure|Extra buses should _ pressure on the rail network.|加开公交车应该能缓解铁路网的压力。
+precipitate|prɪˈsɪpɪteɪt|v. 促使突然发生|bring about abruptly|precipitate a crisis|A sudden wave of withdrawals could _ a crisis.|突然出现的挤兑潮可能引发危机。
+amplify|ˈæmplɪfaɪ|v. 放大|increase strength or volume|amplify the signal|We had to _ the signal to hear the faint clicks.|我们得放大信号才能听到微弱的咔嗒声。
+ebb|eb|v. 逐渐消退|gradually become weaker|begin to ebb|Public interest may begin to _ once the festival ends.|节庆一结束，公众的兴趣就可能开始消退。
+subside|səbˈsaɪd|v. 减弱|become less intense|wait for the wind to subside|The crew decided to wait for the wind to _ before setting sail.|船员决定等风小些再启航。
+dwindle|ˈdwɪndəl|v. 逐渐减少|become smaller over time|dwindle to nothing|She watched her savings _ to nothing during the strike.|罢工期间，她眼看着积蓄一点点耗尽。
+proliferate|prəˈlɪfəreɪt|v. 激增|increase rapidly in number|proliferate online|Fake listings often _ online before major holidays.|重大节日前，虚假商品信息常在网上激增。
+meritocracy|ˌmerɪˈtɒkrəsi|n. 任人唯贤的制度|a system where ability determines success|a genuine meritocracy|Can a firm be a genuine _ if only relatives get interviews?|如果只有亲属能获得面试机会，公司能算真正任人唯贤吗？
+inclusivity|ˌɪnkluːˈsɪvɪti|n. 包容性|openness to all groups|promote inclusivity|The club hopes to promote _ by lending out equipment for free.|俱乐部希望通过免费出借器材让更多人参与。
+entitlement|ɪnˈtaɪtlmənt|n. 应享权利|a right to receive something|leave entitlement|Check your leave _ before booking flights.|订机票前先查查自己能休几天假。
+disparity|dɪˈspærɪti|n. 显著差距|a marked difference|a widening disparity|The survey reveals a widening _ in access to childcare.|调查显示，获得托育服务的差距正在扩大。
+marginalise|ˈmɑːdʒɪnəlaɪz|v. 使边缘化|push to the edge of a group|marginalise older workers|Online-only training may _ older workers who lack digital skills.|纯线上培训可能让缺乏数字技能的年长员工被边缘化。
+empower|ɪmˈpaʊə|v. 赋权|give control or confidence to|empower residents|Local budgets can _ residents to choose which parks to improve.|社区预算可以让居民决定改造哪些公园。
+equitable|ˈekwɪtəbəl|adj. 公平的|fair to all concerned|equitable access|Free evening classes offer more _ access to language training.|免费夜校让人们有更公平的机会接受语言培训。
+impartiality|ˌɪmpɑːʃɪˈælɪti|n. 公正|absence of favouritism|maintain impartiality|To maintain _, judges never see the writers’ names.|为保持公正，评委看不到作者姓名。
+austerity|ɔːˈsterɪti|n. 财政紧缩|a policy of spending cuts|austerity measures|Several libraries closed after the city adopted _ measures.|市政府采取紧缩措施后，几家图书馆关门了。
+liquidity|lɪˈkwɪdɪti|n. 流动性|availability of ready cash|improve liquidity|Shorter payment terms can improve _ for small suppliers.|缩短账期能改善小供应商的资金流动性。
+volatility|ˌvɒləˈtɪlɪti|n. 波动性|tendency to change sharply|price volatility|Fuel price _ makes annual budgets hard to set.|燃料价格波动让年度预算很难制定。
+solvency|ˈsɒlvənsi|n. 偿债能力|ability to meet debts|long-term solvency|An audit raised doubts about the airline’s long-term _.|一次审计让人对这家航空公司的长期偿债能力产生疑虑。
+collateral|kəˈlætərəl|n. 抵押物|property pledged for a loan|as collateral|The farmer used a tractor as _ for the loan.|农场主用拖拉机作贷款抵押。
+leverage|ˈliːvərɪdʒ|v. 利用|use to gain an advantage|leverage existing resources|We can _ existing resources by sharing the school kitchen.|共用学校厨房可以让我们利用现有资源。
+insolvency|ɪnˈsɒlvənsi|n. 无力偿债|inability to pay debts|face insolvency|The theatre could face _ if ticket sales fall further.|如果票房继续下滑，剧院可能无力偿债。
+inflationary|ɪnˈfleɪʃənəri|adj. 引发通胀的|likely to push prices up|inflationary pressure|Rising transport costs put _ pressure on food prices.|运输成本上涨给食品价格带来通胀压力。
+conservationist|ˌkɒnsəˈveɪʃənɪst|n. 自然保护工作者|a person who protects nature|a local conservationist|We asked a local _ where the turtles nest.|我们向一位当地自然保护工作者打听海龟在哪里筑巢。
+vulnerability|ˌvʌlnərəˈbɪlɪti|n. 脆弱性|susceptibility to harm|vulnerability to flooding|Wetlands reduce the village’s _ to flooding.|湿地让村庄更能抵御洪水。
+depletion|dɪˈpliːʃən|n. 耗竭|gradual use of a resource|groundwater depletion|Wells ran dry as groundwater _ accelerated.|随着地下水加速耗竭，水井干涸了。
+degradation|ˌdeɡrəˈdeɪʃən|n. 退化|decline in quality|soil degradation|Planting cover crops helps slow soil _.|种植覆盖作物有助于减缓土壤退化。
+scarcity|ˈskeəsɪti|n. 稀缺|a lack of something needed|water scarcity|Farmers are switching crops in response to water _.|农民为应对缺水正在改种其他作物。
+irreversible|ˌɪrɪˈvɜːsɪbəl|adj. 不可逆的|impossible to undo|irreversible damage|A single oil spill could cause _ damage to the reef.|一次漏油就可能给珊瑚礁造成不可逆的损害。
+replenish|rɪˈplenɪʃ|v. 补充|fill up again|replenish supplies|We stopped at the last village to _ supplies.|我们在最后一个村庄停下补给。
+regenerate|rɪˈdʒenəreɪt|v. 再生|grow back after damage|regenerate naturally|The forest needs decades to _ naturally after a fire.|火灾过后，森林要数十年才能自然恢复。
+heuristic|hjʊəˈrɪstɪk|n. 启发式方法|a practical mental shortcut|a useful heuristic|Checking the date first is a useful _ for spotting old news.|先看日期是识别旧闻的一条实用经验。
+hindsight|ˈhaɪndsaɪt|n. 事后之见|understanding gained after an event|in hindsight|The warning signs seem obvious in _.|事后看来，警示信号很明显。
+distortion|dɪˈstɔːʃən|n. 歪曲|a misleading change in meaning|a distortion of the facts|Calling the vote unanimous was a _ of the facts.|说投票全票通过是对事实的歪曲。
+fallacy|ˈfæləsi|n. 谬误|a flaw in reasoning|a common fallacy|It is a common _ that higher prices always mean better quality.|认为价格越高质量就一定越好是常见误区。
+overconfidence|ˌəʊvəˈkɒnfɪdəns|n. 过度自信|excessive trust in one's judgement|guard against overconfidence|Pilots use checklists to guard against _.|飞行员用检查表防止过度自信。
+scepticism|ˈskeptɪsɪzəm|n. 怀疑态度|doubt about a claim|healthy scepticism|Treat promises of instant results with healthy _.|对声称立刻见效的承诺要保持合理怀疑。
+paradoxical|ˌpærəˈdɒksɪkəl|adj. 看似矛盾的|apparently self-contradictory|a paradoxical effect|More choices had a _ effect on sales as customers left empty-handed.|选择增多对销量产生了看似矛盾的影响，顾客反而空手离开。
+rationale|ˌræʃəˈnɑːl|n. 基本理由|the reasoning behind a decision|the rationale behind|Could you explain the _ behind the new timetable?|你能解释调整时间表的理由吗？
+apprehensive|ˌæprɪˈhensɪv|adj. 忐忑的|anxious about what may happen|apprehensive about|I felt _ about my first live interview.|第一次接受直播采访让我有点忐忑。
+indifferent|ɪnˈdɪfərənt|adj. 漠不关心的|showing little interest|indifferent to|The cat seemed _ to the expensive new bed.|猫对昂贵的新窝似乎毫无兴趣。
+complacent|kəmˈpleɪsnt|adj. 自满的|too satisfied to notice danger|grow complacent|One easy win can make a team grow _.|一次轻松的胜利就可能让球队自满。
+ambivalent|æmˈbɪvələnt|adj. 心情矛盾的|having mixed feelings|ambivalent about|She felt _ about leaving home for university.|她对离家上大学既期待又不舍。
+cynical|ˈsɪnɪkəl|adj. 怀疑他人动机的|distrustful of others’ motives|cynical about|Voters grew _ about promises made before elections.|选民逐渐对选前承诺的动机产生怀疑。
+compassionate|kəmˈpæʃənət|adj. 富有同情心的|showing care for those in distress|a compassionate response|A delayed payment deserves a _ response when a family is in crisis.|家庭陷入困境而迟付款时，理应得到体谅。
+assertive|əˈsɜːtɪv|adj. 坚定自信的|confident in stating one's needs|be more assertive|I need to be more _ when discussing deadlines.|讨论截止日期时我需要更坚定地表达立场。
+resilient|rɪˈzɪlɪənt|adj. 有韧性的|able to recover after setbacks|a resilient community|Shared kitchens helped build a _ community after the storm.|风暴过后，共享厨房帮助社区恢复了活力。
+alienation|ˌeɪlɪəˈneɪʃən|n. 疏离感|a feeling of not belonging|a sense of alienation|Eating alone every day deepened his a sense of _.|每天独自吃饭加深了他的疏离感。
+exclusion|ɪksˈkluːʒən|n. 排斥|the act of leaving someone out|social exclusion|A lack of transport can lead to social _ in rural areas.|在乡村，交通不便可能让人难以融入社会。
+solidarity|ˌsɒlɪˈdærɪti|n. 团结支持|unity in support of a group|in solidarity with|Students marched in _ with striking workers.|学生游行声援罢工工人。
+assimilation|əsɪmɪˈleɪʃən|n. 同化|adoption of another group's culture|cultural assimilation|The novel explores the cost of cultural _ across three generations.|小说探讨了三代人为文化同化付出的代价。
+gentrification|ˌdʒentrɪfɪˈkeɪʃən|n. 街区绅士化|neighbourhood change that prices residents out|rapid gentrification|As rents rose, rapid _ forced old shops to close.|随着租金上涨，街区快速绅士化迫使老店关门。
+multiculturalism|ˌmʌltɪˈkʌltʃərəlɪzəm|n. 多元文化主义|support for diverse cultures living together|embrace multiculturalism|Schools can embrace _ by welcoming different home languages.|学校可以通过尊重不同家庭语言来接纳多元文化。
+stratification|ˌstrætɪfɪˈkeɪʃən|n. 分层|division into social layers|social stratification|The study links school choice to social _.|研究将择校与社会分层联系起来。
+segregation|ˌseɡrɪˈɡeɪʃən|n. 隔离|enforced separation of groups|residential segregation|The new housing plan aims to reduce residential _.|新住房方案旨在减少不同群体间的居住隔离。
+surveillance|səˈveɪləns|n. 监控|close monitoring of people or places|under surveillance|A sign warned visitors that the entrance was under _.|告示提醒访客，入口设有监控。
+intrusion|ɪnˈtruːʒən|n. 侵扰|an unwelcome invasion|an intrusion into|Many saw the cameras as an _ into their private lives.|许多人认为这些摄像头侵扰了他们的私生活。
+impersonation|ɪmˌpɜːsəˈneɪʃən|n. 冒充|pretending to be someone else|online impersonation|The singer reported a case of online _.|歌手举报了一起网上冒充他人的事件。
+exploitation|ˌeksplɔɪˈteɪʃən|n. 剥削|unfair use of people for gain|labour exploitation|Auditors found signs of labour _ at two factories.|审计人员在两家工厂发现了剥削劳工的迹象。
+infringement|ɪnˈfrɪndʒmənt|n. 侵犯|a violation of a right|copyright infringement|The publisher removed the image after a complaint about copyright _.|收到侵权投诉后，出版社撤下了图片。
+manipulation|məˌnɪpjʊˈleɪʃən|n. 操纵|unfair control or alteration|data manipulation|The missing rows raised suspicions of data _.|缺失的几行让人怀疑数据遭到操纵。
+disclosure|dɪsˈkləʊʒə|n. 披露|the act of making information known|full disclosure|The journal requires full _ of financial ties.|期刊要求充分披露经济利益关系。
+abuse|əbˈjuːs|n. 滥用|improper use of power|abuse of authority|An independent panel investigated the alleged _ of authority.|独立小组调查了涉嫌滥用职权的行为。
+metaphor|ˈmetəfə|n. 隐喻|a figurative comparison without like or as|a metaphor for|The locked garden becomes a _ for lost childhood.|上锁的花园成了逝去童年的隐喻。
+irony|ˈaɪrəni|n. 反讽|a striking contrast with expectation|the irony of|Nobody missed the _ of a traffic summit causing a traffic jam.|交通峰会引发堵车，所有人都看出了其中的讽刺。
+paradox|ˈpærədɒks|n. 悖论|a seemingly contradictory truth|an apparent paradox|The essay opens with an apparent _ about freedom and rules.|文章以自由与规则之间一个看似矛盾的现象开篇。
+analogy|əˈnælədʒi|n. 类比|a comparison used to explain|draw an analogy|We can draw an _ between a cell and a small factory.|我们可以把细胞比作一座小工厂。
+connotation|ˌkɒnəˈteɪʃən|n. 隐含意义|an association evoked by a word|a negative connotation|In this context, cheap has a negative _.|在这个语境中，cheap 带有贬义。
+nuance|ˈnjuːɑːns|n. 细微差别|a subtle difference in meaning|a subtle nuance|One missing word changed a subtle _ of the joke.|漏掉一个词，笑话的意味就有了微妙变化。
+ambiguity|ˌæmbɪˈɡjuːɪti|n. 歧义|the presence of multiple meanings|avoid ambiguity|Use exact dates to avoid _ in the contract.|在合同中写明具体日期以避免歧义。
+rhetoric|ˈretərɪk|n. 辞令|language used to persuade|political rhetoric|The reporter looked beyond political _ and checked the budget.|记者透过政治辞令，直接核查了预算。
+envisage|ɪnˈvɪzɪdʒ|v. 设想|picture a future possibility|envisage a future|Can you _ a future without private cars?|你能想象没有私家车的未来吗？
+contemplate|ˈkɒntəmpleɪt|v. 认真考虑|think carefully about|contemplate a move|Rising rents forced the shop owner to _ a move.|不断上涨的租金迫使店主考虑搬迁。
+streamline|ˈstriːmlaɪn|v. 精简|make a process more efficient|streamline the process|One shared form would _ the process for new suppliers.|共用一张表就能简化新供应商的办理流程。
+delegate|ˈdelɪɡeɪt|v. 委派|give a task to someone else|delegate tasks|A good manager knows when to _ tasks.|好经理知道何时该分派任务。
+constrain|kənˈstreɪn|v. 限制|restrict the range of action|constrain growth|A shortage of skilled workers could _ growth.|熟练工短缺可能制约增长。
+facilitate|fəˈsɪlɪteɪt|v. 促进|make an activity easier|facilitate communication|A shared glossary can _ communication between engineers and translators.|共用术语表有助于工程师与译员沟通。
+consolidate|kənˈsɒlɪdeɪt|v. 合并|combine into one unit|consolidate shipments|We _ shipments every Friday to cut freight costs.|我们每周五合并发货以节省运费。
+intervene|ˌɪntəˈviːn|v. 介入|step in to change a situation|intervene in a dispute|The platform may _ in a dispute if both parties request help.|若双方都请求帮助，平台可能介入纠纷。
+inherent|ɪnˈherənt|adj. 固有的|present as an essential feature|inherent limitations|Even a large survey has _ limitations.|即使是大规模调查也有固有局限。
+prevalent|ˈprevələnt|adj. 普遍的|widespread in a group|prevalent among|Sleep problems are particularly _ among shift workers.|睡眠问题在轮班工人中尤为普遍。
+counterproductive|ˌkaʊntəprəˈdʌktɪv|adj. 适得其反的|producing the opposite result|prove counterproductive|Strict sales targets may prove _ if staff rush orders.|如果员工仓促处理订单，严格的销售指标可能适得其反。
+indispensable|ˌɪndɪˈspensəbəl|adj. 不可或缺的|absolutely necessary|indispensable to|Reliable maps are _ to rescue teams.|可靠的地图对救援队不可或缺。
+negligible|ˈneɡlɪdʒɪbəl|adj. 微不足道的|too small to matter|a negligible effect|The new label had a _ effect on sales.|新标签对销量的影响微乎其微。
+pervasive|pəˈveɪsɪv|adj. 无处不在的|present throughout something|a pervasive influence|Advertising has a _ influence on how children see food.|广告广泛影响着儿童对食物的看法。
+pragmatic|præɡˈmætɪk|adj. 务实的|guided by practical results|a pragmatic approach|Renting equipment first is a _ approach for a small team.|先租设备对小团队来说是个务实的做法。
+viable|ˈvaɪəbəl|adj. 切实可行的|capable of working successfully|a viable alternative|Rail became a _ alternative when air fares doubled.|机票价格翻倍后，铁路成了可行的替代方案。
+nonetheless|ˌnʌnðəˈles|adv. 尽管如此|despite what was just said|nonetheless remain|The samples are small but _ remain valuable.|样本量虽小，却仍有价值。
+hence|hens|adv. 因此|for this reason|and hence|Lighter packaging reduces weight and _ shipping costs.|轻量包装减轻了重量，因而降低了运费。
+subsequently|ˈsʌbsɪkwəntli|adv. 随后|at a later time|subsequently revised|The estimate was _ revised after a second inspection.|第二次检查后，估算值随之调整。
+ostensibly|ɒˈstensɪbli|adv. 表面上|apparently but perhaps not actually|ostensibly neutral|An _ neutral rule favoured larger firms in practice.|一条看似中立的规定实际上偏向大公司。
+seemingly|ˈsiːmɪŋli|adv. 看似|as it appears on the surface|seemingly minor|A _ minor typo changed the delivery address.|一个看似微小的笔误改变了送货地址。
+invariably|ɪnˈveərɪəbli|adv. 总是|on every occasion|almost invariably|Last-minute changes almost _ delay dispatch.|临时变更几乎总会拖延发货。
+merely|ˈmɪəli|adv. 仅仅|only and nothing more|not merely|The delay was not _ an inconvenience for the hospital.|这次延误给医院造成的远不只是麻烦。
+implicitly|ɪmˈplɪsɪtli|adv. 含蓄地|without stating directly|implicitly assume|These estimates _ assume that prices will stay flat.|这些估算默认价格会保持稳定。`.split('\n').map((line,id)=>{let [en,ipa,cn,def,phrase,s,zh]=line.split('|');return {id,en,ipa,cn,def,phrase,s,zh,meaning:cn.split(' ')[1],topic:Math.floor(id/8)}})
 
 // Original group ids 0–19 are stable. New groups are appended to keep word and group IDs stable.
 const studyGroups = [
   ...topicNames.slice(0,20).map((name,theme)=>({id:theme,theme,unit:0,name:'主题核心词'})),
   ...[{"id":20,"theme":0,"unit":1,"name":"气候与污染"},{"id":21,"theme":0,"unit":2,"name":"生态保护与资源"},{"id":22,"theme":1,"unit":1,"name":"课堂与学习方法"},{"id":23,"theme":1,"unit":2,"name":"教育机会与成长"},{"id":24,"theme":2,"unit":1,"name":"数字技术与数据"},{"id":25,"theme":2,"unit":2,"name":"创新与自动化"},{"id":26,"theme":3,"unit":1,"name":"交通出行"},{"id":27,"theme":3,"unit":2,"name":"城市规划与住房"},{"id":28,"theme":4,"unit":1,"name":"疾病与公共卫生"},{"id":29,"theme":4,"unit":2,"name":"饮食与生活习惯"},{"id":30,"theme":5,"unit":1,"name":"求职与职业发展"},{"id":31,"theme":5,"unit":2,"name":"职场制度与劳动"},{"id":32,"theme":6,"unit":1,"name":"宏观经济与市场"},{"id":33,"theme":6,"unit":2,"name":"消费与个人财务"},{"id":34,"theme":7,"unit":1,"name":"传统、艺术与文化"},{"id":35,"theme":7,"unit":2,"name":"传媒与信息传播"},{"id":36,"theme":8,"unit":1,"name":"公共治理与公共服务"},{"id":37,"theme":8,"unit":2,"name":"社会公平与社区"},{"id":38,"theme":9,"unit":1,"name":"研究设计与实验"},{"id":39,"theme":9,"unit":2,"name":"数据解读与研究质量"},{"id":40,"theme":10,"unit":1,"name":"变化趋势与幅度"},{"id":41,"theme":10,"unit":2,"name":"比例、比较与统计"},{"id":42,"theme":11,"unit":1,"name":"论证与观点表达"},{"id":43,"theme":11,"unit":2,"name":"评价与解决问题"},{"id":44,"theme":12,"unit":1,"name":"农业管理与生产"},{"id":45,"theme":12,"unit":2,"name":"食品品质与供应"},{"id":46,"theme":13,"unit":1,"name":"旅行准备与交通"},{"id":47,"theme":13,"unit":2,"name":"酒店服务与旅游影响"},{"id":48,"theme":14,"unit":1,"name":"人口结构与迁移"},{"id":49,"theme":14,"unit":2,"name":"家庭关系与家庭支持"},{"id":50,"theme":15,"unit":1,"name":"天体与宇宙现象"},{"id":51,"theme":15,"unit":2,"name":"航天技术与探索"},{"id":52,"theme":16,"unit":1,"name":"司法与法律程序"},{"id":53,"theme":16,"unit":2,"name":"犯罪预防与社会权利"},{"id":54,"theme":17,"unit":1,"name":"运输、采购与供应链"},{"id":55,"theme":17,"unit":2,"name":"贸易规则与商业合作"},{"id":56,"theme":18,"unit":1,"name":"思维与记忆"},{"id":57,"theme":18,"unit":2,"name":"情绪与行为"},{"id":58,"theme":19,"unit":1,"name":"学术动词与研究表达"},{"id":59,"theme":19,"unit":2,"name":"连接、限定与逻辑关系"}],
   ...[{"id": 60, "theme": 0, "unit": 3, "name": "清洁能源与减排"}, {"id": 61, "theme": 1, "unit": 3, "name": "校园与高等教育"}, {"id": 62, "theme": 2, "unit": 3, "name": "数字生活与网络服务"}, {"id": 63, "theme": 3, "unit": 3, "name": "街道与绿色出行"}, {"id": 64, "theme": 4, "unit": 3, "name": "运动与身心平衡"}, {"id": 65, "theme": 5, "unit": 3, "name": "薪酬与工作安排"}, {"id": 66, "theme": 6, "unit": 3, "name": "企业经营与定价"}, {"id": 67, "theme": 7, "unit": 3, "name": "电影与叙事"}, {"id": 68, "theme": 8, "unit": 3, "name": "公众参与与社区决策"}, {"id": 69, "theme": 9, "unit": 3, "name": "论文与研究发表"}, {"id": 70, "theme": 10, "unit": 3, "name": "读图与描述数据"}, {"id": 71, "theme": 11, "unit": 3, "name": "比较与让步"}, {"id": 72, "theme": 12, "unit": 3, "name": "农产品从田间到餐桌"}, {"id": 73, "theme": 13, "unit": 3, "name": "酒店预订与出行变更"}, {"id": 74, "theme": 14, "unit": 3, "name": "人生阶段与家庭结构"}, {"id": 75, "theme": 15, "unit": 3, "name": "观测星空"}, {"id": 76, "theme": 16, "unit": 3, "name": "权利与责任"}, {"id": 77, "theme": 17, "unit": 3, "name": "外贸询盘与报价"}, {"id": 78, "theme": 18, "unit": 3, "name": "决策与判断"}, {"id": 79, "theme": 19, "unit": 3, "name": "谨慎表达与证据强度"}],
-  ...[{"id":80,"theme":0,"unit":4,"name":"极端天气"},{"id":81,"theme":0,"unit":5,"name":"气温与季节"},{"id":82,"theme":0,"unit":6,"name":"空气与水"},{"id":83,"theme":0,"unit":7,"name":"森林与土壤"},{"id":84,"theme":0,"unit":8,"name":"河流与湖泊"},{"id":85,"theme":0,"unit":9,"name":"海岸生态"},{"id":86,"theme":0,"unit":10,"name":"野生动物"},{"id":87,"theme":0,"unit":11,"name":"资源保护"},{"id":88,"theme":0,"unit":12,"name":"环境治理"},{"id":89,"theme":0,"unit":13,"name":"能源供应"},{"id":90,"theme":0,"unit":14,"name":"垃圾处理"},{"id":91,"theme":1,"unit":4,"name":"校园空间"},{"id":92,"theme":1,"unit":5,"name":"学校类型"},{"id":93,"theme":1,"unit":6,"name":"教学人员"},{"id":94,"theme":1,"unit":7,"name":"课堂互动"},{"id":95,"theme":1,"unit":8,"name":"复习备考"},{"id":96,"theme":1,"unit":9,"name":"阅读技巧"},{"id":97,"theme":1,"unit":10,"name":"写作训练"},{"id":98,"theme":1,"unit":11,"name":"考试与成绩"},{"id":99,"theme":1,"unit":12,"name":"学费与资助"},{"id":100,"theme":1,"unit":13,"name":"能力培养"},{"id":101,"theme":1,"unit":14,"name":"学习方式"},{"id":102,"theme":2,"unit":4,"name":"电脑设备"},{"id":103,"theme":2,"unit":5,"name":"移动设备"},{"id":104,"theme":2,"unit":6,"name":"硬件组件"},{"id":105,"theme":2,"unit":7,"name":"软件操作"},{"id":106,"theme":2,"unit":8,"name":"网页浏览"},{"id":107,"theme":2,"unit":9,"name":"电子邮件"},{"id":108,"theme":2,"unit":10,"name":"在线会议"},{"id":109,"theme":2,"unit":11,"name":"软件研发"},{"id":110,"theme":2,"unit":12,"name":"数据存储"},{"id":111,"theme":2,"unit":13,"name":"智能制造"},{"id":112,"theme":2,"unit":14,"name":"技术发展"},{"id":113,"theme":3,"unit":4,"name":"公共交通"},{"id":114,"theme":3,"unit":5,"name":"城市道路"},{"id":115,"theme":3,"unit":6,"name":"交通设施"},{"id":116,"theme":3,"unit":7,"name":"驾驶操作"},{"id":117,"theme":3,"unit":8,"name":"出行安全"},{"id":118,"theme":3,"unit":9,"name":"铁路出行"},{"id":119,"theme":3,"unit":10,"name":"城市建筑"},{"id":120,"theme":3,"unit":11,"name":"社区生活"},{"id":121,"theme":3,"unit":12,"name":"住房租赁"},{"id":122,"theme":3,"unit":13,"name":"建筑规划"},{"id":123,"theme":3,"unit":14,"name":"拥堵与维修"},{"id":124,"theme":4,"unit":4,"name":"身体部位"},{"id":125,"theme":4,"unit":5,"name":"常见不适"},{"id":126,"theme":4,"unit":6,"name":"身体检查"},{"id":127,"theme":4,"unit":7,"name":"医疗机构"},{"id":128,"theme":4,"unit":8,"name":"医疗人员"},{"id":129,"theme":4,"unit":9,"name":"看病就诊"},{"id":130,"theme":4,"unit":10,"name":"药物与治疗"},{"id":131,"theme":4,"unit":11,"name":"日常护理"},{"id":132,"theme":4,"unit":12,"name":"饮食与睡眠"},{"id":133,"theme":4,"unit":13,"name":"健康问题"},{"id":134,"theme":4,"unit":14,"name":"康复关怀"},{"id":135,"theme":5,"unit":4,"name":"求职准备"},{"id":136,"theme":5,"unit":5,"name":"招聘流程"},{"id":137,"theme":5,"unit":6,"name":"岗位职责"},{"id":138,"theme":5,"unit":7,"name":"同事与管理"},{"id":139,"theme":5,"unit":8,"name":"办公设备"},{"id":140,"theme":5,"unit":9,"name":"时间管理"},{"id":141,"theme":5,"unit":10,"name":"团队协作"},{"id":142,"theme":5,"unit":11,"name":"工作质量"},{"id":143,"theme":5,"unit":12,"name":"职业发展"},{"id":144,"theme":5,"unit":13,"name":"工作变动"},{"id":145,"theme":5,"unit":14,"name":"劳动保障"},{"id":146,"theme":6,"unit":4,"name":"银行账户"},{"id":147,"theme":6,"unit":5,"name":"个人理财"},{"id":148,"theme":6,"unit":6,"name":"经济形势"},{"id":149,"theme":6,"unit":7,"name":"生产成本"},{"id":150,"theme":6,"unit":8,"name":"市场营销"},{"id":151,"theme":6,"unit":9,"name":"门店购物"},{"id":152,"theme":6,"unit":10,"name":"促销活动"},{"id":153,"theme":6,"unit":11,"name":"公司财务"},{"id":154,"theme":6,"unit":12,"name":"商业竞争"},{"id":155,"theme":6,"unit":13,"name":"信贷与保险"},{"id":156,"theme":6,"unit":14,"name":"消费心理"},{"id":157,"theme":7,"unit":4,"name":"文学作品"},{"id":158,"theme":7,"unit":5,"name":"人物与情节"},{"id":159,"theme":7,"unit":6,"name":"视觉艺术"},{"id":160,"theme":7,"unit":7,"name":"摄影创作"},{"id":161,"theme":7,"unit":8,"name":"新闻采编"},{"id":162,"theme":7,"unit":9,"name":"出版与发行"},{"id":163,"theme":7,"unit":10,"name":"电视节目"},{"id":164,"theme":7,"unit":11,"name":"舞台演出"},{"id":165,"theme":7,"unit":12,"name":"传统节庆"},{"id":166,"theme":7,"unit":13,"name":"音乐欣赏"},{"id":167,"theme":7,"unit":14,"name":"艺术场馆"},{"id":168,"theme":8,"unit":4,"name":"公共管理"},{"id":169,"theme":8,"unit":5,"name":"政策执行"},{"id":170,"theme":8,"unit":6,"name":"社会关怀"},{"id":171,"theme":8,"unit":7,"name":"平等机会"},{"id":172,"theme":8,"unit":8,"name":"社会矛盾"},{"id":173,"theme":8,"unit":9,"name":"公共资源"},{"id":174,"theme":8,"unit":10,"name":"选举制度"},{"id":175,"theme":8,"unit":11,"name":"志愿服务"},{"id":176,"theme":8,"unit":12,"name":"社会关系"},{"id":177,"theme":8,"unit":13,"name":"国家与外交"},{"id":178,"theme":8,"unit":14,"name":"公共决策"},{"id":179,"theme":9,"unit":4,"name":"研究设施"},{"id":180,"theme":9,"unit":5,"name":"实验准备"},{"id":181,"theme":9,"unit":6,"name":"研究步骤"},{"id":182,"theme":9,"unit":7,"name":"科研思维"},{"id":183,"theme":9,"unit":8,"name":"实验条件"},{"id":184,"theme":9,"unit":9,"name":"物质状态"},{"id":185,"theme":9,"unit":10,"name":"基础物理"},{"id":186,"theme":9,"unit":11,"name":"研究人群"},{"id":187,"theme":9,"unit":12,"name":"研究伦理"},{"id":188,"theme":9,"unit":13,"name":"研究结论"},{"id":189,"theme":9,"unit":14,"name":"学术同行"},{"id":190,"theme":10,"unit":4,"name":"升降趋势"},{"id":191,"theme":10,"unit":5,"name":"波动特征"},{"id":192,"theme":10,"unit":6,"name":"图表类型"},{"id":193,"theme":10,"unit":7,"name":"统计区间"},{"id":194,"theme":10,"unit":8,"name":"记录与计算"},{"id":195,"theme":10,"unit":9,"name":"时间变化"},{"id":196,"theme":10,"unit":10,"name":"数量规模"},{"id":197,"theme":10,"unit":11,"name":"数值表示"},{"id":198,"theme":10,"unit":12,"name":"几何形状"},{"id":199,"theme":10,"unit":13,"name":"长度和面积"},{"id":200,"theme":10,"unit":14,"name":"统计预测"},{"id":201,"theme":11,"unit":4,"name":"意见表达"},{"id":202,"theme":11,"unit":5,"name":"讨论分歧"},{"id":203,"theme":11,"unit":6,"name":"论证依据"},{"id":204,"theme":11,"unit":7,"name":"判断价值"},{"id":205,"theme":11,"unit":8,"name":"解决问题"},{"id":206,"theme":11,"unit":9,"name":"批判分析"},{"id":207,"theme":11,"unit":10,"name":"辩论策略"},{"id":208,"theme":11,"unit":11,"name":"态度立场"},{"id":209,"theme":11,"unit":12,"name":"利弊权衡"},{"id":210,"theme":11,"unit":13,"name":"因果分析"},{"id":211,"theme":11,"unit":14,"name":"观点总结"},{"id":212,"theme":12,"unit":4,"name":"粮食作物"},{"id":213,"theme":12,"unit":5,"name":"果园与水果"},{"id":214,"theme":12,"unit":6,"name":"蔬菜种植"},{"id":215,"theme":12,"unit":7,"name":"畜牧业"},{"id":216,"theme":12,"unit":8,"name":"农田管理"},{"id":217,"theme":12,"unit":9,"name":"烹饪方法"},{"id":218,"theme":12,"unit":10,"name":"食材处理"},{"id":219,"theme":12,"unit":11,"name":"餐桌调味"},{"id":220,"theme":12,"unit":12,"name":"食品品质"},{"id":221,"theme":12,"unit":13,"name":"饮品甜点"},{"id":222,"theme":12,"unit":14,"name":"食品安全"},{"id":223,"theme":13,"unit":4,"name":"出行计划"},{"id":224,"theme":13,"unit":5,"name":"机场出发"},{"id":225,"theme":13,"unit":6,"name":"乘机体验"},{"id":226,"theme":13,"unit":7,"name":"行李与入境"},{"id":227,"theme":13,"unit":8,"name":"酒店设施"},{"id":228,"theme":13,"unit":9,"name":"住宿选择"},{"id":229,"theme":13,"unit":10,"name":"餐厅点单"},{"id":230,"theme":13,"unit":11,"name":"城市观光"},{"id":231,"theme":13,"unit":12,"name":"海滨度假"},{"id":232,"theme":13,"unit":13,"name":"旅行服务"},{"id":233,"theme":13,"unit":14,"name":"旅途意外"},{"id":234,"theme":14,"unit":4,"name":"家庭成员"},{"id":235,"theme":14,"unit":5,"name":"人生节点"},{"id":236,"theme":14,"unit":6,"name":"家庭关系"},{"id":237,"theme":14,"unit":7,"name":"婴幼儿照护"},{"id":238,"theme":14,"unit":8,"name":"家务分配"},{"id":239,"theme":14,"unit":9,"name":"家庭生活"},{"id":240,"theme":14,"unit":10,"name":"人口变化"},{"id":241,"theme":14,"unit":11,"name":"移居生活"},{"id":242,"theme":14,"unit":12,"name":"社区人群"},{"id":243,"theme":14,"unit":13,"name":"代际相处"},{"id":244,"theme":14,"unit":14,"name":"老年生活"},{"id":245,"theme":15,"unit":4,"name":"太阳系"},{"id":246,"theme":15,"unit":5,"name":"宇宙结构"},{"id":247,"theme":15,"unit":6,"name":"航天器件"},{"id":248,"theme":15,"unit":7,"name":"飞行控制"},{"id":249,"theme":15,"unit":8,"name":"天文观测"},{"id":250,"theme":15,"unit":9,"name":"光与辐射"},{"id":251,"theme":15,"unit":10,"name":"太空环境"},{"id":252,"theme":15,"unit":11,"name":"探索活动"},{"id":253,"theme":15,"unit":12,"name":"地球科学"},{"id":254,"theme":15,"unit":13,"name":"空间方向"},{"id":255,"theme":15,"unit":14,"name":"运载与返回"},{"id":256,"theme":16,"unit":4,"name":"法庭人员"},{"id":257,"theme":16,"unit":5,"name":"犯罪类型"},{"id":258,"theme":16,"unit":6,"name":"法律程序"},{"id":259,"theme":16,"unit":7,"name":"案件调查"},{"id":260,"theme":16,"unit":8,"name":"证据采集"},{"id":261,"theme":16,"unit":9,"name":"量刑处罚"},{"id":262,"theme":16,"unit":10,"name":"社会安全"},{"id":263,"theme":16,"unit":11,"name":"法律权利"},{"id":264,"theme":16,"unit":12,"name":"规则与责任"},{"id":265,"theme":16,"unit":13,"name":"矛盾调解"},{"id":266,"theme":16,"unit":14,"name":"道德判断"},{"id":267,"theme":17,"unit":4,"name":"询盘跟进"},{"id":268,"theme":17,"unit":5,"name":"规格确认"},{"id":269,"theme":17,"unit":6,"name":"产品配件"},{"id":270,"theme":17,"unit":7,"name":"付款方式"},{"id":271,"theme":17,"unit":8,"name":"发货包装"},{"id":272,"theme":17,"unit":9,"name":"运输方式"},{"id":273,"theme":17,"unit":10,"name":"港口作业"},{"id":274,"theme":17,"unit":11,"name":"清关单证"},{"id":275,"theme":17,"unit":12,"name":"售后处理"},{"id":276,"theme":17,"unit":13,"name":"贸易谈判"},{"id":277,"theme":17,"unit":14,"name":"市场拓展"},{"id":278,"theme":18,"unit":4,"name":"积极情绪"},{"id":279,"theme":18,"unit":5,"name":"消极情绪"},{"id":280,"theme":18,"unit":6,"name":"个性特征"},{"id":281,"theme":18,"unit":7,"name":"人际交往"},{"id":282,"theme":18,"unit":8,"name":"自我调节"},{"id":283,"theme":18,"unit":9,"name":"记忆与思维"},{"id":284,"theme":18,"unit":10,"name":"学习动力"},{"id":285,"theme":18,"unit":11,"name":"行为与习惯"},{"id":286,"theme":18,"unit":12,"name":"情绪变化"},{"id":287,"theme":18,"unit":13,"name":"感官体验"},{"id":288,"theme":18,"unit":14,"name":"心理支持"},{"id":289,"theme":19,"unit":4,"name":"文献解读"},{"id":290,"theme":19,"unit":5,"name":"理论建构"},{"id":291,"theme":19,"unit":6,"name":"分析关系"},{"id":292,"theme":19,"unit":7,"name":"程度修饰"},{"id":293,"theme":19,"unit":8,"name":"可能与确定"},{"id":294,"theme":19,"unit":9,"name":"研究动作"},{"id":295,"theme":19,"unit":10,"name":"逻辑关系"},{"id":296,"theme":19,"unit":11,"name":"结构与内容"},{"id":297,"theme":19,"unit":12,"name":"学术评价"},{"id":298,"theme":19,"unit":13,"name":"概念与范围"},{"id":299,"theme":19,"unit":14,"name":"研究发现"},{"id":300,"theme":20,"unit":0,"name":"地貌与山地"},{"id":301,"theme":20,"unit":1,"name":"岩石地层"},{"id":302,"theme":20,"unit":2,"name":"冰雪景观"},{"id":303,"theme":20,"unit":3,"name":"沙漠与平原"},{"id":304,"theme":20,"unit":4,"name":"湖泊湿地"},{"id":305,"theme":20,"unit":5,"name":"森林生境"},{"id":306,"theme":20,"unit":6,"name":"草原动物"},{"id":307,"theme":20,"unit":7,"name":"林中动物"},{"id":308,"theme":20,"unit":8,"name":"天空飞鸟"},{"id":309,"theme":20,"unit":9,"name":"海洋动物"},{"id":310,"theme":20,"unit":10,"name":"昆虫观察"},{"id":311,"theme":20,"unit":11,"name":"动物行为"},{"id":312,"theme":20,"unit":12,"name":"植物结构"},{"id":313,"theme":20,"unit":13,"name":"森林色彩"},{"id":314,"theme":20,"unit":14,"name":"气象景观"},{"id":315,"theme":21,"unit":0,"name":"住所类型"},{"id":316,"theme":21,"unit":1,"name":"房屋布局"},{"id":317,"theme":21,"unit":2,"name":"家居家具"},{"id":318,"theme":21,"unit":3,"name":"生活电器"},{"id":319,"theme":21,"unit":4,"name":"床上用品"},{"id":320,"theme":21,"unit":5,"name":"厨房器具"},{"id":321,"theme":21,"unit":6,"name":"卫浴用品"},{"id":322,"theme":21,"unit":7,"name":"衣着搭配"},{"id":323,"theme":21,"unit":8,"name":"随身物件"},{"id":324,"theme":21,"unit":9,"name":"服装细节"},{"id":325,"theme":21,"unit":10,"name":"居家收纳"},{"id":326,"theme":21,"unit":11,"name":"社区店铺"},{"id":327,"theme":21,"unit":12,"name":"花园与院落"},{"id":328,"theme":21,"unit":13,"name":"生活起居"},{"id":329,"theme":21,"unit":14,"name":"日常维修"},{"id":330,"theme":22,"unit":0,"name":"球类运动"},{"id":331,"theme":22,"unit":1,"name":"跑步训练"},{"id":332,"theme":22,"unit":2,"name":"户外装备"},{"id":333,"theme":22,"unit":3,"name":"体育场馆"},{"id":334,"theme":22,"unit":4,"name":"竞技人员"},{"id":335,"theme":22,"unit":5,"name":"赛事进程"},{"id":336,"theme":22,"unit":6,"name":"赛场荣誉"},{"id":337,"theme":22,"unit":7,"name":"比赛动作"},{"id":338,"theme":22,"unit":8,"name":"健身动作"},{"id":339,"theme":22,"unit":9,"name":"水上活动"},{"id":340,"theme":22,"unit":10,"name":"冬季运动"},{"id":341,"theme":22,"unit":11,"name":"兴趣爱好"},{"id":342,"theme":22,"unit":12,"name":"休闲娱乐"},{"id":343,"theme":22,"unit":13,"name":"身体素质"},{"id":344,"theme":22,"unit":14,"name":"比赛结果"},{"id":345,"theme":23,"unit":0,"name":"木材与石料"},{"id":346,"theme":23,"unit":1,"name":"金属材料"},{"id":347,"theme":23,"unit":2,"name":"材料性能"},{"id":348,"theme":23,"unit":3,"name":"零件与连接"},{"id":349,"theme":23,"unit":4,"name":"手工工具"},{"id":350,"theme":23,"unit":5,"name":"车间设备"},{"id":351,"theme":23,"unit":6,"name":"光学系统"},{"id":352,"theme":23,"unit":7,"name":"质量控制"},{"id":353,"theme":23,"unit":8,"name":"加工工艺"},{"id":354,"theme":23,"unit":9,"name":"结构施工"},{"id":355,"theme":23,"unit":10,"name":"结构形状"},{"id":356,"theme":23,"unit":11,"name":"传动系统"},{"id":357,"theme":23,"unit":12,"name":"能源设备"},{"id":358,"theme":23,"unit":13,"name":"故障分析"},{"id":359,"theme":23,"unit":14,"name":"设备维护"},{"id":360,"theme":24,"unit":0,"name":"日常问候"},{"id":361,"theme":24,"unit":1,"name":"电话交流"},{"id":362,"theme":24,"unit":2,"name":"谈话技巧"},{"id":363,"theme":24,"unit":3,"name":"请求与礼貌"},{"id":364,"theme":24,"unit":4,"name":"语音与语调"},{"id":365,"theme":24,"unit":5,"name":"词汇与搭配"},{"id":366,"theme":24,"unit":6,"name":"语法成分"},{"id":367,"theme":24,"unit":7,"name":"时态语态"},{"id":368,"theme":24,"unit":8,"name":"翻译工作"},{"id":369,"theme":24,"unit":9,"name":"语言背景"},{"id":370,"theme":24,"unit":10,"name":"写信与邮寄"},{"id":371,"theme":24,"unit":11,"name":"演讲表达"},{"id":372,"theme":24,"unit":12,"name":"观点交流"},{"id":373,"theme":24,"unit":13,"name":"非语言交流"},{"id":374,"theme":24,"unit":14,"name":"语气和风格"}]
+  ...[{"id":80,"theme":0,"unit":4,"name":"极端天气"},{"id":81,"theme":0,"unit":5,"name":"气温与季节"},{"id":82,"theme":0,"unit":6,"name":"空气与水"},{"id":83,"theme":0,"unit":7,"name":"森林与土壤"},{"id":84,"theme":0,"unit":8,"name":"河流与湖泊"},{"id":85,"theme":0,"unit":9,"name":"海岸生态"},{"id":86,"theme":0,"unit":10,"name":"野生动物"},{"id":87,"theme":0,"unit":11,"name":"资源保护"},{"id":88,"theme":0,"unit":12,"name":"环境治理"},{"id":89,"theme":0,"unit":13,"name":"能源供应"},{"id":90,"theme":0,"unit":14,"name":"垃圾处理"},{"id":91,"theme":1,"unit":4,"name":"校园空间"},{"id":92,"theme":1,"unit":5,"name":"学校类型"},{"id":93,"theme":1,"unit":6,"name":"教学人员"},{"id":94,"theme":1,"unit":7,"name":"课堂互动"},{"id":95,"theme":1,"unit":8,"name":"复习备考"},{"id":96,"theme":1,"unit":9,"name":"阅读技巧"},{"id":97,"theme":1,"unit":10,"name":"写作训练"},{"id":98,"theme":1,"unit":11,"name":"考试与成绩"},{"id":99,"theme":1,"unit":12,"name":"学费与资助"},{"id":100,"theme":1,"unit":13,"name":"能力培养"},{"id":101,"theme":1,"unit":14,"name":"学习方式"},{"id":102,"theme":2,"unit":4,"name":"电脑设备"},{"id":103,"theme":2,"unit":5,"name":"移动设备"},{"id":104,"theme":2,"unit":6,"name":"硬件组件"},{"id":105,"theme":2,"unit":7,"name":"软件操作"},{"id":106,"theme":2,"unit":8,"name":"网页浏览"},{"id":107,"theme":2,"unit":9,"name":"电子邮件"},{"id":108,"theme":2,"unit":10,"name":"在线会议"},{"id":109,"theme":2,"unit":11,"name":"软件研发"},{"id":110,"theme":2,"unit":12,"name":"数据存储"},{"id":111,"theme":2,"unit":13,"name":"智能制造"},{"id":112,"theme":2,"unit":14,"name":"技术发展"},{"id":113,"theme":3,"unit":4,"name":"公共交通"},{"id":114,"theme":3,"unit":5,"name":"城市道路"},{"id":115,"theme":3,"unit":6,"name":"交通设施"},{"id":116,"theme":3,"unit":7,"name":"驾驶操作"},{"id":117,"theme":3,"unit":8,"name":"出行安全"},{"id":118,"theme":3,"unit":9,"name":"铁路出行"},{"id":119,"theme":3,"unit":10,"name":"城市建筑"},{"id":120,"theme":3,"unit":11,"name":"社区生活"},{"id":121,"theme":3,"unit":12,"name":"住房租赁"},{"id":122,"theme":3,"unit":13,"name":"建筑规划"},{"id":123,"theme":3,"unit":14,"name":"拥堵与维修"},{"id":124,"theme":4,"unit":4,"name":"身体部位"},{"id":125,"theme":4,"unit":5,"name":"常见不适"},{"id":126,"theme":4,"unit":6,"name":"身体检查"},{"id":127,"theme":4,"unit":7,"name":"医疗机构"},{"id":128,"theme":4,"unit":8,"name":"医疗人员"},{"id":129,"theme":4,"unit":9,"name":"看病就诊"},{"id":130,"theme":4,"unit":10,"name":"药物与治疗"},{"id":131,"theme":4,"unit":11,"name":"日常护理"},{"id":132,"theme":4,"unit":12,"name":"饮食与睡眠"},{"id":133,"theme":4,"unit":13,"name":"健康问题"},{"id":134,"theme":4,"unit":14,"name":"康复关怀"},{"id":135,"theme":5,"unit":4,"name":"求职准备"},{"id":136,"theme":5,"unit":5,"name":"招聘流程"},{"id":137,"theme":5,"unit":6,"name":"岗位职责"},{"id":138,"theme":5,"unit":7,"name":"同事与管理"},{"id":139,"theme":5,"unit":8,"name":"办公设备"},{"id":140,"theme":5,"unit":9,"name":"时间管理"},{"id":141,"theme":5,"unit":10,"name":"团队协作"},{"id":142,"theme":5,"unit":11,"name":"工作质量"},{"id":143,"theme":5,"unit":12,"name":"职业发展"},{"id":144,"theme":5,"unit":13,"name":"工作变动"},{"id":145,"theme":5,"unit":14,"name":"劳动保障"},{"id":146,"theme":6,"unit":4,"name":"银行账户"},{"id":147,"theme":6,"unit":5,"name":"个人理财"},{"id":148,"theme":6,"unit":6,"name":"经济形势"},{"id":149,"theme":6,"unit":7,"name":"生产成本"},{"id":150,"theme":6,"unit":8,"name":"市场营销"},{"id":151,"theme":6,"unit":9,"name":"门店购物"},{"id":152,"theme":6,"unit":10,"name":"促销活动"},{"id":153,"theme":6,"unit":11,"name":"公司财务"},{"id":154,"theme":6,"unit":12,"name":"商业竞争"},{"id":155,"theme":6,"unit":13,"name":"信贷与保险"},{"id":156,"theme":6,"unit":14,"name":"消费心理"},{"id":157,"theme":7,"unit":4,"name":"文学作品"},{"id":158,"theme":7,"unit":5,"name":"人物与情节"},{"id":159,"theme":7,"unit":6,"name":"视觉艺术"},{"id":160,"theme":7,"unit":7,"name":"摄影创作"},{"id":161,"theme":7,"unit":8,"name":"新闻采编"},{"id":162,"theme":7,"unit":9,"name":"出版与发行"},{"id":163,"theme":7,"unit":10,"name":"电视节目"},{"id":164,"theme":7,"unit":11,"name":"舞台演出"},{"id":165,"theme":7,"unit":12,"name":"传统节庆"},{"id":166,"theme":7,"unit":13,"name":"音乐欣赏"},{"id":167,"theme":7,"unit":14,"name":"艺术场馆"},{"id":168,"theme":8,"unit":4,"name":"公共管理"},{"id":169,"theme":8,"unit":5,"name":"政策执行"},{"id":170,"theme":8,"unit":6,"name":"社会关怀"},{"id":171,"theme":8,"unit":7,"name":"平等机会"},{"id":172,"theme":8,"unit":8,"name":"社会矛盾"},{"id":173,"theme":8,"unit":9,"name":"公共资源"},{"id":174,"theme":8,"unit":10,"name":"选举制度"},{"id":175,"theme":8,"unit":11,"name":"志愿服务"},{"id":176,"theme":8,"unit":12,"name":"社会关系"},{"id":177,"theme":8,"unit":13,"name":"国家与外交"},{"id":178,"theme":8,"unit":14,"name":"公共决策"},{"id":179,"theme":9,"unit":4,"name":"研究设施"},{"id":180,"theme":9,"unit":5,"name":"实验准备"},{"id":181,"theme":9,"unit":6,"name":"研究步骤"},{"id":182,"theme":9,"unit":7,"name":"科研思维"},{"id":183,"theme":9,"unit":8,"name":"实验条件"},{"id":184,"theme":9,"unit":9,"name":"物质状态"},{"id":185,"theme":9,"unit":10,"name":"基础物理"},{"id":186,"theme":9,"unit":11,"name":"研究人群"},{"id":187,"theme":9,"unit":12,"name":"研究伦理"},{"id":188,"theme":9,"unit":13,"name":"研究结论"},{"id":189,"theme":9,"unit":14,"name":"学术同行"},{"id":190,"theme":10,"unit":4,"name":"升降趋势"},{"id":191,"theme":10,"unit":5,"name":"波动特征"},{"id":192,"theme":10,"unit":6,"name":"图表类型"},{"id":193,"theme":10,"unit":7,"name":"统计区间"},{"id":194,"theme":10,"unit":8,"name":"记录与计算"},{"id":195,"theme":10,"unit":9,"name":"时间变化"},{"id":196,"theme":10,"unit":10,"name":"数量规模"},{"id":197,"theme":10,"unit":11,"name":"数值表示"},{"id":198,"theme":10,"unit":12,"name":"几何形状"},{"id":199,"theme":10,"unit":13,"name":"长度和面积"},{"id":200,"theme":10,"unit":14,"name":"统计预测"},{"id":201,"theme":11,"unit":4,"name":"意见表达"},{"id":202,"theme":11,"unit":5,"name":"讨论分歧"},{"id":203,"theme":11,"unit":6,"name":"论证依据"},{"id":204,"theme":11,"unit":7,"name":"判断价值"},{"id":205,"theme":11,"unit":8,"name":"解决问题"},{"id":206,"theme":11,"unit":9,"name":"批判分析"},{"id":207,"theme":11,"unit":10,"name":"辩论策略"},{"id":208,"theme":11,"unit":11,"name":"态度立场"},{"id":209,"theme":11,"unit":12,"name":"利弊权衡"},{"id":210,"theme":11,"unit":13,"name":"因果分析"},{"id":211,"theme":11,"unit":14,"name":"观点总结"},{"id":212,"theme":12,"unit":4,"name":"粮食作物"},{"id":213,"theme":12,"unit":5,"name":"果园与水果"},{"id":214,"theme":12,"unit":6,"name":"蔬菜种植"},{"id":215,"theme":12,"unit":7,"name":"畜牧业"},{"id":216,"theme":12,"unit":8,"name":"农田管理"},{"id":217,"theme":12,"unit":9,"name":"烹饪方法"},{"id":218,"theme":12,"unit":10,"name":"食材处理"},{"id":219,"theme":12,"unit":11,"name":"餐桌调味"},{"id":220,"theme":12,"unit":12,"name":"食品品质"},{"id":221,"theme":12,"unit":13,"name":"饮品甜点"},{"id":222,"theme":12,"unit":14,"name":"食品安全"},{"id":223,"theme":13,"unit":4,"name":"出行计划"},{"id":224,"theme":13,"unit":5,"name":"机场出发"},{"id":225,"theme":13,"unit":6,"name":"乘机体验"},{"id":226,"theme":13,"unit":7,"name":"行李与入境"},{"id":227,"theme":13,"unit":8,"name":"酒店设施"},{"id":228,"theme":13,"unit":9,"name":"住宿选择"},{"id":229,"theme":13,"unit":10,"name":"餐厅点单"},{"id":230,"theme":13,"unit":11,"name":"城市观光"},{"id":231,"theme":13,"unit":12,"name":"海滨度假"},{"id":232,"theme":13,"unit":13,"name":"旅行服务"},{"id":233,"theme":13,"unit":14,"name":"旅途意外"},{"id":234,"theme":14,"unit":4,"name":"家庭成员"},{"id":235,"theme":14,"unit":5,"name":"人生节点"},{"id":236,"theme":14,"unit":6,"name":"家庭关系"},{"id":237,"theme":14,"unit":7,"name":"婴幼儿照护"},{"id":238,"theme":14,"unit":8,"name":"家务分配"},{"id":239,"theme":14,"unit":9,"name":"家庭生活"},{"id":240,"theme":14,"unit":10,"name":"人口变化"},{"id":241,"theme":14,"unit":11,"name":"移居生活"},{"id":242,"theme":14,"unit":12,"name":"社区人群"},{"id":243,"theme":14,"unit":13,"name":"代际相处"},{"id":244,"theme":14,"unit":14,"name":"老年生活"},{"id":245,"theme":15,"unit":4,"name":"太阳系"},{"id":246,"theme":15,"unit":5,"name":"宇宙结构"},{"id":247,"theme":15,"unit":6,"name":"航天器件"},{"id":248,"theme":15,"unit":7,"name":"飞行控制"},{"id":249,"theme":15,"unit":8,"name":"天文观测"},{"id":250,"theme":15,"unit":9,"name":"光与辐射"},{"id":251,"theme":15,"unit":10,"name":"太空环境"},{"id":252,"theme":15,"unit":11,"name":"探索活动"},{"id":253,"theme":15,"unit":12,"name":"地球科学"},{"id":254,"theme":15,"unit":13,"name":"空间方向"},{"id":255,"theme":15,"unit":14,"name":"运载与返回"},{"id":256,"theme":16,"unit":4,"name":"法庭人员"},{"id":257,"theme":16,"unit":5,"name":"犯罪类型"},{"id":258,"theme":16,"unit":6,"name":"法律程序"},{"id":259,"theme":16,"unit":7,"name":"案件调查"},{"id":260,"theme":16,"unit":8,"name":"证据采集"},{"id":261,"theme":16,"unit":9,"name":"量刑处罚"},{"id":262,"theme":16,"unit":10,"name":"社会安全"},{"id":263,"theme":16,"unit":11,"name":"法律权利"},{"id":264,"theme":16,"unit":12,"name":"规则与责任"},{"id":265,"theme":16,"unit":13,"name":"矛盾调解"},{"id":266,"theme":16,"unit":14,"name":"道德判断"},{"id":267,"theme":17,"unit":4,"name":"询盘跟进"},{"id":268,"theme":17,"unit":5,"name":"规格确认"},{"id":269,"theme":17,"unit":6,"name":"产品配件"},{"id":270,"theme":17,"unit":7,"name":"付款方式"},{"id":271,"theme":17,"unit":8,"name":"发货包装"},{"id":272,"theme":17,"unit":9,"name":"运输方式"},{"id":273,"theme":17,"unit":10,"name":"港口作业"},{"id":274,"theme":17,"unit":11,"name":"清关单证"},{"id":275,"theme":17,"unit":12,"name":"售后处理"},{"id":276,"theme":17,"unit":13,"name":"贸易谈判"},{"id":277,"theme":17,"unit":14,"name":"市场拓展"},{"id":278,"theme":18,"unit":4,"name":"积极情绪"},{"id":279,"theme":18,"unit":5,"name":"消极情绪"},{"id":280,"theme":18,"unit":6,"name":"个性特征"},{"id":281,"theme":18,"unit":7,"name":"人际交往"},{"id":282,"theme":18,"unit":8,"name":"自我调节"},{"id":283,"theme":18,"unit":9,"name":"记忆与思维"},{"id":284,"theme":18,"unit":10,"name":"学习动力"},{"id":285,"theme":18,"unit":11,"name":"行为与习惯"},{"id":286,"theme":18,"unit":12,"name":"情绪变化"},{"id":287,"theme":18,"unit":13,"name":"感官体验"},{"id":288,"theme":18,"unit":14,"name":"心理支持"},{"id":289,"theme":19,"unit":4,"name":"文献解读"},{"id":290,"theme":19,"unit":5,"name":"理论建构"},{"id":291,"theme":19,"unit":6,"name":"分析关系"},{"id":292,"theme":19,"unit":7,"name":"程度修饰"},{"id":293,"theme":19,"unit":8,"name":"可能与确定"},{"id":294,"theme":19,"unit":9,"name":"研究动作"},{"id":295,"theme":19,"unit":10,"name":"逻辑关系"},{"id":296,"theme":19,"unit":11,"name":"结构与内容"},{"id":297,"theme":19,"unit":12,"name":"学术评价"},{"id":298,"theme":19,"unit":13,"name":"概念与范围"},{"id":299,"theme":19,"unit":14,"name":"研究发现"},{"id":300,"theme":20,"unit":0,"name":"地貌与山地"},{"id":301,"theme":20,"unit":1,"name":"岩石地层"},{"id":302,"theme":20,"unit":2,"name":"冰雪景观"},{"id":303,"theme":20,"unit":3,"name":"沙漠与平原"},{"id":304,"theme":20,"unit":4,"name":"湖泊湿地"},{"id":305,"theme":20,"unit":5,"name":"森林生境"},{"id":306,"theme":20,"unit":6,"name":"草原动物"},{"id":307,"theme":20,"unit":7,"name":"林中动物"},{"id":308,"theme":20,"unit":8,"name":"天空飞鸟"},{"id":309,"theme":20,"unit":9,"name":"海洋动物"},{"id":310,"theme":20,"unit":10,"name":"昆虫观察"},{"id":311,"theme":20,"unit":11,"name":"动物行为"},{"id":312,"theme":20,"unit":12,"name":"植物结构"},{"id":313,"theme":20,"unit":13,"name":"森林色彩"},{"id":314,"theme":20,"unit":14,"name":"气象景观"},{"id":315,"theme":21,"unit":0,"name":"住所类型"},{"id":316,"theme":21,"unit":1,"name":"房屋布局"},{"id":317,"theme":21,"unit":2,"name":"家居家具"},{"id":318,"theme":21,"unit":3,"name":"生活电器"},{"id":319,"theme":21,"unit":4,"name":"床上用品"},{"id":320,"theme":21,"unit":5,"name":"厨房器具"},{"id":321,"theme":21,"unit":6,"name":"卫浴用品"},{"id":322,"theme":21,"unit":7,"name":"衣着搭配"},{"id":323,"theme":21,"unit":8,"name":"随身物件"},{"id":324,"theme":21,"unit":9,"name":"服装细节"},{"id":325,"theme":21,"unit":10,"name":"居家收纳"},{"id":326,"theme":21,"unit":11,"name":"社区店铺"},{"id":327,"theme":21,"unit":12,"name":"花园与院落"},{"id":328,"theme":21,"unit":13,"name":"生活起居"},{"id":329,"theme":21,"unit":14,"name":"日常维修"},{"id":330,"theme":22,"unit":0,"name":"球类运动"},{"id":331,"theme":22,"unit":1,"name":"跑步训练"},{"id":332,"theme":22,"unit":2,"name":"户外装备"},{"id":333,"theme":22,"unit":3,"name":"体育场馆"},{"id":334,"theme":22,"unit":4,"name":"竞技人员"},{"id":335,"theme":22,"unit":5,"name":"赛事进程"},{"id":336,"theme":22,"unit":6,"name":"赛场荣誉"},{"id":337,"theme":22,"unit":7,"name":"比赛动作"},{"id":338,"theme":22,"unit":8,"name":"健身动作"},{"id":339,"theme":22,"unit":9,"name":"水上活动"},{"id":340,"theme":22,"unit":10,"name":"冬季运动"},{"id":341,"theme":22,"unit":11,"name":"兴趣爱好"},{"id":342,"theme":22,"unit":12,"name":"休闲娱乐"},{"id":343,"theme":22,"unit":13,"name":"身体素质"},{"id":344,"theme":22,"unit":14,"name":"比赛结果"},{"id":345,"theme":23,"unit":0,"name":"木材与石料"},{"id":346,"theme":23,"unit":1,"name":"金属材料"},{"id":347,"theme":23,"unit":2,"name":"材料性能"},{"id":348,"theme":23,"unit":3,"name":"零件与连接"},{"id":349,"theme":23,"unit":4,"name":"手工工具"},{"id":350,"theme":23,"unit":5,"name":"车间设备"},{"id":351,"theme":23,"unit":6,"name":"光学系统"},{"id":352,"theme":23,"unit":7,"name":"质量控制"},{"id":353,"theme":23,"unit":8,"name":"加工工艺"},{"id":354,"theme":23,"unit":9,"name":"结构施工"},{"id":355,"theme":23,"unit":10,"name":"结构形状"},{"id":356,"theme":23,"unit":11,"name":"传动系统"},{"id":357,"theme":23,"unit":12,"name":"能源设备"},{"id":358,"theme":23,"unit":13,"name":"故障分析"},{"id":359,"theme":23,"unit":14,"name":"设备维护"},{"id":360,"theme":24,"unit":0,"name":"日常问候"},{"id":361,"theme":24,"unit":1,"name":"电话交流"},{"id":362,"theme":24,"unit":2,"name":"谈话技巧"},{"id":363,"theme":24,"unit":3,"name":"请求与礼貌"},{"id":364,"theme":24,"unit":4,"name":"语音与语调"},{"id":365,"theme":24,"unit":5,"name":"词汇与搭配"},{"id":366,"theme":24,"unit":6,"name":"语法成分"},{"id":367,"theme":24,"unit":7,"name":"时态语态"},{"id":368,"theme":24,"unit":8,"name":"翻译工作"},{"id":369,"theme":24,"unit":9,"name":"语言背景"},{"id":370,"theme":24,"unit":10,"name":"写信与邮寄"},{"id":371,"theme":24,"unit":11,"name":"演讲表达"},{"id":372,"theme":24,"unit":12,"name":"观点交流"},{"id":373,"theme":24,"unit":13,"name":"非语言交流"},{"id":374,"theme":24,"unit":14,"name":"语气和风格"}],
+  ...[{"id": 375, "theme": 25, "unit": 0, "name": "推理链条"}, {"id": 376, "theme": 25, "unit": 1, "name": "精细判断"}, {"id": 377, "theme": 25, "unit": 2, "name": "学术论证"}, {"id": 378, "theme": 25, "unit": 3, "name": "趋势与转折"}, {"id": 379, "theme": 25, "unit": 4, "name": "制度与公平"}, {"id": 380, "theme": 25, "unit": 5, "name": "经济观察"}, {"id": 381, "theme": 25, "unit": 6, "name": "生态韧性"}, {"id": 382, "theme": 25, "unit": 7, "name": "认知偏差"}, {"id": 383, "theme": 25, "unit": 8, "name": "情绪与态度"}, {"id": 384, "theme": 25, "unit": 9, "name": "社会变迁"}, {"id": 385, "theme": 25, "unit": 10, "name": "科技伦理"}, {"id": 386, "theme": 25, "unit": 11, "name": "精读与修辞"}, {"id": 387, "theme": 25, "unit": 12, "name": "行为与决策"}, {"id": 388, "theme": 25, "unit": 13, "name": "写作高频"}, {"id": 389, "theme": 25, "unit": 14, "name": "衔接与限定"}]
 ]
 const themes=studyGroups.map(g=>topicNames[g.theme]+' · '+g.name)
 const groupsFor=theme=>studyGroups.filter(g=>g.theme===theme)
 const themeFor=id=>studyGroups[id].theme
 const topicWords=theme=>words.filter(w=>themeFor(w.topic)===theme)
+
+const usIPA="ˈhæbəˌtæt kənˈsɝːv ɪˈmɪʃənz rəˈnuəbəl draʊt ˌbaɪoʊˌdaɪˈvɝːsəti səˈsteɪnəbəl əˈroʊʒən kəˈrɪkjələm tuˈɪʃən ˈlɪtɚəsi kəmˈpʌlsɚi əˈsesmənt əˈkwaɪɚ ˈskɑːlɚˌʃɪp voʊˈkeɪʃənəl ˌɪnəˈveɪʃən ˌɔːtəˈmeɪʃən ˈpraɪvəsi ˌɑːbsəˈlit əkˈsesəbəl əˈfɪʃənt ˌɑːrtəˈfɪʃəl dəˈvaɪs kənˈdʒestʃən kəˈmjut ˈɪnfrəˌstrʌktʃɚ pəˈdestriən ˈɝːbən əˈfɔːrdəbəl ˈsʌbɚb kəˈmjutɚ ˈsedənˌteri nuˈtrɪʃən ˈkrɑːnɪk priˈventʃən oʊˈbisəti ɪˈmjun ˈwelbiɪŋ ˌdaɪəɡˈnoʊsɪs rəˈkrut ˈsælɚi ˈfleksəbəl ˌprɑːdəkˈtɪvəti rəˈdʌndənt ˌkwɑːləfəˈkeɪʃən rəˈteɪn ˈwɝːkˌfɔːrs ɪnˈfleɪʃən ˈrevəˌnu ɪkˈspendətʃɚ dəˈmænd ˈsʌbsədi ɪnˈvest skers ɪnˈsentɪv ˈherətɪdʒ dəˈvɝːsəti prəˈzɝːv ˈbaɪəs ˈɔːdiəns ˈkʌvɚɪdʒ dəˈpɪkt ɪnˈdɪdʒənəs ˌɪniˈkwɑːləti ˌledʒəˈsleɪʃən ˈwelˌfer ˈæləˌkeɪt ˈɪmpləˌment ˈpɑːvɚti ˈvɑːlənˌteri ˈreɡjəˌleɪt haɪˈpɑːθəsɪs ˈevədəns ˈsæmpəl rəˈlaɪəbəl ˈveriəbəl ˌkɔːrəˈleɪʃən ˈænəˌlaɪz ˈvælɪd ˈflʌktʃəˌweɪt dəˈklaɪn pik ˈɡrædʒəwəl prəˈpɔːrʃən ˈsteɪbəl ɪkˈsid rəˈspektəvli ˈdʒʌstəˌfaɪ ˈdrɔːˌbæk ˌbenəˈfɪʃəl ˌkɑːntrəˈvɝːsiəl ɪkˈstent əˈsʌmpʃən ˌaʊˈtweɪ wəˈræz ˈæɡrəˌkʌltʃɚ ˌɪrəˈɡeɪʃən jild ˈfɝːtəl ˈpestəˌsaɪd ˈhɑːrvəst ˈlaɪvˌstɑːk ɔːrˈɡænɪk ˈtʊˌrɪzəm əˌkɑːməˈdeɪʃən aɪˈtɪnəˌreri ˌdestəˈneɪʃən dəˈpɑːrtʃɚ ˌrezɚˈveɪʃən ˌrekriˈeɪʃən ˌhɑːspəˈtæləti ˌmaɪˈɡreɪʃən ˌpɑːpjəˈleɪʃən ˈdensəti ˌdʒenəˈreɪʃən ˈeldɚli ˈhaʊsˌhoʊld ˈbɝːθˌpleɪs ˌdeməˈɡræfɪk ˈsætəˌlaɪt ˈɔːrbət ˌekspləˈreɪʃən ˈɡrævəti ˈætməsˌfɪr lɔːntʃ ˈteləˌskoʊp ˈmɪʃən əˈfens ˈpenəlti dəˈtɝː ˌrihəˌbɪliˈteɪʃən ɪnˈfɔːrs ˈdʒʌstəs ˈwɪtnəs kənˈvɪkʃən ˌmænjəˈfæktʃɚ səˈplaɪɚ ˈɪnvənˌtɔːri ˈʃɪpmənt ˈterəf ˈriˌteɪl ˈhoʊlˌseɪl nəˈɡoʊʃiˌeɪt ˈkɑːɡnətɪv ˌmoʊtəˈveɪʃən pɚˈsepʃən ˌkɑːnsənˈtreɪʃən bəˈheɪvjɚ ˈstɪmjələs əˈdæpt rəˈzɪliəns ˌsʌbˈstæntʃəl əˈprɑːksəmətli ˈkɑːnsəkwəntli ˌnevɚðəˈles praɪˈmerəli prəˈlɪməˌneri ɪˈnevɪtəbəl ɔːlˈtɝːnətɪv pəˈluʃən kənˌtæməˈneɪʃən ˈfɑːsəl ˈɡrinˌhaʊs ˈmɪtəˌɡeɪt ˌdiˌfɔːrəˈsteɪʃən ˈlændˌfɪl ˈklaɪmət ˈikoʊˌsɪstəm ˈspiʃiz ɪkˈstɪŋkʃən ˌkɑːnsɚˈveɪʃən riˈsaɪkəl ˈriˌsɔːrs dəˈplit rəˈstɔːr ˈlektʃɚ əˈsaɪnmənt ˈdɪsəplən ˌkɑːmprəˈhenʃən ˈmeməˌraɪz pɑːrˈtɪsəˌpeɪt ˈfidˌbæk ɔːˈtɑːnəmi ɪnˈroʊlmənt ˈɡrædʒəwət əˈteɪnmənt ɪnˈklusɪv ˈpedəˌɡɑːdʒi əˈprentəsˌʃɪp ˈdrɑːˌpaʊt ˈkɑːmpətəns ˈælɡəˌrɪðəm ˈdætəˌbeɪs ˈdɪdʒətəl ɪnˈkrɪpʃən ˈneˌtwɝːk ˈsɔːfˌtwer ˈbænˌdwɪdθ ˈɪntɚˌfeɪs ˈproʊtəˌtaɪp roʊˈbɑːtɪks ɔːˈtɑːnəməs ˈsɪmjəˌleɪt pætnt ˈʌpˌɡreɪd ˈbreɪkˌθru ˈvɝːsətəl ˈtrænzət fer ˈviəkəl ˌɪntɚˈsekʃən moʊˈbɪləti kəˈlɪʒən ˈbaɪˌpæs ˈreɪlˌweɪ ˌɝːbənəˈzeɪʃən ˌrezəˈdentʃəl əˈmenəti mjuˈnɪsəpəl ˌrenəˈveɪʃən ˈdwelɪŋ ˈzoʊnɪŋ ˌoʊvɚˈkraʊdɪŋ ˈsɪmptəm ɪnˈfekʃən ˌvæksəˈneɪʃən ˌepəˈdemɪk ˈθerəpi dɪˈsɔːrdɚ ˈskrinɪŋ mɔːrˈtæləti ˈbælənst ˈnutriənt haɪˈdreɪʃən fəˈtiɡ ˈhaɪˌdʒin ˈɪnˌteɪk ˈmɑːdɚət ruˈtin ˈveɪkənsi ˈkændəˌdeɪt ˈɪntɚˌvju prəˈmoʊʃən ˌekˌspɝːˈtiz ˈɪnˌtɝːnˌʃɪp əˌkredəˈteɪʃən trænsˈfɝːəbəl ˈwɝːˌkloʊd ˈoʊvɚˌtaɪm ˌdeləˈɡeɪʃən kəˌlæbəˈreɪʃən ˈtɝːˌnoʊvɚ ˌɑːkjəˈpeɪʃən ˈbenəfɪt ˌʌnəmˈplɔɪmənt rəˈseʃən ˈkɝːənsi ˈɪntrəst ˈsɝːpləs ˈdefəsət məˈnɑːpəli kəˈmɑːdəti ˈpɝːtʃɪsɪŋ ˈbʌdʒət əˌfɔːrdəˈbɪləti ˈdɪˌskaʊnt det ˈseɪvɪŋz səbˈskrɪpʃən ɪkˈsesɪv ˈfruɡəl ˈkʌstəm trəˈdɪʃən ˈɑːrtəˌfækt ˌeksəˈbɪʃən ˈfoʊˌklɔːr esˈθetɪk ˈrɪtʃəwəl ˈkræftsmənˌʃɪp ˈdʒɝːnəˌlɪzəm ˈbrɔːdˌkæst ˈhedˌlaɪn ˈsensɚˌʃɪp pəˈblɪsəti ˌmɪsənfɚˈmeɪʃən ˌkredəˈbɪləti ˈvaɪrəl əˈθɔːrəti ˈɡʌvɚnəns ˈpɑːləsi ɪˈnɪʃətɪv tækˈseɪʃən ˌsænəˈteɪʃən bjʊˈrɑːkrəsi əˌkaʊntəˈbɪləti dəˌskrɪməˈneɪʃən ˌdeprəˈveɪʃən ˈmɑːrdʒənəˌlaɪzd ˈekwəti koʊˈhiʒən ˈtʃerəti doʊˈneɪʃən ˌɪntəˈɡreɪʃən ˌmeθəˈdɑːlədʒi ɪkˈsperəmənt ˌɑːbzɚˈveɪʃən ˈsɝːˌveɪ ˌkwestʃəˈner ˈrepləˌkeɪt kənˈtroʊl ɪmˈpɪrəkəl ˈækjɚəsi priˈsɪʒən ˌreprəˈzentətɪv ˈkwɑːləˌteɪtɪv ˈkwɑːntəˌteɪtɪv kɔːˈzeɪʃən kənˈsɪstənt ˈsæmpəlɪŋ ˈɪnˌkris ˈdiˌkris sɝːdʒ ˈplʌmət ˈstæɡˌneɪt rəˈkʌvɚ drəˈmætɪk ˈmɑːrdʒənəl pɚˈsentɪdʒ ˈfrækʃən ˈreɪʃioʊ ˈævɚɪdʒ ˈmidiən nuˈmerəkəl əˈkaʊnt ˈkɑːmpɚəbəl əˈsɝːt ˈɑːrɡjəwəbli rəˈfjut ˈkaʊntəˌrɑːrɡjəmənt ˈpreməs ˌɪmpləˈkeɪʃən koʊˈhɪrənt kənˈvɪnsɪŋ ˈfizəbəl ˈkɑːmprəˌmaɪz ˌdetrəˈmentəl ˈplɔːzəbəl praɪˈɔːrəˌtaɪz ɪnˈhæns əˈdres kənˈstreɪnt ˈkʌltəˌveɪt ˈerəbəl ˈerəd ˈfɝːtəˌlaɪzɚ krɑːp dəˈziz ˈpæstʃɚ ˌmekənəˈzeɪʃən ˈprɑːsest ˈperəʃəbəl prəˈzɝːvətɪv ˈædətɪv ˌmælnuˈtrɪʃən kənˈsʌmpʃən ˌtreɪsəˈbɪləti ˈʃɔːrtɪdʒ ˈpæˌspɔːrt ˈvizə ˈlʌɡɪdʒ ˈtɝːmənəl dəˈleɪ ɪkˈskɝːʒən ˈsaɪtˌsiɪŋ ˈtrænsfɚ rəˈsepʃənɪst swit ˌkɑːmpləˈmentɚi ˈɑːkjəpənsi ˈtʃeˌklɪst ˈlændˌmɑːrk ˈekoʊˌtʊrɪzəm ˈsizənəl fɚˈtɪləti ˈeɪdʒɪŋ ˈɪməɡrənt ˈeməˌɡreɪt ˈsensəs lɔːnˈdʒevəti dəˈpendənsi dɪˈspleɪsmənt ˈperəntɪŋ ˈʌpˌbrɪŋɪŋ ˈsɪblɪŋ ˈtʃaɪldker ˈkerˌɡɪvɚ ˌɪntɚˌdʒenəˈreɪʃənəl ˈkɪnˌʃɪp ɪnˈherətəns ˈɡæləksi ˈplænət ˈæstəˌrɔɪd ˈkɑːmət ˌreɪdiˈeɪʃən ˈkɑːzmɪk ˈlunɚ təˈrestriəl ˈspeɪˌskræft ˈæstrəˌnɔːt prəˈpʌlʃən ˌnævəˈɡeɪʃən ˈmɑːdʒul trəˈdʒektɚi proʊb ˌekstrətəˈrestriəl ˈtraɪəl ˈvɝːdɪkt dəˈfendənt ˌprɑːsəˈkjuʃən ˈtestəˌmoʊni əˈpil ləˈdʒɪtəmət ˌdʒʊrəsˈdɪkʃən kraɪm dəˈtɝːəns ɪmˈprɪzənmənt proʊˈbeɪʃən ˈvɪktəm ˈlɪbɚti kəmˈplaɪəns ˌriəˈfend ləˈdʒɪstɪks freɪt ˈwerˌhaʊs prəˈkjurmənt dəˈspætʃ kənˈsaɪnmənt ˈkʌstəmz ˌdɪstrəbˈjuʃən ˈekˌspɔːrt ˈɪmˌpɔːrt ˈkwoʊtə rəˈstrɪkʃən ˌbaɪˈlætɚəl kəmˈpetətɪv trænˈzækʃən ˈkɑːnˌtrækt əˈtentʃən ˈmemɚi rəˈkɔːl ˈrizənɪŋ ˌɪntuˈɪʃən əˌsoʊsiˈeɪʃən dəˈstrækʃən ˌmetəˌkɑːɡˈnɪʃən æŋˈzaɪəti ˈempəθi ˈkɑːnfədəns ˈætəˌtud ˈhæbət ˈɪmˌpʌls frəˈstreɪʃən pɚˈsɪstəns əˈvæljʊˌeɪt ˈdemənˌstreɪt əˈstæblɪʃ ˈɪndəˌkeɪt ɪnˈfɝː aɪˈdentəˌfaɪ ɪɡˈzæmən dəˈraɪv ˈfɝːðɚˌmɔːr ˈðerˌfɔːr kənˈvɝːsli ˈlaɪˌkwaɪz ˈnoʊtəbli priˈdɑːmənəntli ɪkˈsplɪsətli ˈrelətəvli ˈsoʊlɚ ˈtɝːˌbaɪn ˌɪnsəˈleɪʃən ˈfʊtˌprɪnt ˌɔːfˈset ɡrɪd ˌdʒioʊˈθɝːməl trænˈzɪʃən ˌʌndɚˈɡrædʒəwət ˈseməˌnɑːr ˌdɪsɚˈteɪʃən ˈsupɚˌvaɪzɚ ˈpleɪdʒəˌrɪzəm ˈdedˌlaɪn əˈlektɪv ˈkæmpəs ˈækˌses ˈplætˌfɔːrm ˈstɔːrɪdʒ ˈpɔːrtəbəl kəmˈpætəbəl ˈvɝːtʃəwəl ˌnoʊtəfəˈkeɪʃən kəˌnekˈtɪvəti ˈpeɪvmənt ˈdʒʌŋkʃən leɪn ˈʃʌtəl toʊl ˈaʊtˌskɝːts ˈkɑːrˌpul pəˈlutənt ɪnˈdʊrəns ˈpɑːstʃɚ ˈliʒɚ rəˈkʌvɚi streɪn koʊˌɔːrdɪˈneɪʃən rəˌlækˈseɪʃən ˌfleksəˈbɪləti rəˌmjunəˈreɪʃən kəˈmɪʃən əˈlaʊəns ˈpenʃən rəˈzaɪn proʊˈbeɪʃəˌneri ʃɪft rəˈmoʊt ˈmɑːrdʒən ˈoʊvɚˌhedz ˌdɪˈskaʊntɪd əˌlæˈstɪsəti ˌɑːntrəprəˈnʊr ˌprɑːfətəˈbɪləti ɪkˈspens ˈpraɪsɪŋ ˌdɑːkjəˈmentɚi ˈnerətɪv ˌædæpˈteɪʃən pɔːrˈtreɪ ˈsʌbˌtaɪtəl ˈʒɑːnrə priˈmjer ˈkrɪtɪk ˌkɑːnsəlˈteɪʃən pəˈtɪʃən kənˈsensəs ˈsteɪkˌhoʊldɚ trænˈsperənsi ˌrefəˈrendəm ˈsɪvɪk ˈædvəˌkeɪt ˈæbˌstrækt saɪˈteɪʃən ˌbɪbliˈɑːɡrəfi ˈmænjəˌskrɪpt ˈdʒɝːnəl pɪr ˌlɪməˈteɪʃən əˈpendɪks ˈæksɪs ˈledʒənd ˈɪntɚvəl ˈkjumjələtɪv prəˈdʒekʃən ˈaʊtˌlaɪɚ plæˈtoʊ trɔːf ɔːlˈðoʊ dəˈspaɪt ˈkɑːnˌtræst ˌsɪməˈlerəti dəˈstɪŋɡwɪʃ kənˈsid ɪkˈsepʃən ˈperəˌlel ˈsidlɪŋ ˈɔːrtʃɚd ˌpɑːləˈneɪʃən ˈraɪpən rəˌfrɪdʒəˈreɪʃən ˈspɔɪlɪdʒ ˈedəbəl ˈkɑːmˌpoʊst əˌveɪləˈbɪləti dəˈpɑːzət ˌkænsəˈleɪʃən ˈriˌfʌnd ˌkɑːnfɚˈmeɪʃən riˈskedʒəl ˈbæɡɪdʒ ˌoʊvɚˈnaɪt ˈɪnfənsi ˌædəˈlesəns əˈdʌltˌhʊd rəˈtaɪɚmənt ˈbreˌdwɪnɚ ɪkˈstendɪd dəˈpendənt riˈjunjən əbˈzɝːvəˌtɔːri ˌkɑːnstəˈleɪʃən əˈklɪps ˈheməsˌfɪr ˈvɪzəbəl əˈstrɑːnəmi ˈspektrəm roʊˈteɪʃən ˌlaɪəˈbɪləti ˌɑːbləˈɡeɪʃən kənˈsent britʃ ˌkɑːmpənˈseɪʃən dɪˈspjut ˈbaɪndɪŋ ɪnˈtaɪtəld ɪnˈkwaɪri ˌkwoʊˈteɪʃən ˌspesəfəˈkeɪʃən daɪˈæmətɚ ˈsɝːˌtʃɑːrdʒ ˈɪnˌvɔɪs ˈwɔːrənti bʌlk ˈprefɚəns ˈɪnflʊəns ˌekˌspekˈteɪʃən ˌʌnˈsɝːtənti ˈræʃənəl rəˈlʌktənt ˈtendənsi ˈdʒʌdʒmənt ˈtentətɪv əˈperənt priˈzuməbli pəˈtentʃəl səɡˈdʒest ˌʌnˈlaɪkli ˈevədənt ˈɑːrɡju ˈhevi reɪn səˈvɪr stɔːrm θɪk fɔːɡ ˈsʌdən flʌd maɪld ˈwɪntɚ braɪt ˈsʌnˌʃaɪn laɪt frɔːst ˈtrɑːpəkəl ˈsaɪˌkloʊn ˌætməsˈfɪrɪk ˈpreʃɚ ˈænjəwəl ˈreɪnˌfɔːl ˈtɑːksɪk weɪst ˈæsəd ˈreɪnˌwɔːtɚ dens ˈfɔːrəst rɪtʃ sɔɪl tri trʌŋk ˈfɔːlən livz ˈʃæloʊ leɪk ˈneroʊ strim ˈrɪvɚ bæŋk stip sloʊp ˈkɔːrəl rif ˈrɑːki ʃɔːr məˈrin ˈmæməl ˈoʊʃən ˈkɝːənt ɪnˈdeɪndʒɚd bɝːd prəˈtekt ˈwaɪldˌlaɪf ˈreskju ˈsiəl træk ˈpredətɚ bæn ˈplæstɪk riˈjuz ˈpækədʒɪŋ rəˈdus ˈkɑːrbən ˈlɪmət ˈlɔːɡɪŋ rəˈmuv ˈlɪtɚ rəˈper fens ˈmɑːnətɚ er plænt hedʒ ˈenɚdʒi sɔːrs koʊl maɪn ɔɪl fild ɡæs ˈpaɪˌplaɪn sɔːrt ˈrʌbɪʃ kəˈlekt skræp rəˈpleɪs foʊm trit ˈsuɪdʒ ˈspeɪʃəs ˈklæsˌrum ˈkwaɪət ˈlaɪˌbreri ˈsaɪəns ˈlæbrəˌtɔːri ˈstudənt ˈdɔːrməˌtɔːri ˈpraɪˌmeri skul ˈteknəkəl ˈkɑːlɪdʒ ˈpraɪvət ˌjunəˈvɝːsəti ˈloʊkəl ˈkɪndɚˌɡɑːrtn ɪkˈspɪriənst ˈtitʃɚ ˈsinjɚ ˈlektʃɚɚ klæs ˈtutɚ ˈvɪzɪtɪŋ prəˈfesɚ æsk ˈkwestʃən dəˈskʌs ˈtɑːpɪk ʃer aɪˈdiə dəˈlɪvɚ ˌprezənˈteɪʃən rəˈvaɪz ˈtʃæptɚ ˈpræktəs prəˌnʌnsiˈeɪʃən sɑːlv ˈpʌzəl tʃek ˈænsɚ skɪm ˈpæsɪdʒ skæn tekst ˈhaɪˌlaɪt ˈsentəns ˈsʌməˌraɪz ˈperəˌɡræf dræft ˈeseɪ ˈedət rəˈpɔːrt kəˈrekt məˈsteɪk æd ˈrefɚəns sɪt ɪɡˈzæm ɪmˈpruv ɡreɪd ɝːn sɚˈtɪfəkət kəmˈplit kɔːrs əˈplaɪ ɡrænt peɪ fi ˈkwɑːləˌfaɪ loʊn rəˈsiv əˈwɔːrd dəˈveləp ˌkrieɪˈtɪvəti ɡeɪn ˈnɑːlədʒ ˈstreŋθən skɪl bɪld ˌɪndəˈpendəns ˈlaɪˌflɔːŋ ˈlɝːnɪŋ ˈpræktəkəl ɪkˈspɪriəns ˌɪndəˈvɪdʒəwəl ˈɡaɪdəns ˈkrɪtəkəl ˈθɪŋkɪŋ ˈwaɪɚləs ˈkiˌbɔːrd ˈɑːptəkəl maʊs kɝːvd skrin ɪkˈstɝːnəl draɪv smɑːrt wɑːtʃ riˈtʃɑːrdʒəbəl ˈbætɚi foʊn keɪs ˈtæblət stænd ˈsɪləˌkɑːn tʃɪp kəmˈpjutɚ ˈprɑːˌsesɚ ˈɡræfɪks kɑːrd ˈpaʊɚ ˈkeɪbəl ɪnˈstɔːl ˌæpləˈkeɪʃən ˈdaʊnˌloʊd faɪl ˈʌˌploʊd ˈfoʊtoʊ dəˈlit ˈfoʊldɚ ˈoʊpən ˈbraʊzɚ klɪk lɪŋk rəˈfreʃ peɪdʒ ˈentɚ ˈpæˌswɝːd send əˈtætʃmənt rəˈplaɪ ˈmesɪdʒ blɑːk spæm ˈfɔːrwɚd ˈiˌmeɪl dʒɔɪn ˈmitɪŋ mjut ˈmaɪkrəˌfoʊn əˈdʒʌst ˈvɑːlˌjum rəˈkɔːrd ˈvɪdioʊ raɪt koʊd fɪks bʌɡ test ˈfitʃɚ rəˈlis ˈʌpˌdeɪt kriˈeɪt ˈbæˌkʌp kəmˈpres ˈɪmɪdʒ seɪv ˈdɑːkjəmənt ˈkɑːpi dəˈrektɚi əˌlekˈtrɑːnɪk ˈsensɚ məˈkænəkəl ɑːrm ɪnˈdʌstriəl ˈroʊˌbɑːt ˌɔːtəˈmætɪk swɪtʃ ˈkɑːmˌpleks ˈtʃæləndʒ ˈræpəd ˈprɑːɡrəs ˈɡreɪtɚ əˈfɪʃənsi ˌteknəˈlɑːdʒəkəl tʃeɪndʒ bʌs ˈsteɪʃən ˈʌndɚˌɡraʊnd ˈentrəns træm stɑːp ˈtæksi ræŋk ˈbɪzi strit waɪd ˈævəˌnu ˈwaɪndɪŋ roʊd ˈkɑːnˌkrit brɪdʒ ˈtræfɪk ˈsɪɡnəl spid ˈkæmɚə ˈpɑːrkɪŋ ˈmitɚ ˈseɪfti ˈberiɚ stɑːrt ˈendʒən pres ˈpedəl tɝːn wil ˈfæsən belt wer ˈhelmət əˈbeɪ lɔː əˈvɔɪd ˈæksədənt krɔːs ˈhaɪˌweɪ ketʃ treɪn baɪ ˈtɪkət rəˈzɝːv sit faɪnd ˈeɡzət hɪˈstɔːrɪk ˈbɪldɪŋ ˈmɑːdɚn ˈtaʊɚ ˈpʌblɪk skwer ˈsentrəl ˈdɪstrɪkt ˈnɪrˌbaɪ ˈneɪbɚˌhʊd kəˈmjunəti ˈsentɚ ˈkɔːrnɚ ʃɑːp ˈsɪti hɔːl rent flæt saɪn lis ˈkɑːntækt ˈlændˌlɔːrd ɪnˈspekt ˈprɑːpɚti dəˈzaɪn pɑːrk ˈwaɪdən ˈtʌnəl kənˈstrʌkt pɔːrt dəˈmɑːlɪʃ ˈfæktɚi ˈtrænˌspɔːrt straɪk ˈmeɪdʒɚ ˈbreɪkˌdaʊn ˈkɑːnstənt nɔɪz ˈtempəˌreri ˈkloʊʒɚ ˈʃoʊldɚ dʒɔɪnt tʃest peɪn ˈmʌsəl ˈtenʃən ni ˈɪndʒɚi pɚˈsɪstənt kɔːf haɪ ˈfivɚ sɔːr θroʊt slaɪt ˈheˌdeɪk ˈmeʒɚ blʌd teɪk ˈtemprətʃɚ kaʊnt pʌls əˈses rɪsk ˈridʒənəl ˈhɑːˌspɪtəl helθ ˈklɪnɪk əˈmɝːdʒənsi wɔːrd ˈsɝːdʒɚi dəˈpɑːrtmənt ˈkwɑːləˌfaɪd nɝːs skɪld ˈsɝːdʒən treɪnd ˈθerəpɪst ˈfæməli ˈdɑːktɚ bʊk əˈpɔɪntmənt dəˈskraɪb ˈprɑːbləm kənˈsʌlt ˈspeʃəlɪst ˈfɑːloʊ ədˈvaɪs priˈskraɪb ˈmedəsən ˌrekəˈmend ˈtritmənt ɪkˈspleɪn prəˈsidʒɚ rəˈvju priˈskrɪpʃən wɔːʃ ˈlɪnən brʌʃ tiθ ˈkʌvɚ maʊθ klin wund ˈreɡjəlɚ ˈeksɚˌsaɪz ˈædəkwət slip ˈhelθi ˈdaɪət ˈdeɪli ækˈtɪvəti ˈmentəl stres ˈfɪzəkəl ɪɡˈzɔːstʃən pʊr ˈaɪˌsaɪt loʊ ɪˈmjunəti əˈmoʊʃənəl səˈpɔːrt ˈmedəkəl ker ˈdʒentəl ˈmuvmənt ˈprɑːpɚ rest priˈper ˈrezəmeɪ lɪst əˈtʃiːvmənts əˈtætʃ pɔːrtˈfoʊlioʊ səbˈmɪt fɔːrm ˈædvɚˌtaɪz pəˈzɪʃən ˈʃɔːrtlɪst ˈæpləkənt əˈreɪndʒ kɔːl rəˈdʒekt ˈɔːfɚ əˈsaɪn tæsk ˈmænɪdʒ tim əkˈsept rəˌspɑːnsəˈbɪləti ˈhændəl kəmˈpleɪnt ˈhelpfəl ˈkɑːliɡ strɪkt ˈmænɪdʒɚ nu əˈsɪstənt ˈdʒunjɚ ˌemˌplɔɪˈi desk læmp ˈɔːfəs ˈprɪntɚ ˈpeɪpɚ klɪp ˈfaɪlɪŋ ˈkæbənət set ɡoʊl plæn ˈskeˌdʒul əˈtend ˈbrifɪŋ mit ˈtɑːrɡət sik pɚˈmɪʃən səˈplaɪ ˈtreɪnɪŋ ɪksˈtʃeɪndʒ ˌɪnfɚˈmeɪʃən rəˈzɔːlv ˈkɑːnˌflɪkt prəˈfeʃənəl ˈsɝːvəs əˈfektɪv ˈtimˌwɝːk ˈpɑːzətɪv ˈmaɪndˌset strɔːŋ ˈlidɚˌʃɪp pɚˈsu kəˈrɪr lid ˈwɝːkˌʃɑːp pruv əˈbɪləti əbˈteɪn ˈlaɪsəns rəˈkwest liv kənˈsɪdɚ ˌriloʊˈkeɪʃən əˈnaʊns ˌrezəɡˈneɪʃən koʊtʃ rəˈpleɪsmənt ˈmɪnəməm weɪdʒ ˈpɝːmənənt ɪmˈplɔɪmənt ˌɑːkjəˈpeɪʃənəl ˈhæzɚd ˈleɪbɚ ˈjunjən wɪðˈdrɔː kæʃ ˈbɑːroʊ ˈmʌni riˈpeɪ ˈmɔːrɡɪdʒ ˈverəˌfaɪ ˈbæləns kəmˈper ˈpraɪsɪz kʌt ˈspendɪŋ reɪz ˈkæpətəl splɪt bɪl ˌekəˈnɑːmɪk ɡroʊθ fəˈnænʃəl ˌɪnstəˈbɪləti ˈɡloʊbəl ˈkraɪsɪs dəˈmestɪk ˈmɑːrkət prəˈdʌkʃən kɔːst rɔː məˈtɪriəl ˈfjuəl tæks əˈkwɪpmənt ˈmeɪntənəns səˈkjʊr ˌklaɪənˈtel prəˈmoʊt brænd ˈspɑːnsɚ əˈvent kənˈdʌkt ˈriˌsɝːtʃ tʃuz ˈprɑːˌdʌkt rid ˈbɑːrˌkoʊd kip rəˈsit rəˈtɝːn ˈaɪtəm ˈspeʃəl seɪl ɪksˈklusɪv dil fri dəˈlɪvɚi ɡɪft ˈvaʊtʃɚ ˈkælkjəˌleɪt ˈprɑːfət əˈtrækt ɪnˈvestmənt ˈpʌblɪʃ ˈɝːnɪŋz ˈsʌfɚ lɔːs fɪrs ˌkɑːmpəˈtɪʃən ˈdɑːmənənt fɝːm kəˈmɝːʃəl səkˈses ˈlɔɪəl ˈkʌstəmɚ ˈɪʃu tʃek əˈpruv ˈkredət ˈpɝːtʃəs ɪnˈʃʊrəns ˈsetəl kleɪm ɪmˈpʌlsɪv ˈbaɪɪŋ ˌɑːnˈlaɪn ˈʃɑːpɪŋ kənˈsumɚ tʃɔɪs ˈpɝːsənəl ˈɪnˌkʌm ˈklæsɪk ˈnɑːvəl ʃɔːrt ˈstɔːri roʊˈmæntɪk ˈpoʊəm hɪˈstɔːrəkəl ˈdrɑːmə meɪn ˈkerəktɚ ˌʌnəkˈspektɪd ˈendɪŋ ˈkɑːmpləˌkeɪtɪd plɑːt ˈmemɚəbəl sin ˈkʌlɚfəl ˈmjʊrəl əˈrɪdʒənəl ˈpeɪntɪŋ brɑːnz ˈstætʃu ˈdeləkət ˈskʌlptʃɚ ˈkæptʃɚ ˈmoʊmənt ˈfoʊtəˌɡræf ˈlændˌskeɪp ˈfoʊkəs lenz səˈlekt ˈpɔːrtrət ɪnˈvestəˌɡeɪt ˈskændəl kənˈfɝːm ˈrumɚ kwoʊt ˈspoʊkˌspɝːsən prɪnt ˈɑːrtəkəl ˈmæɡəˌzin ˈedətɚ ˈnuzˌpeɪpɚ ˈkɑːləm spɔːrts ˈsekʃən ˈmidiə ˈkɑːnfɚəns laɪv pɚˈfɔːrməns ˈpɑːpjəlɚ ˈsɪriz ˈwikli ˈproʊˌɡræm ˈnæʃənəl ˈtʃænəl rəˈhɝːs pleɪ lɝːn roʊl pɚˈfɔːrm dæns ˌentɚˈteɪn kraʊd rəˈlɪdʒəs ˈfestəvəl trəˈdɪʃənəl ˈkɑːˌstum ˈfɔːrməl ˈserəˌmoʊni ˈkʌltʃɚəl ˈsɪmbəl ˈklæsəkəl ˈmjuzɪk fəˈmɪljɚ ˈmelədi ˈstedi ˈrɪðəm ˈmjuzəkəl ˈɪnstrəmənt kənˈtempəˌreri ˈɡælɚi ˈeɪntʃənt ˈθiətɚ ˌɪndəˈpendənt ˈsɪnəmə ˈfeɪməs mjuˈziəm ˈɡʌvɚnmənt ˈeɪdʒənsi ˈkaʊnsəl ˈmembɚ steɪt ˌɪnstəˈtuʃən dəˈsɪʒən ˈmeɪkɚ ˌɪntrəˈdus rəˈfɔːrm rʌn kæmˈpeɪn prəˈpoʊz səˈluʃən əˈdɑːpt ˈstrætədʒi əˈsɪst ˌrefjʊˈdʒiːz prəˈvaɪd ˈʃeltɚ ˈrenəˌveɪt ˈhaʊzɪŋ ɪnˈkɝːɪdʒ pɑːrˌtɪsəˈpeɪʃən ˈikwəl ˌɑːpərˈtuːnətiz ˈsoʊʃəl ɪnˈkluʒən fer rəˈwɔːrd ˈmjutʃəwəl rəˈspekt ˈreɪʃəl ˈpredʒədəs ˈwaɪdˌspred kəˈrʌpʃən ɪkˈstrim ˈhɑːrdˌʃɪp ˈɡroʊɪŋ ˌʌnˈrest dəˈfens fʌnd ˈhelθˌker ˈsɪstəm ˌedʒəˈkeɪʃən ˈmɪnəstri tʃaɪld prəˈtekʃən hoʊld əˈlekʃən ˈtæli voʊts əˈlekt ˈmeɪɚ əˈpɔɪnt ˈmɪnəstɚ ˈɔːrɡəˌnaɪz ˈfʌnˌdreɪzɚ dəˈstrɪbjut səˈplaɪz ˈdoʊˌneɪt fud ˈvɪzət ˈɔːrfənz ʃerd aɪˈdentəti kəˈlektɪv ˈækʃən kloʊs taɪz ˈlæstɪŋ pis ˈfɔːrən əˈferz ˌɪntɚˈnæʃənəl rɪˈleɪʃənz pəˈlɪtəkəl dəˈbeɪt ˌdɪpləˈmætɪk əˈɡrimənt ɪnˈvɑːlv ˈsɪtɪzənz dəˈtɝːmən nidz dəˈfaɪn praɪˈɔːrətiz ˈfɔːstɚ koʊˌɑːpəˈreɪʃən ˈpaʊɚfəl ˈmaɪkrəˌskoʊp ˈækjɚət skeɪl ˈsensətɪv dəˈtektɚ priˈsaɪs ˈtaɪmɚ ˈɡæðɚ ˈdeɪtə ˈaɪsəˌleɪt ˈsʌbstəns ˈleɪbəl kənˈteɪnɚ ˈloʊˌkeɪt saɪt rəˈpit ˈmeʒɚmənt kəmˈbaɪn ˈmeθədz noʊt əˈnɑːməli priˈzent stəˈtɪstɪks ˈfɔːrmjəˌleɪt ˈθɪri priˈdɪkt ˈaʊtˌkʌm ˈstʌdi fəˈnɑːməˌnɑːn daʊt bəˈlif kənˈtroʊld ənˈvaɪrənmənt aɪˈdiəl kənˈdɪʃən aɪˈdentəkəl twɪn ˈrændəm səˈlekʃən ˈsɑːləd ˈɑːbdʒəkt ˈlɪkwəd ˈmetəl ˈkeməkəl riˈækʃən pjʊr ˈwɔːtɚ mæɡˈnetɪk fɔːrs əˈlektrɪk tʃɑːrdʒ saʊnd weɪv ˈæbsəˌlut ˈzɪroʊ smɔːl ɡrup ˈelədʒəbəl pɑːrˈtɪsəpənt brɔːd reɪndʒ spəˈsɪfɪk ˈkætəˌɡɔːri ˌɡerənˈti ˌkɑːnfəˌdentʃiˈæləti ˈseɪfˌɡɑːrd ˌænəˈnɪməti dəsˈkloʊz ˈfʌndɪŋ əkˈnɑːlədʒ ˈʃɔːrtˌkʌmɪŋz ɪˈnɪʃəl ˈfaɪndɪŋ sɚˈpraɪzɪŋ rəˈzʌlt səɡˈnɪfəkənt ˈdɪfɚəns dəˈrekt kəˈnekʃən ˈlidɪŋ rəˈsɝːtʃɚ rəˈspektɪd ˈsaɪəntɪst dəˈstɪŋɡwɪʃt ˈskɑːlɚ əˈnɑːnəməs rəˈvjuɚ ʃɑːrp raɪz sloʊ fɔːl ˈmɑːdəst ɪmˈpruvmənt ˈmæsɪv drɑːp waɪld ˌflʌktʃʊˈeɪʃən ˈdaʊnwɚd trend ˈʌpwɚd kɝːv brif dɪp bɑːr tʃɑːrt paɪ ɡræf laɪn ˈdaɪəˌɡræm stəˈtɪstəkəl ˈteɪbəl ˈʌpɚ ˈbaʊndɚi ˈloʊɚ ˈθreʃˌhoʊld ˈmɪdəl pɔɪnt ˈstændɚd ˌdiviˈeɪʃən drɔː ˈsaɪkəl kənˈvɝːt ˈɪntʃɪz ˈestəˌmeɪt ˈtoʊtəl raʊnd ˈfɪɡjɚ ˈmʌnθli reɪt ˈkwɔːrtɚli ˈsʌmɚi ˈjɪrli ˈaʊtˌpʊt ˈmæksəməm ˈlevəl væst məˈdʒɑːrəti ˈtaɪni məˈnɔːrəti lɑːrdʒ əˈmaʊnt ɪɡˈzækt ˈnʌmbɚ ˈdesəməl pleɪs ˈneɡətɪv ˈvælju ˈsɪŋɡəl ˈdɪdʒət hoʊl ˈjunət streɪt edʒ raɪt ˈæŋɡəl ˈsɝːkjəlɚ ʃeɪp ˈvɝːtəkəl ˈdɪstəns ˈsɝːfəs ˈeriə flɔːr speɪs ruf haɪt rum wɪdθ lɔːŋ ˈpɪriəd rʌf əˌprɑːksəˈmeɪʃən ˈlaɪkli səˈnerioʊ ˈfjutʃɚ ˈpætɚn ɪkˈspres əˈpɪnjən dəˈfend ˈvjuˌpɔɪnt vɔɪs kənˈsɝːn rəˈvil ɪnˈtentʃən əˈpoʊz prəˈpoʊzəl dəˈnaɪ ˈsteɪtmənt kənˈfrʌnt dəˈlemə ˈkrɪtəˌsaɪz ˈlɑːdʒɪk ˈlɑːdʒəkəl ˈɑːrɡjəmənt kənˈklusɪv pruf klɪr ɪɡˈzæmpəl ˈreləvənt fækt ˈɑːbviəs ədˈvæntɪdʒ ˈsɪriəs ˌdɪsədˈvæntɪdʒ ˈpɑːsəbəl ˈkɑːnsəkwəns ˈhɪdən ˈdeɪndʒɚ ɪkˈsplɔːr ˈɑːpʃən ˈtækəl ˈdɪfəkəlti dəˈvaɪz ˈremədi ˌoʊvɚˈkʌm ˈɑːbztəkəl dəˈtekt flɔː ɪkˈspoʊz ˌkɑːntrəˈdɪkʃən ˈrekəɡˌnaɪz ˈwiknəs ˈklerəˌfaɪ ˌmɪˌsʌndɚˈstændɪŋ pɚˈsweɪd ˈlɪsənɚ saɪt ˌpʌbləˈkeɪʃən ˈemfəˌsaɪz ˈprɪnsəpəl ˈɪləˌstreɪt ˈkɑːnˌsept ˈnutrəl stæns ˈɑːpəzət vju ˈkɑːmən ˌmɪskənˈsepʃən ˈrizənəbəl əbˈdʒekʃən weɪ ɔːlˈtɜːrnətɪvz ˈaʊtˌlaɪn ˈmerɪts ænˈtɪsəˌpeɪt ˌriːpərˈkʌʃənz ˈrekənˌsaɪl pɚˈspektɪvz ˌʌndɚˈlaɪɪŋ kɔːz ɪˈmidiət əˈfekt ˌɪndəˈrekt ˈɪmˌpækt ˈprɑːbəbəl ˌekspləˈneɪʃən ritʃ kənˈkluʒən sʌm dəˈskʌʃən meɪk səˈdʒestʃən ˈʌndɚˌlaɪn ɪmˈpɔːrtəns wit ˈflaʊɚ raɪs boʊl kɔːrn ˈsɪrəp ˈbɑːrli sup ˈæpəl ˈfɪlɪŋ ˈɔːrəndʒ ɡroʊv ɡreɪp vaɪn ˈlemən pil pəˈteɪtoʊ ˈsæləd təˈmeɪtoʊ sid ˈʌnjən skɪn ˈkerət dʒus ˈderi fɑːrm ˈkætəl ʃed ʃip pen ˈtʃɪkən kup soʊ raɪ dɪɡ dɪtʃ trɪm bræntʃ dreɪn pɑːnd bɔɪl mɪlk beɪk bred fraɪ eɡ roʊst bif slaɪs ˈkjuˌkʌmbɚ tʃɑːp ˈɡɑːrlɪk mɪks ɪnˈɡriːdiənts stɝː sɔːs freʃ mɪnt blæk ˈpepɚ faɪn sɔːlt braʊn ˈʃʊɡɚ raɪp frut ˈfroʊzən fɪʃ draɪd mit ˈnætʃɚəl ˈhʌni hɑːt ti koʊld ˈkɔːfi dɑːrk ˈtʃɑːkələt swit krim priˈvent ˈpɔɪzənɪŋ ˈnoʊtəs ɪkˈspaɪri stɔːr ɡreɪn ˈsepəˌreɪt ˈproʊˌdus ˌpoʊstˈpoʊn trɪp pæk ˈsutˌkeɪs treɪs rut ˈkænsəl ˈbʊkɪŋ bɔːrd flaɪt pæs səˈkjʊrəti əˈproʊtʃ ɡeɪt ʃoʊ aɪˌdentəfəˈkeɪʃən ˈkæbən kru ˈwɪndoʊ ʃeɪd ˈerˌlaɪn ˈpaɪlət ˈlændɪŋ ɡɪr dəˈkler ˈvæljuəbəlz fɪl ˌdekləˈreɪʃən ˌʌndɚˈɡoʊ ɪnˈspekʃən rəˈtriv bæɡ hoʊˈtel ˈlɑːbi ɡest laʊndʒ ˈswɪmɪŋ pul ˈfɪtnəs ˈstudioʊ ˌɪnɪkˈspensɪv ˈhɑːstəl ˈlʌkʃɚi rəˈzɔːrt ˈkoʊstəl ˈkɑːtɪdʒ ˈmaʊntən lɑːdʒ ˈɔːrdɚ mil traɪ dɪʃ ɡɪv tɪp braʊz ˈmenju klaɪm hɪl ədˈmaɪɚ ˈsinɚi dəˈskʌvɚ ˈtempəl ˈhaɪɚ ɡaɪd ˈsændi bitʃ ˈpisfəl ˈaɪlənd ˌpɪktʃəˈresk ˈvɪlɪdʒ ˈʃeltɚd beɪ tʊr ˈɑːpəˌreɪtɚ ˈtrævəl ˈeɪdʒənt rəˈsepʃən ˈkaʊntɚ ˈfrendli hoʊst mɪst ˈferi ˈkænsəld ˈvɔɪɪdʒ ˈbroʊkən lɑːk lɔːst ˈwɑːlət ˈjʌŋɡɚ ˈbrʌðɚ ˈoʊldɚ ˈsɪstɚ loʊn ˈperənt ˈdɪstənt ˈrelətɪv bɝːθ deɪt ˈwedɪŋ ˌænəˈvɝːsɚi ˌɡrædʒʊˈeɪʃən ɡaʊn ˈliɡəl eɪdʒ ˈhæpi ˈmerɪdʒ dip bɑːnd səkˈsesfəl ˈpɑːrtnɚˌʃɪp hɑːrˈmoʊniəs rəˈleɪʃənˌʃɪp fid ˈbeɪbi rɑːk ˈkreɪdəl pʊʃ præm ˈkʌmfɚt ˈtɑːdəlɚ dəˈvaɪd tʃɔːrz rɪns ˈdɪʃɪz foʊld ˈlɔːndri swip jɑːrd ˈbɝːθˌdeɪ ˈpɑːrti ˈwiˌkend ˈaʊtɪŋ ˈsʌmɚ ˈhɑːləˌdeɪ ˈivnɪŋ wɔːk ˌdʒiəˈɡræfəkəl ˌveriˈeɪʃən net ˈɪnˌfloʊ ˈrʊrəl ˌdiˌpɑːpjəˈleɪʃən səˈbɝːbən ɪkˈspænʃən əˈraɪv ˈbɔːrdɚ rəˈzaɪd taʊn ˈmæstɚ ˈlæŋɡwɪdʒ lʊk wɝːk ˈfɔːrmɚ ˈrezədənt ˈrisənt əˈraɪvəl ˈmaɪɡrənt ˈwɝːkɚ jʌŋ əˈdʌlt ˈɑːnɚ ˈeldɚz meɪnˈteɪn ˈhɑːrməni ˈseləˌbreɪt ˈmaɪlˌstoʊn swɑːp ˌsuvəˈnɪrz ˈæktɪv ˈlaɪfˌstaɪl əˈdɪʃənəl əˈsɪstəns ˈbeɪsɪk nəˈsesətiz ɡʊd ˈkʌmpəni sʌn wɪnd mun feɪz red ˈdʒaɪənt ˈaɪsi kɔːr ˈspaɪrəl ˈnebjələ ˌsupɚˈmæsɪv hoʊl ˈbaɪnɚi stɑːr ekˈspændɪŋ ˈjunəvɚs ˈrɑːkət ˈbustɚ mænd ˈkæpsəl ænˈtenə əˈreɪ ˈleɪzɚ bim ˈdʌbəl ˈæltəˌtud ˈɔːltɚ ˈhedɪŋ trænzˈmɪt əˈlɝːt ˈɑːpəˌreɪt droʊn əbˈzɝːv ˈmitiɚ fɪlm bɝːst mæp ˈkreɪtɚ kəmˈpjut mæs ˌʌltrəˈvaɪələt ɪkˈspoʊʒɚ ˌɪnfrəˈred reɪ ˈʃɔːrtɚ ˈweɪvˌleŋθ ˈreɪdioʊ ˈfrikwənsi ɪnˈtens hit ˌɪntɚˈstelɚ dʌst ˈfrizɪŋ mɪst ˈʌtɚ ˈdɑːrknəs ˌʌndɚˈteɪk ˌekspəˈdɪʃən ˌpaɪəˈnɪr ˌfrʌnˈtɪr əˈsembəl sut brɪŋ ˈspesəmən ˈnɔːrðɚn həˈraɪzən ˈhændˌheld ˈkʌmpəs ˌdʒiəˈɡræfɪk loʊˈkeɪʃən ˈlætəˌtud ˈlɔːndʒəˌtud ˌhɔːrəˈzɑːntəl pleɪn rəˈvɝːs dəˈrekʃən daɪˈæɡənəl pæθ ˈklɑːˌkwaɪz ˈmoʊʃən seɪf əˈsent dəˈsent ˈvæli smuð ˈdʒɝːni ˌʌnˈmænd əˈtempt ɪmˈpɑːrʃəl dʒʌdʒ ˈkɑːmpətənt ˈlɔɪɚ tʃif ˈprɑːsəˌkjutɚ ˈɪnəsənt ˈsʌˌspekt ˈvaɪələnt əˈsɔːlt ɑːrmd ˈrɑːbɚi səˈspektɪd frɔːd ˈpeti θeft ɪˈnɪʃiˌeɪt ˈlɔːˌsut kənˈtest ˈrulɪŋ əˈdʒɝːn ˈhɪrɪŋ sɝːv ˈsʌmənz əˈrest θif ɪnˈterəˌɡeɪt ˈneɪbɚ sɝːtʃ kɑːr ˌʌnˈkʌvɚ ˈmoʊtɪv lɪft ˈfɪŋɡɚˌprɪnt riˈpleɪ rəˈkɔːrdɪŋ mætʃ her kəˈrɑːbəˌreɪt ˈæləˌbaɪ ɪmˈpoʊz ˈsæŋkʃən ʃɔːrtn ˈprɪzən səˈspend ˈdraɪvɚ ˈɔːθəˌraɪz ˈriˌtraɪəl kɝːb ˈvaɪələns ˈkɑːmˌbæt ˈterəˌrɪzəm taɪtn pəˈtroʊlz ʃild sɪˈvɪljənz ˈsɪvəl ˈlɪbərtiz ˌfʌndəˈmentəl ˈfridəm ˌkɑːnstəˈtuʃənəl əˈmendmənt hjuˌmænəˈteriən eɪd tʌf ˌreɡjəˈleɪʃən ˈmɔːrəl ˈduti ˈlɔːfəl ˈproʊˌtest ˈbɪznəs ˈeθɪks ˈbroʊkɚ ˈsetəlmənt dəˈsmɪs ˌæləˈɡeɪʃən ˈmidiˌeɪt ˌdɪsəˈɡrimənt rəˈkwaɪɚ əˈpɑːlədʒi ˈeθəkəl ˈɡaɪdˌlaɪn ˈɑːnəst rəˈspɑːns dəˈlɪbɚət ækt ˌʌnˈfer ˈpʌnɪʃmənt rəˈspɑːnd ˈbaɪɚ rəˈkwaɪɚd ˈkwɑːntəti ˈmændəˌtɔːri rəˈkwaɪɚmənt ˈleɪtɪst ˈmɑːdəl ˈspesəˌfaɪ ˈθɪknəs ɡeɪdʒ leŋθ ɪnˈʃʊr kəmˌpætəˈbɪləti ˈoʊvəˌrɔːl dəˈmenʃən ˈkʌtɪŋ ˈnɑːzəl ˈfoʊkəsɪŋ ˈmɪrɚ ɪŋk ˈkɑːrtrɪdʒ sper pɑːrt ˈwaɪɚ slɪp ˈdebɪt ˈhoʊldɚ ədˈvæns ˈpeɪmənt ˌaʊtˈstændɪŋ ɪnˈstɔːlmənt ˈwʊdən kreɪt siːld ˈpækɪdʒ prəˈtektɪv ˈleɪɚ ˈkɑːrdˌbɔːrd bɑːks reɪl ˈkɑːrɡoʊ ˈʃɪpɪŋ zoʊn ˈredʒəstɚd ˈpɑːrsəl ˈkʊriɚ væn loʊd ˈvesəl ˌʌnˈloʊd ˈmɝːtʃənˌdaɪs ˈloʊdɪd trʌk ˈkɑːrtən teɪp ˈkʌntri ˈɔːrədʒən ˈpækɪŋ ɪnˈstrʌkʃən ˈklɪrəns ˈsteɪtəs ˈentri ˈpɝːmɪt ˈfɔːlti kəmˈpoʊnənt ˈmaɪnɚ ˈdæmɪdʒ ˈprɑːˌses ˈpoʊstɪdʒ weɪv ˈprimiəm əˈɡri ˈwɝːdɪŋ ɪkˈstend jɪr əˈmend klɔːz rəˈnu mʌnθ ɪkˈspænd ˌɑːpəˈreɪʃənz ɪɡˈzɪbət treɪd ˌoʊvɚˈsiz dəˈstrɪbjətɚ ˈɔːθəˌraɪzd ˈriˌteɪlɚ ˈdʒenjəwən ˈhæpinəs ɪˈmens ˌsætəsˈfækʃən ɡreɪt ɪkˈsaɪtmənt ɪˈnɔːrməs rəˈlif səˈprest ˈæŋɡɚ prəˈfaʊnd ˈsædnəs ˈnidləs ˈwɝːi ɪrˈræʃənəl fɪr ˈpeɪʃənt ˈmenˌtɔːr ˈkjʊriəs ˈpjupəl ˈdʒenɚəs ˈdoʊnɚ ʃaɪ ˈtiˌneɪdʒɚ wɪn trʌst dəˈspleɪ ˈkaɪndnəs ˈmɪnəˌmaɪz ˈkwɔːrəlz ˈnɝːtʃɚ ˈfrendˌʃɪp neɪm ɪˈmoʊʃənz pɔːz breθ rəˈzɪst tempˈteɪʃən iz ˌmedəˈteɪʃən ˈvɪvəd ɪˌmædʒəˈneɪʃən ˈpeɪnfəl ˌrekəˈlekʃən ˌʌnˈkɑːnʃəs ˈriˌfleks kriˈeɪtɪv ˈɪnˌsaɪt ˈɪnɚ dəˈzaɪɚ ˈbɝːnɪŋ æmˈbɪʃən ˌʌnˈweɪvɚɪŋ kəˈmɪtmənt ˌriəˈlɪstɪk ˌæspəˈreɪʃən breɪk θʌm feɪs rəˈdʒekʃən dəˈfɝː ˌɡrætəfəˈkeɪʃən ˈkɑːŋkɚ ˈfoʊbiə riˈækt ˈkɑːmli smaɪl pəˈlaɪtli læf ˈlaʊdli kraɪ ˈsaɪləntli ˈplezənt smel ˈbɪtɚ teɪst sɔːft tʌtʃ streɪndʒ senˈseɪʃən rəˈliv dəˈstres riˈbɪld məˈræl ˌkɑːnfəˈdentʃəl ˈkaʊnsəlɪŋ ɪnˈspaɪɚ ˈɑːptəˌmɪzəm ɪnˈtɝːprət ˈdaɪɚi ɪkˈstrækt ˈmetəˌdeɪtə ˈɑːrˌkaɪv kluz ˈperəˌfreɪz baɪˈɑːɡrəfi rəˈfaɪn ˈfreɪmˌwɝːk ˈbeɪˌslaɪn kəmˈperəsən ˈmekəˌnɪzəm ˈfrɪkʃən juz ˈfɔːrmjələ ˈpɪnˌpɔɪnt ɡæp ənˌvaɪrənˈmentəl kənˈtæmɪnənts ˈklæsəˌfaɪ rɪˈplaɪz ˈreləvəns ˈθiɚəm ˈhaɪli ˌʌnˈjuʒəwəl kəmˈperətəvli ˈsɪmpəl ɪkˈstrimli ˈjusfəl ˈferli ˈtɪpəkəl ənˈtaɪɚli ˈdʒʌstəˌfaɪd ˈvɝːtʃəwəli sɝːtn ɪnˈkrisɪŋli ˈdɪfəkəlt ˈpɝːfəktli əkˈseptəbəl prəˈsid ˈkerfəli ˈveri kənˈsɪdɚəbli kəˈlæbəˌreɪt ˈkloʊsli ˈrizən ˈækjɚətli ˈkɔːzəl tʃeɪn ˌθiəˈretəkəl ˈbeɪsɪs ˈkruʃəl ˈfæktɚ rəˈkɝːɪŋ θim ˌɪntrəˈdʌktɚi ˈθisɪs ˈfaɪnəl ˈvɝːʒən səˈpɔːrtɪŋ dəˈteɪl ki tɝːm ˌkɑːmprəˈhensɪv ˈoʊvɚˌvju dəˈteɪld əˈnæləsɪs ˌsɪstəˈmætɪk ˈɪnˌkwaɪri əbˈdʒektɪv əˌvæljʊˈeɪʃən ˌɑːpəˈreɪʃənəl ˌdefəˈnɪʃən ˈlɪtɚəl ɪnˌtɝːprəˈteɪʃən ˈlɪmətɪd skoʊp ˈdʒenɚəl rul ˈvælɪˌdeɪt priˈdɪkʃən ˌʌnˈrævəl ˈmɪstɚi dəˈskrepənsi ˈdeɪtəˌset ˈsʌbsəkwənt ɪnˌvestəˈɡeɪʃən ˈrʌɡɪd rɪdʒ ˈsnoʊi ˈsʌmət spekˈtækjəlɚ ˈkænjən ˈberən ˈhɪlˌsaɪd ˈlaɪmˌstoʊn keɪv ˈɡrænət klɪf vɑːlˈkænɪk əˈrʌpʃən hjudʒ ˈboʊldɚ ˈmeltɪŋ ˈɡleɪʃɚ ˈfloʊtɪŋ ˈaɪsˌbɝːɡ ˈpoʊlɚ ber ˈʃrɪŋkɪŋ aɪs draɪ ˈdezɚt ˈɡoʊldən dun ˈɡræsi pleɪn ɡrin ˈmedoʊ ˈmʌdi swɑːmp ˈfreʃwɔːtər mɑːrʃ traɪˈæŋɡjəlɚ ˈdeltə ˈrɔːrɪŋ ˈwɔːtɚˌfɔːl paɪn koʊn ˈhɑːloʊ lɔːɡ ˈmɔːsi brɪk ˈʃeɪdi treɪl meɪl ˈlaɪən straɪpt ˈzibrə tɔːl dʒəˈræf ɡreɪ ˈeləfənt ˈtɪməd dɪr ˈbʊʃi teɪl ˈklevɚ fɑːks ˈbraʊnɪʃ ˈskwɝːəl ˈsɔːrɪŋ ˈiɡəl ˈsaɪlənt aʊl waɪt dʌv ˈɡreɪsfəl swɑːn ˈpleɪfəl ˈdɑːlfən blu weɪl ˈhʌŋɡri ʃɑːrk si ˈtɝːtəl ˈjeloʊ ˈbʌtɚˌflaɪ kwin bi ˈvenəməs ˈspaɪdɚ ˈʃaɪni ˈbitəl hɝːd ˈbʌfəˌloʊ flɑːk ɡis per wʊlvz ˈtunə koʊst ˈflaʊɚ bʌd ˌbæmˈbu ʃut oʊk lif roʊz ˈpetəl ˈpɝːpəl ˈheðɚ pɪŋk ˈblɑːsəm ˈsɪlvɚ bɑːrk ˈɔːtəm ˈfoʊliɪdʒ feɪnt ˈreɪnˌboʊ ˈɡlɔːriəs ˈsʌnˌset ˈbrɪljənt ˈsʌnˌraɪz ˈflʌfi klaʊd dəˈtætʃt haʊs ˈrentɪd əˈpɑːrtmənt ˈkoʊzi ˈbʌŋɡəˌloʊ ˈtʃɑːrmɪŋ ˈvɪlə ˈsʌni ˈbælkəni kəˈmjunəl ˈkɪtʃən ˌʌpˈsterz ˈbeˌdrum dæmp ˈbeɪsmənt ˈkʌmfɚtəbəl ˈsoʊfə ˈoʊvəl stul ˈfoʊldɪŋ tʃer ˈfɪtɪd ˈwɔːrˌdroʊb ˈkɔːrdləs ˈketəl ˈmaɪkroʊˌweɪv ˈʌvən ˈkɑːmˌpækt ˈdɪʃˌwɔːʃɚ ˈvæˌkjum ˈklinɚ wɔːrm ˈblæŋkət ˈfeðɚ ˈpɪloʊ kɑːtn ʃit sprɪŋ ˈmætrəs ˈfraɪɪŋ pæn ˈtʃɑːpɪŋ naɪf pɑːt lɪd dəˈzɝːt spun bæθ ˈtaʊəl ˈʃaʊɚ ˈkɝːtən soʊp dəˈspensɚ ˈtuθˌpeɪst tub ˈwʊlən ˈswetɚ tʃekt ʃɝːt sɪlk skɑːrf ˈleðɚ ˈdʒækət ˈfæʃənəbəl ˈhændˌbæɡ ˈwɔːtɚˌpruf ˈbækˌpæk trænˈsperənt ˌʌmˈbrelə slɪm pɝːs lus bʌtn tɔːrn sliv taɪt ˈkɑːlɚ frʌnt ˈpɑːkət hæŋ koʊt ˈempti drɔːr ˈtaɪdi ʃelf pʊt tɔɪz ˈkraʊdɪd ˈsupɚˌmɑːrkət ˈbeɪkɚi ˈfaʊntən kənˈvinjənt ˈfɑːrməsi ˈeləɡənt ˈrestɚənt ˈɡɑːrdən bentʃ ˈpætioʊ ˈkænəpi ˈstɝːdi ˈlædɚ stoʊn wɔːl kʊk ˈbrekfəst it lʌntʃ ɪnˈdʒɔɪ ˈdɪnɚ ɪnˈvaɪt ˈklæsmeɪts ˈlusən skru ˌʌnˈskru bʌlb ˌʌnˈlɑːk dɔːr mend sɑːk ˈfʊtˌbɔːl ˈsteɪdiəm ˈtenəs kɔːrt ˈbæskətˌbɔːl hup ˈkrɪkɪt bæt ˈrʌnɪŋ ʃu ˈmerəˌθɑːn ˈrʌnɚ sprɪnt reɪs ˈdʒɑːɡɪŋ ˈpɑːrtnɚ ˈhaɪkɪŋ but ˈklaɪmɪŋ roʊp ˈkæmpɪŋ tent ˈfɪʃɪŋ rɑːd ˌɪnˈdɔːr rɪŋk ˌaʊtˈdɔːr dʒɪm ɡɔːlf ˈklʌbˌhaʊs ˈboʊlɪŋ ˈæli ˈtæləntɪd ˈæθəˌlit ˈvetɚən ˈkæptən ˈæmətɚ ˈbɑːksɚ rəˈtaɪɚd ˌrefəˈri ˈoʊpənɪŋ ˈwɪsəl dəˈsaɪsɪv ˌseˌmaɪˈfaɪnəl ˈʃuːtaʊt ˈtʃæmpiənˌʃɪp ˈkloʊzɪŋ pəˈreɪd ɡoʊld ˈmedəl ˈtroʊfi hed bəˈtɑːn ˈriˌleɪ riˈɡeɪn ˈtaɪtəl kɪk bɔːl θroʊ dɪsk hɪt ʃɑːt skɔːr ˈhedɚ stretʃ leɡz bend ˈelˌboʊ swɪŋ ˈrækət rəˈlæks nek ˈseɪlɪŋ klʌb ˈdaɪvɪŋ tekˈnik ˈsɝːfɪŋ ˈlesən ˈroʊɪŋ boʊt ski ɪnˈstrʌktɚ snoʊ ˈʃʌvəl ˈskeɪtɪŋ ˈtʃæmpiən ˈhɑːki stɪk ˈstɪkɚz ˈtiːmmeɪts peɪnt ˈpɪktʃɚ tun piˈænoʊ ɡəˈtɑːr bænd tʃes ˈtɝːnəmənt ˌmʌltiˈpleɪɚ ɡeɪm ˈpɪkˌnɪk ˈbæskət kɑːrˈtun ˈhɪroʊ ˈeksələnt ˈstæmənə ˈmʌskjəlɚ streŋθ kwɪk ˈriːfleksɪz ˌsaɪkəˈlɑːdʒəkəl ˈtʌfnəs rəˈmɑːrkəbəl ˈvɪktɚi hjuˈmɪliˌeɪtɪŋ dəˈfit əmˈpresɪv ˈkʌmˌbæk ɪkˈsaɪtɪŋ ˈfɪnəʃ ˈtɪmbɚ freɪm ˈmɑːrbəl taɪl ˈsændˌstoʊn slæb ˈplaɪˌwʊd ˈpænəl stil pleɪt ˈkɑːpɚ paɪp əˈlumənəm fɔɪl ˈaɪɚn neɪl ˈtensəl ˈfræktʃɚ ˈθɝːməl ˌkɑːndəkˈtɪvəti əˈlektrəkəl rəˈzɪstəns ˈstrʌktʃɚəl ɪnˈteɡrəti ˈrʌbɚ rɪŋ boʊlt nʌt ˈwɔːʃɚ vælv hɪndʒ pɪn əˈdʒʌstəbəl ˈspænɚ ˈspeʃəˌlaɪzd ˈskruˌdraɪvɚ drɪl ɡrɪp klɔː ˈhæmɚ ˈweldɪŋ tɔːrtʃ kənˈveɪɚ breɪk ˈdaɪəmənd bɪt ˈkulɪŋ fæn ˈfoʊkəl əˈdʒʌstmənt rəˈflektɪv ˈkoʊtɪŋ ˈtempɚd ɡlæs ˈprɪzəm ˈsplɪtɚ ˈkæləˌbreɪt tɔːrk ˌdaɪəɡˈnoʊs ˈdifekt səˈpres vaɪˈbreɪʃən əˈlɪməˌneɪt ˌɪntɚˈfɪrəns ˈpɑːlɪʃ bleɪd bɔːr ˈsɪləndɚ ɪnˈɡreɪv ˈloʊɡoʊ weld sim leɪ faʊnˈdeɪʃən əˈrekt ˈpɪlɚ ˌriənˈfɔːrs ɑːrtʃ pɔːr səˈment səˈlɪndrəkəl ʃæft rekˈtæŋɡjəlɚ slɑːt ˈsfɪrəkəl tæŋk əˈlæstɪk hoʊz ˈtaɪmɪŋ ˈpʊli ˈkʌplɪŋ hʌb ˈmoʊtɚ maʊnt ˈroʊlɚ ˈberɪŋ ˈdizəl ˈdʒenəˌreɪtɚ stim ˈbɔɪlɚ haɪˈdrɔːlɪk pʌmp kəmˈpresɚ əˈsembli ˌpriməˈtʃɝː ˈfeɪljɚ ˌʌˈnivən ˈtaɪɚ prəˈɡresɪv dəˌtɪriəˈreɪʃən kənˈsild lik ˈlubrəˌkeɪt ˈpɪstən dɪˈsmæntəl məˈʃin fɪt ˈfɪltɚ ˌdɪskəˈnekt plʌɡ ɡrit ˈstreɪndʒɚ əˈkʌmpəni frend θæŋk ˈvɪzətɚ ˈwelkəm ˈnuˌkʌmɚ ˈdaɪəl ɪkˈstenʃən ˈklaɪənt ˈmoʊbəl əˈreɪs ˈvɔɪsmeɪl pɪk rəˈsivɚ ˈlɪsən əˈtentɪvli spik ˈklɪrli ˌɪntəˈrʌpt rəˈpitədli ˈwɪspɚ ˈkwaɪətli əˈpɑːləˌdʒaɪz sɪnˈsɪrli kəmˈpleɪn ˈbɪtɚli nɑːd ˈdʒentli ˌdɪsəˈɡri rəˈspektfəli ˈneɪtɪv ˈækˌsent ˈraɪzɪŋ ˌɪntəˈneɪʃən strest ˈsɪləbəl ˈʌpɚˌkeɪs ˈletɚ ˌʌnfəˈmɪliɚ voʊˈkæbjəˌleri fɪkst freɪz ˌɪdiəˈmætɪk ɪkˈspreʃən ˌsaɪənˈtɪfɪk ˌtɝːməˈnɑːlədʒi ˈplʊrəl naʊn ɪrˈreɡjəlɚ vɝːb dəˈskrɪptɪv ˈædʒəktɪv pəˈzesɪv ˈproʊˌnaʊn pæst tens ˈpæsɪv kənˈstrʌkʃən kənˈdɪʃənəl kənˈdʒʌŋkʃən rəˈpɔːrtɪd spitʃ trænzˈleɪt ˈmænjəwəl ˈpruˌfrid ˈtrænzˌkrɪpt trænzˈleɪʃən ˈtekstˌbʊk kəmˈpaɪl ˈɡlɔːsɚi ˌbaɪˈlɪŋɡwəl ˈspikɚ dəˈstɪŋktɪv ˈdaɪəˌlekt ˈfluənt ˌkɑːnvɚˈseɪʃən rɪtn kəˌmjunəˈkeɪʃən ˈenvəˌloʊp ˈpensəl poʊst ˈpoʊstˌkɑːrd stæmp ˈkʌzən ɪnˈklud ˈpoʊstˌkoʊd riˈraɪt skrɪpt tɔːk slæŋ ɪnˈɡeɪdʒ dʒoʊk prəˈnaʊns ˈkiˌwɝːd ˌkɑːntrəˈdɪkt əˈsɝːʃən ˈfɝːðɚ ˌklerəfəˈkeɪʃən kənˈstrʌktɪv ˈkrɪtəˌsɪzəm ədˈmɪt ˈerɚ ˈfeɪʃəl sɚˈpraɪz aɪ blɪŋk hænd ˈdʒestʃɚ ˈbɑːdi ˈhændˌʃeɪk pəˈlaɪt toʊn ˈkæʒuəl rəˈmɑːrk ˈhjumɚəs ˈænəkˌdoʊt veɪɡ dəˈskrɪpʃən ɪkˈstræpəˌleɪt dɪˈdus ˌprisəˈpoʊz səbˈstæntʃiˌeɪt ˈpɑːzət ɪnˈvælɪˌdeɪt ˈpɑːstʃəˌleɪt kənˈdʒektʃɚ dəˈfensəbəl ˌʌnˈtenəbəl pɚˈsweɪsɪv ˌɪnkənˈklusɪv æmˈbɪɡjəwəs ˌʌnəˈkwɪvəkəl ˈɑːrbəˌtreri kəmˈpelɪŋ ˈskrutəˌnaɪz əˈlusəˌdeɪt dəˈlɪniˌeɪt ɑːrˈtɪkjəˌleɪt ˈdʒʌkstəˌpoʊz ˌdɪfəˈrentʃiˌeɪt ˈsɪnθəˌsaɪz kənˈtekstʃəwəˌlaɪz ɪɡˈzæsɚˌbeɪt əˈliviˌeɪt priˈsɪpəˌteɪt ˈæmpləˌfaɪ eb səbˈsaɪd ˈdwɪndəl prəˈlɪfəˌreɪt ˌmerəˈtɑːkrəsi ˌɪnkluˈsɪvəti ɪnˈtaɪtəlmənt dəˈsperəti ˈmɑːrdʒənəˌlaɪz ɪmˈpaʊɚ ˈekwətəbəl ɪmˌpɑːrʃiˈæləti ɔːˈsterəti lɪˈkwɪdəti ˌvɑːləˈtɪləti ˈsɑːlvənsi kəˈlætɚəl ˈlevɚɪdʒ ɪnˈsɑːlvənsi ɪnˈfleɪʃəˌneri ˌkɑːnsɚˈveɪʃənɪst ˌvʌlnɚəˈbɪləti dəˈpliʃən ˌdeɡrəˈdeɪʃən ˈskersəti ˌɪrrəˈvɝːsəbəl rəˈplenɪʃ riˈdʒenəˌreɪt hjʊˈrɪstɪk ˈhaɪndˌsaɪt dəˈstɔːrʃən ˈfæləsi ˌoʊvɚˈkɑːnfədəns ˈskeptəˌsɪzəm ˌperəˈdɑːksəkəl ˌræʃəˈnæl ˌæprəˈhensɪv ɪnˈdɪfɚənt kəmˈpleɪsənt æmˈbɪvələnt ˈsɪnəkəl kəmˈpæʃənət əˈsɝːtɪv rəˈzɪliənt ˌeɪliəˈneɪʃən ɪksˈkluʒən ˌsɑːləˈderəti əˌsɪməˈleɪʃən ˌdʒentrəfəˈkeɪʃən ˌmʌltiˈkʌltʃɚəˌlɪzəm ˌstrætəfəˈkeɪʃən ˌseɡrəˈɡeɪʃən sɚˈveɪləns ɪnˈtruʒən ɪmˌpɝːsəˈneɪʃən ˌekˌsplɔɪˈteɪʃən ɪnˈfrɪndʒmənt məˌnɪpjəˈleɪʃən dəsˈkloʊʒɚ əbˈjus ˈmetəˌfɔːr ˈaɪrəni ˈperəˌdɑːks əˈnælədʒi ˌkɑːnəˈteɪʃən ˈnuˌɑːns ˌæmbəˈɡjuəti ˈretɚɪk ɪnˈvɪzɪdʒ ˈkɑːntəmˌpleɪt ˈstrimˌlaɪn ˈdeləˌɡeɪt kənˈstreɪn fəˈsɪləˌteɪt kənˈsɑːləˌdeɪt ˌɪntɚˈvin ɪnˈherənt ˈprevələnt ˌkaʊntɚprəˈdʌktɪv ˌɪndəˈspensəbəl ˈneɡlədʒəbəl pɚˈveɪsɪv præɡˈmætɪk ˈvaɪəbəl ˌnʌnðəˈles hens ˈsʌbsəkwəntli əˈstensəbli ˈsimɪŋli ˌɪnˈveriəbli ˈmɪrli ɪmˈplɪsətli".split(" "), phraseCN="自然栖息地|节约用水|碳排放|可再生能源|严重干旱|保护生物多样性|可持续农业|水土流失|学校课程|学费|成人读写能力|义务教育|持续性评价|掌握新技能|获得奖学金|职业培训|技术创新|工业自动化|保护隐私|变得过时|人人都能使用的|节能的|人工智能|电子设备|交通拥堵|乘火车通勤|交通基础设施|人行横道|城市发展|保障性住房|宁静的郊区|每天通勤的人|久坐的生活方式|良好营养|慢性病|疾病预防|儿童肥胖|免疫系统|心理健康|早期诊断|招聘毕业生|年薪|弹性工作时间|提高生产率|被裁员|职业资格|留住员工|熟练劳动力|通胀加剧|年收入|公共支出|消费需求|政府补贴|投资研究|稀缺资源|经济激励|文化遗产|文化多样性|保护传统|媒体偏见|目标受众|媒体报道|描绘日常生活|原住民语言|收入不平等|提出法案|社会福利|分配资金|落实政策|极度贫困|自愿参与|监管行业|检验假设|有力证据|有代表性的样本|可靠数据|自变量|正相关|分析数据|有效结论|大幅波动|稳步下降|达到峰值|逐步增加|很大比例|保持稳定|超出预期|分别为男性和女性|说明决定的合理性|主要缺点|有益健康|有争议的问题|在某种程度上|普遍假设|利大于弊|A上升而B下降|现代农业|灌溉系统|作物产量|肥沃土壤|农药使用|收割庄稼|饲养牲畜|有机农业|大众旅游|临时住所|旅行日程|热门目的地|出发时间|预订|户外休闲|热情款待|农村人口迁移|人口增长|人口密度|年轻一代|老年居民|家庭收入|作家的出生地|人口结构变化|卫星影像|绕地球运行|太空探索|重力|高层大气|发射火箭|高性能望远镜|太空任务|刑事犯罪|经济处罚|威慑犯罪|罪犯改造|执法|获得司法救济|关键证人|既往定罪记录|生产商品|本地供应商|管理库存|延误的货物|进口关税|零售额|批发价|洽谈合同|认知发展|内在动机|公众看法|提高专注力|消费者行为|视觉刺激|适应变化|培养抗逆力|大量|大约一半|因而|尽管如此|主要由于|初步结果|不可避免的后果|可行的替代方案|空气污染|水污染|化石燃料|温室效应|减缓气候风险|防止森林砍伐|垃圾填埋场|气候变化|海洋生态系统|濒危物种|面临灭绝|野生动物保护|回收废物|自然资源|耗尽储备|恢复湿地|听讲座|提交作业|学科|阅读理解|背单词|参与讨论|建设性反馈|学习者自主性|学生入学|大学毕业生|受教育程度|全纳教育|有效教学法|完成学徒培训|辍学者|数字技能|搜索算法|在线数据库|数字技术|数据加密|计算机网络|软件开发|网络带宽|用户界面|制作原型|机器人技术进展|自动驾驶汽车|模拟条件|申请专利|升级设备|技术突破|多用途工具|公共交通|公交车费|电动汽车|繁忙路口|城市出行|避免碰撞|修建绕行道路|火车站|快速城市化|居住区|公共设施|市政服务|建筑翻新|乡村住宅|土地分区法规|缓解过度拥挤|常见症状|预防感染|疫苗接种计划|控制疫情|物理治疗|睡眠障碍|健康筛查|婴儿死亡率|均衡饮食|必需营养素|充分补水|精神疲劳|个人卫生|糖摄入量|适度锻炼|日常作息|职位空缺|合适人选|求职面试|职位晋升|技术专长|暑期实习|专业认证|可迁移技能|繁重工作量|加班|有效授权|团队协作|员工流动率|说明你的职业|员工福利|青年失业|经济衰退|当地货币|利率|预算盈余|预算赤字|自然垄断|大宗商品价格|购买力|月度预算|住房可负担性|提供折扣|家庭债务|个人储蓄|按月订阅|过度消费|节俭的生活方式|当地习俗|口头传统|历史文物|艺术展览|当地民间传说|审美价值|宗教仪式|传统手艺|调查性新闻报道|播报新闻|报纸标题|媒体审查|引起关注|传播错误信息|来源可信度|走红的视频|地方当局|有效治理|公共政策|社区倡议|累进税制|公共卫生|减少官僚作风|公共问责|种族歧视|社会资源匮乏|边缘化群体|社会公平|社会凝聚力|当地慈善机构|捐款|社会融合|研究方法|开展实验|直接观察|开展调查|填写问卷|复现研究结果|对照组|实证证据|测量准确度|高精度|有代表性的样本|定性研究|定量数据|确立因果关系|一致的结果|随机抽样|急剧增加|稳步减少|猛增|价值暴跌|经济增长停滞|逐步恢复|大幅上升|微小变化|受访者百分比|一小部分|男女比例|全国平均值|收入中位数|数值数据|占一定份额|可比较的数据|提出主张|可以说是最佳方法|驳斥论点|考虑反方观点|隐含前提|实际影响|连贯的论证|令人信服的证据|可行方案|达成妥协|有害影响|合理的解释|安全优先|提高效率|处理问题|预算限制|种植作物|耕地|干旱地区|施肥|经济作物|植物病害|放牧草场|农业机械化|加工食品|易腐货物|食品防腐剂|食品添加剂|预防营养不良|食品消费|食品可追溯性|食品短缺|有效护照|申请签证|手提行李|机场航站楼|航班延误|一日短途游|观光|机场接送|酒店前台接待员|酒店套房|免费早餐|酒店入住率|旅行清单|著名地标|推广生态旅游|季节性需求|生育率|老龄化人口|新移民|移居国外|全国人口普查|人类寿命|抚养比|被迫流离失所|育儿技巧|家庭教养|兄姐|负担得起的托育|主要照护者|代际支持|亲属纽带|家庭遗产|遥远的星系|遥远的行星|近地小行星|明亮的彗星|太阳辐射|宇宙射线|月球表面|类地行星|无人航天器|训练宇航员|推进系统|卫星导航|登月舱|运行轨迹|空间探测器|地外生命|公正审判|作出裁决|刑事被告|刑事起诉|证人证词|提起上诉|合法权益|司法管辖权|预防犯罪|犯罪威慑|监禁期限|在缓刑监督下|受害人支持|公民自由|遵守法规|再犯可能性较低|物流管理|空运|配送仓库|公共采购|发出订单货物|大批货物|清关|分销渠道|主要出口品|主要进口品|进口配额|贸易限制|双边协议|有竞争力的价格|商业交易|签订合同|保持专注|长期记忆|回忆信息|逻辑推理|依靠直觉|词语联想|减少干扰|发展元认知能力|缓解焦虑|表现出同理心|建立信心|积极态度|养成习惯|克制冲动|应对挫败感|表现出毅力|评估效果|示范一种方法|确立联系|表明趋势|推断含义|识别因素|检验证据|推导公式|此外，证据…|因此得出结论|反过来，减少…|同样受到影响|尤其在学生中|以农村为主|明确说明|相对稳定|太阳能板|风力涡轮机|屋顶隔热|碳足迹|抵消排放|全国电网|地热能|能源转型|大一学生|每周研讨课|博士论文|研究导师|避免抄袭|提交截止日期|选修课|住校|互联网接入|在线平台|云存储|移动电源|与…兼容|虚拟参观|付款通知|农村网络连接|狭窄的人行道|下一个路口|自行车道|机场班车|过桥费|…的郊区|拼车上班|空气污染物|增强耐力|坐姿|休闲时间|完全康复|眼疲劳|手眼协调|放松方式|提高柔韧性|薪酬方案|赚取佣金|差旅津贴|养老金计划|从…辞职|试用期|夜班|远程办公|利润率|降低日常开支|折后价|价格弹性|年轻创业者|长期盈利能力|每月开销|定价策略|野生动物纪录片|非线性叙事|电影改编|描绘城市生活|英文字幕|电影类型|全球首映|影评人|公众咨询|呼吁…的请愿书|对…的共识|关键利益相关方|提高透明度|地方公投|公民参与|倡导改善使用条件|会议摘要|文内引用|详尽的参考书目|修改稿|科学期刊|同行评审|主要局限|在附录中|横轴|图例|时间间隔|累计总数|人口预测|极端离群值|进入平台期|季节性低谷|虽然有人认为|尽管事实是|与…形成鲜明对比|惊人的相似之处|区分…|承认…|除…以外|将…作类比|水稻秧苗|苹果园|作物授粉|自然成熟|需要冷藏|食物变质|可食用花卉|变成堆肥|客房供应情况|可退还的押金|取消费|全额退款|预订确认|改签航班|行李限额|过夜住宿|在婴儿期|在青春期|进入成年期|提前退休|家庭主要经济支柱|大家庭|经济上依赖于|家庭团聚|山顶天文台|猎户座|日食|南半球|肉眼可见|天文社团|色谱|旋转一整圈|法律责任|合同义务|书面同意|违约|损失赔偿|解决争议|具有法律约束力|有权获得|产品询盘|正式报价|技术规格|外径|燃油附加费|商业发票|一年保修|批量购买|对…的偏好|影响购买决策|不切实际的期望|对…的不确定性|理性决定|不愿改变|倾向于偏爱|影响我们的判断|暂时的结论|明显差异|想必是因为|潜在影响|表明…|不太可能下降|从…可以看出|主张…|大雨|大雨|强风暴|强风暴|浓雾|浓雾|突发洪水|突发洪水|温和的冬季|温和的冬季|明亮的阳光|明亮的阳光|薄霜|薄霜|热带气旋|热带气旋|大气压|大气压|每年的降雨量|每年的降雨量|有毒的废物|有毒的废物|酸性雨水|酸性雨水|茂密的森林|茂密的森林|肥沃的土壤|肥沃的土壤|树干|树干|落下的树叶|落下的树叶|浅的湖泊|浅的湖泊|狭窄的小溪|狭窄的小溪|河岸|河岸|陡峭的斜坡|陡峭的斜坡|珊瑚礁|珊瑚礁|多岩石的岸边|多岩石的岸边|海洋哺乳动物|海洋哺乳动物|洋流|洋流|濒危的鸟|濒危的鸟|保护野生动物|保护野生动物|营救海豹|营救海豹|追踪捕食者|追踪捕食者|禁止使用塑料袋|禁止使用塑料袋|重复使用包装材料|重复使用包装材料|减少碳排放|减少碳排放|限制伐木|限制伐木|清除垃圾|清除垃圾|修复围栏|修复围栏|监测空气质量|监测空气质量|种植树篱|种植树篱|能量来源|能量来源|煤矿|煤矿|油田|油田|天然气管道|天然气管道|分类垃圾|分类垃圾|收集废金属|收集废金属|更换泡沫容器|更换泡沫容器|处理污水|处理污水|宽敞的教室|宽敞的教室|安静的图书馆|安静的图书馆|科学实验室|科学实验室|学生宿舍|学生宿舍|小学|小学|技术学院|技术学院|私立的大学|私立的大学|当地的幼儿园|当地的幼儿园|有经验的教师|有经验的教师|资深的讲师|资深的讲师|班级导师|班级导师|来访的教授|来访的教授|提出问题|提出问题|讨论话题|讨论话题|分享想法|分享想法|发表报告|发表报告|复习章节|复习章节|练习发音|练习发音|解答谜题|解答谜题|检查答案|检查答案|略读段落|略读段落|扫读文本|扫读文本|标出句子|标出句子|概括段落|概括段落|起草文章|起草文章|编辑报告|编辑报告|纠正错误|纠正错误|添加参考文献|添加参考文献|参加考试|参加考试|提高成绩|提高成绩|获得证书|获得证书|完成课程|完成课程|申请助学金|申请助学金|支付费用|支付费用|符合贷款条件|符合贷款条件|收到奖项|收到奖项|培养创造力|培养创造力|获得知识|获得知识|增强技能|增强技能|培养独立性|培养独立性|终身学习|终身学习|实践经验|实践经验|个人的指导|个人的指导|批判性思维|批判性思维|无线的键盘|无线的键盘|光学的鼠标|光学的鼠标|弯曲的屏幕|弯曲的屏幕|外接的驱动器|外接的驱动器|智能的手表|智能的手表|可充电的电池|可充电的电池|手机壳|手机壳|平板电脑支架|平板电脑支架|硅芯片|硅芯片|计算机处理器|计算机处理器|显卡|显卡|电力线缆|电力线缆|安装应用程序|安装应用程序|下载文件|下载文件|上传照片|上传照片|删除文件夹|删除文件夹|打开浏览器|打开浏览器|点击链接|点击链接|刷新页面|刷新页面|输入密码|输入密码|发送附件|发送附件|回复消息|回复消息|屏蔽垃圾邮件|屏蔽垃圾邮件|转发电子邮件|转发电子邮件|加入会议|加入会议|将麦克风静音|将麦克风静音|调整音量|调整音量|录制视频|录制视频|编写代码|编写代码|修复程序错误|修复程序错误|测试功能|测试功能|发布更新|发布更新|创建备份|创建备份|压缩图像|压缩图像|保存文档|保存文档|复制目录|复制目录|电子的传感器|电子的传感器|机械臂|机械臂|工业的机器人|工业的机器人|自动的开关|自动的开关|复杂的挑战|复杂的挑战|迅速的进展|迅速的进展|更高的效率|更高的效率|科技的变化|科技的变化|公交车站|公交车站|地铁入口|地铁入口|有轨电车站点|有轨电车站点|出租车候车站|出租车候车站|繁忙的街道|繁忙的街道|宽阔的大街|宽阔的大街|蜿蜒的道路|蜿蜒的道路|混凝土制的桥|混凝土制的桥|交通信号指示灯|交通信号指示灯|测速摄像头|测速摄像头|停车计费器|停车计费器|安全屏障|安全屏障|启动发动机|启动发动机|踩下踏板|踩下踏板|转动方向盘|转动方向盘|系紧安全带|系紧安全带|戴上头盔|戴上头盔|遵守法律|遵守法律|避免事故|避免事故|穿过公路|穿过公路|赶上火车|赶上火车|购买车票|购买车票|预订座位|预订座位|找到出口|找到出口|历史建筑|历史建筑|现代的塔|现代的塔|公共的广场|公共的广场|中心的地区|中心的地区|附近的街区|附近的街区|社区中心|社区中心|街角商店|街角商店|市政厅|市政厅|租用公寓|租用公寓|签署租约|签署租约|联系房东|联系房东|检查房产|检查房产|设计公园|设计公园|拓宽隧道|拓宽隧道|建造港口|建造港口|拆除工厂|拆除工厂|交通运输罢工|交通运输罢工|重大的故障|重大的故障|持续的噪声|持续的噪声|临时的封闭|临时的封闭|肩关节|肩关节|胸痛|胸痛|肌肉紧张|肌肉紧张|膝伤|膝伤|持续的咳嗽|持续的咳嗽|高烧|高烧|喉咙痛|喉咙痛|轻微头痛|轻微头痛|测量血压|测量血压|测量体温|测量体温|数脉搏|数脉搏|评估风险|评估风险|地区医院|地区医院|健康诊所|健康诊所|急诊病房|急诊病房|外科手术科室|外科手术科室|有资格的护士|有资格的护士|熟练的外科医生|熟练的外科医生|受过培训的治疗师|受过培训的治疗师|家庭医生|家庭医生|预约就诊|预约就诊|描述问题|描述问题|咨询专科医生|咨询专科医生|遵循建议|遵循建议|开具药物|开具药物|推荐治疗|推荐治疗|解释操作步骤|解释操作步骤|审查处方|审查处方|清洗床上用品|清洗床上用品|刷牙|刷牙|遮住嘴|遮住嘴|清洁伤口|清洁伤口|规律锻炼|规律锻炼|足够的睡眠|足够的睡眠|健康饮食|健康饮食|每天的活动|每天的活动|精神的压力|精神的压力|体力透支|体力透支|视力不佳|视力不佳|免疫力低下|免疫力低下|情感支持|情感支持|医疗护理|医疗护理|轻柔的运动|轻柔的运动|适当休息|适当休息|准备简历|准备简历|列出成就|列出成就|附上作品集|附上作品集|提交表格|提交表格|刊登招聘广告|刊登招聘广告|将申请人列入候选名单|将申请人列入候选名单|安排通话|安排通话|拒绝录用提议|拒绝录用提议|分配任务|分配任务|管理团队|管理团队|承担责任|承担责任|处理投诉|处理投诉|乐于助人的同事|乐于助人的同事|严格的经理|严格的经理|新来的助理|新来的助理|初级的雇员|初级的雇员|台灯|台灯|办公室打印机|办公室打印机|回形针|回形针|文件柜|文件柜|设定目标|设定目标|计划日程表|计划日程表|出席简报会|出席简报会|按时完成指标|按时完成指标|寻求许可|寻求许可|提供培训|提供培训|交换信息|交换信息|解决冲突|解决冲突|专业的服务|专业的服务|有效的团队合作|有效的团队合作|积极的思维模式|积极的思维模式|强大的领导力|强大的领导力|追求职业|追求职业|带领研讨班|带领研讨班|证明能力|证明能力|获得执照|获得执照|申请休假|申请休假|考虑搬迁|考虑搬迁|宣布辞职|宣布辞职|指导接替者|指导接替者|最低工资|最低工资|长期的就业|长期的就业|职业危害|职业危害|工会|工会|提取现金|提取现金|借入钱|借入钱|偿还房贷|偿还房贷|核实余额|核实余额|比较价格|比较价格|削减开销|削减开销|筹集资本|筹集资本|分摊账单|分摊账单|经济增长|经济增长|金融的不稳定|金融的不稳定|全球的危机|全球的危机|国内的市场|国内的市场|生产成本|生产成本|原材料|原材料|燃料税|燃料税|设备维护|设备维护|争取固定客户群|争取固定客户群|推广品牌|推广品牌|赞助活动|赞助活动|开展研究|开展研究|选择商品|选择商品|读取条形码|读取条形码|保留收据|保留收据|退回物品|退回物品|特别的促销|特别的促销|专属的优惠交易|专属的优惠交易|免费的配送|免费的配送|礼物代金券|礼物代金券|计算利润|计算利润|吸引投资|吸引投资|公布季度收益|公布季度收益|遭受损失|遭受损失|激烈的竞争|激烈的竞争|占主导的公司|占主导的公司|商业的成功|商业的成功|忠诚的客户|忠诚的客户|签发支票|签发支票|批准信贷|批准信贷|购买保险|购买保险|结清索赔|结清索赔|冲动的购买|冲动的购买|网购|网购|消费者选择|消费者选择|个人收入|个人收入|经典的小说|经典的小说|短篇故事|短篇故事|浪漫的诗歌|浪漫的诗歌|历史剧|历史剧|主角|主角|出人意料的结局|出人意料的结局|复杂的情节|复杂的情节|难忘的场景|难忘的场景|色彩丰富的壁画|色彩丰富的壁画|原创的绘画|原创的绘画|青铜制的雕像|青铜制的雕像|精致的雕塑|精致的雕塑|捕捉瞬间|捕捉瞬间|拍摄风景|拍摄风景|调整镜头焦距|调整镜头焦距|挑选肖像|挑选肖像|调查丑闻|调查丑闻|证实传闻|证实传闻|引用发言人的话|引用发言人的话|印刷文章|印刷文章|杂志编辑|杂志编辑|报纸专栏|报纸专栏|体育运动版块|体育运动版块|媒体发布会|媒体发布会|现场的演出|现场的演出|受欢迎的系列节目|受欢迎的系列节目|每周的节目|每周的节目|全国的频道|全国的频道|排练舞台剧|排练舞台剧|熟悉角色|熟悉角色|表演舞蹈|表演舞蹈|逗乐观众|逗乐观众|宗教的节日|宗教的节日|传统的服装|传统的服装|正式的典礼|正式的典礼|文化的象征|文化的象征|古典的音乐|古典的音乐|熟悉的旋律|熟悉的旋律|平稳的节奏|平稳的节奏|乐器|乐器|当代的画廊|当代的画廊|古老的剧院|古老的剧院|独立的电影院|独立的电影院|著名的博物馆|著名的博物馆|政府机构|政府机构|议会成员|议会成员|国家机构|国家机构|决策者|决策者|引入改革|引入改革|开展运动|开展运动|提出解决方案|提出解决方案|采纳策略|采纳策略|援助难民|援助难民|提供住所|提供住所|翻新住房|翻新住房|鼓励参与|鼓励参与|平等的机会|平等的机会|社会包容|社会包容|公平的回报|公平的回报|相互的尊重|相互的尊重|种族的偏见|种族的偏见|普遍的腐败|普遍的腐败|极端的困苦|极端的困苦|日益增加的动荡|日益增加的动荡|国防基金|国防基金|医疗保健体系|医疗保健体系|教育部|教育部|儿童保护|儿童保护|举行选举|举行选举|统计选票|统计选票|选举市长|选举市长|任命部长|任命部长|组织筹款活动|组织筹款活动|分发物资|分发物资|捐赠食物|捐赠食物|探望孤儿|探望孤儿|共同的身份认同|共同的身份认同|集体的行动|集体的行动|密切的联系|密切的联系|持久的和平|持久的和平|外交事务|外交事务|国际的关系|国际的关系|政治的辩论|政治的辩论|外交的协议|外交的协议|让公民参与|让公民参与|确定需求|确定需求|界定优先事项|界定优先事项|促进合作|促进合作|高倍显微镜|高倍显微镜|准确的秤|准确的秤|灵敏的探测器|灵敏的探测器|精确的计时器|精确的计时器|收集数据|收集数据|分离物质|分离物质|标记容器|标记容器|找到地点|找到地点|重复测量|重复测量|结合方法|结合方法|记下异常现象|记下异常现象|展示统计数据|展示统计数据|制定理论|制定理论|预测结果|预测结果|研究现象|研究现象|怀疑信念|怀疑信念|受控的环境|受控的环境|理想的条件|理想的条件|同卵双胞胎之一|同卵双胞胎之一|随机的选择|随机的选择|固态的物体|固态的物体|液态的金属|液态的金属|化学反应|化学反应|纯水|纯水|磁力|磁力|电荷|电荷|声波|声波|绝对零度|绝对零度|小的组|小的组|符合条件的参与者|符合条件的参与者|广泛的范围|广泛的范围|特定的类别|特定的类别|保证保密|保证保密|保护参与者的匿名性|保护参与者的匿名性|披露资金支持|披露资金支持|承认不足|承认不足|初步的发现|初步的发现|意外的结果|意外的结果|显著的差异|显著的差异|直接的联系|直接的联系|领先的研究员|领先的研究员|受尊敬的科学家|受尊敬的科学家|杰出的学者|杰出的学者|匿名的评审人|匿名的评审人|急剧上升|急剧上升|缓慢的下降|缓慢的下降|适度改善|适度改善|巨大的下跌|巨大的下跌|剧烈的波动|剧烈的波动|向下的趋势|向下的趋势|向上的曲线|向上的曲线|短暂的小幅下降|短暂的小幅下降|条形图表|条形图表|饼图|柱状图|折线图|折线图|数据表|数据表|上方的界限|上方的界限|较低的阈值|较低的阈值|中间的点|中间的点|标准差|标准差|绘制循环图|绘制循环图|将英寸换算成厘米|将英寸换算成厘米|估算总数|估算总数|四舍五入数字|四舍五入数字|每月的比率|每月的比率|每季度的摘要|每季度的摘要|每年的产量|每年的产量|最高的水平|最高的水平|绝大多数|绝大多数|极少数|极少数|大量数额|大量数额|确切的数目|确切的数目|小数位|小数位|负的数值|负的数值|单个的数字|单个的数字|完整的单位|完整的单位|直边|直边|直角|直角|圆形的形状|圆形的形状|垂直的距离|垂直的距离|表面面积|表面面积|地板空间|地板空间|屋顶高度|屋顶高度|房间宽度|房间宽度|很长一段时间|很长一段时间|粗略的近似值|粗略的近似值|可能的情景|可能的情景|未来的模式|未来的模式|表达观点|表达观点|捍卫看法|捍卫看法|说出担忧|说出担忧|透露意图|透露意图|反对提议|反对提议|否认陈述|否认陈述|正视困境|正视困境|批评逻辑|批评逻辑|合理的论点|合理的论点|确凿的证明|确凿的证明|清楚的例子|清楚的例子|相关的事实|相关的事实|明显的优势|明显的优势|严重的劣势|严重的劣势|可能的后果|可能的后果|隐藏的危险|隐藏的危险|探索选项|探索选项|应对困难|应对困难|想出解决办法|想出解决办法|克服障碍|克服障碍|察觉缺陷|察觉缺陷|揭露矛盾|揭露矛盾|认识到弱点|认识到弱点|澄清误解|澄清误解|说服听众|说服听众|引用出版物|引用出版物|强调原则|强调原则|说明概念|说明概念|中立的立场|中立的立场|相反的观点|相反的观点|常见的误解|常见的误解|合理的反对意见|合理的反对意见|权衡备选方案|权衡备选方案|概述优点|概述优点|预料不良后果|预料不良后果|调和相互冲突的观点|调和相互冲突的观点|潜在的原因|潜在的原因|直接的影响|直接的影响|间接的影响|间接的影响|很可能的解释|很可能的解释|得出结论|得出结论|概括讨论|概括讨论|提出建议|提出建议|强调语境的重要性|强调语境的重要性|小麦面粉|小麦面粉|饭碗|饭碗|玉米糖浆|玉米糖浆|大麦汤|大麦汤|苹果派馅料|苹果派馅料|橙园|橙园|葡萄藤|葡萄藤|柠檬果皮|柠檬果皮|土豆沙拉|土豆沙拉|番茄种子|番茄种子|洋葱外皮|洋葱外皮|胡萝卜汁|胡萝卜汁|奶牛场|奶牛场|牛棚|牛棚|羊圈|羊圈|鸡舍|鸡舍|播种黑麦|播种黑麦|挖沟渠|挖沟渠|修剪树枝|修剪树枝|排干池塘|排干池塘|煮沸牛奶|煮沸牛奶|烘烤面包|烘烤面包|油煎鸡蛋|油煎鸡蛋|烤牛肉|烤牛肉|把黄瓜切片|把黄瓜切片|切碎大蒜|切碎大蒜|混合配料|混合配料|搅拌酱汁|搅拌酱汁|新鲜的薄荷|新鲜的薄荷|黑胡椒|黑胡椒|细的盐|细的盐|红糖|红糖|成熟的水果|成熟的水果|冷冻的鱼|冷冻的鱼|干制的肉|干制的肉|天然的蜂蜜|天然的蜂蜜|热的茶|热的茶|冷的咖啡|冷的咖啡|黑巧克力|黑巧克力|甜的奶油|甜的奶油|预防食物中毒|预防食物中毒|核对保质期|核对保质期|存放谷物|存放谷物|分开存放生鲜农产品|分开存放生鲜农产品|推迟短途旅行|推迟短途旅行|收拾行李箱|收拾行李箱|沿路线追踪|沿路线追踪|取消预订|取消预订|登上航班|登上航班|通过安检|通过安检|走近登机口|走近登机口|出示身份证明|出示身份证明|客舱乘务组|客舱乘务组|窗户遮光帘|窗户遮光帘|航空公司飞行员|航空公司飞行员|着陆装置|着陆装置|申报贵重物品|申报贵重物品|填写申报单|填写申报单|接受检查|接受检查|取回包|取回包|酒店大堂|酒店大堂|客人休息室|客人休息室|游泳水池|游泳水池|健身工作室|健身工作室|便宜的青年旅舍|便宜的青年旅舍|豪华的度假村|豪华的度假村|沿海的小屋|沿海的小屋|山地的旅舍|山地的旅舍|点餐|点餐|品尝菜肴|品尝菜肴|给小费|给小费|浏览菜单|浏览菜单|攀登小山|攀登小山|欣赏景色|欣赏景色|发现寺庙|发现寺庙|雇一名向导|雇一名向导|多沙的海滩|多沙的海滩|宁静的岛屿|宁静的岛屿|风景如画的村庄|风景如画的村庄|避风的海湾|避风的海湾|旅游经营者|旅游经营者|旅行代理人|旅行代理人|接待柜台|接待柜台|友好的主人|友好的主人|错过的渡船|错过的渡船|取消的航程|取消的航程|损坏的锁|损坏的锁|丢失的钱包|丢失的钱包|弟弟|弟弟|姐姐|姐姐|单亲家长|单亲家长|远房的亲属|远房的亲属|出生日期|出生日期|结婚纪念日|结婚纪念日|毕业礼袍|毕业礼袍|法定的年龄|法定的年龄|幸福的婚姻|幸福的婚姻|深厚的纽带|深厚的纽带|成功的伙伴关系|成功的伙伴关系|和睦的关系|和睦的关系|喂养婴儿|喂养婴儿|轻摇摇篮|轻摇摇篮|推婴儿车|推婴儿车|安慰学步儿童|安慰学步儿童|分配家务|分配家务|冲洗餐具|冲洗餐具|折叠洗好的衣物|折叠洗好的衣物|扫院子|扫院子|生日聚会|生日聚会|周末郊游|周末郊游|夏季假期|夏季假期|傍晚散步|傍晚散步|地理变化|地理变化|净的流入|净的流入|乡村的人口减少|乡村的人口减少|郊区的扩张|郊区的扩张|到达边境|到达边境|住在镇上|住在镇上|掌握语言|掌握语言|寻找工作|寻找工作|以前的居民|以前的居民|最近的新来者|最近的新来者|移居的工人|移居的工人|年轻的成年人|年轻的成年人|尊敬长辈|尊敬长辈|维持和睦|维持和睦|庆祝里程碑|庆祝里程碑|交换纪念品|交换纪念品|活跃的生活方式|活跃的生活方式|额外的帮助|额外的帮助|基本的必需品|基本的必需品|愉快的陪伴|愉快的陪伴|初升的太阳|太阳风|月相|月相|红巨星|红巨星|冰冷的行星内核|冰冷的行星内核|螺旋形的星云|螺旋形的星云|巨大的黑洞|巨大的黑洞|双星|双星|膨胀的宇宙|膨胀的宇宙|火箭助推器|火箭助推器|载人的太空舱|载人的太空舱|天线阵列|天线阵列|激光光束|激光光束|将飞行高度提高一倍|将飞行高度提高一倍|改变航向|改变航向|传输警报|传输警报|操作无人机|操作无人机|观测流星|观测流星|拍摄一阵闪光|拍摄一阵闪光|绘制环形山地图|绘制环形山地图|计算质量|计算质量|紫外线暴露|紫外线暴露|红外的射线|红外的射线|较短的波长|较短的波长|无线电频率|无线电频率|强烈的热量|强烈的热量|星际的尘埃|星际的尘埃|冻雾|冻雾|彻底的黑暗|彻底的黑暗|开展探险考察|开展探险考察|开拓前沿|开拓前沿|组装航天服|组装航天服|带回样品|带回样品|北方的地平线|北方的地平线|手持的指南针|手持的指南针|地理的位置|地理的位置|经纬度|经纬度|水平的平面|水平的平面|相反的方向|相反的方向|对角的路径|对角的路径|顺时针的运动|顺时针的运动|安全的上升|安全的上升|向山谷的下降|向山谷的下降|平稳的旅程|平稳的旅程|无人着陆尝试|无人着陆尝试|公正的法官|公正的法官|称职的律师|称职的律师|首席的检察官|首席的检察官|无辜的嫌疑人|无辜的嫌疑人|暴力的袭击|暴力的袭击|持械的抢劫|持械的抢劫|涉嫌的诈骗|涉嫌的诈骗|轻微的盗窃|轻微的盗窃|发起诉讼|发起诉讼|质疑裁决|质疑裁决|宣布听证会休会|宣布听证会休会|送达传票|送达传票|逮捕小偷|逮捕小偷|盘问邻居|盘问邻居|搜查汽车|搜查汽车|查明动机|查明动机|提取指纹|提取指纹|重放录音|重放录音|比对毛发样本|比对毛发样本|证实不在场证明|证实不在场证明|处以制裁|处以制裁|缩短刑期|缩短刑期|暂停司机的驾驶资格|暂停司机的驾驶资格|批准重审|批准重审|遏制暴力|遏制暴力|打击恐怖主义|打击恐怖主义|加强边境巡逻|加强边境巡逻|保护平民|保护平民|公民的自由|公民的自由|基本的自由|基本的自由|宪法的修正案|宪法的修正案|人道主义的援助|人道主义的援助|严格的规定|严格的规定|道德的义务|道德的义务|合法的抗议|合法的抗议|商业伦理|商业伦理|促成和解|促成和解|驳回指控|驳回指控|调解分歧|调解分歧|要求道歉|要求道歉|伦理的准则|伦理的准则|诚实的回应|诚实的回应|故意的行为|故意的行为|不公平的惩罚|不公平的惩罚|回应买家|回应买家|所需的数量|所需的数量|强制的要求|强制的要求|最新的型号|最新的型号|明确说明厚度|明确说明厚度|测量长度|测量长度|确保兼容性|确保兼容性|总体的尺寸|总体的尺寸|切割喷嘴|切割喷嘴|聚焦反射镜|聚焦反射镜|墨盒|墨盒|备用的零件|备用的零件|电汇凭条|电汇凭条|借记卡持有人|借记卡持有人|预付款|预付款|未付的分期付款|未付的分期付款|木制的板条箱|木制的板条箱|密封的包裹|密封的包裹|防护的层|防护的层|纸箱|纸箱|铁路货物|铁路货物|海运区域|海运区域|挂号的包裹|挂号的包裹|快递员厢式车|快递员厢式车|装载船舶|装载船舶|卸下商品|卸下商品|满载的卡车|满载的卡车|用胶带封住纸箱|用胶带封住纸箱|原产国|原产国|包装指示|包装指示|清关状态|清关状态|入境许可证|入境许可证|有故障的部件|有故障的部件|轻微的损坏|轻微的损坏|处理退邮费申请|处理退邮费申请|免收配送附加费|免收配送附加费|就措辞达成一致|就措辞达成一致|把保修期延长一年|把保修期延长一年|修订条款|修订条款|续订一个月|续订一个月|拓展海外业务|拓展海外业务|参加贸易展|参加贸易展|海外的经销商|海外的经销商|获授权的零售商|获授权的零售商|真诚的幸福|真诚的幸福|极大的满意|极大的满意|极大的兴奋|极大的兴奋|如释重负的感觉|如释重负的感觉|压抑的愤怒|压抑的愤怒|深切的悲伤|深切的悲伤|不必要的担忧|不必要的担忧|不理性的恐惧|不理性的恐惧|耐心的导师|耐心的导师|好奇的小学生|好奇的小学生|慷慨的捐赠者|慷慨的捐赠者|害羞的青少年|害羞的青少年|赢得信任|赢得信任|展现善意|展现善意|尽量减少争吵|尽量减少争吵|培养友谊|培养友谊|说出情绪|说出情绪|停下来喘口气|停下来喘口气|抵制诱惑|抵制诱惑|通过冥想缓解焦虑|通过冥想缓解焦虑|生动的想象力|生动的想象力|痛苦的回忆|痛苦的回忆|无意识的反射动作|无意识的反射动作|有创造力的洞见|有创造力的洞见|内在的渴望|内在的渴望|强烈的抱负|强烈的抱负|坚定的承诺|坚定的承诺|切合实际的志向|切合实际的志向|改掉吮吸拇指的习惯|改掉吮吸拇指的习惯|面对拒绝|面对拒绝|推迟满足|推迟满足|克服恐惧症|克服恐惧症|冷静地回应|冷静地回应|礼貌地微笑|礼貌地微笑|放声大笑|放声大笑|无声地哭泣|无声地哭泣|令人愉快的气味|令人愉快的气味|苦的味道|苦的味道|柔和的触碰|柔和的触碰|奇怪的感觉|奇怪的感觉|缓解痛苦|缓解痛苦|重建士气|重建士气|保密的心理咨询|保密的心理咨询|激发乐观|激发乐观|解读日记中的引文|解读日记中的引文|提取元数据|提取元数据|在报纸档案中查找线索|在报纸档案中查找线索|改述传记选段|改述传记选段|完善框架|完善框架|设定比较基准|设定比较基准|揭示摩擦力背后的机制|揭示摩擦力背后的机制|使用公式|使用公式|准确找出空白|准确找出空白|分离环境污染物|分离环境污染物|将答复分类|将答复分类|展示定理的相关性|展示定理的相关性|很不寻常|很不寻常|相对简单|相对简单|极其有用|极其有用|相当典型|相当典型|完全正当|完全正当|几乎可以确定|几乎可以确定|越来越困难|越来越困难|完全可以接受|完全可以接受|谨慎行事|谨慎行事|差异很大|差异很大|密切合作|密切合作|准确推理|准确推理|因果的链条|因果的链条|理论的基础|理论的基础|关键的因素|关键的因素|反复出现的主题|反复出现的主题|论文的引言段|论文的引言段|最终的版本|最终的版本|辅助的细节|辅助的细节|关键的术语|关键的术语|全面的概述|全面的概述|详尽的分析|详尽的分析|系统的调查|系统的调查|客观的评价|客观的评价|操作性的定义|操作性的定义|字面的解读|字面的解读|有限的范围|有限的范围|一般的规则|一般的规则|验证预测|验证预测|解开谜团|解开谜团|调查数据集中的明显差异|调查数据集中的明显差异|在独立调查中重复验证结果|在独立调查中重复验证结果|崎岖的山脊|崎岖的山脊|积雪的山顶|积雪的山顶|壮观的峡谷|壮观的峡谷|荒芜的山坡|荒芜的山坡|石灰岩的洞穴|石灰岩的洞穴|花岗岩的悬崖|花岗岩的悬崖|火山的喷发|火山的喷发|巨石|巨石|融化的冰川|融化的冰川|漂浮的冰山|漂浮的冰山|北极熊|北极熊|正在缩小的冰盖|正在缩小的冰盖|干燥的沙漠|干燥的沙漠|金色的沙丘|金色的沙丘|长满草的平原|长满草的平原|绿色的草地|绿色的草地|泥泞的沼泽|泥泞的沼泽|淡水的湿地|淡水的湿地|呈三角形的河口三角洲|呈三角形的河口三角洲|轰鸣的瀑布|轰鸣的瀑布|松果|松果|中空的原木|中空的原木|长满苔藓的砖|长满苔藓的砖|背阴的小径|背阴的小径|雄性的狮子|雄性的狮子|有条纹的斑马|有条纹的斑马|高大的长颈鹿|高大的长颈鹿|灰色的大象|灰色的大象|胆小的鹿|胆小的鹿|蓬松的尾巴|蓬松的尾巴|聪明的狐狸|聪明的狐狸|褐色的松鼠|褐色的松鼠|高飞的鹰|高飞的鹰|无声的猫头鹰|无声的猫头鹰|白色的鸽子|白色的鸽子|优雅的天鹅|优雅的天鹅|爱嬉戏的海豚|爱嬉戏的海豚|蓝色的鲸|蓝色的鲸|饥饿的鲨鱼|饥饿的鲨鱼|海龟|海龟|黄色的蝴蝶|黄色的蝴蝶|蜂王|蜂王|有毒的蜘蛛|有毒的蜘蛛|闪亮的甲虫|闪亮的甲虫|跟随一群水牛|跟随一群水牛|观察一群鹅|观察一群鹅|观察一对狼|观察一对狼|在海岸附近发现一群金枪鱼|在海岸附近发现一群金枪鱼|花蕾|花蕾|竹笋|竹笋|橡树树叶|橡树树叶|玫瑰花瓣|玫瑰花瓣|紫色的石楠|紫色的石楠|粉色的花朵|粉色的花朵|银色的树皮|银色的树皮|秋季枝叶|秋季枝叶|微弱的彩虹|微弱的彩虹|壮丽的日落|壮丽的日落|灿烂的日出|灿烂的日出|蓬松的云|蓬松的云|独立式的房子|独立式的房子|租来的公寓|租来的公寓|舒适的平房|舒适的平房|迷人的别墅|迷人的别墅|阳光充足的阳台|阳光充足的阳台|公用的厨房|公用的厨房|楼上的卧室|楼上的卧室|潮湿的地下室|潮湿的地下室|舒适的沙发|舒适的沙发|椭圆形的凳子|椭圆形的凳子|折叠式的椅子|折叠式的椅子|嵌入式的衣柜|嵌入式的衣柜|无线电热水壶|无线电热水壶|微波炉|微波炉|小巧的洗碗机|小巧的洗碗机|吸尘器|吸尘器|温暖的毯子|温暖的毯子|羽毛的枕头|羽毛的枕头|棉质的床单|棉质的床单|弹簧床垫|弹簧床垫|煎锅|煎锅|切菜刀|切菜刀|锅盖|锅盖|甜点勺|甜点勺|浴巾|浴巾|淋浴帘子|淋浴帘子|给皂器|给皂器|牙膏管|牙膏管|羊毛衫|羊毛衫|格子的衬衫|格子的衬衫|丝绸的围巾|丝绸的围巾|皮革的夹克|皮革的夹克|时髦的手提包|时髦的手提包|防水的背包|防水的背包|透明的雨伞|透明的雨伞|轻薄的钱包|轻薄的钱包|松动的纽扣|松动的纽扣|撕破的袖子|撕破的袖子|紧的衣领|紧的衣领|前面的口袋|前面的口袋|悬挂外套|悬挂外套|清空抽屉|清空抽屉|整理架子|整理架子|收好玩具|收好玩具|拥挤的超市|拥挤的超市|喷泉旁的面包店|喷泉旁的面包店|便利的药店|便利的药店|典雅的餐厅|典雅的餐厅|花园长椅|花园长椅|露台遮阳伞篷|露台遮阳伞篷|结实的梯子|结实的梯子|石头墙|石头墙|烹饪早餐|烹饪早餐|吃午餐|吃午餐|享用晚餐|享用晚餐|邀请同班同学|邀请同班同学|拧松螺丝|拧松螺丝|拧下灯泡|拧下灯泡|打开门|打开门|修补袜子|修补袜子|足球场|足球场|网球场|网球场|篮球框|篮球框|板球棒|板球棒|跑鞋|跑鞋|马拉松跑者|马拉松跑者|短跑比赛|短跑比赛|慢跑伙伴|慢跑伙伴|徒步靴子|徒步靴子|攀登绳索|攀登绳索|露营帐篷|露营帐篷|钓鱼竿|钓鱼竿|室内的溜冰场|室内的溜冰场|户外的健身房|户外的健身房|会所附近的高尔夫球场|会所附近的高尔夫球场|保龄球球道|保龄球球道|有天赋的运动员|有天赋的运动员|资深的队长|资深的队长|业余的拳击手|业余的拳击手|已退休的裁判|已退休的裁判|开场的哨声|开场的哨声|决定性的半决赛|决定性的半决赛|锦标赛中的点球大战|锦标赛中的点球大战|闭幕的游行|闭幕的游行|获得金牌|获得金牌|把奖杯举过头顶|把奖杯举过头顶|在接力赛中传棒|在接力赛中传棒|夺回冠军|夺回冠军|踢球|踢球|投掷飞盘|投掷飞盘|击球|击球|头球得分|头球得分|伸展双腿|伸展双腿|弯曲一侧手肘|弯曲一侧手肘|挥动球拍|挥动球拍|放松颈部|放松颈部|帆船运动俱乐部|帆船运动俱乐部|跳水技巧|跳水技巧|冲浪课程|冲浪课程|划艇|划艇|滑雪教练|滑雪教练|雪铲|雪铲|滑冰冠军|滑冰冠军|曲棍球棒|曲棍球棒|和队友交换贴纸|和队友交换贴纸|绘制图画|绘制图画|给钢琴调音|给钢琴调音|在乐队里弹吉他|在乐队里弹吉他|国际象棋锦标赛|国际象棋锦标赛|多人的游戏|多人的游戏|野餐篮子|野餐篮子|动画片英雄|动画片英雄|出色的耐力|出色的耐力|肌肉的力量|肌肉的力量|快速的反应能力|快速的反应能力|心理的韧性|心理的韧性|非凡的胜利|非凡的胜利|耻辱的失败|耻辱的失败|令人赞叹的逆转|令人赞叹的逆转|精彩的结尾|精彩的结尾|木材框架|木材框架|大理石瓷砖|大理石瓷砖|砂岩厚板|砂岩厚板|胶合板面板|胶合板面板|钢板|钢板|铜管|铜管|铝箔|铝箔|铁钉|铁钉|断裂时的拉应力|断裂时的拉应力|导热性|导热性|电阻|电阻|结构的完整性|结构的完整性|橡胶圈|橡胶圈|金属螺栓和螺母|金属螺栓和螺母|阀门用铜垫圈|阀门用铜垫圈|铰链销钉|铰链销钉|可调节的扳手|可调节的扳手|专用的螺丝刀|专用的螺丝刀|手钻的握把|手钻的握把|羊角锤|羊角锤|焊枪|焊枪|带制动器的输送带电机|带制动器的输送带电机|金刚石钻头|金刚石钻头|冷却风扇|冷却风扇|焦点的调节|焦点的调节|反光涂层|反光涂层|钢化的玻璃|钢化的玻璃|棱镜分离器|棱镜分离器|校准扭矩测量仪器|校准扭矩测量仪器|诊断缺陷|诊断缺陷|抑制振动|抑制振动|消除干扰|消除干扰|抛光刀片|抛光刀片|钻削气缸|钻削气缸|雕刻标志|雕刻标志|焊接接缝|焊接接缝|铺设地基|铺设地基|竖起柱子|竖起柱子|加固拱门|加固拱门|浇注水泥|浇注水泥|圆柱形的轴|圆柱形的轴|矩形的狭槽|矩形的狭槽|球形的储罐|球形的储罐|有弹性的软管|有弹性的软管|同步带轮|同步带轮|带轮毂的传动联轴器|带轮毂的传动联轴器|电机支座|电机支座|滚轮轴承|滚轮轴承|柴油发电机|柴油发电机|蒸汽锅炉|蒸汽锅炉|液压的泵|液压的泵|空气压缩机组|空气压缩机组|过早的失效|过早的失效|轮胎的不均匀磨损|轮胎的不均匀磨损|逐步的恶化|逐步的恶化|隐蔽的泄漏|隐蔽的泄漏|润滑活塞|润滑活塞|拆卸机器|拆卸机器|安装过滤器|安装过滤器|拔掉插头|拔掉插头|问候陌生人|问候陌生人|陪伴朋友|陪伴朋友|感谢访客|感谢访客|欢迎新来者|欢迎新来者|拨打分机|拨打分机|用手机接听客户来电|用手机接听客户来电|清除语音留言|清除语音留言|拿起听筒|拿起听筒|专心倾听|专心倾听|清楚地表达|清楚地表达|反复打断别人|反复打断别人|轻声耳语|轻声耳语|真诚地道歉|真诚地道歉|强烈地抱怨|强烈地抱怨|轻轻地点头|轻轻地点头|礼貌地表示异议|礼貌地表示异议|母语的口音|母语的口音|上升的语调|上升的语调|重读的音节|重读的音节|大写的字母|大写的字母|陌生的词汇|陌生的词汇|固定的短语|固定的短语|地道的表达|地道的表达|科学的术语集|科学的术语集|复数的名词|复数的名词|不规则的动词|不规则的动词|描述性的形容词|描述性的形容词|表示所属的代词|表示所属的代词|过去时|过去时|被动的结构|被动的结构|带连词的条件句|带连词的条件句|间接引语|间接引语|翻译手册|翻译手册|校对文字稿|校对文字稿|对照译文和教科书中的原诗|对照译文和教科书中的原诗|编写术语表|编写术语表|双语的说话者|双语的说话者|独特的方言|独特的方言|流利的谈话|流利的谈话|书面的交流|书面的交流|用铅笔在信封上写地址|用铅笔在信封上写地址|邮寄明信片|邮寄明信片|给寄往表亲的信贴邮票|给寄往表亲的信贴邮票|包含邮政编码|包含邮政编码|重写讲稿|重写讲稿|做一场关于俚语的演讲|做一场关于俚语的演讲|用笑话吸引观众|用笑话吸引观众|读出关键词|读出关键词|反驳断言|反驳断言|请发言者进一步澄清|请发言者进一步澄清|欢迎建设性的批评|欢迎建设性的批评|承认错误|承认错误|惊讶的表情|惊讶的表情|眨眼时的眼球运动|眨眼时的眼球运动|手势|手势|握手时的肢体语言|握手时的肢体语言|有礼貌的语气|有礼貌的语气|随意的评论|随意的评论|幽默的趣闻|幽默的趣闻|含糊的描述|详细描述|从…推断|推断原因|以能获得…为前提|证实说法|假定存在联系|使结果失效|假定…存在|纯属猜测|站得住脚的立场|站不住脚的假设|有说服力的论据|无定论的证据|有歧义的措辞|明确的答复|随意设定的上限|有力证据|仔细核查数据|阐明机制|划定界线|清楚表达他们的担忧|并列展示图像|区分两者|综合研究结果|结合背景解读研究结果|加剧不平等|缓解压力|引发危机|放大信号|开始消退|等风势减弱|逐渐减至零|在网上大量涌现|真正任人唯贤的制度|促进包容|休假权利|日益扩大的差距|排挤年长员工|让居民有决定权|公平的使用机会|保持公正|紧缩措施|改善资金流动性|价格波动|长期偿债能力|作为抵押物|利用现有资源|面临无力偿债的困境|通胀压力|当地自然保护工作者|易受水灾影响的程度|地下水耗竭|土壤退化|水资源短缺|不可逆的损害|补充物资|自然再生|实用的经验法则|事后看来|对事实的歪曲|常见谬误|防止过度自信|合理的怀疑态度|看似矛盾的效果|…背后的理由|对…感到忐忑|对…漠不关心|变得自满|对…喜忧参半|对…的动机持怀疑态度|富有同情心的回应|更坚定地表达立场|有韧性的社区|疏离感|社会排斥|声援…|文化同化|快速的街区绅士化|接纳多元文化|社会分层|居住隔离|处于监控中|对…的侵扰|网络冒充行为|劳工剥削|侵犯版权|数据操纵|充分披露|滥用职权|…的隐喻|…的讽刺之处|表面上的悖论|作类比|贬义色彩|微妙差别|避免歧义|政治辞令|设想一种未来|考虑搬迁|简化流程|分派任务|制约增长|促进沟通|合并发货|介入纠纷|固有局限|在…中普遍存在|结果适得其反|对…不可或缺|微乎其微的影响|广泛的影响|务实的做法|可行的替代方案|尽管如此仍然…|因而|随后修订|表面上中立的|看似微小的|几乎总是|不仅仅|默认".split("|")

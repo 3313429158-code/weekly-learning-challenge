@@ -1,6 +1,7 @@
 'use strict'
 // One illustrated tile per theme, with the same order as the vocabulary.
 function postcard(i){
+  if(i===25)return '<span class="postcard advanced" aria-hidden="true"></span>'
   if(i>=20)return `<span class="postcard plus" aria-hidden="true" style="--col:${(i-20)%3};--row:${Math.floor((i-20)/3)}"></span>`
   return `<span class="postcard" aria-hidden="true" style="--col:${i%4};--row:${Math.floor(i/4)}"></span>`
 }
@@ -9,7 +10,7 @@ const collections=[
   ['生活与自然',[0,3,4,12,13,14,20,21,22]],
   ['社会与职场',[5,6,7,8,16,17]],
   ['学习与科技',[1,2,9,15,18,23,24]],
-  ['雅思写作',[10,11,19]]
+  ['雅思写作',[10,11,19,25]]
 ]
 function chapters(arc=false,filter=0){
   sfx('page')
@@ -23,7 +24,7 @@ function chapters(arc=false,filter=0){
       const n=themeSeen(i), max=topicWords(i).length, units=groupsFor(i), stars=units.filter(g=>state.levels[g.id]===5).length
       return `<button class="atlas-tile ${activeTheme()===i?'travelling':''}" onclick="themeGroups(${i},${arc},${filter})">
         ${postcard(i)}${activeTheme()===i?'<span class="journey">当前</span>':''}
-        <span class="atlas-name">${topicNames[i]}</span>
+        <span class="atlas-name">${state.arcStats["badge"+i]?icon("star",16):""}${topicNames[i]}</span>
         <span class="atlas-meta"><span>${n}/${max} 词</span><span>${icon('chest',17)} ${stars}/${units.length}</span></span>
         <span class="theme-meter"><i style="width:${100*n/max}%"></i></span></button>`
     }).join('')}</div></div>`,arc?1:0)
@@ -36,7 +37,7 @@ function themeGroups(t,arc=false,filter=0,page=activeTheme()===t?Math.floor(unit
     <div class="between guide-nav"><button class="textbtn" onclick="chapters(${arc},${filter})">全部主题</button>
     <button class="textbtn" onclick="openThemeBook(${t})">查看 ${total} 词</button></div>
     <div class="topic-print">${postcard(t)}<div><div class="guide-total">已练 <b>${themeSeen(t)}</b> / ${total} 词</div><div class="guide-counts">${icon('chest',24)} 已通关 ${units.filter(g=>state.levels[g.id]===5).length} / ${units.length} 组</div></div></div>
-    <div class="atlas-tabs group-pages">${[0,1,2].map(k=>`<button aria-pressed="${page===k}" onclick="themeGroups(${t},${arc},${filter},${k})">${k*5+1}–${k*5+5} 组</button>`).join('')}</div>
+    <div class="between"><b class="muted">${lands[t][0]}</b>${activeTheme()===t?btn(state.arcStats["badge"+t]?"守护徽章 · 再战":"挑战主题首领","sideStart(7)","soft"):""}</div><div class="atlas-tabs group-pages">${[0,1,2].map(k=>`<button aria-pressed="${page===k}" onclick="themeGroups(${t},${arc},${filter},${k})">${k*5+1}–${k*5+5} 组</button>`).join('')}</div>
     <div class="trails">${units.slice(5*page,5*page+5).map(g=>{
       const pool=words.filter(w=>w.topic===g.id), n=pool.filter(w=>state.seen[w.id]).length
       const here=g.id===topic(),done=state.levels[g.id]===5, ongoing=!!state.decks[g.id]
@@ -54,7 +55,8 @@ function openCards(id,reset=false){
   seq++;run=null;stopVoice()
   if(topic()!==id){state.topic=id;save();draw()}
   const data=state.decks[id]
-  cardSession=(!reset&&data)?data:{id,queue:deckWords(id).map(w=>w.id),index:0,again:[],round:1,reverse:!!state.reverse}
+  cardSession=(!reset&&data)?data:{id,queue:deckWords(id).filter(w=>!state.skip[w.id]).map(w=>w.id),index:0,again:[],round:1,reverse:!!state.reverse}
+  if(!cardSession.queue.length){book('skip',themeFor(id),id);msg('本组词已全部跳过，可展开搭配恢复学习');return}
   renderCard()
 }
 function storeDeck(){
@@ -72,8 +74,8 @@ function markCard(known){
   const d=cardSession, id=d.queue[d.index]
   if(!d.revealed||id===undefined)return
   stopVoice();sfx(known?'match':'page');if(!known)d.again.push(id)
-  state.seen[id]=true
-  state.days[day()]=true
+  touchWord(id,true)
+  if(!known)state.due[id]={level:-1,date:day()}
   d.index++;d.revealed=false
   if(d.index===d.queue.length && d.again.length===0){delete state.decks[d.id];save()}
   else storeDeck()
@@ -96,9 +98,9 @@ function revealCard(){
 }
 function trainDeck(id){
   const d=cardSession
-  const pool=d.again.length?d.again.map(i=>words[i]):deckWords(id)
+  const pool=d.again.length?d.again.map(i=>words[i]):deckWords(id).filter(w=>!state.skip[w.id])
   bookTheme=themeFor(id);bookUnit=id;tab='all'
-  start(4,false,pool)
+  if(pool.length)start(4,false,pool);else book('skip',themeFor(id),id)
 }
 function renderCard(){
   stopVoice()
@@ -108,11 +110,11 @@ function renderCard(){
   if(!w){
     let m=d.again.length
     panel('本轮回顾','book',navline+`<div class="fc-finish center"><div class="cat-review">${cat(72)}${icon(m?'book':'star',36)}</div>
-      <h2>${m?'还有 '+m+' 个词想再看看':'这组 8 个词都记过了！'}</h2>
+      <h2>${m?'还有 '+m+' 个词想再看看':'这组词卡已完成！'}</h2>
       <p class="muted">第 ${d.round} 轮 · 自评记住 ${n-m} / ${n} 词</p>
       <div class="fc-words">${(m?d.again.map(i=>words[i]):deckWords(g.id)).map(v=>`<button onclick="speak(${v.id})">${v.en} ${icon('sound',16)}</button>`).join('')}</div></div>
       <div class="stack">${m?btn('再背这 '+m+' 词','cardRetry()',''):btn('进入本组闯关','chooseTopic('+g.id+',false)','')}
-      ${btn(m?'只测这 '+m+' 词':'测一测这 8 词','trainDeck('+g.id+')','green')}
+      ${btn(m?'只测这 '+m+' 词':'测一测本组词','trainDeck('+g.id+')','green')}
       ${btn(m?'返回主题':'重新背一遍',m?'themeGroups('+g.theme+')':'openCards('+g.id+',true)')}</div>`,2)
     return
   }
@@ -124,11 +126,11 @@ function renderCard(){
       <button class="save-word" aria-label="收藏本词" aria-pressed="${!!state.fav[w.id]}" onclick="starCard(${w.id},this)">${icon('star',28)}</button>
       <div class="focus-word"><h2 lang="${front?'zh-CN':'en-GB'}">${front?w.cn:w.en}</h2>
       ${front?'':soundButton(w)}</div>
-      ${d.revealed?`<div class="recalled"><h3>${w.cn}</h3><p lang="en-GB">${w.def}</p><div class="context">${exampleLine(w)}<p class="muted">${w.zh}</p></div></div>`:
+      ${d.revealed?`<div class="recalled"><h3>${w.cn}</h3><p lang="en-GB">${w.def}</p><div class="context">${exampleLine(w)}<p class="muted">${w.zh}</p>${deepNote(w,true)}</div></div>`:
       `<button class="flip-card" onclick="revealCard()">${icon('pair',22)} 翻开答案</button>`}
     </article>
     ${d.revealed?`<div class="row self-score">${btn('再记一次','markCard(false)','soft flex')}${btn('记住了','markCard(true)','green flex')}</div>`:''}
-    <div class="fc-footer"><span>第 ${d.round} 轮 · 待再记 ${d.again.length} 词</span><button class="textbtn" onclick="openThemeBook(${g.theme},${g.id})">本组词表</button></div>`,2,!front)
+    <div class="fc-footer"><button class="textbtn" onclick="skipWord(${w.id})">太简单了，跳过</button>${accentButton()}<button class="textbtn" onclick="openThemeBook(${g.theme},${g.id})">本组词表</button></div>`,2,!front)
 }
 document.addEventListener('keydown',e=>{
   if(!box.open||!box.querySelector('.recall-sheet')||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return

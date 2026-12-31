@@ -144,8 +144,8 @@ function speak(id,control=null,line=false,onFailure=null){
   const w=words[id]
   const target=w.en==='resume'&&w.cn.includes('简历')?'résumé':w.en
   const u=voice=new window.SpeechSynthesisUtterance(line?w.s.replace('_',target):target)
-  u.lang='en-GB';u.rate=line ? .9 : .84
-  const gb=synth.getVoices?.().find(v=>/^en[-_]GB$/i.test(v.lang))
+  u.lang=state.accent?'en-US':'en-GB';u.rate=line ? .9 : .84
+  const gb=synth.getVoices?.().find(v=>v.lang.toLowerCase().replace('_','-')===u.lang.toLowerCase())
   if(gb)u.voice=gb
   readingButton=control
   control?.classList.add('reading')

@@ -12,8 +12,8 @@ function playroom(tabId=0){
   const carousel='<div class="route-list">'+routes.map(([ic,title,sub],i)=>`<button class="route-tile" onclick="tourIntro(${i})">${scene(i)}<span class="route-title">${icon(ic,23)}${title}</span><span class="route-sub">${sub}</span>${state.bests[bestKey(i)]===(i===1?4:8)?'<span class="route-medal">'+icon('star',24)+'</span>':''}</button>`).join('')+'</div>'
   const classic='<div class="grid classic">'+games.map(([ic,n,d],i)=>`<button class="tile" onclick="start(${i})">${icon(ic,34)}<b>${n}</b><span class="muted">${d}</span></button>`).join('')+'</div>'
   panel('游戏厅','pad',`<div class="lobby"><div class="topicline between"><b>${themeName()} · ${unit().name}</b><button class="textbtn" onclick="chapters(true)">换主题</button></div>
-  <div class="tour-tabs">${['环岛奇遇','小猫冒险','经典练习'].map((n,i)=>'<button aria-pressed="'+(i===tabId)+'" onclick="playroom('+i+')">'+n+'</button>').join('')}</div>
-  ${[carousel,arcadeShelf(),classic][tabId]}
+  <div class="tour-tabs">${['环岛奇遇','小猫冒险','经典练习','岛上生活'].map((n,i)=>'<button aria-pressed="'+(i===tabId)+'" onclick="playroom('+i+')">'+n+'</button>').join('')}</div>
+  ${[carousel,arcadeShelf(),classic,sideShelf()][tabId]}
   <div class="mixer">${fxButton()}<label for="fx-volume">音效音量</label><input id="fx-volume" type="range" max="100" step="5" value="${state.sound?fxLevel():0}" oninput="fxSlider(this.value)" onchange="sfx('yes')"><small>朗读独立</small></div></div>`,1)
 }
 function tourIntro(i){
@@ -37,7 +37,7 @@ function tourTurn(){
   let r=run;if(!r?.tour||r.finished)return
   r.found=false
   if(r.n===r.items.length)return tourEnd()
-  stopVoice();r.busy=false;r.assisted=false;r.w=r.items[r.n]
+  startWatch();stopVoice();r.busy=false;r.assisted=false;r.w=r.items[r.n]
   const [ic,n]=routes[r.i]
   let content=[starBoard,railBoard,fishBoard,brewBoard][r.i](r)
   panel(n,ic,`<div class="tour" data-trip="${r.i}">${tourHUD()}${scene(r.i,true)}${content}<div id="verdict" role="status"></div></div>`,1,r.i!==2)
