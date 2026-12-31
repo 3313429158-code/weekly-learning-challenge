@@ -66,7 +66,7 @@ function swapCards(){
 function markCard(known){
   const d=cardSession, id=d.queue[d.index]
   if(!d.revealed||id===undefined)return
-  if(!known)d.again.push(id)
+  sfx(known?'tick':'page');if(!known)d.again.push(id)
   state.seen[id]=true
   state.days[day()]=true
   d.index++;d.revealed=false
@@ -86,7 +86,7 @@ function starCard(id,el){
 }
 function revealCard(){
   if(!cardSession||cardSession.revealed)return
-  cardSession.revealed=true
+  sfx('page');cardSession.revealed=true
   storeDeck();renderCard()
 }
 function trainDeck(id){

@@ -24,7 +24,7 @@ return `<div class="between shelf"><h3>小猫冒险</h3><button class="row" oncl
 function intro(i){
 seq++;stopVoice();run=null
 let [ic,name,d,desc]=specials[i]
-panel(name,ic,`<div class="center letter a${i}">${icon(ic,60)}<h3 class="mt">${themes[topic()]}</h3></div><p class="space">${desc}</p><div class="stack">${btn(i?'开始挑战':'出发讨伐','playQuest('+i+',false)','')}${i?btn('不限时练习','playQuest('+i+',true)','green'):''}${btn('返回游戏厅','arcade()')}</div>`,1)
+panel(name,ic,`<div class="center letter a${i}">${icon(ic,60)}<h3 class="mt">${themes[topic()]}</h3></div><p class="space">${desc}</p><div class="stack">${btn(i?'开始挑战':'出发讨伐','playQuest('+i+',false)','')}${i?btn('不限时练习','playQuest('+i+',true)','green'):''}${btn('返回游戏厅','playroom(1)')}</div>`,1)
 }
 function playQuest(i,relax){
 seq++;stopVoice()
@@ -87,7 +87,7 @@ function restQuest(){
 let r=run
 if(!r?.special||!r.active||r.busy||r.paused||r.finished)return
 r.paused=true;stopVoice()
-let pause=document.createElement('div');pause.className='pause';pause.innerHTML=icon('cat',60)+'<h2>已暂停</h2>'+btn('继续冒险','resumeQuest()','')+btn('回游戏厅','arcade()');box.append(pause);pause.querySelector('button').focus()
+let pause=document.createElement('div');pause.className='pause';pause.innerHTML=icon('cat',60)+'<h2>已暂停</h2>'+btn('继续冒险','resumeQuest()','')+btn('回游戏厅','playroom(1)');box.append(pause);pause.querySelector('button').focus()
 }
 function resumeQuest(){let r=run;if(!r?.paused)return;$('.pause').remove();r.paused=false;r.last=performance.now()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)restQuest()})
@@ -106,7 +106,8 @@ let nextBlock=ok&&i===2&&(r.part+=r.target.length)<w.en.length
 if(i===1&&k>=0){let orb=$('.orb'+k);orb.classList.add(ok?'pop':'shake');let beam=document.createElement('i');beam.className='beam';beam.style.setProperty('--x',k%2?'24%':'-24%');beam.style.setProperty('--y',k<2?'-64%':'-27%');$('.water').append(beam)}
 if(i===0)$(ok?'.foe':'.fighter').classList.add('shake')
 if(i===2&&k>=0)$('.drop.a'+k).classList.add(ok?'pop':'shake')
-ping(ok)
+if(nextBlock)sfx('tick');else if(ok&&i===1)sfx('water');else ping(ok)
+if(ok&&i===0)glitter($('.foe'));if(ok&&i===1&&k>=0)glitter($('.orb'+k),false,true)
 if(nextBlock){later(drawTurn,200);return}
 if(ok){
 r.n++;r.hits++;r.gain+=2;r.streak++;r.max=Math.max(r.max,r.streak);r.part=0
@@ -136,12 +137,13 @@ r.finished=true;r.active=false;stopVoice()
 let i=r.kind,won=r.hits>=(i===1?6:r.goal),id=topic()+'q'+i+(r.relax?'free':'timed'),bonus=won?5:0
 let score=i===1?r.max:i===3&&!r.relax?Math.ceil(r.remain/1000):r.hearts
 if(won){state.bests[id]=Math.max(state.bests[id]||0,score);state.coins+=bonus;r.gain+=bonus}
-save();draw();ping(won)
+save();draw();if(!won)ping(false)
 let result=won?['草原守住了！','泡泡神射手！','拼词成功！','逃出钟楼！'][i]:r.expired||i===3?'钟声响了，再试一次':'差一点，再来一局'
 let note=i===1?'最长连击 '+r.max+' 次':i===3&&!r.relax?'剩余 '+Math.ceil(r.remain/1000)+' 秒':'失误 '+r.flaws+' 次'
 let best=state.bests[id]===undefined||i===3&&r.relax?'':' · 最佳 '+state.bests[id]+(i===1?' 连击':i===3?' 秒':' 颗心')
-let actions=(r.wrong.size?btn('重练本轮错词 · '+r.wrong.size,'retry()','green'):'')+btn('再玩一次','playQuest('+i+','+r.relax+')','')+btn('回游戏厅','arcade()')
+let actions=(r.wrong.size?btn('重练本轮错词 · '+r.wrong.size,'retry()','green'):'')+btn('再玩一次','playQuest('+i+','+r.relax+')','')+btn('回游戏厅','playroom(1)')
 panel(specials[i][1],specials[i][0],`<div class="center stack">${iconWrap(won?'chest':'cat',68)}<h2>${result}</h2><b>完成 ${r.hits} / ${r.goal}　${icon('coin',24)} +${r.gain}　${icon('fish',28)} +${state.food-r.food}</b><p class="muted">${note}${best}</p>${actions}</div>`,1)
+if(won)celebrate()
 }
 document.addEventListener('keydown',e=>{
 let r=run

@@ -29,7 +29,7 @@ const shuffle=arr=>{let a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Math.f
 const due=()=>words.filter(w=>state.due[w.id]?.date<=day()), errors=()=>words.filter(w=>state.miss[w.id])
 const btn=(title,action,kind='soft',extra='')=>'<button class="btn '+kind+'" onclick="'+action+'" '+extra+'>'+title+'</button>'
 function msg(t){clearTimeout(notice);(box.open?box:document.body).append(toast);toast.textContent=t;toast.className='show';notice=setTimeout(()=>toast.className='',2600)}
-function ping(ok=true){if(!state.sound)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();let a=audioCtx,o=a.createOscillator(),v=a.createGain(),t=a.currentTime;o.type=ok?'sine':'triangle';o.frequency.setValueAtTime(ok?580:235,t);o.frequency.exponentialRampToValueAtTime(ok?990:130,t+.12);v.gain.setValueAtTime(.09,t);v.gain.exponentialRampToValueAtTime(.001,t+.19);o.connect(v);v.connect(a.destination);o.start();o.stop(t+.2)}catch{}}
+
 function stopVoice(){if(window.speechSynthesis)speechSynthesis.cancel();voice=null}
 function speak(id){stopVoice();if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return msg('本浏览器不支持朗读，可换用系统浏览器');let u=voice=new SpeechSynthesisUtterance(words[id].en);u.lang='en-GB';u.rate=.84
 let british=speechSynthesis.getVoices?.().find(v=>/^en[-_]GB$/i.test(v.lang))
@@ -71,7 +71,7 @@ return `<div class="between mt"><h3>小猫衣橱</h3><b>${icon('coin',20)} ${sta
 function drawHeader(){
 header.innerHTML='<button class="brand" onclick="home()">'+cat(44)+'词屿冒险</button><nav>'+['冒险地图','游戏厅','单词本'].map((n,i)=>'<button class="nav '+(nav===i?'on':'')+'" onclick="'+['home()','arcade()','book()'][i]+'">'+icon(['map','pad','book'][i],25)+n+'</button>').join('')+'</nav><div class="row right"><button class="square friend" title="我的小猫" aria-label="我的小猫" onclick="petRoom()">'+icon('heart',23)+(state.food?'<i></i>':'')+'</button><button class="pill"  title="用金币给小猫换围巾" aria-label="金币、衣橱与冒险记录" onclick="records()">'+icon('coin',25)+state.coins+'</button><button class="square" title="切换答题音效" aria-label="答题音效" aria-pressed="'+state.sound+'" onclick="toggleSound()">'+icon(state.sound?'sound':'mute',24)+'</button></div>'
 }
-function toggleSound(){state.sound=!state.sound;save();drawHeader();ping();msg('答题音效已'+(state.sound?'开启':'关闭'))}
+function toggleSound(){state.sound=!state.sound;if(state.sound&&!fxLevel())state.fxLevel=55;setFxUI();ping();msg('答题音效已'+(state.sound?'开启':'关闭'))}
 function draw(){
 drawHeader()
 let p=progress(),c=current(),g=games[c]
@@ -90,7 +90,7 @@ function panel(name,sprite,body,which=0,withIPA=false){
 document.body.append(toast);toast.className=''
 if(nav!==which){nav=which;drawHeader()}
 box.classList.toggle('no-ipa',!state.showIPA)
-box.innerHTML=`<div class="modalhead between"><h2 class="row" id="title">${icon(sprite,30)}${name}</h2>${withIPA?ipaSwitch():''}<button class="square close" aria-label="返回地图" onclick="home()">×</button></div><div class="content">${body}</div>`
+box.innerHTML=`<div class="modalhead between"><h2 class="row" id="title">${icon(sprite,30)}${name}</h2>${withIPA?ipaSwitch():''}${run&&!run.tour?fxButton():''}<button class="square close" aria-label="返回地图" onclick="home()">×</button></div><div class="content">${body}</div>`
 if(!box.open)box.showModal();box.scrollTop=0
 }
 function chooseTopic(i,a){state.topic=i;save();home();if(a)arcade()}
@@ -99,7 +99,7 @@ if(i>progress())return panel(games[i][1],games[i][0],`<div class="stack center">
 start(i,true)
 }
 const iconWrap=(s,n)=>'<div class="center">'+icon(s,n)+'</div>'
-function arcade(){seq++;stopVoice();run=null;panel('游戏厅','pad',`<div class="topicline between"><b>${themeName()} · ${unit().name}</b><button class="textbtn" onclick="chapters(true)">换主题</button></div>${arcadeShelf()}<h3 class="shelf">经典练习</h3><div class="grid classic">${games.map(([ic,n,d],i)=>`<button class="tile" onclick="start(${i})">${icon(ic,34)}<b>${n}</b><span class="muted">${d}</span></button>`).join('')}</div>`,1)}
+function arcade(){playroom(0)}
 function records(){
 let t=state.times[topic()+'-0']
 panel('冒险记录','coin',`<div class="grid">${[['可用金币',state.coins],['练过的词',Object.keys(state.seen).length+' / '+words.length],['通关数',state.levels.reduce((a,b)=>a+b,0)+' / '+(themes.length*5)],['学习天数',Object.keys(state.days).length+' 天']].map(([n,v])=>'<div class="tile center"><span class="muted">'+n+'</span><b>'+v+'</b></div>').join('')}</div>${dressRoom()}<div class="stack mt"><p>本组消消乐最快纪录　<b>${t?t+' 秒':'暂无'}</b></p><p class="muted">答对得 2 金币，每关首次通关再得 10 金币。答错会收入错词本，复习答对后移出。学习进度保存在当前浏览器。</p>${btn('查看待复习词 · '+due().length,"openDue()","")}</div>`)
@@ -168,13 +168,13 @@ function cover(k){let b=$('#card'+k);b.className='tile'+(blind?' back':'');if(bl
 if(a===i){if(!blind){cover(i);r.first=null}return}
 if(blind){r.flips++;el.innerHTML=v.en?wordFace(v.w):v.w.meaning;el.ariaLabel=v.en?v.w.en:v.w.meaning}
 el.className='tile selected'
-if(a===null){r.first=i;return}
+if(a===null){r.first=i;sfx('tick');return}
 let u=r.deck[a],other=$('#card'+a)
 if(!blind&&u.en===v.en){cover(a);r.first=i;return}
 let ok=v.w.id===u.w.id;r.busy=true;ping(ok)
 for(let b of [el,other])b.className='tile '+(ok?'good':'bad')
 if(ok){
-r.n++;r.gain+=2;record(v.w,true);if(!r.wrong.has(v.w.id))r.hits++
+glitter(el);glitter(other);r.n++;r.gain+=2;record(v.w,true);if(!r.wrong.has(v.w.id))r.hits++
 $('#feedback').innerHTML=`${v.w.en} ${phonetic(v.w)} · ${v.w.meaning}  +2`
 $('#counter').textContent=r.n+' / 8';$('#bar').style.width=r.n*12.5+'%'
 }else{
@@ -208,7 +208,7 @@ body+=`<div class="grid mt">${opts.map((v,i)=>`<button class="tile" id="opt${i}"
 gamePanel(body,m!==7&&m!==6)
 if(m===7&&innerWidth>760)$('#entry').focus()
 }
-function typeChar(i){let r=run;if(r.busy||r.order.includes(i))return;r.order.push(i);$('#key'+i).disabled=true;$('#key'+i).classList.add('used');$('#entry').value+=r.letters[i]}
+function typeChar(i){let r=run;if(r.busy||r.order.includes(i))return;sfx('tick');r.order.push(i);$('#key'+i).disabled=true;$('#key'+i).classList.add('used');$('#entry').value+=r.letters[i]}
 function undo(){let i=run.order.pop();if(i===undefined)return;$('#key'+i).disabled=false;$('#key'+i).classList.remove('used');$('#entry').value=$('#entry').value.slice(0,-1)}
 function reveal(){run.assist=true;$('#listen').innerHTML=wordFace(run.w)+'答题后将加入错词本'}
 function hint(){let r=run;r.assist=true;let input=$('#entry').value.toLowerCase(),k=0;while(k<input.length&&input[k]===r.w.en[k])k++;$('#hint').innerHTML=(r.m===7?phonetic(r.w)+'　':'')+'正确开头为 '+r.w.en.slice(0,k+1)+'…  使用提示后此词需重练'}
@@ -216,7 +216,7 @@ const alternateSpellings={analyse:'analyze',wellbeing:'well-being',offence:'offe
 const correctWord=(v,en)=>v===en||v===alternateSpellings[en]
 function submitWord(){let v=$('#entry').value.trim().toLowerCase(),w=run.w;if(!v)return msg('请先拼出单词');run.guess=v;answer(correctWord(v,w.en)?w.id:-2)}
 document.addEventListener('keydown',e=>{
-if(!run||run.special||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return
+if(!run||run.special||run.tour||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return
 if($('#entry')){
 if(e.key==='Enter'){e.preventDefault();submitWord()}
 else if(run.m===1&&e.key==='Backspace'){e.preventDefault();undo()}
@@ -232,7 +232,7 @@ r.n++;record(w,ok,r.assist);ping(full)
 gamePanel(`<div class="answer mt ${full?'':'wrong'}"><div class="between"><div class="correctmark">${full?'答对了！ +2 金币':ok?'提示后答对，稍后再练':id===-1?'把这个词记下来':'再记一次'}</div>${icon(full?'star':'book',30)}</div>
 ${!ok&&id>=0?'<p>你选了 '+words[id].en+' '+phonetic(words[id])+' · '+words[id].meaning+'</p>':''}${id===-2?'<p id="guess" style="overflow-wrap:anywhere"></p>':''}
 ${headword(w)}<b>${w.cn}</b><p>${w.def}</p><p><b>搭配　${w.phrase}</b></p><p>${sentence(w)}</p><p class="muted">${w.zh}</p></div>${btn(r.n===r.items.length?'查看结果':'下一题','next()','wide mt','id="next"')}`)
-if(id===-2)$('#guess').textContent='你的拼写　'+r.guess
+if(full)glitter($('.correctmark'));if(id===-2)$('#guess').textContent='你的拼写　'+r.guess
 $('#next').focus({preventScroll:true})
 }
 function next(){stopVoice();if(run.n===run.items.length)finish();else question()}
@@ -248,7 +248,7 @@ let score=r.mode===0?+((Date.now()-r.started)/1000+r.penalty).toFixed(1):r.flips
 state.times[k]=Math.min(score,state.times[k]||Infinity)
 stat='本轮 '+score+unit+' · 最佳 '+state.times[k]+unit
 }
-save();draw();ping(win)
+save();draw();if(!win)ping(false)
 let title=r.review?'复习完成':win?r.story?r.mode===4?'宝箱开启！':'闯关成功！':'练习完成':'再接再厉'
 let desc=r.story&&!win?'独立答对至少 6 题即可通关，提示题需重练。':first&&win?r.mode===4?(nextUnit()?'本组已完成，继续探索本主题下一组！':'本组已完成，可以选择其他主题！'):'已解锁「'+games[r.mode+1][1]+'」':r.review?'独立答对的词已移出错词本。':'本轮练习已记录。'
 let actions=''
@@ -256,6 +256,7 @@ if(r.wrong.size)actions+=btn('重练本轮错词 · '+r.wrong.size,'retry()','gr
 if(r.story&&win)actions+=btn(r.mode<4?'进入下一关':nextUnit()?'进入下一组':'选择其他主题',r.mode<4?'openStage('+(r.mode+1)+')':nextGroupAction(),'')
 actions+=btn(r.story&&!win?'重新挑战':'再玩一次','replay()',r.story&&!win?'':'soft')+btn(r.review?'返回单词本':r.story?'返回地图':'返回游戏厅',r.review?'book(tab,bookTheme,bookUnit)':r.story?'home()':'arcade()')
 gamePanel(`<div class="center result mt">${icon(win?r.mode===4?'chest':'star':'cat',64)}<h2>${title}</h2><p class="space"><b>${stat}　${icon('coin',21)} +${r.gain}</b></p><p class="muted">${desc}</p></div><div class="stack mt">${actions}</div>`,false)
+if(win)celebrate()
 }
 draw()
 if(!storage)msg('此浏览器仅能在本次打开期间保存进度')
