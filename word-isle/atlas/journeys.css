@@ -130,3 +130,22 @@ dialog:has(.lobby) .modalhead{background:#eee9ff;border-color:#c8bbdf}
   .tour-rules .between{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){dialog .scenery-fx{display:none}}
+/* Keep the audio controls visible on short laptop displays. */
+@media(min-width:551px) and (max-height:870px){
+  dialog:has(.lobby) .modalhead{padding-block:12px}
+  dialog:has(.lobby) .content{padding-block:12px 19px}
+  .lobby .topicline{padding-block:6px}
+  .lobby .tour-tabs{margin:10px 0 13px}
+  .route-list{row-gap:12px}
+  .route-tile .panorama{height:clamp(72px,calc(45dvh - 204px),158px);aspect-ratio:auto}
+  .route-tile{padding-bottom:9px}
+  .route-title{font-size:18px;margin-top:4px}
+  .route-sub{margin-top:0}
+  .mixer{margin-top:13px}
+}
+@media(max-width:550px) and (max-height:755px){
+  dialog:has(.lobby) .content{padding-block:10px 16px}
+  .lobby .tour-tabs{margin:10px 0 12px}
+  .route-tile .panorama{max-height:clamp(68px,calc(45dvh - 200px),110px)}
+  .mixer{margin-top:14px}
+}
